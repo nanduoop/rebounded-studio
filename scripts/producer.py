@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "nanduoop/rebounded-studio")
@@ -340,10 +341,28 @@ def report():
     print(body)
 
 
+def diag():
+    """Check the Llama key without printing it: which variant works and which models it can use."""
+    key = LLAMA_KEY.strip().strip('"').strip("'")
+    print(f"[diag] key length {len(key)}, starts {key[:4]!r}, has '|': {'|' in key}")
+    variants = [("as saved", key)]
+    m = re.match(r"^LLM_(\d+)_(.+)$", key)
+    if m:
+        variants.append(("pipes restored", f"LLM|{m.group(1)}|{m.group(2)}"))
+    for name, k in variants:
+        try:
+            res = http("GET", LLAMA_BASE.rstrip("/") + "/models", None, {"Authorization": f"Bearer {k}"})
+            print(f"[diag] {name}: OK, models = {[x.get('id') for x in res.get('data', [])]}")
+        except urllib.error.HTTPError as e:
+            print(f"[diag] {name}: HTTP {e.code} {e.read()[:300]!r}")
+        except Exception as e:
+            print(f"[diag] {name}: {e}")
+
+
 if __name__ == "__main__":
     job = sys.argv[1]
     if job == "router":
         router()
         write()
     else:
-        {"scout": scout, "report": report, "write": write}[job]()
+        {"scout": scout, "report": report, "write": write, "diag": diag}[job]()
