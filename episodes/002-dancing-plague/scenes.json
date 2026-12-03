@@ -1,0 +1,369 @@
+{
+  "title": "The Town That Couldn't Stop Dancing",
+  "look": "clay",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "characters": {
+    "troffea": {
+      "color": "#c0392b",
+      "hat": "hair",
+      "hatColor": "#6b3e1f"
+    },
+    "baker": {
+      "color": "#e6a23c",
+      "hat": "cap",
+      "hatColor": "#7a4e2c"
+    },
+    "farmer": {
+      "color": "#4e9a52",
+      "hat": "helmet",
+      "hatColor": "#8a6d3b"
+    },
+    "kid": {
+      "color": "#3d7cc9",
+      "hat": "cap",
+      "hatColor": "#c0392b",
+      "size": 0.75
+    },
+    "doctor": {
+      "color": "#2b2b33",
+      "hat": "bowler",
+      "hatColor": "#111116"
+    },
+    "council": {
+      "color": "#6a3d9a",
+      "hat": "wig"
+    }
+  },
+  "scenes": [
+    {
+      "line": "In 1518, a whole city started dancing, and couldn't stop.",
+      "emotion": "urgent",
+      "bg": "town",
+      "camera": "shake",
+      "caption": "1518",
+      "cast": [
+        {
+          "char": "troffea",
+          "x": 0.2,
+          "expr": "scared",
+          "action": "jump"
+        },
+        {
+          "char": "baker",
+          "x": 0.45,
+          "expr": "scared",
+          "action": "wave"
+        },
+        {
+          "char": "farmer",
+          "x": 0.7,
+          "expr": "surprised",
+          "action": "panic"
+        },
+        {
+          "char": "kid",
+          "x": 0.88,
+          "expr": "scared",
+          "action": "jump"
+        }
+      ]
+    },
+    {
+      "line": "It began in July, in Strasbourg. One woman stepped into the street and started to dance.",
+      "emotion": "storytelling",
+      "bg": "town",
+      "camera": "pan-right",
+      "props": [
+        {
+          "type": "sign",
+          "x": 0.85,
+          "text": "STRASBOURG"
+        }
+      ],
+      "cast": [
+        {
+          "char": "troffea",
+          "x": 0.15,
+          "expr": "neutral",
+          "action": "walk",
+          "toX": 0.5
+        }
+      ]
+    },
+    {
+      "line": "No music. No smile. Her feet were bleeding, and still she danced, for almost a week.",
+      "emotion": "puzzled",
+      "bg": "black",
+      "camera": "push",
+      "caption": "6 DAYS",
+      "cast": [
+        {
+          "char": "troffea",
+          "x": 0.5,
+          "expr": "sad",
+          "action": "jump"
+        }
+      ]
+    },
+    {
+      "line": "Within a week, thirty people had joined her.",
+      "emotion": "rising",
+      "bg": "town",
+      "camera": "pull",
+      "caption": "30",
+      "cast": [
+        {
+          "char": "troffea",
+          "x": 0.3,
+          "expr": "sad",
+          "action": "jump"
+        },
+        {
+          "char": "baker",
+          "x": 0.55,
+          "expr": "surprised",
+          "action": "wave"
+        },
+        {
+          "char": "farmer",
+          "x": 0.78,
+          "expr": "scared",
+          "action": "jump"
+        }
+      ]
+    },
+    {
+      "line": "By August, it was hundreds of people, dancing day and night in the summer heat.",
+      "emotion": "bigger",
+      "bg": "town",
+      "camera": "shake",
+      "caption": "400",
+      "cast": [
+        {
+          "char": "baker",
+          "x": 0.15,
+          "expr": "scared",
+          "action": "panic"
+        },
+        {
+          "char": "farmer",
+          "x": 0.38,
+          "expr": "scared",
+          "action": "jump"
+        },
+        {
+          "char": "kid",
+          "x": 0.6,
+          "expr": "scared",
+          "action": "wave"
+        },
+        {
+          "char": "troffea",
+          "x": 0.84,
+          "expr": "sad",
+          "action": "jump"
+        }
+      ]
+    },
+    {
+      "line": "So the doctors gave their expert advice. The cure was more dancing.",
+      "emotion": "deadpan",
+      "bg": "room",
+      "camera": "push",
+      "caption": "MORE DANCING",
+      "cast": [
+        {
+          "char": "doctor",
+          "x": 0.35,
+          "expr": "smug",
+          "action": "point"
+        },
+        {
+          "char": "council",
+          "x": 0.68,
+          "expr": "thinking",
+          "action": "idle"
+        }
+      ]
+    },
+    {
+      "line": "The city hired musicians and drummers, opened two guild halls, and even built a wooden stage, so they could dance properly.",
+      "emotion": "amused",
+      "bg": "town",
+      "camera": "pan-left",
+      "props": [
+        {
+          "type": "sign",
+          "x": 0.8,
+          "text": "DANCE HALL"
+        },
+        {
+          "type": "bench",
+          "x": 0.5,
+          "scale": 1.3
+        }
+      ],
+      "cast": [
+        {
+          "char": "council",
+          "x": 0.25,
+          "expr": "happy",
+          "action": "wave"
+        },
+        {
+          "char": "baker",
+          "x": 0.55,
+          "expr": "laugh",
+          "action": "jump"
+        }
+      ]
+    },
+    {
+      "line": "It only got worse. Dancers collapsed from exhaustion, and some chronicles say people died.",
+      "emotion": "dark",
+      "bg": "town",
+      "camera": "pull",
+      "cast": [
+        {
+          "char": "farmer",
+          "x": 0.3,
+          "expr": "sad",
+          "action": "fall"
+        },
+        {
+          "char": "baker",
+          "x": 0.62,
+          "expr": "sad",
+          "action": "shake"
+        }
+      ]
+    },
+    {
+      "line": "You see, Strasbourg was starving. Years of famine, disease and fear had pushed people to the edge.",
+      "emotion": "explaining",
+      "bg": "park",
+      "camera": "pan-right",
+      "props": [
+        {
+          "type": "bucket",
+          "x": 0.7
+        },
+        {
+          "type": "tree",
+          "x": 0.15
+        }
+      ],
+      "cast": [
+        {
+          "char": "kid",
+          "x": 0.45,
+          "expr": "sad",
+          "action": "idle"
+        }
+      ]
+    },
+    {
+      "line": "And everyone believed Saint Vitus could curse sinners with endless dancing.",
+      "emotion": "explaining",
+      "bg": "room",
+      "camera": "push",
+      "caption": "ST VITUS",
+      "props": [
+        {
+          "type": "judge",
+          "x": 0.5
+        }
+      ],
+      "cast": [
+        {
+          "char": "doctor",
+          "x": 0.2,
+          "expr": "scared",
+          "action": "talk"
+        }
+      ]
+    },
+    {
+      "line": "When a whole town believes something that strongly, bodies can follow. Today we call it mass psychogenic illness.",
+      "emotion": "insight",
+      "bg": "black",
+      "camera": "pull",
+      "cast": [
+        {
+          "char": "troffea",
+          "x": 0.3,
+          "expr": "thinking",
+          "action": "idle"
+        },
+        {
+          "char": "baker",
+          "x": 0.7,
+          "expr": "thinking",
+          "action": "talk"
+        }
+      ]
+    },
+    {
+      "line": "Finally, the city banned music, and sent the dancers to a shrine to pray.",
+      "emotion": "turn",
+      "bg": "town",
+      "camera": "push",
+      "props": [
+        {
+          "type": "paper",
+          "text": "CITY BANS MUSIC"
+        }
+      ],
+      "cast": [
+        {
+          "char": "council",
+          "x": 0.2,
+          "expr": "angry",
+          "action": "point"
+        }
+      ]
+    },
+    {
+      "line": "By September, the dancing had stopped, and nobody could fully explain why.",
+      "emotion": "relief",
+      "bg": "park",
+      "camera": "pan-left",
+      "caption": "SEPTEMBER",
+      "props": [
+        {
+          "type": "tree",
+          "x": 0.85
+        }
+      ],
+      "cast": [
+        {
+          "char": "troffea",
+          "x": 0.3,
+          "expr": "happy",
+          "action": "idle"
+        },
+        {
+          "char": "kid",
+          "x": 0.55,
+          "expr": "happy",
+          "action": "idle"
+        }
+      ]
+    },
+    {
+      "line": "The cure for the dancing plague was never more music. It was silence.",
+      "emotion": "flip ending",
+      "bg": "black",
+      "camera": "push",
+      "caption": "SILENCE",
+      "cast": [
+        {
+          "char": "troffea",
+          "x": 0.5,
+          "expr": "smug",
+          "action": "idle"
+        }
+      ]
+    }
+  ]
+}
