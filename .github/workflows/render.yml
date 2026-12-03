@@ -65,14 +65,15 @@ jobs:
           PASSED: ${{ steps.qc.outcome == 'success' }}
         run: |
           cp out/qc.md "episodes/$EP/qc.md"
+          cp out/frames/contact_sheet.jpg "episodes/$EP/contact_sheet.jpg" 2>/dev/null || true
           git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
-          git add "episodes/$EP/qc.md"
+          git add "episodes/$EP/qc.md" "episodes/$EP/contact_sheet.jpg" 2>/dev/null || git add "episodes/$EP/qc.md"
           git commit -qm "QC report for $EP" || true
           git push -q || echo "could not push qc.md (branch moved); report is still in the artifact"
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           NUM=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "$EP in:title,body" --json number -q '.[0].number')
           if [ -n "$NUM" ]; then
-            { cat out/qc.md; echo; echo "🎬 **Video + frames:** download \`render-$EP\` from [this run]($RUN_URL)."; } > /tmp/body.md
+            { cat out/qc.md; echo; echo "![contact sheet](../blob/$GITHUB_REF_NAME/episodes/$EP/contact_sheet.jpg?raw=true)"; echo; echo "🎬 **Video + frames:** download \`render-$EP\` from [this run]($RUN_URL)."; } > /tmp/body.md
             if [ "$PASSED" = "true" ]; then NEXT="### Handoff: Renderer → QC\n**Next:** AI visual pass on the frames."; ADD=needs:qc; else NEXT="### Handoff: Renderer → Animator\n**Next:** fix the ❌ checks above and push again."; ADD=needs:fix; fi
             printf "\n$NEXT\n" >> /tmp/body.md
             gh issue comment "$NUM" -R "$GITHUB_REPOSITORY" -F /tmp/body.md

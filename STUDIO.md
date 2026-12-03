@@ -63,7 +63,8 @@ episodes/001-molasses-flood/
   script.md     narration, one line per scene, with the emotion for the voice
   scenes.json   machine-readable storyboard the renderer reads
   prompts.md    (optional) Firefly/Flow prompts for assets code can't draw
-  qc.md         latest QC result
+  qc.md         latest QC result (written by the Render workflow)
+  contact_sheet.jpg  one frame every 3 s from the latest render, for the visual pass
 ```
 
 `scenes.json` fields: `title`, `look` (`flat` or `clay`), `voice` (an edge-tts voice name), `scenes[]` with `line`, `bg` (`town`, `sky`, `room`, `black`, `harbor`), `camera` (`push`, `pull`, `pan-left`, `pan-right`, `shake`), `cast[]` (`char`, `x` 0 to 1, `expr`, `action`), `props[]` (`tank`, `wave`, `paper`, `train`, `paint`, `judge`, `park`), and optional `caption` (big on-screen word or number). See `studio/src/types.ts` for the exact schema.
