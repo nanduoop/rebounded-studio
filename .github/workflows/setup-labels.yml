@@ -6,6 +6,7 @@ on:
     paths: [.github/labels.json]
 permissions:
   issues: write
+  contents: read
 jobs:
   labels:
     runs-on: ubuntu-latest

@@ -1,6 +1,6 @@
 import React from "react";
 import {
-  AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile,
+  AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile,
   useCurrentFrame, useVideoConfig,
 } from "remotion";
 import { loadFont } from "@remotion/fonts";
@@ -29,22 +29,23 @@ function cameraFor(scene: TimedScene, t: number) {
   return { zoom, x, y, rot };
 }
 
-// ---------- clay look: stop-motion "boil" + plasticine grain ----------
-const ClayDefs: React.FC<{ frame: number }> = ({ frame }) => {
-  const seed = Math.floor(frame / 4) % 7; // changes every 4 frames like stop-motion
+// ---------- clay look: plasticine grain + stop-motion "boil" ----------
+// Pre-made textures (public/textures) keep this cheap to render; the whole set
+// jitters 1 to 2 px every 4 frames like hand-moved clay.
+const ClayOverlay: React.FC<{ frame: number }> = ({ frame }) => {
+  const k = Math.floor(frame / 4) % 3;
   return (
-    <defs>
-      <filter id="clay" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves={2} seed={seed} result="warp" />
-        <feDisplacementMap in="SourceGraphic" in2="warp" scale={7} xChannelSelector="R" yChannelSelector="G" result="wobbly" />
-        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={seed + 3} result="grain" />
-        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 0.16 0" result="grainA" />
-        <feComposite in="grainA" in2="wobbly" operator="in" result="grainIn" />
-        <feBlend in="wobbly" in2="grainIn" mode="multiply" />
-      </filter>
-    </defs>
+    <AbsoluteFill style={{ mixBlendMode: "overlay", opacity: 0.32, pointerEvents: "none" }}>
+      <Img src={staticFile(`textures/clay${k}.png`)} style={{ width: "100%", height: "100%" }} />
+    </AbsoluteFill>
   );
 };
+
+function boil(frame: number): string {
+  const k = Math.floor(frame / 4);
+  const r = (n: number) => (Math.sin(k * 12.9898 + n * 78.233) * 43758.5453) % 1;
+  return `translate(${r(1) * 1.8}px, ${r(2) * 1.8}px) rotate(${r(3) * 0.15}deg)`;
+}
 
 const SceneView: React.FC<{ scene: TimedScene; timeline: Timeline; index: number }> = ({ scene, timeline, index }) => {
   const t = useCurrentFrame();
@@ -63,10 +64,9 @@ const SceneView: React.FC<{ scene: TimedScene; timeline: Timeline; index: number
 
   return (
     <AbsoluteFill style={{ opacity: fadeIn }}>
-      <AbsoluteFill style={{ transform: `translate(${cam.x}px, ${cam.y}px) scale(${cam.zoom}) rotate(${cam.rot}deg)` }}>
+      <AbsoluteFill style={{ transform: `translate(${cam.x}px, ${cam.y}px) scale(${cam.zoom}) rotate(${cam.rot}deg) ${clay ? boil(absFrame) : ""}` }}>
         <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
-          {clay && <ClayDefs frame={absFrame} />}
-          <g filter={clay ? "url(#clay)" : undefined}>
+          <g>
             <Background bg={scene.bg} t={absFrame} cam={camX} />
             {(scene.props ?? []).filter((p) => p.type !== "wave" && p.type !== "paper").map((p, i) => (
               <g key={`p${i}`} transform={`translate(${-camX * 0.8} 0)`}><Prop spec={p} t={t} dur={scene.duration} /></g>
@@ -88,6 +88,7 @@ const SceneView: React.FC<{ scene: TimedScene; timeline: Timeline; index: number
           </g>
         </svg>
       </AbsoluteFill>
+      {clay && <ClayOverlay frame={absFrame} />}
       {/* vignette */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 100%)" }} />
       {scene.caption && <BigCaption text={scene.caption} t={t} />}
