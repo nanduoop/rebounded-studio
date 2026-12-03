@@ -31,13 +31,18 @@ A `needs:<role>` label says who must act next: `needs:research`, `needs:script`,
 |---|---|---|---|
 | Producer | GitHub Actions + Llama (`scout`, `router`, `report` workflows) | always on | idea issues at 8:00 AM IST, nudges, 9:30 PM IST report |
 | Front desk | Hermes (WhatsApp), Grokbot, ChatGPT Dots | owner messages | opens `stage:idea` issues, relays the nightly report. Light work only |
-| Researcher | Claude (project chat) or Llama | `needs:research` | `episodes/<id>/brief.md`: facts with sources, what's dramatized |
-| Scriptwriter | Codex | `needs:script` | `script.md` + `scenes.json` (see section 5), opens a PR |
+| Writer (auto) | Llama, inside the Producer workflow | `approved:topic` + `needs:research` | first draft of brief.md, script.md and scenes.json on branch `ep/<slug>`, opens a PR and starts the render. Falls back to `needs:script` if it fails |
+| Researcher | Claude (project chat) | `needs:research` without the Llama key, or a fact check | `episodes/<id>/brief.md`: facts with sources, what's dramatized |
+| Scriptwriter / reviewer | Codex | `needs:script`, and every PR (auto code review) | `script.md` + `scenes.json` (see section 5); reviews the Llama draft for facts and schema |
 | Storyboard / art director | Claude Code or Antigravity | `needs:storyboard` | camera, cast, expressions, props in `scenes.json`; image prompts in `prompts.md` if code can't draw something |
 | Animator | Codex, Claude Code or Antigravity | `needs:animation` | changes in `studio/src` (new backgrounds, props, moves) |
 | Renderer | GitHub Actions (`render` workflow) | push to `episodes/**` | MP4 as a workflow artifact + QC report comment |
 | QC | `scripts/qc.py` (auto) then Claude Code (visual pass on `frames/`) | `needs:qc` | pass/fail in `qc.md` and on the issue |
 | Publisher | the owner, with vidIQ for title/thumbnail | `stage:ready` + `approved:post` | the post |
+
+## Who is connected
+
+See `ONBOARDING.md` for the prompt each tool was given. Always on: Producer, Writer, Renderer, QC (GitHub Actions). Connected by the owner's sign-in: Codex (GitHub), Antigravity (clone on the Mac mini), Grok Bot / Dots / Hermes (read the nightly report from Gmail), Instinct AI (idea inbox).
 
 ## 4. Handoff protocol (how bots talk to each other)
 

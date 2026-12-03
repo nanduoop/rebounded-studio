@@ -10,12 +10,14 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "scout, router or report"
+        description: "scout, router, write or report"
         required: true
         default: report
 permissions:
   issues: write
-  contents: read
+  contents: write
+  pull-requests: write
+  actions: write
 concurrency:
   group: producer
   cancel-in-progress: false

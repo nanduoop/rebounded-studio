@@ -162,6 +162,138 @@ def router():
     print(f"[router] routed {moved}, nudged {nudged}")
 
 
+# ---------------------------------------------------------------- writer
+ALLOWED = {
+    "bg": {"town", "harbor", "sky", "room", "black", "park"},
+    "camera": {"push", "pull", "pan-left", "pan-right", "shake"},
+    "expr": {"neutral", "happy", "laugh", "surprised", "scared", "angry", "sad", "thinking", "smug"},
+    "action": {"idle", "walk", "run", "jump", "shake", "point", "wave", "panic", "fall", "talk"},
+    "prop": {"tank", "wave", "paper", "train", "bucket", "judge", "tree", "bench", "sign"},
+    "hat": {"none", "cap", "bowler", "hair", "helmet", "wig"},
+}
+
+
+def read_file(path, ref="main"):
+    import base64
+    try:
+        f = gh("GET", f"/contents/{path}?ref={ref}")
+        return base64.b64decode(f["content"]).decode()
+    except Exception:
+        return ""
+
+
+def put_file(path, text, branch, msg):
+    import base64
+    gh("PUT", f"/contents/{path}", {"message": msg, "branch": branch,
+                                     "content": base64.b64encode(text.encode()).decode()})
+
+
+def sanitize(ep):
+    """Force the storyboard into what the engine can draw, so a render never crashes."""
+    chars = {}
+    for k, c in (ep.get("characters") or {}).items():
+        chars[re.sub(r"\W", "", k)[:20] or "c"] = {
+            "color": c.get("color", "#3d7cc9") if re.match(r"^#[0-9a-fA-F]{6}$", str(c.get("color", ""))) else "#3d7cc9",
+            "hat": c.get("hat") if c.get("hat") in ALLOWED["hat"] else "none",
+            "hatColor": c.get("hatColor", "#333333") if re.match(r"^#[0-9a-fA-F]{6}$", str(c.get("hatColor", ""))) else "#333333",
+            **({"size": max(0.6, min(1.3, float(c["size"])))} if isinstance(c.get("size"), (int, float)) else {}),
+        }
+    if not chars:
+        chars = {"host": {"color": "#3d7cc9", "hat": "cap", "hatColor": "#24456e"}}
+    scenes = []
+    for sc in ep.get("scenes", [])[:20]:
+        line = str(sc.get("line", "")).strip()
+        if not line:
+            continue
+        out = {"line": line, "emotion": str(sc.get("emotion", ""))[:30],
+               "bg": sc.get("bg") if sc.get("bg") in ALLOWED["bg"] else "town",
+               "camera": sc.get("camera") if sc.get("camera") in ALLOWED["camera"] else "push"}
+        if sc.get("caption"):
+            out["caption"] = str(sc["caption"])[:16]
+        cast = []
+        for c in (sc.get("cast") or [])[:4]:
+            if c.get("char") not in chars:
+                continue
+            m = {"char": c["char"], "x": max(0.08, min(0.92, float(c.get("x", 0.5)))),
+                 "expr": c.get("expr") if c.get("expr") in ALLOWED["expr"] else "neutral",
+                 "action": c.get("action") if c.get("action") in ALLOWED["action"] else "idle"}
+            if m["action"] in ("walk", "run") and isinstance(c.get("toX"), (int, float)):
+                m["toX"] = max(-0.2, min(1.2, float(c["toX"])))
+            cast.append(m)
+        if cast:
+            out["cast"] = cast
+        props = [{k: v for k, v in pr.items() if k in ("type", "x", "state", "text", "scale")}
+                 for pr in (sc.get("props") or [])[:3] if pr.get("type") in ALLOWED["prop"]]
+        if props:
+            out["props"] = props
+        scenes.append(out)
+    return {"title": str(ep.get("title", "Untitled"))[:60], "look": "clay" if ep.get("look") != "flat" else "flat",
+            "voice": "en-US-AndrewMultilingualNeural", "characters": chars, "scenes": scenes}
+
+
+def slugify(title):
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", title.lower())).strip("-")[:40] or "episode"
+
+
+def write(limit=1):
+    """Turn approved ideas (needs:research) into brief + script + storyboard on a branch, open a PR, start the render."""
+    todo = [i for i in issues() if {"needs:research", "approved:topic"} <= labels(i)][:limit]
+    if not todo:
+        print("[writer] nothing to write")
+        return
+    if not LLAMA_KEY:
+        print("[writer] LLAMA_API_KEY not set; leaving research for Claude/Codex")
+        return
+    rules = read_file("STUDIO.md")
+    schema = read_file("studio/src/types.ts")
+    example = read_file("episodes/001-molasses-flood/scenes.json")
+    try:
+        nums = [int(d["name"][:3]) for d in gh("GET", "/contents/episodes") if d["name"][:3].isdigit()]
+    except Exception:
+        nums = [1]
+    for n, i in enumerate(todo):
+        num = max(nums + [0]) + 1 + n
+        system = ("You are the researcher and scriptwriter of a faceless, code-animated YouTube Shorts studio. "
+                  "Only use facts you are confident are true and well documented. Output only JSON.")
+        user = (f"STUDIO RULES:\n{rules[:6000]}\n\nSCHEMA (TypeScript):\n{schema}\n\nEXAMPLE scenes.json:\n{example}\n\n"
+                f"TOPIC ISSUE:\nTitle: {i['title']}\n{i.get('body') or ''}\n\n"
+                "Write a new episode on this topic. Narration total 200 to 260 words over 12 to 16 scenes (61 to 75 seconds). "
+                "Hook in scene 1, laugh beat, a 'You see...' explanation, flip ending. Use only the bg, camera, expr, action and "
+                "prop values the schema allows; every scene needs a cast or props so the picture changes. Return JSON with keys: "
+                "brief_md (facts with sources, and what is dramatized), script_md (numbered lines with emotion in brackets), "
+                "scenes (the scenes.json object).")
+        raw = llama(system, user, 4000)
+        m = re.search(r"\{.*\}", raw or "", re.S)
+        try:
+            out = json.loads(m.group(0))
+            ep = sanitize(out["scenes"])
+            assert len(ep["scenes"]) >= 6
+        except Exception as e:
+            comment(i["number"], f"Writer (Llama) couldn't produce a valid storyboard ({e.__class__.__name__}). "
+                    "Handing to a human-grade writer.\n\n### Handoff: Writer → Scriptwriter\n**Next:** Codex or Claude, please write it.")
+            set_labels(i, add=["needs:script"], remove=["needs:research"])
+            continue
+        slug = f"{num:03d}-{slugify(ep['title'])}"
+        branch = f"ep/{slug}"
+        main_sha = gh("GET", "/git/ref/heads/main")["object"]["sha"]
+        gh("POST", "/git/refs", {"ref": f"refs/heads/{branch}", "sha": main_sha})
+        folder = f"episodes/{slug}"
+        put_file(f"{folder}/brief.md", str(out.get("brief_md", "")), branch, f"Brief for {slug}")
+        put_file(f"{folder}/script.md", str(out.get("script_md", "")), branch, f"Script for {slug}")
+        put_file(f"{folder}/scenes.json", json.dumps(ep, indent=2), branch, f"Storyboard for {slug}")
+        pr = gh("POST", "/pulls", {"title": f"Episode {slug}: {ep['title']}", "head": branch, "base": "main",
+                                    "body": f"Closes #{i['number']}\n\nWritten by the Llama writer from the approved idea. "
+                                            "Codex: please review facts against brief.md and the storyboard against studio/src/types.ts."})
+        gh("PATCH", f"/issues/{i['number']}", {"title": f"[{slug}] {ep['title']}"})
+        words = sum(len(s["line"].split()) for s in ep["scenes"])
+        comment(i["number"], f"### Handoff: Writer → Renderer\n**Done:** brief, script and storyboard ({len(ep['scenes'])} scenes, "
+                f"{words} words) in PR #{pr['number']}.\n**Next:** Render + QC runs now on `{branch}`.\n"
+                "**Watch out:** facts were written by Llama; Codex/Claude should check them against brief.md before posting.")
+        set_labels(i, add=["stage:rendering"], remove=["needs:research", "stage:idea", "needs:owner"])
+        gh("POST", "/actions/workflows/render.yml/dispatches", {"ref": branch, "inputs": {"episode": slug}})
+        print(f"[writer] {slug} -> PR #{pr['number']}")
+
+
 # ---------------------------------------------------------------- report
 def report():
     all_open = issues()
@@ -200,4 +332,9 @@ def report():
 
 
 if __name__ == "__main__":
-    {"scout": scout, "router": router, "report": report}[sys.argv[1]]()
+    job = sys.argv[1]
+    if job == "router":
+        router()
+        write()
+    else:
+        {"scout": scout, "report": report, "write": write}[job]()
