@@ -75,15 +75,24 @@ def llama(system, user, max_tokens=900):
     if not LLAMA_KEY:
         print("[llama] LLAMA_API_KEY not set; skipping AI step", file=sys.stderr)
         return None
-    try:
-        res = http("POST", LLAMA_BASE.rstrip("/") + "/chat/completions", {
-            "model": LLAMA_MODEL, "max_tokens": max_tokens, "temperature": 0.8,
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        }, {"Authorization": f"Bearer {LLAMA_KEY}", "Content-Type": "application/json"})
-        return res["choices"][0]["message"]["content"]
-    except Exception as e:
-        print(f"[llama] call failed: {e}", file=sys.stderr)
-        return None
+    key = LLAMA_KEY.strip().strip('"').strip("'")
+    keys = [key]
+    # Meta keys look like LLM|<digits>|<token>; pasted keys sometimes arrive with "_" instead of "|".
+    m = re.match(r"^LLM_(\d+)_(.+)$", key)
+    if m and "|" not in key:
+        keys.append(f"LLM|{m.group(1)}|{m.group(2)}")
+    for k in keys:
+        try:
+            res = http("POST", LLAMA_BASE.rstrip("/") + "/chat/completions", {
+                "model": LLAMA_MODEL, "max_tokens": max_tokens, "temperature": 0.8,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            }, {"Authorization": f"Bearer {k}", "Content-Type": "application/json"})
+            if k is not key:
+                print("[llama] key worked after restoring '|' separators; please re-save the secret with pipes", file=sys.stderr)
+            return res["choices"][0]["message"]["content"]
+        except Exception as e:
+            print(f"[llama] call failed: {e}", file=sys.stderr)
+    return None
 
 
 def telegram(text):
