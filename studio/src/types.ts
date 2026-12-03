@@ -25,9 +25,9 @@ export interface CastMember {
 }
 
 export interface PropSpec {
-  type: "tank" | "wave" | "paper" | "train" | "bucket" | "judge" | "tree" | "bench" | "sign";
+  type: "tank" | "wave" | "syrup" | "paper" | "train" | "bucket" | "judge" | "tree" | "bench" | "sign";
   x?: number;                  // 0..1
-  state?: string;              // e.g. tank: leak | painted | shake | burst ; train: tipped
+  state?: string;              // e.g. tank: leak | painted | shake | burst ; syrup: slow | rush | cold
   text?: string;               // paper headline, sign text
   scale?: number;
 }
