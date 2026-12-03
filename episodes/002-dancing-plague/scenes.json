@@ -310,8 +310,9 @@
       "camera": "push",
       "props": [
         {
-          "type": "paper",
-          "text": "CITY BANS MUSIC"
+          "type": "sign",
+          "x": 0.72,
+          "text": "NO MUSIC BY ORDER"
         }
       ],
       "cast": [
