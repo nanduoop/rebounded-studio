@@ -1,0 +1,12 @@
+name: Video idea
+description: Drop a topic idea (owner, Hermes, Grokbot or the scout)
+title: "Idea: "
+labels: ["stage:idea", "needs:owner"]
+body:
+  - type: textarea
+    id: hook
+    attributes: { label: Hook, description: "One impossible-sounding sentence" }
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes: { label: Notes and sources }

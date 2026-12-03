@@ -1,0 +1,22 @@
+[
+ {"name":"stage:idea","color":"c5def5","description":"Topic suggested, waiting for owner"},
+ {"name":"stage:researched","color":"bfd4f2","description":"brief.md done"},
+ {"name":"stage:scripted","color":"a2c4f5","description":"script.md + scenes.json done"},
+ {"name":"stage:storyboarded","color":"7fa8e8","description":"camera, cast and props set"},
+ {"name":"stage:rendering","color":"5b8bd9","description":"render running or fixing"},
+ {"name":"stage:qc","color":"fbca04","description":"quality check"},
+ {"name":"stage:ready","color":"0e8a16","description":"passed QC, waiting to post"},
+ {"name":"stage:posted","color":"006b75","description":"published"},
+ {"name":"needs:research","color":"f9d0c4","description":"Researcher acts next"},
+ {"name":"needs:script","color":"f9d0c4","description":"Scriptwriter (Codex) acts next"},
+ {"name":"needs:storyboard","color":"f9d0c4","description":"Storyboard / art director acts next"},
+ {"name":"needs:animation","color":"f9d0c4","description":"Animator acts next (studio code)"},
+ {"name":"needs:voice","color":"f9d0c4","description":"Voice needs work"},
+ {"name":"needs:qc","color":"f9d0c4","description":"AI visual QC pass needed"},
+ {"name":"needs:fix","color":"e99695","description":"QC failed; fix and re-render"},
+ {"name":"needs:owner","color":"d93f0b","description":"Owner must decide something"},
+ {"name":"approved:topic","color":"0e8a16","description":"OWNER ONLY: start this topic"},
+ {"name":"approved:spend","color":"0e8a16","description":"OWNER ONLY: paid credits allowed"},
+ {"name":"approved:post","color":"0e8a16","description":"OWNER ONLY: may be published"},
+ {"name":"report","color":"ededed","description":"Producer reports"}
+]

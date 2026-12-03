@@ -1,0 +1,15 @@
+name: Episode
+description: One video moving through the studio
+title: "[NNN-slug] "
+labels: ["stage:researched", "needs:script"]
+body:
+  - type: input
+    id: folder
+    attributes: { label: Episode folder, description: "e.g. episodes/002-dancing-plague" }
+    validations: { required: true }
+  - type: textarea
+    id: hook
+    attributes: { label: Hook }
+  - type: dropdown
+    id: look
+    attributes: { label: Look, options: [clay, flat] }

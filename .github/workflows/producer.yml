@@ -1,0 +1,43 @@
+name: Producer (always on)
+# Runs in GitHub's cloud, so it keeps going when the Mac is off.
+on:
+  schedule:
+    - cron: "30 2 * * *"    # 08:00 IST  topic scout
+    - cron: "15 * * * *"    # hourly     router
+    - cron: "0 16 * * *"    # 21:30 IST  nightly report
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "scout, router or report"
+        required: true
+        default: report
+permissions:
+  issues: write
+  contents: read
+concurrency:
+  group: producer
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick job
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "job=${{ inputs.job }}" >> "$GITHUB_OUTPUT";
+          elif [ "${{ github.event_name }}" = "issues" ]; then echo "job=router" >> "$GITHUB_OUTPUT";
+          elif [ "${{ github.event.schedule }}" = "30 2 * * *" ]; then echo "job=scout" >> "$GITHUB_OUTPUT";
+          elif [ "${{ github.event.schedule }}" = "0 16 * * *" ]; then echo "job=report" >> "$GITHUB_OUTPUT";
+          else echo "job=router" >> "$GITHUB_OUTPUT"; fi
+      - name: Run producer
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          LLAMA_API_KEY: ${{ secrets.LLAMA_API_KEY }}
+          LLAMA_BASE_URL: ${{ vars.LLAMA_BASE_URL }}
+          LLAMA_MODEL: ${{ vars.LLAMA_MODEL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/producer.py "${{ steps.pick.outputs.job }}"

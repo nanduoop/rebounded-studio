@@ -1,0 +1,161 @@
+import React from "react";
+import {
+  AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile,
+  useCurrentFrame, useVideoConfig,
+} from "remotion";
+import { loadFont } from "@remotion/fonts";
+import type { CastMember, Timeline, TimedScene, Word } from "./types";
+import { Background, Foreground, GROUND_Y } from "./world/Backgrounds";
+import { Character } from "./world/Character";
+import { Prop } from "./world/Props";
+
+const fontFamily = "Anton";
+loadFont({ family: "Anton", url: staticFile("fonts/anton.woff2"), weight: "400" });
+const XFADE = 8; // frames of cross-fade between scenes
+
+// ---------- camera: never fully still ----------
+function cameraFor(scene: TimedScene, t: number) {
+  const p = t / Math.max(1, scene.duration);
+  let zoom = 1.06, x = 0, y = 0, rot = 0;
+  switch (scene.camera ?? "push") {
+    case "push": zoom = interpolate(p, [0, 1], [1.02, 1.16]); break;
+    case "pull": zoom = interpolate(p, [0, 1], [1.18, 1.03]); break;
+    case "pan-left": x = interpolate(p, [0, 1], [90, -90]); zoom = 1.12; break;
+    case "pan-right": x = interpolate(p, [0, 1], [-90, 90]); zoom = 1.12; break;
+    case "shake": zoom = interpolate(p, [0, 1], [1.08, 1.14]); x = Math.sin(t * 1.9) * 10; y = Math.cos(t * 2.3) * 8; rot = Math.sin(t * 1.3) * 0.6; break;
+  }
+  // slow handheld drift on top of every move
+  x += Math.sin(t / 40) * 8; y += Math.cos(t / 53) * 6;
+  return { zoom, x, y, rot };
+}
+
+// ---------- clay look: stop-motion "boil" + plasticine grain ----------
+const ClayDefs: React.FC<{ frame: number }> = ({ frame }) => {
+  const seed = Math.floor(frame / 4) % 7; // changes every 4 frames like stop-motion
+  return (
+    <defs>
+      <filter id="clay" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves={2} seed={seed} result="warp" />
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale={7} xChannelSelector="R" yChannelSelector="G" result="wobbly" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={seed + 3} result="grain" />
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 0.16 0" result="grainA" />
+        <feComposite in="grainA" in2="wobbly" operator="in" result="grainIn" />
+        <feBlend in="wobbly" in2="grainIn" mode="multiply" />
+      </filter>
+    </defs>
+  );
+};
+
+const SceneView: React.FC<{ scene: TimedScene; timeline: Timeline; index: number }> = ({ scene, timeline, index }) => {
+  const t = useCurrentFrame();
+  const absFrame = scene.from + t;
+  const cam = cameraFor(scene, t);
+  const camX = cam.x * 2;
+  const clay = timeline.look === "clay";
+  const fadeIn = index === 0 ? 1 : interpolate(t, [0, XFADE], [0, 1], { extrapolateRight: "clamp" });
+
+  const castX = (c: CastMember) => {
+    if ((c.action === "walk" || c.action === "run") && c.toX !== undefined) {
+      return interpolate(t, [0, scene.duration], [c.x, c.toX], { extrapolateRight: "clamp" });
+    }
+    return c.x;
+  };
+
+  return (
+    <AbsoluteFill style={{ opacity: fadeIn }}>
+      <AbsoluteFill style={{ transform: `translate(${cam.x}px, ${cam.y}px) scale(${cam.zoom}) rotate(${cam.rot}deg)` }}>
+        <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
+          {clay && <ClayDefs frame={absFrame} />}
+          <g filter={clay ? "url(#clay)" : undefined}>
+            <Background bg={scene.bg} t={absFrame} cam={camX} />
+            {(scene.props ?? []).filter((p) => p.type !== "wave" && p.type !== "paper").map((p, i) => (
+              <g key={`p${i}`} transform={`translate(${-camX * 0.8} 0)`}><Prop spec={p} t={t} dur={scene.duration} /></g>
+            ))}
+            {(scene.cast ?? []).map((c, i) => {
+              const style = timeline.characters[c.char] ?? { color: "#f2b134" };
+              const x = castX(c) * 1080 - camX * 0.9;
+              const y = GROUND_Y + 40 + (i % 2) * 30;
+              return (
+                <g key={`c${i}`} transform={`translate(${x} ${y - 250}) scale(1.75)`}>
+                  <Character style={style} expr={c.expr ?? "neutral"} action={c.action ?? "idle"} t={t} seed={i * 1.7 + index} />
+                </g>
+              );
+            })}
+            {(scene.props ?? []).filter((p) => p.type === "wave" || p.type === "paper").map((p, i) => (
+              <g key={`f${i}`}><Prop spec={p} t={t} dur={scene.duration} /></g>
+            ))}
+            <Foreground bg={scene.bg} cam={camX} />
+          </g>
+        </svg>
+      </AbsoluteFill>
+      {/* vignette */}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 100%)" }} />
+      {scene.caption && <BigCaption text={scene.caption} t={t} />}
+    </AbsoluteFill>
+  );
+};
+
+const BigCaption: React.FC<{ text: string; t: number }> = ({ text, t }) => {
+  const { fps } = useVideoConfig();
+  const s = spring({ frame: t - 4, fps, config: { damping: 11, stiffness: 160 } });
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 260 }}>
+      <div style={{
+        fontFamily, fontSize: 150, color: "#ffd23f", transform: `scale(${s}) rotate(-3deg)`,
+        WebkitTextStroke: "14px #1b1b1f", paintOrder: "stroke fill", letterSpacing: 2,
+        textShadow: "0 10px 0 rgba(0,0,0,0.35)", textAlign: "center", lineHeight: 1.0, padding: "0 60px",
+      }}>{text}</div>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- word-synced captions (1 to 3 words at a time) ----------
+function chunkWords(words: Word[]): Word[][] {
+  const out: Word[][] = []; let cur: Word[] = [];
+  for (const w of words) {
+    cur.push(w);
+    const long = cur.map((x) => x.text).join(" ").length > 14;
+    if (cur.length >= 3 || long || /[.,!?;:]$/.test(w.text)) { out.push(cur); cur = []; }
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
+
+const Captions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const all = timeline.scenes.flatMap((s) => s.words);
+  const chunks = React.useMemo(() => chunkWords(all), [timeline]);
+  const idx = chunks.findIndex((c, i) => frame >= c[0].start && frame < (chunks[i + 1]?.[0].start ?? c[c.length - 1].end + 10));
+  if (idx < 0) return null;
+  const chunk = chunks[idx];
+  const pop = spring({ frame: frame - chunk[0].start, fps, config: { damping: 12, stiffness: 220 } });
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 330 }}>
+      <div style={{ fontFamily, fontSize: 104, textAlign: "center", lineHeight: 1.05, padding: "0 70px", transform: `scale(${0.85 + pop * 0.15})` }}>
+        {chunk.map((w, i) => {
+          const active = frame >= w.start && frame < w.end + 2;
+          return (
+            <span key={i} style={{
+              color: active ? "#ffd23f" : "#ffffff", WebkitTextStroke: "12px #111", paintOrder: "stroke fill",
+              textShadow: "0 8px 0 rgba(0,0,0,0.4)", marginRight: 22, textTransform: "uppercase",
+            }}>{w.text.replace(/[.,;:]$/, "")}</span>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const EpisodeVideo: React.FC<{ timeline: Timeline }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#000" }}>
+    {timeline.scenes.map((scene, i) => (
+      <Sequence key={i} from={scene.from} durationInFrames={scene.duration + (i < timeline.scenes.length - 1 ? XFADE : 0)}>
+        <SceneView scene={scene} timeline={timeline} index={i} />
+      </Sequence>
+    ))}
+    <Captions timeline={timeline} />
+    {timeline.audio && <Audio src={staticFile(timeline.audio)} />}
+    {timeline.music && <Audio src={staticFile(timeline.music)} volume={0.12} loop />}
+  </AbsoluteFill>
+);

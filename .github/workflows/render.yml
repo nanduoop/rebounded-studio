@@ -1,0 +1,82 @@
+name: Render + QC
+# Renders an episode in the cloud from its code, runs the automatic QC,
+# attaches the MP4 + frames to the run, and reports on the episode's issue.
+on:
+  push:
+    branches: ["**"]
+    paths: ["episodes/**/scenes.json", "studio/src/**"]
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode folder, e.g. 001-molasses-flood (blank = newest)"
+        required: false
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Pick episode
+        id: ep
+        run: |
+          EP="${{ inputs.episode }}"
+          if [ -z "$EP" ]; then
+            EP=$(git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -oP '^episodes/\K[^/]+' | sort -u | tail -1 || true)
+          fi
+          [ -z "$EP" ] && EP=$(ls episodes | sort | tail -1)
+          echo "episode=$EP" >> "$GITHUB_OUTPUT"; echo "Rendering $EP"
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: studio/package-lock.json }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
+          pip install -q edge-tts==7.4.2
+          npm --prefix studio ci --no-audit --no-fund
+          cd studio && npx remotion browser ensure
+      - name: Build voice + timeline
+        run: python3 scripts/build_episode.py "episodes/${{ steps.ep.outputs.episode }}"
+      - name: Render video
+        run: cd studio && npx remotion render src/index.ts Episode ../out/video.mp4 --codec h264 --audio-codec aac --concurrency 2 --log error
+      - name: Automatic QC
+        id: qc
+        continue-on-error: true
+        run: python3 scripts/qc.py out/video.mp4 --frames out/frames --report out/qc.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ steps.ep.outputs.episode }}
+          path: |
+            out/video.mp4
+            out/frames
+            out/qc.md
+          retention-days: 30
+      - name: Save QC report and tell the episode's issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EP: ${{ steps.ep.outputs.episode }}
+          PASSED: ${{ steps.qc.outcome == 'success' }}
+        run: |
+          cp out/qc.md "episodes/$EP/qc.md"
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add "episodes/$EP/qc.md"
+          git commit -qm "QC report for $EP" || true
+          git push -q || echo "could not push qc.md (branch moved); report is still in the artifact"
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          NUM=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "$EP in:title,body" --json number -q '.[0].number')
+          if [ -n "$NUM" ]; then
+            { cat out/qc.md; echo; echo "🎬 **Video + frames:** download \`render-$EP\` from [this run]($RUN_URL)."; } > /tmp/body.md
+            if [ "$PASSED" = "true" ]; then NEXT="### Handoff: Renderer → QC\n**Next:** AI visual pass on the frames."; ADD=needs:qc; else NEXT="### Handoff: Renderer → Animator\n**Next:** fix the ❌ checks above and push again."; ADD=needs:fix; fi
+            printf "\n$NEXT\n" >> /tmp/body.md
+            gh issue comment "$NUM" -R "$GITHUB_REPOSITORY" -F /tmp/body.md
+            gh issue edit "$NUM" -R "$GITHUB_REPOSITORY" --add-label "stage:qc,$ADD" --remove-label "stage:rendering,needs:animation" || true
+          else
+            echo "No open issue mentions $EP; skipping comment."
+          fi
