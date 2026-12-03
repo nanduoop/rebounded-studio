@@ -357,6 +357,14 @@ def diag():
             print(f"[diag] {name}: HTTP {e.code} {e.read()[:300]!r}")
         except Exception as e:
             print(f"[diag] {name}: {e}")
+        for model in [LLAMA_MODEL, "Llama-3.3-70B-Instruct", "Llama-4-Scout-17B-16E-Instruct-FP8", "Llama-3.3-8B-Instruct"]:
+            try:
+                http("POST", LLAMA_BASE.rstrip("/") + "/chat/completions",
+                     {"model": model, "max_tokens": 5, "messages": [{"role": "user", "content": "hi"}]},
+                     {"Authorization": f"Bearer {k}", "Content-Type": "application/json"})
+                print(f"[diag] {name} chat {model}: OK")
+            except urllib.error.HTTPError as e:
+                print(f"[diag] {name} chat {model}: HTTP {e.code} {e.read()[:250]!r}")
 
 
 if __name__ == "__main__":
