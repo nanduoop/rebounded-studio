@@ -1,13 +1,16 @@
-## QC report: FAIL ❌
+## QC report: PASS ✅
 
 File: `video.mp4`
 
 | Check | Result | Detail |
 |---|---|---|
-| Length | ✅ | 74.7s (target 61 to 180s) |
+| Length | ✅ | 79.5s (target 61 to 180s) |
 | Resolution | ✅ | 1080x1920 (target 1080x1920) |
 | Frame rate | ✅ | 30.00 fps |
-| Audio stream | ❌ | no audio track (voice missing) |
+| Audio stream | ✅ | aac 48000 Hz |
+| Loudness | ✅ | -15.4 LUFS (target -14) |
+| True peak | ✅ | -4.7 dBTP (keep under -1) |
+| No dead air | ✅ | none |
 | No black frames | ✅ | none |
 | No frozen video | ✅ | none |
 
