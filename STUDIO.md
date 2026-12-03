@@ -1,0 +1,89 @@
+# Rebounded Studio rulebook
+
+Every AI tool that works in this repo follows these rules. Read this file before you do anything.
+
+## 1. What we make
+
+Faceless, code-animated story videos for YouTube Shorts (and long-form later), reposted to Instagram Reels and X.
+
+- **Shorts:** 1080x1920, 30 fps, **61 to 75 seconds**, about 240 to 270 words of narration. Every viral Short we studied was 61 s or longer; 30 s ones flopped.
+- **Topics:** "true but unbelievable" history, science "what if", how everyday things work, psychology and money ideas. Evergreen, education category. True stories beat made-up ones.
+- **Look:** flat 2D characters with thick ink outlines (ball head, bean body, stick limbs, white face) inside a colourful 2.5D world. Optional `clay` look adds a plasticine texture. Everything is drawn by code in `studio/` (Remotion). Images from Adobe Firefly or Google Flow are used **only** for props, costumes or backgrounds that code can't draw well, and are made once and reused.
+- **No paid video generation.** Higgsfield is off the plan until the owner says otherwise.
+
+## 2. The board
+
+One GitHub Issue = one video. The stage label says where it is:
+
+`stage:idea` → `stage:researched` → `stage:scripted` → `stage:storyboarded` → `stage:rendering` → `stage:qc` → `stage:ready` → `stage:posted`
+
+A `needs:<role>` label says who must act next: `needs:research`, `needs:script`, `needs:storyboard`, `needs:animation`, `needs:voice`, `needs:qc`, `needs:fix`, `needs:owner`.
+
+### Owner-only labels (no bot may add these)
+
+- `approved:topic` — the owner liked an idea; work can start.
+- `approved:spend` — any paid credit may be used (images, voices, anything).
+- `approved:post` — the video may be published.
+
+## 3. Roles
+
+| Role | Who | Picks up | Produces |
+|---|---|---|---|
+| Producer | GitHub Actions + Llama (`scout`, `router`, `report` workflows) | always on | idea issues at 8:00 AM IST, nudges, 9:30 PM IST report |
+| Front desk | Hermes (WhatsApp), Grokbot, ChatGPT Dots | owner messages | opens `stage:idea` issues, relays the nightly report. Light work only |
+| Researcher | Claude (project chat) or Llama | `needs:research` | `episodes/<id>/brief.md`: facts with sources, what's dramatized |
+| Scriptwriter | Codex | `needs:script` | `script.md` + `scenes.json` (see section 5), opens a PR |
+| Storyboard / art director | Claude Code or Antigravity | `needs:storyboard` | camera, cast, expressions, props in `scenes.json`; image prompts in `prompts.md` if code can't draw something |
+| Animator | Codex, Claude Code or Antigravity | `needs:animation` | changes in `studio/src` (new backgrounds, props, moves) |
+| Renderer | GitHub Actions (`render` workflow) | push to `episodes/**` | MP4 as a workflow artifact + QC report comment |
+| QC | `scripts/qc.py` (auto) then Claude Code (visual pass on `frames/`) | `needs:qc` | pass/fail in `qc.md` and on the issue |
+| Publisher | the owner, with vidIQ for title/thumbnail | `stage:ready` + `approved:post` | the post |
+
+## 4. Handoff protocol (how bots talk to each other)
+
+When you finish your part, comment on the episode's issue in exactly this shape, then swap the labels:
+
+```
+### Handoff: <your role> → <next role>
+**Done:** what you changed (files, PR link)
+**Next:** what the next role must do
+**Watch out:** anything risky or unsure
+```
+
+- Remove your `needs:` label, add the next one, and move the `stage:` label forward.
+- If you are stuck, add `needs:owner` and say what you need in one line.
+- Never delete another bot's work. Open a PR or a comment instead.
+- Keep all work in the episode folder `episodes/<NNN-slug>/` or in `studio/`.
+
+## 5. Episode files
+
+```
+episodes/001-molasses-flood/
+  brief.md      research and sources
+  script.md     narration, one line per scene, with the emotion for the voice
+  scenes.json   machine-readable storyboard the renderer reads
+  prompts.md    (optional) Firefly/Flow prompts for assets code can't draw
+  qc.md         latest QC result
+```
+
+`scenes.json` fields: `title`, `look` (`flat` or `clay`), `voice` (an edge-tts voice name), `scenes[]` with `line`, `bg` (`town`, `sky`, `room`, `black`, `harbor`), `camera` (`push`, `pull`, `pan-left`, `pan-right`, `shake`), `cast[]` (`char`, `x` 0 to 1, `expr`, `action`), `props[]` (`tank`, `wave`, `paper`, `train`, `paint`, `judge`, `park`), and optional `caption` (big on-screen word or number). See `studio/src/types.ts` for the exact schema.
+
+## 6. Story rules
+
+1. Hook is one impossible sentence, spoken in the first 2 seconds.
+2. Shape: hook → escalation → a laugh beat → "You see..." explanation → a closing line that flips the opening.
+3. Re-hook roughly every 10 seconds (a new surprise, number or question).
+4. Facts must be true. Anything dramatized is noted in the description.
+5. Title under 50 characters.
+
+## 7. QC checklist (every render)
+
+Automatic (`scripts/qc.py`): length 61 to 180 s, 1080x1920, 30 fps, audio present, loudness about -14 LUFS, true peak under -1 dB, no silence over 1.5 s, no black frames over 0.5 s, no frozen video over 2 s.
+
+Visual pass (Claude Code reading `frames/`): picture changes every 2 to 3 s, captions readable and in sync, characters consistent, nothing cut off at the edges, no glitches.
+
+## 8. Budget
+
+- Llama API: about $100 of credits. Producer jobs use under 5,000 tokens a day.
+- GitHub Actions: free minutes from GitHub Pro (Student Pack). A render takes about 5 to 10 minutes.
+- Anything else that costs money needs `approved:spend` first.

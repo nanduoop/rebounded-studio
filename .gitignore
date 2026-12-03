@@ -1,0 +1,4 @@
+node_modules/
+out/
+studio/public/episode/
+__pycache__/
