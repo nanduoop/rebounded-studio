@@ -4,7 +4,7 @@ File: `video.mp4`
 
 | Check | Result | Detail |
 |---|---|---|
-| Length | ✅ | 75.5s (target 61 to 180s) |
+| Length | ✅ | 76.4s (target 61 to 180s) |
 | Resolution | ✅ | 1080x1920 (target 1080x1920) |
 | Frame rate | ✅ | 30.00 fps |
 | Audio stream | ✅ | aac 48000 Hz |
