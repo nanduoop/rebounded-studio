@@ -125,8 +125,8 @@ function chunkWords(words: Word[]): Word[][] {
 const Captions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const all = timeline.scenes.flatMap((s) => s.words);
-  const chunks = React.useMemo(() => chunkWords(all), [timeline]);
+  // chunk per scene so a caption never runs across a scene cut
+  const chunks = React.useMemo(() => timeline.scenes.flatMap((s) => chunkWords(s.words)), [timeline]);
   const idx = chunks.findIndex((c, i) => frame >= c[0].start && frame < (chunks[i + 1]?.[0].start ?? c[c.length - 1].end + 10));
   if (idx < 0) return null;
   const chunk = chunks[idx];
