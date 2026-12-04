@@ -570,9 +570,13 @@
       "on": "saint"
      },
      {
-      "frame": "medium",
+      "frame": "low",
       "dir": 10,
-      "move": "crash",
+      "move": "push",
+      "at": [
+       40,
+       -200
+      ],
       "on": "endless"
      }
     ]
