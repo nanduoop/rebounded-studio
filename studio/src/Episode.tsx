@@ -146,11 +146,13 @@ export const Captions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
         {chunk.map((w, i) => {
           const active = frame >= w.start && frame < w.end + 2, key = chunk.every((x) => hi.has(norm(x.text)));
           const kick = key ? spring({ frame: frame - chunk[0].start, fps, config: { damping: 7, stiffness: 260 } }) : 1;
+          const len = chunk.reduce((n, x) => n + x.text.length, 0) + chunk.length - 1;
+          const big = Math.min(150, Math.floor(1700 / Math.max(1, len))); // long key phrases shrink to fit one line
           return (
             <span key={i} style={{
-              display: "inline-block", fontSize: key ? 150 : undefined, transform: key ? `scale(${0.6 + 0.4 * kick}) rotate(${-4 + 4 * kick}deg)` : undefined,
+              display: "inline-block", fontSize: key ? big : undefined, lineHeight: key ? 1.1 : undefined, whiteSpace: "nowrap", transform: key ? `scale(${0.6 + 0.4 * kick}) rotate(${-4 + 4 * kick}deg)` : undefined,
               color: key ? "#ff5a3c" : active ? "#ffd23f" : "#ffffff", WebkitTextStroke: key ? "16px #111" : "12px #111", paintOrder: "stroke fill",
-              textShadow: "0 8px 0 rgba(0,0,0,0.4)", marginRight: 22, textTransform: "uppercase",
+              textShadow: "0 8px 0 rgba(0,0,0,0.4)", marginRight: key ? "0.35em" : 22, textTransform: "uppercase",
             }}>{w.text.replace(/[.,;:]$/, "")}</span>
           );
         })}

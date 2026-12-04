@@ -558,20 +558,12 @@
       "frame": "up",
       "dir": 0,
       "move": "rise",
-      "at": [
-       40,
-       -196.5
-      ],
       "on": "statue"
      },
      {
       "frame": "low",
       "dir": 10,
       "move": "push",
-      "at": [
-       40,
-       -200
-      ],
       "on": "punished"
      }
     ]
