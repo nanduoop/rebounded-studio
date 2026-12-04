@@ -33,7 +33,7 @@ const makeBloom = () => {
 const useKit = () => {
   const [kit, setKit] = useState<Kit | null>(null);
   const [handle] = useState(() => delayRender("town kit"));
-  useEffect(() => { loadKit().then((k) => { setKit(k); continueRender(handle); }); }, [handle]);
+  useEffect(() => { Promise.all([loadKit(), loadSprites()]).then(([k]) => { setKit(k); continueRender(handle); }); }, [handle]);
   return kit;
 };
 
@@ -91,7 +91,6 @@ const Inner: React.FC<{ kit: Kit; plans: Planned[] }> = ({ kit, plans }) => {
 };
 
 export const TownEpisode: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
-  loadSprites();
   const f = useCurrentFrame();
   const kit = useKit();
   const plans = useMemo(() => plan(timeline.scenes), [timeline]);

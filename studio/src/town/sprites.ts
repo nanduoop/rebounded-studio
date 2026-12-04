@@ -1,26 +1,21 @@
 // Character cut-outs designed from image references (episodes/<id>/images.json "sprites", keyed to transparent PNGs by
 // scripts/imagegen.py). The world, light and camera stay code-built; only the characters are pictures, posed per beat.
-import { continueRender, delayRender, staticFile } from "remotion";
+import { staticFile } from "remotion";
 import type { Pen } from "../bridge/toon";
 
 export const SPRITES = new Map<string, HTMLImageElement>();
-let started = false;
 
-/** preload every sp_<name>.png listed in public/episode/images.json (silently empty if there are none) */
-export const loadSprites = () => {
-  if (started) return;
-  started = true;
-  const h = delayRender("character sprites");
-  fetch(staticFile("episode/images.json"))
-    .then((r) => r.json())
-    .then((spec: { sprites?: { name: string }[] }) => Promise.all((spec.sprites ?? []).map((s) => new Promise<void>((done) => {
+/** load every sp_<name>.png listed in public/episode/images.json (resolves with none if there are none) */
+export const loadSprites = async (): Promise<number> => {
+  try {
+    const spec: { sprites?: { name: string }[] } = await (await fetch(staticFile("episode/images.json"))).json();
+    await Promise.all((spec.sprites ?? []).map(async (s) => {
       const img = new Image();
-      img.onload = () => { SPRITES.set(s.name, img); done(); };
-      img.onerror = () => done();
       img.src = staticFile(`episode/img/sp_${s.name}.png`);
-    }))))
-    .catch(() => undefined)
-    .finally(() => continueRender(h));
+      try { await img.decode(); SPRITES.set(s.name, img); } catch { /* missing pose: code cartoon stands in */ }
+    }));
+  } catch { /* no images.json */ }
+  return SPRITES.size;
 };
 
 export const has = (name: string) => SPRITES.has(name);
