@@ -1,0 +1,53 @@
+name: Images (Muse)
+# Makes an episode's scene images from episodes/<id>/images.json with Meta Muse Image and commits them back.
+on:
+  push:
+    paths: ["episodes/**/images.json"]
+  workflow_dispatch:
+    inputs:
+      episode: { description: "episodes/<id>", required: true }
+      only: { description: "comma list of image names to (re)make", required: false, default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: imagegen-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Which episode
+        id: ep
+        run: |
+          if [ -n "${{ inputs.episode }}" ]; then echo "dir=${{ inputs.episode }}" >> "$GITHUB_OUTPUT"; exit 0; fi
+          d=$(git diff --name-only HEAD~1 HEAD | grep 'images.json$' | head -1 | xargs dirname)
+          echo "dir=$d" >> "$GITHUB_OUTPUT"
+      - run: pip install pillow
+      - name: Generate
+        env:
+          LLAMA_API_KEY: ${{ secrets.LLAMA_API_KEY }}
+          ONLY: ${{ inputs.only }}
+        run: python3 scripts/imagegen.py "${{ steps.ep.outputs.dir }}"
+      - name: Contact sheet
+        if: always()
+        run: |
+          python3 - "${{ steps.ep.outputs.dir }}" <<'PY'
+          import sys; from pathlib import Path; from PIL import Image
+          d=Path(sys.argv[1])/"img"; fs=sorted(p for p in d.glob("*.png") if p.name!="sheet.jpg")
+          if fs:
+              th=[Image.open(f).convert("RGB") for f in fs]; [t.thumbnail((360,540)) for t in th]
+              cols=6; rows=(len(th)+cols-1)//cols; c=Image.new("RGB",(cols*360,rows*540),"white")
+              for i,t in enumerate(th): c.paste(t,((i%cols)*360,(i//cols)*540))
+              c.save(d/"sheet.jpg",quality=85)
+          PY
+      - name: Commit images
+        if: always()
+        run: |
+          git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+          git add "${{ steps.ep.outputs.dir }}/img" || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Images: ${{ steps.ep.outputs.dir }} [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
