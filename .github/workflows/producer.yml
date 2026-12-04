@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "scout, router, write or report"
+        description: "scout, router, write, report, diag, jev-ping or jev-audit"
         required: true
         default: report
 permissions:
@@ -42,4 +42,18 @@ jobs:
           LLAMA_MODEL: ${{ vars.LLAMA_MODEL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 scripts/producer.py "${{ steps.pick.outputs.job }}"
+          JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
+          JEV_MODE: ${{ vars.JEV_MODE || 'shadow' }}
+        run: |
+          if [ "${{ steps.pick.outputs.job }}" = "jev-audit" ]; then
+            python3 scripts/jev.py audit 001-molasses-flood@main 002-dancing-plague@feat/ai-images
+          else
+            python3 scripts/producer.py "${{ steps.pick.outputs.job }}"
+          fi
+      - name: Keep Jev decision log
+        if: always() && hashFiles('jev-usage.jsonl') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: jev-${{ steps.pick.outputs.job }}-${{ github.run_id }}
+          path: jev-usage.jsonl
+          retention-days: 30

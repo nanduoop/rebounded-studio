@@ -93,3 +93,13 @@ Visual pass (Claude Code reading `frames/`): picture changes every 2 to 3 s, cap
 - Llama API: about $100 of credits. Producer jobs use under 5,000 tokens a day.
 - GitHub Actions: free minutes from GitHub Pro (Student Pack). A render takes about 5 to 10 minutes.
 - Anything else that costs money needs `approved:spend` first.
+
+## 9. Jev decision gates
+
+Jev (TypeSafe) is a cheap decision model that scores and classifies but never writes. Code: `scripts/jev.py`, thresholds: `studio/jev.json`, key: repo secret `JEV_API_KEY`. Repo variable `JEV_MODE` is `off`, `shadow` (default: log only, nothing changes) or `on`.
+
+- **Idea gate** (scout): scores each idea's hook, truth and fit. When `on`, only the top 2 get `needs:owner`.
+- **Script gate** (auto-writer): checks the draft against section 6 and flags lines that can't be shown as a literal picture (more than 2 fails). When `on`, a failing draft gets `needs:script` with reasons instead of a render.
+- **Triage** (`triage.yml`): new issues without labels get a kind and a `needs:` role. When `on`, confident guesses are labelled, unsure ones get `needs:owner`.
+
+Verdicts are saved as hidden `<!-- jev ... -->` notes on idea issues and PRs, and as `jev-*` workflow artifacts. Jev never replaces `qc.py` or the visual pass.
