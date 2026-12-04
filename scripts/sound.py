@@ -132,10 +132,12 @@ def design(timeline, scenes, voice_path, out_path):
         s = int(at * SR)
         if s < len(fx): fx[s:s + len(sig)] += (sig * g)[: len(fx) - s]
     W, H = whoosh(), hit()
+    recorded = any(sc.get("sfx") for sc in scenes)  # real recorded SFX come later as a stem (sfx_stem.py): music only here
     for sc, tm in zip(scenes, timeline["scenes"]):
         snd = {**DEFAULT, **(sc.get("sound") or {})}
         t0, t1 = tm["from"] / FPS, (tm["from"] + tm["duration"]) / FPS
         moods.append((t0, t1, snd["mood"], snd["energy"]))
+        if recorded: continue
         for c in cuts_for(sc, tm):
             if c > 0: add(W, c / FPS - 0.16, 0.8)
         hi = {norm(w) for h in sc.get("highlight", []) for w in h.split()}

@@ -1,0 +1,42 @@
+name: Final mix (add SFX stem)
+# Takes the video from a finished render run and lays episodes/<ep>/sfx_stem.m4a (a mixed sound-effects track built
+# against that render's timeline.json) on top of its soundtrack. Saves the result as episodes/<ep>/final.mp4.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: "Episode folder, e.g. 002-dancing-plague", required: true }
+      run_id: { description: "Render run id to take the video from", required: true }
+      sfx_gain: { description: "SFX stem level (1.0 = as mixed)", required: false, default: "1.0" }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  mix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: render-${{ inputs.episode }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: out
+      - name: Mix
+        env: { EP: "${{ inputs.episode }}", G: "${{ inputs.sfx_gain }}" }
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          ls -la out
+          ffmpeg -y -v error -i out/video.mp4 -i "episodes/$EP/sfx_stem.m4a" -filter_complex \
+            "[1:a]volume=$G[s];[0:a][s]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]" \
+            -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart "episodes/$EP/final.mp4"
+          ffmpeg -y -v error -i "episodes/$EP/final.mp4" -vf scale=540:-2 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 96k -movflags +faststart "episodes/$EP/preview.mp4"
+          python3 scripts/qc.py "episodes/$EP/final.mp4" --report /tmp/qc.md || true
+          tail -15 /tmp/qc.md || true
+      - uses: actions/upload-artifact@v4
+        with: { name: "final-${{ inputs.episode }}", path: "episodes/${{ inputs.episode }}/final.mp4" }
+      - name: Commit
+        env: { EP: "${{ inputs.episode }}" }
+        run: |
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add "episodes/$EP/final.mp4" "episodes/$EP/preview.mp4"
+          git commit -qm "Final mix with SFX for $EP [skip ci]" && (git pull --rebase -q; git push -q)

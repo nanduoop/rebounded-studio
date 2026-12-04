@@ -97,6 +97,20 @@
    "sound": {
     "mood": "dance",
     "energy": 0.9
+   },
+   "sfx": {
+    "beds": [
+     [
+      "crowd",
+      0.35
+     ]
+    ],
+    "on": {
+     "dropped": [
+      "ominous",
+      0.5
+     ]
+    }
    }
   },
   {
@@ -149,6 +163,21 @@
    "sound": {
     "mood": "dance",
     "energy": 0.3
+   },
+   "sfx": {
+    "beds": [
+     [
+      "murmur",
+      0.12
+     ]
+    ],
+    "on": {
+     "stepped": [
+      "thuds",
+      0.45,
+      2.5
+     ]
+    }
    }
   },
   {
@@ -196,6 +225,21 @@
    "sound": {
     "mood": "dark",
     "energy": 0
+   },
+   "sfx": {
+    "beds": [
+     [
+      "wind",
+      0.15
+     ]
+    ],
+    "on": {
+     "bled": [
+      "eerie",
+      0.3,
+      4
+     ]
+    }
    }
   },
   {
@@ -247,6 +291,18 @@
    "sound": {
     "mood": "dance",
     "energy": 0.5
+   },
+   "sfx": {
+    "beds": [
+     [
+      "crowd",
+      0.25
+     ],
+     [
+      "murmur",
+      0.15
+     ]
+    ]
    }
   },
   {
@@ -311,6 +367,20 @@
    "sound": {
     "mood": "dance",
     "energy": 0.8
+   },
+   "sfx": {
+    "beds": [
+     [
+      "crowd",
+      0.45
+     ]
+    ],
+    "on": {
+     "burning": [
+      "wind_gust",
+      0.3
+     ]
+    }
    }
   },
   {
@@ -368,6 +438,27 @@
    "sound": {
     "mood": "dance",
     "energy": 0.6
+   },
+   "sfx": {
+    "beds": [
+     [
+      "murmur",
+      0.15
+     ]
+    ],
+    "lead": [
+     [
+      "drumroll",
+      0.45,
+      2.8
+     ]
+    ],
+    "on": {
+     "more": [
+      "boom",
+      0.5
+     ]
+    }
    }
   },
   {
@@ -445,6 +536,14 @@
    "sound": {
     "mood": "dance",
     "energy": 1
+   },
+   "sfx": {
+    "beds": [
+     [
+      "crowd",
+      0.4
+     ]
+    ]
    }
   },
   {
@@ -496,6 +595,24 @@
    "sound": {
     "mood": "dance",
     "energy": 0.7
+   },
+   "sfx": {
+    "beds": [
+     [
+      "crowd",
+      0.2
+     ]
+    ],
+    "on": {
+     "collapsed": [
+      "distant",
+      0.5
+     ],
+     "died": [
+      "ominous",
+      0.55
+     ]
+    }
    }
   },
   {
@@ -555,6 +672,25 @@
    "sound": {
     "mood": "dark",
     "energy": 0
+   },
+   "sfx": {
+    "beds": [
+     [
+      "wind",
+      0.2
+     ],
+     [
+      "fire",
+      0.25
+     ]
+    ],
+    "on": {
+     "starving": [
+      "eerie",
+      0.3,
+      5
+     ]
+    }
    }
   },
   {
@@ -610,6 +746,20 @@
    "sound": {
     "mood": "dark",
     "energy": 0
+   },
+   "sfx": {
+    "beds": [
+     [
+      "bell",
+      0.45
+     ]
+    ],
+    "on": {
+     "punished": [
+      "ominous",
+      0.4
+     ]
+    }
    }
   },
   {
@@ -661,6 +811,24 @@
    "sound": {
     "mood": "dance",
     "energy": 0.4
+   },
+   "sfx": {
+    "beds": [
+     [
+      "murmur",
+      0.2
+     ]
+    ],
+    "on": {
+     "curse": [
+      "whoosh_long",
+      0.4
+     ],
+     "spin": [
+      "whoosh_hit",
+      0.4
+     ]
+    }
    }
   },
   {
@@ -719,6 +887,20 @@
    "sound": {
     "mood": "stop",
     "energy": 0
+   },
+   "sfx": {
+    "beds": [
+     [
+      "wind",
+      0.12
+     ]
+    ],
+    "on": {
+     "banned": [
+      "boom",
+      0.5
+     ]
+    }
    }
   },
   {
@@ -789,6 +971,14 @@
    "sound": {
     "mood": "calm",
     "energy": 0
+   },
+   "sfx": {
+    "beds": [
+     [
+      "wind",
+      0.15
+     ]
+    ]
    }
   },
   {
@@ -842,6 +1032,14 @@
     "hits": [
      "music"
     ]
+   },
+   "sfx": {
+    "on": {
+     "silence": [
+      "ominous",
+      0.35
+     ]
+    }
    }
   }
  ],
