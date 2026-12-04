@@ -26,8 +26,8 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "nanduoop/rebounded-studio")
 GH = f"https://api.github.com/repos/{REPO}"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 LLAMA_KEY = os.environ.get("LLAMA_API_KEY", "")
-LLAMA_BASE = os.environ.get("LLAMA_BASE_URL") or "https://api.llama.com/compat/v1"
-LLAMA_MODEL = os.environ.get("LLAMA_MODEL") or "Llama-4-Maverick-17B-128E-Instruct-FP8"
+LLAMA_BASE = os.environ.get("LLAMA_BASE_URL") or "https://api.meta.ai/v1"  # Meta Model API (Muse), OpenAI-compatible
+LLAMA_MODEL = os.environ.get("LLAMA_MODEL") or "muse-spark-1.3"
 CODEX_PAT = os.environ.get("CODEX_PAT", "")  # owner's fine-grained token, so @codex sees a real user
 REPORT_TITLE = "Producer report"
 DONE_STAGES = {"stage:ready", "stage:posted"}
@@ -96,7 +96,7 @@ def llama(system, user, max_tokens=900):
     for k in keys:
         try:
             res = http("POST", LLAMA_BASE.rstrip("/") + "/chat/completions", {
-                "model": LLAMA_MODEL, "max_tokens": max_tokens, "temperature": 0.8,
+                "model": LLAMA_MODEL, "max_completion_tokens": max_tokens, "reasoning_effort": "low",
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             }, {"Authorization": f"Bearer {k}", "Content-Type": "application/json"})
             if k is not key:
@@ -453,10 +453,10 @@ def diag():
             print(f"[diag] {name}: HTTP {e.code} {e.read()[:300]!r}")
         except Exception as e:
             print(f"[diag] {name}: {e}")
-        for model in [LLAMA_MODEL, "Llama-3.3-70B-Instruct", "Llama-4-Scout-17B-16E-Instruct-FP8", "Llama-3.3-8B-Instruct"]:
+        for model in [LLAMA_MODEL, "muse-spark-1.2", "muse-spark-1.1", "muse-ember-1.0"]:
             try:
                 http("POST", LLAMA_BASE.rstrip("/") + "/chat/completions",
-                     {"model": model, "max_tokens": 5, "messages": [{"role": "user", "content": "hi"}]},
+                     {"model": model, "max_completion_tokens": 50, "reasoning_effort": "minimal", "messages": [{"role": "user", "content": "hi"}]},
                      {"Authorization": f"Bearer {k}", "Content-Type": "application/json"})
                 print(f"[diag] {name} chat {model}: OK")
             except urllib.error.HTTPError as e:
