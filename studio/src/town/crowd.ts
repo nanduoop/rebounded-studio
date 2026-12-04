@@ -5,7 +5,8 @@ import { person, blob, lidAt, hh, q, setStageLight, Stage, CamInfo, Who } from "
 import { D0, V3 } from "../bridge/story";
 import { has, drawSprite } from "./sprites";
 
-export type CrowdKind = "solo" | "few" | "many" | "doctors" | "band" | "collapse" | "sad" | "vitus" | "still" | "march" | "calm" | "none";
+export type CrowdKind = "solo" | "few" | "many" | "doctors" | "band" | "collapse" | "sad" | "vitus" | "still" | "march" | "calm" | "none"
+  | "famine" | "church" | "guild" | "shrine" | "pilgrims" | "doctor" | "council" | "feet" | "empty";
 
 // ---------------- 1518 Strasbourg cast ----------------
 const MEN = ["#7a5230", "#5d6b3a", "#3f5f7a", "#8a3b3b", "#6b5a7a", "#4f6b5a"];
@@ -48,6 +49,14 @@ const spriteFor = (w: Who, fo: FrontOpts, roll?: number): string | null => {
   return n && has(n) ? n : null;
 };
 
+/** a reference cut-out with no code-cartoon fallback (props, statues, special poses); height in card units */
+const putSprite = (out: Stage, cam: CamInfo, i: number, name: string, x: number, z: number, height = 800, y = D0) => {
+  if (!has(name)) return;
+  const p = person(cam, who(i, FOLK[0], "f0"), x, y, z, front, { mode: "stand" }, {});
+  p.key = `SP|${name}|${height}|${p.size?.[0]}`; p.draw = drawSprite(name, height);
+  out.places.push(p); blob(out, x, y, z, 1);
+};
+
 const put = (out: Stage, cam: CamInfo, w: Who, x: number, z: number, fo: FrontOpts, scale = 1, y = D0, roll?: number) => {
   const sp = spriteFor(w, fo, roll);
   // dancers hop on their pose changes
@@ -56,7 +65,7 @@ const put = (out: Stage, cam: CamInfo, w: Who, x: number, z: number, fo: FrontOp
   if (sp) {
     const lying = sp.endsWith("collapse") || roll !== undefined;
     p.key = `SP|${sp}|${p.size?.[0]}`;
-    p.draw = drawSprite(sp, w.okey === "kid" ? 640 : 800);
+    p.draw = drawSprite(sp, sp.includes("_sit") ? 560 : 800);
     p.mirror = hh(w.i, 9) > 0.5 && !w.okey.startsWith("troffea");
     if (sp === "troffea_collapse") roll = undefined; // the picture already lies down
     else if (lying) p.roll = roll;
@@ -182,6 +191,39 @@ export const crowdStage = (kind: CrowdKind, cam: CamInfo, light: "day" | "golden
       scatter(10, c, 9, 101, 2.5).forEach(([x, z], i) => put(out, cam, who(i + 1, FOLK[(i + 1) % 12], `f${(i + 1) % 12}`), x, z, { mode: "stand", expr: (["relief", "smile_closed", "smile"] as Expr[])[i % 3], blink: lidAt(t, i) }));
       break;
     }
+    case "famine": { // the starving home: mother at the bare table, the sick child on the cot
+      putSprite(out, cam, 510, "mother_sit_sad", c[0] - 0.5, c[2] + 0.95, 560);
+      put(out, cam, who(500, KID, "kid"), c[0] - 2.8, c[2] + 2.0, { mode: "sit", expr: "pained", blink: lidAt(t, 500) }, 0.72, D0 + 0.5);
+      break;
+    }
+    case "church": { // frightened townsfolk before Saint Vitus
+      putSprite(out, cam, 529, "saint_statue", c[0], c[2] + 4.45, 900, D0 + 1.6);
+      [[-2.2, 0.6], [-0.8, 1.1], [0.8, 0.8], [2.3, 0.4], [-1.5, -0.6], [1.6, -0.5]].forEach(([dx, dz], i) =>
+        putSprite(out, cam, i + 520, ["folk1_pray", "folk3_pray", "folk4_pray"][i % 3], c[0] + dx, c[2] + dz, 520));
+      break;
+    }
+    case "guild": { // the hall the city opened for dancing, drummer up on a table
+      scatter(18, [c[0], c[1], c[2] + 2], 4.5, 111, 0).forEach(([x, z], i) => dancer(out, cam, t, i + 1, x, z, 1));
+      put(out, cam, who(301, MUSIC, "music"), c[0] - 6, c[2] + 3, { mode: "stand", expr: "grin", blink: lidAt(t, 301) }, 1, D0 + 0.82);
+      break;
+    }
+    case "shrine": { // September: Troffea at rest on the bench by the chapel
+      put(out, cam, who(0, TROFFEA, "troffea"), c[0], c[2] + 1.4, { mode: "stand", expr: "relief", blink: lidAt(t, 0) });
+      [[-2.5, 2.5], [2.6, 3.0]].forEach(([dx, dz], i) => put(out, cam, who(i + 530, FOLK[i * 3 + 1], `f${i * 3 + 1}`), c[0] + dx, c[2] + dz, { mode: "stand", expr: "relief", blink: lidAt(t, i + 530) }));
+      break;
+    }
+    case "pilgrims": { // dancers led up the path to the shrine
+      for (let i = 0; i < 9; i++) {
+        const z = c[2] - 12 + i * 1.6 + ((t * 0.9) % 1.6), x = c[0] + (i % 2 ? 0.6 : -0.6);
+        if (i === 4) put(out, cam, who(0, TROFFEA, "troffea"), x, z, { mode: "stand", expr: "dazed", blink: lidAt(t, 0) });
+        else dancer(out, cam, t, i + 1, x, z, 0.35);
+      }
+      break;
+    }
+    case "doctor": put(out, cam, who(400, DOCTOR, "doctor"), c[0], c[2], { mode: "stand", expr: u < 0.5 ? "smile_closed" : "grin", blink: lidAt(t, 400) }); break;
+    case "council": put(out, cam, who(401, COUNCIL, "council"), c[0], c[2], { mode: "stand", expr: "relief_open", blink: lidAt(t, 401) }); break;
+    case "feet": dancer(out, cam, t, 0, c[0], c[2], 0.25, TROFFEA, "troffea"); break; // weary, bleeding feet close-up
+    case "empty": break;
     case "none": break;
   }
   return out;

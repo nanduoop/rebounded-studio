@@ -18,6 +18,7 @@ import type { Timeline } from "../types";
 import { plan, at, camFor, Planned } from "./shots";
 import { crowdStage } from "./crowd";
 import { loadSprites } from "./sprites";
+import { SET_OF } from "./sets";
 
 const FPS = 30;
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
@@ -38,7 +39,7 @@ const useKit = () => {
 };
 
 /** lens blur strength by framing (px disc radius at infinity, 1080x1920) */
-const BLUR = { aerial: 0, wide: 0, medium: 10, close: 15, low: 8, feet: 13, spire: 4 } as const;
+const BLUR = { aerial: 0, wide: 0, medium: 10, close: 15, low: 8, feet: 13, spire: 4, insert: 18, face: 16, up: 6 } as const;
 
 const Inner: React.FC<{ kit: Kit; plans: Planned[] }> = ({ kit, plans }) => {
   const f = useCurrentFrame();
@@ -65,16 +66,18 @@ const Inner: React.FC<{ kit: Kit; plans: Planned[] }> = ({ kit, plans }) => {
   const cam = camera as THREE.PerspectiveCamera;
   const { p, k, u } = at(plans, f);
   const t = f / FPS;
-  const c = camFor(k, p.at, u, t);
-  const c0 = camFor(k, p.at, 0, k.a / FPS); // sun frozen per key
-  const light = p.shot.light;
+  const where: typeof p.at = k.at ? [k.at[0], p.at[1], k.at[1]] : p.at;
+  const c = camFor(k, where, u, t);
+  const c0 = camFor(k, where, 0, k.a / FPS); // sun frozen per key
+  const light = k.light ?? p.shot.light;
+  const crowd = k.crowd ?? p.shot.crowd;
   const sceneU = (f - p.scene.from) / Math.max(1, p.scene.duration);
   const target = world.updateTown(f, cam, scene, {
     cam: c, light, sunFwd: [c0.look[0] - c0.pos[0], c0.look[2] - c0.pos[2]],
     // golden hour lit from behind the lens so faces stay readable
-    ...(light === "golden" ? { sunAz: 140, sunEl: 12 } : {}),
-    props: p.shot.props ?? (p.shot.crowd === "band" ? ["stage"] : []),
-    stage: (ci) => crowdStage(p.shot.crowd, ci, light, p.at, t, sceneU),
+    ...(light === "golden" ? { sunAz: 140, sunEl: 24 } : { sunAz: 150, sunEl: 58 }),
+    props: k.props ?? p.shot.props ?? (crowd === "band" ? ["stage"] : SET_OF[crowd] ? [SET_OF[crowd]!] : []),
+    stage: (ci) => crowdStage(crowd, ci, light, where, t, sceneU),
   });
   noInkFallback(world.root);
   cam.getWorldDirection(fwd);

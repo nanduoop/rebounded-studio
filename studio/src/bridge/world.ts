@@ -13,6 +13,7 @@ import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage, snapFx, splashFx, creakFx, SIGN_AT, SU_SWING, Stage, CamInfo } from "./cast";
 import type { Cam } from "./story";
 import { STAGE_AT, STAGE_H } from "../town/crowd";
+import { buildSets } from "../town/sets";
 
 export type TownFrame = { cam: Cam; light: "day" | "golden"; sunFwd: [number, number]; sunAz?: number; sunEl?: number; stage: (ci: CamInfo) => Stage; props?: string[] };
 import { FPS, D0, SHOTS, PARK, ANCHOR, SNAP, camAt, bridgeState, deckY, dropW, shapeZ, snapEnd, front, BridgeState, V3, smooth, FOREGROUND, ShotDef } from "./story";
@@ -319,6 +320,7 @@ export class World {
       }
       g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; });
       g.visible = false; this.townProps.stage = g; R.add(g);
+      for (const [name, sg] of Object.entries(buildSets())) { sg.visible = false; this.townProps[name] = sg; R.add(sg); }
     }
     // chimney smoke
     const smokeT = smokeTex();

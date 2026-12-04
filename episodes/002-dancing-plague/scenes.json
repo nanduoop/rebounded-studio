@@ -74,12 +74,19 @@
      {
       "frame": "aerial",
       "dir": 20,
-      "move": "shake"
+      "move": "crash"
      },
      {
-      "frame": "medium",
+      "frame": "low",
       "dir": -10,
-      "move": "push"
+      "move": "push",
+      "on": "dancing"
+     },
+     {
+      "frame": "feet",
+      "dir": 10,
+      "move": "shake",
+      "on": "couldn't"
      }
     ]
    },
@@ -114,14 +121,22 @@
     "light": "day",
     "keys": [
      {
+      "frame": "aerial",
+      "dir": 110,
+      "move": "push",
+      "crowd": "empty"
+     },
+     {
       "frame": "wide",
       "dir": 0,
-      "move": "pan-right"
+      "move": "pan-right",
+      "on": "one"
      },
      {
       "frame": "medium",
       "dir": 30,
-      "move": "push"
+      "move": "crash",
+      "on": "started"
      }
     ]
    },
@@ -145,17 +160,26 @@
    ],
    "shot3d": {
     "crowd": "solo",
-    "light": "golden",
+    "light": "day",
     "keys": [
      {
-      "frame": "low",
-      "dir": 200,
+      "frame": "face",
+      "dir": 190,
       "move": "push"
      },
      {
-      "frame": "close",
+      "frame": "feet",
       "dir": 170,
-      "move": "push"
+      "move": "push",
+      "crowd": "feet",
+      "on": "feet"
+     },
+     {
+      "frame": "wide",
+      "dir": 200,
+      "move": "pull",
+      "light": "golden",
+      "on": "still"
      }
     ]
    },
@@ -202,7 +226,8 @@
      {
       "frame": "wide",
       "dir": 160,
-      "move": "pull"
+      "move": "crash",
+      "on": "thirty"
      }
     ]
    },
@@ -247,14 +272,22 @@
     "light": "day",
     "keys": [
      {
-      "frame": "wide",
+      "frame": "aerial",
       "dir": 30,
-      "move": "shake"
+      "move": "push"
      },
      {
       "frame": "low",
       "dir": -30,
-      "move": "push"
+      "move": "push",
+      "on": "day"
+     },
+     {
+      "frame": "wide",
+      "dir": 200,
+      "move": "pull",
+      "light": "golden",
+      "on": "night"
      }
     ]
    },
@@ -296,9 +329,18 @@
       "move": "push"
      },
      {
-      "frame": "close",
+      "frame": "face",
       "dir": 0,
-      "move": "push"
+      "move": "push",
+      "crowd": "doctor",
+      "on": "expert"
+     },
+     {
+      "frame": "close",
+      "dir": -10,
+      "move": "crash",
+      "crowd": "doctor",
+      "on": "more"
      }
     ]
    },
@@ -353,12 +395,25 @@
      {
       "frame": "medium",
       "dir": 0,
-      "move": "rise"
+      "move": "rise",
+      "on": "drummers"
+     },
+     {
+      "frame": "medium",
+      "dir": 0,
+      "move": "push",
+      "crowd": "guild",
+      "at": [
+       80,
+       -201
+      ],
+      "on": "opened"
      },
      {
       "frame": "low",
       "dir": -25,
-      "move": "push"
+      "move": "crash",
+      "on": "wooden"
      }
     ]
    },
@@ -397,7 +452,15 @@
      {
       "frame": "low",
       "dir": 160,
-      "move": "push"
+      "move": "push",
+      "on": "collapsed"
+     },
+     {
+      "frame": "wide",
+      "dir": 180,
+      "move": "rise",
+      "light": "golden",
+      "on": "died"
      }
     ]
    },
@@ -429,22 +492,33 @@
     }
    ],
    "shot3d": {
-    "crowd": "sad",
-    "light": "golden",
+    "crowd": "famine",
+    "light": "day",
     "at": [
-     -3,
-     70
+     0,
+     -206
     ],
     "keys": [
      {
       "frame": "wide",
-      "dir": 180,
-      "move": "pan-right"
+      "dir": 0,
+      "move": "push"
      },
      {
-      "frame": "low",
-      "dir": 200,
-      "move": "push"
+      "frame": "medium",
+      "dir": 0,
+      "move": "push",
+      "on": "famine"
+     },
+     {
+      "frame": "close",
+      "dir": -10,
+      "move": "crash",
+      "at": [
+       -0.2,
+       -198.8
+      ],
+      "on": "fear"
      }
     ]
    },
@@ -473,22 +547,33 @@
     }
    ],
    "shot3d": {
-    "crowd": "vitus",
+    "crowd": "church",
     "light": "golden",
     "at": [
-     12,
-     46
+     40,
+     -201
     ],
     "keys": [
      {
-      "frame": "spire",
-      "dir": 110,
-      "move": "rise"
+      "frame": "wide",
+      "dir": 0,
+      "move": "push"
      },
      {
-      "frame": "close",
-      "dir": -60,
-      "move": "push"
+      "frame": "up",
+      "dir": 0,
+      "move": "rise",
+      "at": [
+       40,
+       -196.5
+      ],
+      "on": "saint"
+     },
+     {
+      "frame": "medium",
+      "dir": 10,
+      "move": "crash",
+      "on": "endless"
      }
     ]
    },
@@ -527,12 +612,14 @@
      {
       "frame": "medium",
       "dir": -30,
-      "move": "push"
+      "move": "push",
+      "on": "bodies"
      },
      {
       "frame": "close",
       "dir": 0,
-      "move": "push"
+      "move": "crash",
+      "on": "mass"
      }
     ]
    },
@@ -561,7 +648,7 @@
     }
    ],
    "shot3d": {
-    "crowd": "march",
+    "crowd": "council",
     "light": "day",
     "at": [
      2,
@@ -576,7 +663,13 @@
      {
       "frame": "wide",
       "dir": 0,
-      "move": "pull"
+      "move": "pull",
+      "crowd": "pilgrims",
+      "at": [
+       -90,
+       -204
+      ],
+      "on": "sent"
      }
     ]
    },
@@ -611,18 +704,33 @@
     }
    ],
    "shot3d": {
-    "crowd": "calm",
+    "crowd": "shrine",
     "light": "golden",
+    "at": [
+     -90,
+     -200
+    ],
     "keys": [
      {
       "frame": "wide",
-      "dir": 160,
+      "dir": 0,
       "move": "pan-left"
      },
      {
       "frame": "medium",
-      "dir": 200,
-      "move": "push"
+      "dir": 0,
+      "move": "push",
+      "on": "stopped"
+     },
+     {
+      "frame": "insert",
+      "dir": 0,
+      "move": "push",
+      "at": [
+       -90,
+       -198.6
+      ],
+      "on": "nobody"
      }
     ]
    },
@@ -645,18 +753,30 @@
     }
    ],
    "shot3d": {
-    "crowd": "calm",
+    "crowd": "empty",
     "light": "golden",
+    "at": [
+     6,
+     60
+    ],
+    "props": [
+     "drum"
+    ],
     "keys": [
      {
-      "frame": "medium",
+      "frame": "wide",
       "dir": 0,
       "move": "push"
      },
      {
-      "frame": "close",
-      "dir": 10,
-      "move": "push"
+      "frame": "feet",
+      "dir": 20,
+      "move": "crash",
+      "at": [
+       6,
+       60
+      ],
+      "on": "silence"
      }
     ]
    },
