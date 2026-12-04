@@ -59,6 +59,29 @@ def save(res, path):
     print(f"  saved {path.name}  tokens in/out {u.get('input_tokens')}/{u.get('output_tokens')}")
 
 
+def key_green(src, dst):
+    """flat-green background -> alpha, with despill and a 1px soft edge; trimmed to the figure"""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    im = np.asarray(Image.open(src).convert("RGB")).astype(np.float32)
+    r, g, b = im[..., 0], im[..., 1], im[..., 2]
+    mx = np.maximum(r, b)
+    green = (g - mx)  # how much greener than the other channels
+    a = np.clip(1.0 - (green - 40) / 60, 0, 1)  # >100 greener: fully clear, <40: solid
+    a[(g < 90)] = 1.0
+    # despill: pull green down to the other channels where it leaks on edges
+    g2 = np.where(green > 0, np.minimum(g, mx + 0.25 * np.maximum(green, 0) * (a < 1)), g)
+    rgba = np.dstack([r, g2, b, a * 255]).clip(0, 255).astype(np.uint8)
+    out = Image.fromarray(rgba, "RGBA")
+    al = out.split()[3].filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
+    out.putalpha(al)
+    bb = al.point(lambda v: 255 if v > 24 else 0).getbbox()
+    if bb:
+        pad = 8
+        out = out.crop((max(0, bb[0] - pad), max(0, bb[1] - pad), min(out.width, bb[2] + pad), min(out.height, bb[3] + pad)))
+    out.save(dst)
+
+
 def turn(prompt, size, prev=None, refs=(), **_):
     body = {"model": MODEL, "tools": [{"type": "image_generation", "size": size}]}
     if refs:
@@ -99,8 +122,29 @@ def main(ep):
                    "1024x1024", refs=[out / f"{a['name']}.png" for a in spec["anchors"]], prev=None)
         prev = res["id"]
 
-    # 2. shots: each chains from the anchor conversation (parallel, independent of each other)
-    todo = [s for s in spec["shots"] if not (out / f"{s['name']}.png").exists() and (not only or s["name"] in only)]
+    # 2. sprites: character poses on flat green, keyed to transparent PNG cut-outs (img/sp_<name>.png)
+    sp_todo = [x for x in spec.get("sprites", []) if not (out / f"sp_{x['name']}.png").exists() and (not only or x["name"] in only)]
+    print(f"{len(sp_todo)} sprites to make")
+
+    def sprite(x):
+        print(f"sprite {x['name']}")
+        p = (f"{x['prompt']}\n\nUse the established character exactly as in the reference sheets. ONE single full-body figure, "
+             f"centered, whole body visible from head to feet with margin around it, on a perfectly flat solid pure green (#00FF00) "
+             f"background, no floor, no shadow, no other objects or people, no text.\nArt style: {style}")
+        raw = out / f"_raw_{x['name']}.png"
+        save(turn(p, "1024x1536", prev), raw)
+        key_green(raw, out / f"sp_{x['name']}.png")
+        raw.unlink()
+        return x["name"]
+
+    fails = []
+    with ThreadPoolExecutor(4) as ex:
+        for f, n in {ex.submit(sprite, x): x["name"] for x in sp_todo}.items():
+            try: f.result()
+            except Exception as e: fails.append(n); print(f"FAILED sprite {n}: {e}", file=sys.stderr)
+
+    # 3. shots: each chains from the anchor conversation (parallel, independent of each other)
+    todo = [s for s in spec.get("shots", []) if not (out / f"{s['name']}.png").exists() and (not only or s["name"] in only)]
     if limit: todo = todo[:limit]
     print(f"{len(todo)} shots to make")
 
@@ -111,14 +155,13 @@ def main(ep):
         save(turn(p, s.get("size", "1024x1536"), prev), out / f"{s['name']}.png")
         return s["name"]
 
-    fails = []
     with ThreadPoolExecutor(4) as ex:
         futs = {ex.submit(one, s): s["name"] for s in todo}
         for f, n in futs.items():
             try: f.result()
             except Exception as e: fails.append(n); print(f"FAILED {n}: {e}", file=sys.stderr)
     print(f"done; failed: {fails or 'none'}")
-    return 1 if fails and len(fails) == len(todo) else 0
+    return 1 if fails and len(fails) == len(todo) + len(sp_todo) else 0
 
 
 if __name__ == "__main__":

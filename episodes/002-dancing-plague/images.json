@@ -32,116 +32,166 @@
    "prompt": "Character lineup sheet on a plain white background: eight ordinary townsfolk of 1518 Strasbourg who will become dancers: a baker in a floury apron, a blacksmith, a young mother with a headscarf, an old man with a cane, a teenage boy, a washerwoman, a merchant in a brown coat, a girl of ten. Full body, front view, simple earthy clothes, all thin and tired from famine."
   }
  ],
- "shots": [
+ "sprites": [
   {
-   "name": "s01a",
-   "line": 1,
-   "prompt": "High aerial view down onto the horse market square packed with hundreds of townsfolk dancing wildly in the summer sun, arms flung up, Frau Troffea in her red dress at the centre. Chaotic, dusty, dramatic."
+   "name": "troffea_stand",
+   "prompt": "Frau Troffea from her reference sheet, standing still, arms hanging, blank trance stare, facing the viewer."
   },
   {
-   "name": "s01b",
-   "line": 1,
-   "prompt": "Extreme low close-up at ground level: dozens of bare and booted feet stomping and kicking on the cobblestones, dust flying, sunlit."
+   "name": "troffea_walk",
+   "prompt": "Frau Troffea from her reference sheet, stepping forward out of a doorway, mid-stride, blank faraway stare, three-quarter view."
   },
   {
-   "name": "s02a",
-   "line": 2,
-   "prompt": "Frau Troffea steps out of her narrow wooden doorway into a quiet sunny street, blank faraway stare. Two neighbours peek from a window above, curious. Calm morning."
+   "name": "troffea_dance_a",
+   "prompt": "Frau Troffea from her reference sheet, dancing wildly, left knee kicked high, both arms flung up over her head, skirt flaring, glassy trance eyes, no smile."
   },
   {
-   "name": "s02b",
-   "line": 2,
-   "prompt": "Frau Troffea alone in the middle of the empty cobbled street begins to dance, arms raised stiffly, eyes blank, skirt swirling. A cat and a woman with a basket stop and stare. No musicians anywhere."
+   "name": "troffea_dance_b",
+   "prompt": "Frau Troffea from her reference sheet, dancing wildly, right leg kicked out sideways, arms thrown out wide, body tilted, skirt swirling, glassy trance eyes, no smile."
   },
   {
-   "name": "s03a",
-   "line": 3,
-   "prompt": "Tight close-up of Frau Troffea's face while dancing: no smile, glassy trance eyes, sweat on her brow, strands of hair escaping the coif."
+   "name": "troffea_dance_c",
+   "prompt": "Frau Troffea from her reference sheet, mid-hop with both bare feet off the ground, arms bent up, head thrown back, eyes half closed, exhausted but still dancing."
   },
   {
-   "name": "s03b",
-   "line": 3,
-   "prompt": "Close-up of Frau Troffea's bare feet still dancing on hot cobblestones, the soles scraped and bleeding a little, red smears on the stones. Not gory, storybook tone."
+   "name": "troffea_pained",
+   "prompt": "Frau Troffea from her reference sheet, still dancing but in pain, hunched, one bare foot lifted and bleeding a little, grimacing, arms limp."
   },
   {
-   "name": "s03c",
-   "line": 3,
-   "prompt": "Frau Troffea still dancing alone in the street at night under a full moon, lantern light, the neighbours asleep in dark windows. Lonely and eerie."
+   "name": "troffea_collapse",
+   "prompt": "Frau Troffea from her reference sheet, collapsed lying on her side on the ground, exhausted, eyes closed, side view, whole body horizontal."
   },
   {
-   "name": "s04",
-   "line": 4,
-   "prompt": "A ring of about thirty townsfolk from the lineup sheet have joined Frau Troffea and dance around her in the square, the baker, the blacksmith and the young mother among them, all with blank stares. Onlookers at the edges look alarmed. Only ordinary townsfolk from the lineup sheet and Frau Troffea: no musicians, no drums, no physicians, no councilman."
+   "name": "troffea_sit_calm",
+   "prompt": "Frau Troffea from her reference sheet, sitting peacefully on a low stone block, feet bandaged, eyes closed, calm gentle smile, hands in lap."
   },
   {
-   "name": "s05a",
-   "line": 5,
-   "prompt": "Seen from a high rooftop at a steep angle: the whole horse market square is a sea of hundreds of dancers in blazing August sun, heat haze shimmering over them, the cathedral spire in the corner, tiny exhausted figures fanning themselves while still dancing. Only ordinary townsfolk from the lineup sheet and Frau Troffea: no musicians, no drums, no physicians, no councilman."
+   "name": "doctor_stand",
+   "prompt": "the town physician from his reference sheet, standing, hands clasped behind his back, serious and self-important."
   },
   {
-   "name": "s05b",
-   "line": 5,
-   "prompt": "The same packed square at night lit by torches and braziers, hundreds still dancing, long shadows, sparks rising. Day and night, nonstop. Only ordinary townsfolk from the lineup sheet and Frau Troffea: no musicians, no drums, no physicians, no councilman."
+   "name": "doctor_flask",
+   "prompt": "the town physician from his reference sheet, holding his glass urine flask up to eye level and squinting at it, studying it intently."
   },
   {
-   "name": "s06a",
-   "line": 6,
-   "prompt": "Three physicians in black robes, led by the town physician from the reference sheet, huddle at the edge of the dancing square in serious consultation; the lead physician holds his glass urine flask up to the sun and squints at it."
+   "name": "doctor_point",
+   "prompt": "the town physician from his reference sheet, one finger raised confidently, smug smile, announcing his expert advice."
   },
   {
-   "name": "s06b",
-   "line": 6,
-   "prompt": "The town physician turns to the councilman with a smug, confident smile and one finger raised, pointing back at the dancers as if to say the cure is more dancing. The councilman looks hopeful. Comedic beat."
+   "name": "doctor_shock",
+   "prompt": "the town physician from his reference sheet, recoiling in shock, both hands up, mouth open."
   },
   {
-   "name": "s07a",
-   "line": 7,
-   "prompt": "The drummer and the piper from the band sheet play energetically on a freshly built wooden stage in the square, festive cloth banners, dancers jumping in front of it. Carpenters still hammering the last plank. The drummer and piper are the grown men from the band sheet."
+   "name": "council_worried",
+   "prompt": "the councilman from his reference sheet, standing, wringing his hands, worried frown."
   },
   {
-   "name": "s07b",
-   "line": 7,
-   "prompt": "Inside a timber-beamed guild hall packed wall to wall with dancers, the drummer playing on a table, dust in the light shafts from high windows. The drummer and piper are the grown men from the band sheet."
+   "name": "council_decree",
+   "prompt": "the councilman from his reference sheet, holding his parchment decree open in both hands and reading it aloud sternly."
   },
   {
-   "name": "s08",
-   "line": 8,
-   "prompt": "Dusk in the square: exhausted dancers collapsing onto the cobblestones, some lying still, a woman kneeling over a fallen man, others still dancing weakly around them. Sombre, desaturated orange light."
+   "name": "council_point",
+   "prompt": "the councilman from his reference sheet, pointing firmly to the side with one arm, stern, giving an order."
   },
   {
-   "name": "s09",
-   "line": 9,
-   "prompt": "Strasbourg starving: a thin family at a bare wooden table with one small crust of bread, empty grain baskets, a grey rainy window, a sick child under a blanket. Muted cold colours."
+   "name": "drummer_a",
+   "prompt": "the drummer from the band sheet, playing his tabor drum, right stick raised high, mouth open singing, bouncing."
   },
   {
-   "name": "s10",
-   "line": 10,
-   "prompt": "Inside a dim stone church: a towering painted statue of Saint Vitus glows in candlelight above frightened kneeling townsfolk who pray with clasped hands, ominous red light, shadows of dancing figures on the wall."
+   "name": "drummer_b",
+   "prompt": "the drummer from the band sheet, playing his tabor drum, left stick raised high, eyes closed in rhythm."
   },
   {
-   "name": "s11",
-   "line": 11,
-   "prompt": "A crowd of townsfolk all standing still with the exact same dazed expression, faint swirling golden lines rising from their heads and merging above them into one cloud, symbolising one shared belief. Surreal, no text."
+   "name": "piper_a",
+   "prompt": "the piper from the band sheet, playing his shawm with cheeks puffed, leaning back, one knee raised."
   },
   {
-   "name": "s12a",
-   "line": 12,
-   "prompt": "The councilman stands on the cathedral steps reading his parchment decree aloud, stern; below him the drummer and piper sadly lower their instruments, a guard confiscates the drum. The drummer and piper are the grown men from the band sheet."
+   "name": "piper_b",
+   "prompt": "the piper from the band sheet, playing his shawm, leaning forward, swaying."
   },
   {
-   "name": "s12b",
-   "line": 12,
-   "prompt": "Wooden carts carrying tired dancers roll up a winding road into green Vosges hills toward a small stone chapel shrine on a hilltop, golden afternoon light, Frau Troffea in the first cart."
+   "name": "kid_sit_sad",
+   "prompt": "the girl of ten from the townsfolk lineup sheet, sitting on the ground hugging her knees, sad and tired."
   },
   {
-   "name": "s13",
-   "line": 13,
-   "prompt": "Frau Troffea sits peacefully on a stone bench outside the hilltop chapel at sunset, feet bandaged, eyes closed, calm at last. Soft warm light, September leaves."
+   "name": "folk1_dance_a",
+   "prompt": "the baker from the townsfolk lineup sheet, dancing frantically in a trance, one knee up, arms flung up, blank stare."
   },
   {
-   "name": "s14",
-   "line": 14,
-   "prompt": "The horse market square completely empty and silent at dawn, mist, a single abandoned drum lying on the cobblestones in a beam of morning light, one pigeon. Quiet ending."
+   "name": "folk1_dance_b",
+   "prompt": "the baker from the townsfolk lineup sheet, dancing frantically in a trance, other leg kicked out, arms out wide, head tilted, blank stare."
+  },
+  {
+   "name": "folk2_dance_a",
+   "prompt": "the blacksmith from the townsfolk lineup sheet, dancing frantically in a trance, one knee up, arms flung up, blank stare."
+  },
+  {
+   "name": "folk2_dance_b",
+   "prompt": "the blacksmith from the townsfolk lineup sheet, dancing frantically in a trance, other leg kicked out, arms out wide, head tilted, blank stare."
+  },
+  {
+   "name": "folk3_dance_a",
+   "prompt": "the young mother from the townsfolk lineup sheet, dancing frantically in a trance, one knee up, arms flung up, blank stare."
+  },
+  {
+   "name": "folk3_dance_b",
+   "prompt": "the young mother from the townsfolk lineup sheet, dancing frantically in a trance, other leg kicked out, arms out wide, head tilted, blank stare."
+  },
+  {
+   "name": "folk4_dance_a",
+   "prompt": "the old man from the townsfolk lineup sheet, dancing frantically in a trance, one knee up, arms flung up, blank stare."
+  },
+  {
+   "name": "folk4_dance_b",
+   "prompt": "the old man from the townsfolk lineup sheet, dancing frantically in a trance, other leg kicked out, arms out wide, head tilted, blank stare."
+  },
+  {
+   "name": "folk5_dance_a",
+   "prompt": "the teenage boy from the townsfolk lineup sheet, dancing frantically in a trance, one knee up, arms flung up, blank stare."
+  },
+  {
+   "name": "folk5_dance_b",
+   "prompt": "the teenage boy from the townsfolk lineup sheet, dancing frantically in a trance, other leg kicked out, arms out wide, head tilted, blank stare."
+  },
+  {
+   "name": "folk6_dance_a",
+   "prompt": "the washerwoman from the townsfolk lineup sheet, dancing frantically in a trance, one knee up, arms flung up, blank stare."
+  },
+  {
+   "name": "folk6_dance_b",
+   "prompt": "the washerwoman from the townsfolk lineup sheet, dancing frantically in a trance, other leg kicked out, arms out wide, head tilted, blank stare."
+  },
+  {
+   "name": "folk7_dance_a",
+   "prompt": "the merchant from the townsfolk lineup sheet, dancing frantically in a trance, one knee up, arms flung up, blank stare."
+  },
+  {
+   "name": "folk7_dance_b",
+   "prompt": "the merchant from the townsfolk lineup sheet, dancing frantically in a trance, other leg kicked out, arms out wide, head tilted, blank stare."
+  },
+  {
+   "name": "folk8_dance_a",
+   "prompt": "the girl of ten from the townsfolk lineup sheet, dancing frantically in a trance, one knee up, arms flung up, blank stare."
+  },
+  {
+   "name": "folk8_dance_b",
+   "prompt": "the girl of ten from the townsfolk lineup sheet, dancing frantically in a trance, other leg kicked out, arms out wide, head tilted, blank stare."
+  },
+  {
+   "name": "folk1_watch",
+   "prompt": "the baker from the townsfolk lineup sheet, standing and watching something alarming, hand to mouth, shocked."
+  },
+  {
+   "name": "folk2_watch",
+   "prompt": "the blacksmith from the townsfolk lineup sheet, standing and watching something alarming, hand to mouth, shocked."
+  },
+  {
+   "name": "folk3_watch",
+   "prompt": "the young mother from the townsfolk lineup sheet, standing and watching something alarming, hand to mouth, shocked."
+  },
+  {
+   "name": "folk4_watch",
+   "prompt": "the old man from the townsfolk lineup sheet, standing and watching something alarming, hand to mouth, shocked."
   }
  ]
 }
