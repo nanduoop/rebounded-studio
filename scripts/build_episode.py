@@ -60,12 +60,22 @@ def main():
         words, dur = [], None
         if have_voice:
             path = os.path.join(tmp, f"s{i:02d}.mp3")
-            try:
-                words = asyncio.run(tts_scene(scene["line"], voice, path, rate))
-                dur = ffprobe_duration(path)
-                clips.append((path, dur))
-            except Exception as e:  # network blocked, package missing, etc.
-                print(f"[voice] TTS unavailable ({e.__class__.__name__}: {e}); estimating timings, no audio", file=sys.stderr)
+            for attempt in range(5):  # the free voice service drops connections now and then: retry with backoff
+                try:
+                    words = asyncio.run(tts_scene(scene["line"], voice, path, rate))
+                    dur = ffprobe_duration(path)
+                    clips.append((path, dur))
+                    break
+                except ImportError as e:
+                    err = e; break
+                except Exception as e:  # network blocked, service hiccup, etc.
+                    err = e
+                    print(f"[voice] scene {i + 1} attempt {attempt + 1} failed ({e.__class__.__name__}); retrying", file=sys.stderr)
+                    import time; time.sleep(4 * 2 ** attempt)
+            if dur is None:
+                print(f"[voice] TTS unavailable ({err.__class__.__name__}: {err}); estimating timings, no audio", file=sys.stderr)
+                if os.environ.get("CI"):  # never spend a 40-minute cloud render on a silent video
+                    sys.exit("[voice] no voice on CI: stopping before render")
                 have_voice = False
                 clips = []
         if not have_voice:
