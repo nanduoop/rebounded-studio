@@ -7,7 +7,7 @@ import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, staticFile,
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
-import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "postprocessing";
+import { BlendFunction, BloomEffect, NoiseEffect, ToneMappingEffect, ToneMappingMode, VignetteEffect } from "postprocessing";
 import { World, loadKit } from "../bridge/world";
 import { InkPass, noInkFallback } from "../bridge/ink";
 import { LensBlur } from "../bridge/lensblur";
@@ -39,7 +39,7 @@ const useKit = () => {
 };
 
 /** lens blur strength by framing (px disc radius at infinity, 1080x1920) */
-const BLUR = { aerial: 0, wide: 0, medium: 10, close: 15, low: 8, feet: 13, spire: 4, insert: 18, face: 16, up: 6 } as const;
+const BLUR = { aerial: 2, wide: 6, medium: 14, close: 20, low: 12, feet: 18, spire: 6, insert: 24, face: 22, up: 10 } as const; // shallow, filmic depth of field
 
 const Inner: React.FC<{ kit: Kit; plans: Planned[] }> = ({ kit, plans }) => {
   const f = useCurrentFrame();
@@ -51,6 +51,9 @@ const Inner: React.FC<{ kit: Kit; plans: Planned[] }> = ({ kit, plans }) => {
     bloom: makeBloom(),
     tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
     grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
+    // film finish: dark lens vignette and fine grain
+    vig: new VignetteEffect({ offset: 0.28, darkness: 0.62 }),
+    grain: (() => { const n = new NoiseEffect({ blendFunction: BlendFunction.OVERLAY, premultiply: false }); n.blendMode.opacity.value = 0.22; return n; })(),
   }), [camera, scene]);
   useEffect(() => () => fx.ink.dispose(), [fx]);
   const post = useMemo(() => (
@@ -61,6 +64,8 @@ const Inner: React.FC<{ kit: Kit; plans: Planned[] }> = ({ kit, plans }) => {
       <primitive object={fx.bloom} dispose={null} />
       <primitive object={fx.tone} dispose={null} />
       <primitive object={fx.grade} dispose={null} />
+      <primitive object={fx.vig} dispose={null} />
+      <primitive object={fx.grain} dispose={null} />
     </EffectComposer>
   ), [fx]);
   const cam = camera as THREE.PerspectiveCamera;

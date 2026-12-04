@@ -14,11 +14,11 @@ export type LightPreset = {
 };
 export const LIGHTS: Record<"day" | "golden", LightPreset> = {
   day: {
-    az: 75, el: 48,
-    lit: [1.58, 1.5, 1.33], shade: [0.66, 0.6, 0.6], lift: [0.04, 0.035, 0.03], lambert: 0.35, sideK: 0.84, term: 0.2,
+    az: 70, el: 28,
+    lit: [1.7, 1.48, 1.2], shade: [0.44, 0.45, 0.56], lift: [0.03, 0.03, 0.04], lambert: 0.35, sideK: 0.84, term: 0.2,
     charTint: [1.0, 0.94, 0.92], charShade: 0.86, charGrad: 0.07, bodyGrad: 0.2, sideTint: [0.92, 0.90, 0.96],
-    blob: [0.62, 0.58, 0.58], actorShadow: false,
-    top: "#3e7fd2", hor: "#b8d0ec", skyCurve: [0.0, 0.5, 0.6], fog: "#b8d0ec", fogNear: 25, fogFar: 300, sunDisc: "#000000",
+    blob: [0.5, 0.48, 0.55], actorShadow: true,
+    top: "#4a78b8", hor: "#e6d9c0", skyCurve: [0.0, 0.5, 0.6], fog: "#e2d3b6", fogNear: 6, fogFar: 110, sunDisc: "#000000",
     sunCol: "#fff3e0", sunI: 2.8, sky: "#dcecff", ground: "#b49a78", hemiI: 0.55,
     bias: -0.00025, normalBias: 0.015,
   },
@@ -27,7 +27,7 @@ export const LIGHTS: Record<"day" | "golden", LightPreset> = {
     lit: [1.5, 0.68, 0.24], shade: [0.5, 0.36, 0.34], lift: [0.05, 0.035, 0.03], lambert: 0.35, sideK: 0.82, term: 0.07,
     charTint: [1.0, 0.78, 0.56], charShade: 0.88, charGrad: 0.1, bodyGrad: 0.25, sideTint: [0.85, 0.80, 0.95],
     blob: [0.75, 0.74, 0.9], actorShadow: true,
-    top: "#6a4f8c", hor: "#ffd08a", skyCurve: [0.05, 0.6, 1.0], fog: "#efb489", fogNear: 50, fogFar: 380, sunDisc: "#ffcf9e",
+    top: "#6a4f8c", hor: "#ffd08a", skyCurve: [0.05, 0.6, 1.0], fog: "#efb489", fogNear: 6, fogFar: 120, sunDisc: "#ffcf9e",
     sunCol: "#ffab5e", sunI: 5.5, sky: "#d8b0b8", ground: "#8a6a60", hemiI: 0.5,
     bias: -0.0006, normalBias: 0.03,
   },

@@ -63,7 +63,7 @@ const light = (g: THREE.Group, col: string, k: number, x: number, y: number, z: 
 
 export const buildSets = (): Record<SetName, THREE.Group> => {
   const wood = lam("planksHD", () => ({ map: planksHD() })), beam = lam("beamHD", () => ({ map: beamHD() }));
-  const plaster = lam("plasterRoom", () => ({ color: "#cdb89a" })), dark = lam("darkwood", () => ({ color: "#5a3a26" }));
+  const plaster = lam("plasterRoom", () => ({ color: "#8f7d68" })), dark = lam("darkwood", () => ({ color: "#5a3a26" }));
   const out = {} as Record<SetName, THREE.Group>;
 
   // ---- famine home: bare table, one crust, empty baskets, a sick child's cot, grey rain at the window ----
@@ -82,6 +82,19 @@ export const buildSets = (): Record<SetName, THREE.Group> => {
     candle(g, cx - 1.1, D0 + 0.82, cz + 1.75);
     light(g, "#ffb46a", 6, cx - 1.1, D0 + 1.3, cz + 1.6, 6);
     light(g, "#9fb3cc", 10, cx + 2, D0 + 2.4, cz + 2.8, 10);
+    // lived-in clutter: a shelf of empty jars, hanging pots, a wooden cross, a broom, straw and a stool
+    box(g, cx - 4.2, D0 + 2.0, cz + 3.55, cx - 1.6, D0 + 2.06, cz + 3.95, dark);
+    const jar = lam("jar", () => ({ color: "#9a7f62" }));
+    [-3.9, -3.4, -2.9, -2.3, -1.9].forEach((dx, i) => cyl(g, cx + dx, D0 + 2.06, cz + 3.75, 0.09, 0.11, 0.18 + (i % 2) * 0.08, jar, 12));
+    const pot = lam("pot", () => ({ color: "#3a3430" }));
+    [0.4, 1.0].forEach((dx) => { const p = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), pot); p.position.set(cx + dx, D0 + 3.1, cz + 3.7); g.add(p);
+      box(g, cx + dx - 0.01, D0 + 3.1, cz + 3.69, cx + dx + 0.01, D0 + 3.6, cz + 3.71, dark); });
+    box(g, cx - 0.62, D0 + 2.2, cz + 3.93, cx - 0.54, D0 + 2.9, cz + 3.97, dark); box(g, cx - 0.82, D0 + 2.62, cz + 3.93, cx - 0.34, D0 + 2.7, cz + 3.97, dark);
+    const broom = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.3, 6), dark); broom.position.set(cx + 3.9, D0 + 0.7, cz + 3.4); broom.rotation.z = 0.25; g.add(broom);
+    cyl(g, cx + 3.75, D0, cz + 3.4, 0.05, 0.16, 0.3, lam("straw", () => ({ color: "#b89a58" })), 10);
+    const straw = lam("strawFloor", () => ({ color: "#a68a4e" }));
+    for (let i = 0; i < 26; i++) { const a = (i * 2.399) % (Math.PI * 2), r = 0.6 + (i % 7) * 0.45; const st = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.006, 0.02), straw); st.position.set(cx + Math.cos(a) * r, D0 + 0.006, cz + 0.5 + Math.sin(a) * r * 0.6); st.rotation.y = i * 1.3; g.add(st); }
+    cyl(g, cx + 1.4, D0, cz + 0.6, 0.2, 0.2, 0.45, dark, 10); // stool
     out.famine = g;
   }
   // ---- church: stone nave, two columns, altar with candles, Saint Vitus on a pedestal, red glow ----
