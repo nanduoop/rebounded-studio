@@ -4,6 +4,7 @@ import { EpisodeVideo } from "./Episode";
 import type { Timeline } from "./types";
 import { BridgeShort, BRIDGE_FRAMES } from "./bridge/Bridge";
 import { TownEpisode } from "./town/Town";
+import { StillsEpisode } from "./stills/Stills";
 
 const FALLBACK: Timeline = {
   title: "Empty", fps: 30, totalFrames: 90, audio: null, characters: {},
@@ -26,6 +27,16 @@ export const RemotionRoot: React.FC = () => (
   <Composition
     id="Town3D"
     component={TownEpisode}
+    width={1080}
+    height={1920}
+    fps={30}
+    durationInFrames={90}
+    defaultProps={{ timeline: FALLBACK }}
+    calculateMetadata={loadTimeline}
+  />
+  <Composition
+    id="Stills"
+    component={StillsEpisode}
     width={1080}
     height={1920}
     fps={30}

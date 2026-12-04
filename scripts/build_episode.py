@@ -101,6 +101,11 @@ def main():
     timeline = {k: v for k, v in ep.items() if k != "scenes"}
     timeline.update({"fps": FPS, "totalFrames": total, "audio": audio, "music": None, "scenes": timed})
     json.dump(timeline, open(os.path.join(OUT, "timeline.json"), "w"), indent=1)
+    # AI-image episodes: ship the picture list and the pictures next to the timeline
+    if os.path.exists(os.path.join(ep_dir, "images.json")):
+        shutil.copy(os.path.join(ep_dir, "images.json"), os.path.join(OUT, "images.json"))
+        if os.path.isdir(os.path.join(ep_dir, "img")):
+            shutil.copytree(os.path.join(ep_dir, "img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
     print(f"[build] {len(timed)} scenes, {t:.1f}s, voice={'yes' if audio else 'NO'} -> {OUT}")
 
 
