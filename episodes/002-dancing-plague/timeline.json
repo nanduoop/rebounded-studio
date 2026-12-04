@@ -1,0 +1,2461 @@
+{
+ "title": "The Town That Couldn't Stop Dancing",
+ "look": "clay",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "characters": {
+  "troffea": {
+   "color": "#c0392b",
+   "hat": "hair",
+   "hatColor": "#6b3e1f"
+  },
+  "baker": {
+   "color": "#e6a23c",
+   "hat": "cap",
+   "hatColor": "#7a4e2c"
+  },
+  "farmer": {
+   "color": "#4e9a52",
+   "hat": "helmet",
+   "hatColor": "#8a6d3b"
+  },
+  "kid": {
+   "color": "#3d7cc9",
+   "hat": "cap",
+   "hatColor": "#c0392b",
+   "size": 0.75
+  },
+  "doctor": {
+   "color": "#2b2b33",
+   "hat": "bowler",
+   "hatColor": "#111116"
+  },
+  "council": {
+   "color": "#6a3d9a",
+   "hat": "wig"
+  }
+ },
+ "engine": "town3d",
+ "voiceRate": "+30%",
+ "voFiles": [
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/648e0a2a-c63d-4811-8fd4-255e33e81a49.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/baf145ad-33d7-45bb-b103-ba214ebef4d0.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/2d362ed6-0412-4521-a3de-b981a090b2b0.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/9840c2c2-b30b-40f5-ac2d-83edc14656e4.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/7f0fd608-30c0-4791-80e8-e6de765b3a87.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/26197476-ae10-41d4-8ed5-fac9837cd7fd.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/29a7822e-853a-49f8-8930-f1fb4e66d943.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/9bfd2d74-6a75-4351-8e1b-89c337dc77f6.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/a263b1a7-7390-47ea-aa49-63469b0cc17d.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/d8ae79f2-cd16-4f3f-bb9a-666a8a0d0b0e.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/e76008d2-b660-4ea7-8a3b-582856948a4a.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/d3be4024-9ccc-4a76-b549-ec48073ce2c5.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/dd78f371-fe0a-4048-a347-e4d43382b1e0.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/e0df3a12-00e6-4ebd-9b60-4276492d3a9a.mp3"
+ ],
+ "voTempo": 1.1,
+ "voNote": "George (vidIQ/ElevenLabs), emotion-tagged, 56 vidIQ credits, owner approved Dec 4 2026",
+ "fps": 30,
+ "totalFrames": 3115,
+ "audio": "episode/mix.mp3",
+ "music": null,
+ "scenes": [
+  {
+   "line": "In 1518, a whole city started dancing, and could not stop. Some of them danced until they dropped.",
+   "emotion": "urgent",
+   "bg": "town",
+   "camera": "shake",
+   "caption": "1518",
+   "cast": [
+    {
+     "char": "troffea",
+     "x": 0.2,
+     "expr": "scared",
+     "action": "jump"
+    },
+    {
+     "char": "baker",
+     "x": 0.45,
+     "expr": "scared",
+     "action": "wave"
+    },
+    {
+     "char": "farmer",
+     "x": 0.7,
+     "expr": "surprised",
+     "action": "panic"
+    },
+    {
+     "char": "kid",
+     "x": 0.88,
+     "expr": "scared",
+     "action": "jump"
+    }
+   ],
+   "shot3d": {
+    "crowd": "many",
+    "light": "day",
+    "keys": [
+     {
+      "frame": "aerial",
+      "dir": 20,
+      "move": "crash"
+     },
+     {
+      "frame": "low",
+      "dir": -10,
+      "move": "push",
+      "on": "dancing"
+     },
+     {
+      "frame": "feet",
+      "dir": 10,
+      "move": "shake",
+      "on": "dropped"
+     }
+    ]
+   },
+   "highlight": [
+    "whole city",
+    "dropped"
+   ],
+   "sound": {
+    "mood": "dance",
+    "energy": 0.9
+   },
+   "sfx": {
+    "beds": [
+     [
+      "crowd",
+      0.35
+     ]
+    ],
+    "on": {
+     "dropped": [
+      "ominous",
+      0.5
+     ]
+    }
+   },
+   "from": 0,
+   "duration": 237,
+   "words": [
+    {
+     "text": "In",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "text": "1518,",
+     "start": 2,
+     "end": 25
+    },
+    {
+     "text": "a",
+     "start": 40,
+     "end": 46
+    },
+    {
+     "text": "whole",
+     "start": 46,
+     "end": 53
+    },
+    {
+     "text": "city",
+     "start": 53,
+     "end": 65
+    },
+    {
+     "text": "started",
+     "start": 65,
+     "end": 80
+    },
+    {
+     "text": "dancing,",
+     "start": 80,
+     "end": 94
+    },
+    {
+     "text": "and",
+     "start": 94,
+     "end": 118
+    },
+    {
+     "text": "could",
+     "start": 118,
+     "end": 125
+    },
+    {
+     "text": "not",
+     "start": 125,
+     "end": 131
+    },
+    {
+     "text": "stop.",
+     "start": 131,
+     "end": 142
+    },
+    {
+     "text": "Some",
+     "start": 163,
+     "end": 170
+    },
+    {
+     "text": "of",
+     "start": 170,
+     "end": 174
+    },
+    {
+     "text": "them",
+     "start": 174,
+     "end": 179
+    },
+    {
+     "text": "danced",
+     "start": 179,
+     "end": 187
+    },
+    {
+     "text": "until",
+     "start": 187,
+     "end": 202
+    },
+    {
+     "text": "they",
+     "start": 202,
+     "end": 211
+    },
+    {
+     "text": "dropped.",
+     "start": 211,
+     "end": 220
+    }
+   ]
+  },
+  {
+   "line": "It began in July. Frau Troffea stepped out of her front door, into the street, and started to dance.",
+   "emotion": "storytelling",
+   "bg": "town",
+   "camera": "pan-right",
+   "props": [
+    {
+     "type": "sign",
+     "x": 0.85,
+     "text": "STRASBOURG"
+    }
+   ],
+   "cast": [
+    {
+     "char": "troffea",
+     "x": 0.15,
+     "expr": "neutral",
+     "action": "walk",
+     "toX": 0.5
+    }
+   ],
+   "shot3d": {
+    "crowd": "solo",
+    "light": "day",
+    "keys": [
+     {
+      "frame": "wide",
+      "dir": 0,
+      "move": "push"
+     },
+     {
+      "frame": "feet",
+      "dir": 10,
+      "move": "push",
+      "on": "street"
+     },
+     {
+      "frame": "medium",
+      "dir": 30,
+      "move": "crash",
+      "on": "dance"
+     }
+    ]
+   },
+   "highlight": [
+    "front door"
+   ],
+   "sound": {
+    "mood": "dance",
+    "energy": 0.3
+   },
+   "sfx": {
+    "beds": [
+     [
+      "murmur",
+      0.12
+     ]
+    ],
+    "on": {
+     "stepped": [
+      "thuds",
+      0.45,
+      2.5
+     ]
+    }
+   },
+   "from": 237,
+   "duration": 199,
+   "words": [
+    {
+     "text": "It",
+     "start": 237,
+     "end": 239
+    },
+    {
+     "text": "began",
+     "start": 239,
+     "end": 246
+    },
+    {
+     "text": "in",
+     "start": 246,
+     "end": 252
+    },
+    {
+     "text": "July.",
+     "start": 252,
+     "end": 263
+    },
+    {
+     "text": "Frau",
+     "start": 286,
+     "end": 293
+    },
+    {
+     "text": "Troffea",
+     "start": 293,
+     "end": 308
+    },
+    {
+     "text": "stepped",
+     "start": 308,
+     "end": 315
+    },
+    {
+     "text": "out",
+     "start": 315,
+     "end": 324
+    },
+    {
+     "text": "of",
+     "start": 324,
+     "end": 327
+    },
+    {
+     "text": "her",
+     "start": 327,
+     "end": 331
+    },
+    {
+     "text": "front",
+     "start": 331,
+     "end": 338
+    },
+    {
+     "text": "door,",
+     "start": 338,
+     "end": 347
+    },
+    {
+     "text": "into",
+     "start": 358,
+     "end": 362
+    },
+    {
+     "text": "the",
+     "start": 362,
+     "end": 367
+    },
+    {
+     "text": "street,",
+     "start": 367,
+     "end": 375
+    },
+    {
+     "text": "and",
+     "start": 389,
+     "end": 394
+    },
+    {
+     "text": "started",
+     "start": 394,
+     "end": 403
+    },
+    {
+     "text": "to",
+     "start": 403,
+     "end": 410
+    },
+    {
+     "text": "dance.",
+     "start": 410,
+     "end": 417
+    }
+   ]
+  },
+  {
+   "line": "No music. No smile. Her bare feet cracked and bled on the cobblestones, and still she danced, for six days straight.",
+   "emotion": "puzzled",
+   "bg": "black",
+   "camera": "push",
+   "caption": "6 DAYS",
+   "cast": [
+    {
+     "char": "troffea",
+     "x": 0.5,
+     "expr": "sad",
+     "action": "jump"
+    }
+   ],
+   "shot3d": {
+    "crowd": "solo",
+    "light": "day",
+    "keys": [
+     {
+      "frame": "face",
+      "dir": 190,
+      "move": "push"
+     },
+     {
+      "frame": "feet",
+      "dir": 170,
+      "move": "push",
+      "crowd": "feet",
+      "on": "feet"
+     },
+     {
+      "frame": "wide",
+      "dir": 200,
+      "move": "pull",
+      "light": "golden",
+      "on": "still"
+     }
+    ]
+   },
+   "highlight": [
+    "bled"
+   ],
+   "sound": {
+    "mood": "dark",
+    "energy": 0
+   },
+   "sfx": {
+    "beds": [
+     [
+      "wind",
+      0.15
+     ]
+    ],
+    "on": {
+     "bled": [
+      "eerie",
+      0.3,
+      4
+     ]
+    }
+   },
+   "from": 436,
+   "duration": 265,
+   "words": [
+    {
+     "text": "No",
+     "start": 436,
+     "end": 441
+    },
+    {
+     "text": "music.",
+     "start": 441,
+     "end": 453
+    },
+    {
+     "text": "No",
+     "start": 478,
+     "end": 478
+    },
+    {
+     "text": "smile.",
+     "start": 478,
+     "end": 489
+    },
+    {
+     "text": "Her",
+     "start": 517,
+     "end": 519
+    },
+    {
+     "text": "bare",
+     "start": 519,
+     "end": 527
+    },
+    {
+     "text": "feet",
+     "start": 527,
+     "end": 537
+    },
+    {
+     "text": "cracked",
+     "start": 537,
+     "end": 546
+    },
+    {
+     "text": "and",
+     "start": 546,
+     "end": 557
+    },
+    {
+     "text": "bled",
+     "start": 557,
+     "end": 568
+    },
+    {
+     "text": "on",
+     "start": 568,
+     "end": 572
+    },
+    {
+     "text": "the",
+     "start": 572,
+     "end": 574
+    },
+    {
+     "text": "cobblestones,",
+     "start": 574,
+     "end": 591
+    },
+    {
+     "text": "and",
+     "start": 604,
+     "end": 607
+    },
+    {
+     "text": "still",
+     "start": 607,
+     "end": 617
+    },
+    {
+     "text": "she",
+     "start": 617,
+     "end": 625
+    },
+    {
+     "text": "danced,",
+     "start": 625,
+     "end": 634
+    },
+    {
+     "text": "for",
+     "start": 651,
+     "end": 655
+    },
+    {
+     "text": "six",
+     "start": 655,
+     "end": 663
+    },
+    {
+     "text": "days",
+     "start": 663,
+     "end": 673
+    },
+    {
+     "text": "straight.",
+     "start": 673,
+     "end": 684
+    }
+   ]
+  },
+  {
+   "line": "Within a week, thirty neighbours had joined her: the baker, the blacksmith, even children.",
+   "emotion": "rising",
+   "bg": "town",
+   "camera": "pull",
+   "caption": "30",
+   "cast": [
+    {
+     "char": "troffea",
+     "x": 0.3,
+     "expr": "sad",
+     "action": "jump"
+    },
+    {
+     "char": "baker",
+     "x": 0.55,
+     "expr": "surprised",
+     "action": "wave"
+    },
+    {
+     "char": "farmer",
+     "x": 0.78,
+     "expr": "scared",
+     "action": "jump"
+    }
+   ],
+   "shot3d": {
+    "crowd": "few",
+    "light": "day",
+    "keys": [
+     {
+      "frame": "medium",
+      "dir": -20,
+      "move": "pull"
+     },
+     {
+      "frame": "wide",
+      "dir": 160,
+      "move": "crash",
+      "on": "baker"
+     }
+    ]
+   },
+   "highlight": [
+    "thirty"
+   ],
+   "sound": {
+    "mood": "dance",
+    "energy": 0.5
+   },
+   "sfx": {
+    "beds": [
+     [
+      "crowd",
+      0.25
+     ],
+     [
+      "murmur",
+      0.15
+     ]
+    ]
+   },
+   "from": 701,
+   "duration": 178,
+   "words": [
+    {
+     "text": "Within",
+     "start": 701,
+     "end": 706
+    },
+    {
+     "text": "a",
+     "start": 706,
+     "end": 709
+    },
+    {
+     "text": "week,",
+     "start": 709,
+     "end": 717
+    },
+    {
+     "text": "thirty",
+     "start": 726,
+     "end": 736
+    },
+    {
+     "text": "neighbours",
+     "start": 736,
+     "end": 747
+    },
+    {
+     "text": "had",
+     "start": 747,
+     "end": 756
+    },
+    {
+     "text": "joined",
+     "start": 756,
+     "end": 762
+    },
+    {
+     "text": "her:",
+     "start": 762,
+     "end": 771
+    },
+    {
+     "text": "the",
+     "start": 781,
+     "end": 786
+    },
+    {
+     "text": "baker,",
+     "start": 786,
+     "end": 795
+    },
+    {
+     "text": "the",
+     "start": 805,
+     "end": 807
+    },
+    {
+     "text": "blacksmith,",
+     "start": 807,
+     "end": 822
+    },
+    {
+     "text": "even",
+     "start": 835,
+     "end": 844
+    },
+    {
+     "text": "children.",
+     "start": 844,
+     "end": 858
+    }
+   ]
+  },
+  {
+   "line": "By August, up to four hundred people were dancing in the square, day and night, in the burning summer heat.",
+   "emotion": "bigger",
+   "bg": "town",
+   "camera": "shake",
+   "caption": "400",
+   "cast": [
+    {
+     "char": "baker",
+     "x": 0.15,
+     "expr": "scared",
+     "action": "panic"
+    },
+    {
+     "char": "farmer",
+     "x": 0.38,
+     "expr": "scared",
+     "action": "jump"
+    },
+    {
+     "char": "kid",
+     "x": 0.6,
+     "expr": "scared",
+     "action": "wave"
+    },
+    {
+     "char": "troffea",
+     "x": 0.84,
+     "expr": "sad",
+     "action": "jump"
+    }
+   ],
+   "shot3d": {
+    "crowd": "many",
+    "light": "day",
+    "keys": [
+     {
+      "frame": "aerial",
+      "dir": 30,
+      "move": "push"
+     },
+     {
+      "frame": "low",
+      "dir": -30,
+      "move": "push",
+      "on": "day"
+     },
+     {
+      "frame": "wide",
+      "dir": 200,
+      "move": "pull",
+      "light": "golden",
+      "on": "night"
+     }
+    ]
+   },
+   "highlight": [
+    "four hundred"
+   ],
+   "sound": {
+    "mood": "dance",
+    "energy": 0.8
+   },
+   "sfx": {
+    "beds": [
+     [
+      "crowd",
+      0.45
+     ]
+    ],
+    "on": {
+     "burning": [
+      "wind_gust",
+      0.3
+     ]
+    }
+   },
+   "from": 879,
+   "duration": 191,
+   "words": [
+    {
+     "text": "By",
+     "start": 879,
+     "end": 883
+    },
+    {
+     "text": "August,",
+     "start": 883,
+     "end": 894
+    },
+    {
+     "text": "up",
+     "start": 905,
+     "end": 909
+    },
+    {
+     "text": "to",
+     "start": 909,
+     "end": 914
+    },
+    {
+     "text": "four",
+     "start": 914,
+     "end": 923
+    },
+    {
+     "text": "hundred",
+     "start": 923,
+     "end": 935
+    },
+    {
+     "text": "people",
+     "start": 935,
+     "end": 946
+    },
+    {
+     "text": "were",
+     "start": 946,
+     "end": 951
+    },
+    {
+     "text": "dancing",
+     "start": 951,
+     "end": 959
+    },
+    {
+     "text": "in",
+     "start": 959,
+     "end": 968
+    },
+    {
+     "text": "the",
+     "start": 968,
+     "end": 971
+    },
+    {
+     "text": "square,",
+     "start": 971,
+     "end": 978
+    },
+    {
+     "text": "day",
+     "start": 989,
+     "end": 994
+    },
+    {
+     "text": "and",
+     "start": 994,
+     "end": 1003
+    },
+    {
+     "text": "night,",
+     "start": 1003,
+     "end": 1011
+    },
+    {
+     "text": "in",
+     "start": 1022,
+     "end": 1023
+    },
+    {
+     "text": "the",
+     "start": 1023,
+     "end": 1025
+    },
+    {
+     "text": "burning",
+     "start": 1025,
+     "end": 1035
+    },
+    {
+     "text": "summer",
+     "start": 1035,
+     "end": 1047
+    },
+    {
+     "text": "heat.",
+     "start": 1047,
+     "end": 1055
+    }
+   ]
+  },
+  {
+   "line": "So the city's best doctors held up their flasks, thought very hard, and announced the cure. More dancing.",
+   "emotion": "deadpan",
+   "bg": "room",
+   "camera": "push",
+   "caption": "MORE DANCING",
+   "cast": [
+    {
+     "char": "doctor",
+     "x": 0.35,
+     "expr": "smug",
+     "action": "point"
+    },
+    {
+     "char": "council",
+     "x": 0.68,
+     "expr": "thinking",
+     "action": "idle"
+    }
+   ],
+   "shot3d": {
+    "crowd": "doctors",
+    "light": "day",
+    "at": [
+     3,
+     52
+    ],
+    "keys": [
+     {
+      "frame": "medium",
+      "dir": 10,
+      "move": "push"
+     },
+     {
+      "frame": "face",
+      "dir": 0,
+      "move": "push",
+      "crowd": "doctor",
+      "on": "flasks"
+     },
+     {
+      "frame": "close",
+      "dir": -10,
+      "move": "crash",
+      "crowd": "doctor",
+      "on": "more"
+     }
+    ]
+   },
+   "highlight": [
+    "more dancing"
+   ],
+   "sound": {
+    "mood": "dance",
+    "energy": 0.6
+   },
+   "sfx": {
+    "beds": [
+     [
+      "murmur",
+      0.15
+     ]
+    ],
+    "lead": [
+     [
+      "drumroll",
+      0.45,
+      2.8
+     ]
+    ],
+    "on": {
+     "more": [
+      "boom",
+      0.5
+     ]
+    }
+   },
+   "from": 1070,
+   "duration": 215,
+   "words": [
+    {
+     "text": "So",
+     "start": 1070,
+     "end": 1075
+    },
+    {
+     "text": "the",
+     "start": 1075,
+     "end": 1079
+    },
+    {
+     "text": "city's",
+     "start": 1079,
+     "end": 1093
+    },
+    {
+     "text": "best",
+     "start": 1093,
+     "end": 1099
+    },
+    {
+     "text": "doctors",
+     "start": 1099,
+     "end": 1114
+    },
+    {
+     "text": "held",
+     "start": 1114,
+     "end": 1124
+    },
+    {
+     "text": "up",
+     "start": 1124,
+     "end": 1130
+    },
+    {
+     "text": "their",
+     "start": 1130,
+     "end": 1134
+    },
+    {
+     "text": "flasks,",
+     "start": 1134,
+     "end": 1151
+    },
+    {
+     "text": "thought",
+     "start": 1160,
+     "end": 1165
+    },
+    {
+     "text": "very",
+     "start": 1165,
+     "end": 1174
+    },
+    {
+     "text": "hard,",
+     "start": 1174,
+     "end": 1189
+    },
+    {
+     "text": "and",
+     "start": 1195,
+     "end": 1199
+    },
+    {
+     "text": "announced",
+     "start": 1199,
+     "end": 1207
+    },
+    {
+     "text": "the",
+     "start": 1207,
+     "end": 1216
+    },
+    {
+     "text": "cure.",
+     "start": 1216,
+     "end": 1224
+    },
+    {
+     "text": "More",
+     "start": 1246,
+     "end": 1251
+    },
+    {
+     "text": "dancing.",
+     "start": 1251,
+     "end": 1262
+    }
+   ]
+  },
+  {
+   "line": "The council hired drummers and pipers, opened two guild halls, and built a wooden stage, so everyone could dance properly.",
+   "emotion": "amused",
+   "bg": "town",
+   "camera": "pan-left",
+   "props": [
+    {
+     "type": "sign",
+     "x": 0.8,
+     "text": "DANCE HALL"
+    },
+    {
+     "type": "bench",
+     "x": 0.5,
+     "scale": 1.3
+    }
+   ],
+   "cast": [
+    {
+     "char": "council",
+     "x": 0.25,
+     "expr": "happy",
+     "action": "wave"
+    },
+    {
+     "char": "baker",
+     "x": 0.55,
+     "expr": "laugh",
+     "action": "jump"
+    }
+   ],
+   "shot3d": {
+    "crowd": "band",
+    "light": "day",
+    "at": [
+     10,
+     66
+    ],
+    "keys": [
+     {
+      "frame": "wide",
+      "dir": 15,
+      "move": "pan-left"
+     },
+     {
+      "frame": "medium",
+      "dir": 0,
+      "move": "rise",
+      "on": "drummers"
+     },
+     {
+      "frame": "medium",
+      "dir": 0,
+      "move": "push",
+      "crowd": "guild",
+      "at": [
+       80,
+       -201
+      ],
+      "on": "opened"
+     },
+     {
+      "frame": "low",
+      "dir": -25,
+      "move": "crash",
+      "on": "wooden"
+     }
+    ]
+   },
+   "highlight": [
+    "wooden stage"
+   ],
+   "sound": {
+    "mood": "dance",
+    "energy": 1
+   },
+   "sfx": {
+    "beds": [
+     [
+      "crowd",
+      0.4
+     ]
+    ]
+   },
+   "from": 1285,
+   "duration": 218,
+   "words": [
+    {
+     "text": "The",
+     "start": 1285,
+     "end": 1292
+    },
+    {
+     "text": "council",
+     "start": 1292,
+     "end": 1301
+    },
+    {
+     "text": "hired",
+     "start": 1301,
+     "end": 1314
+    },
+    {
+     "text": "drummers",
+     "start": 1314,
+     "end": 1329
+    },
+    {
+     "text": "and",
+     "start": 1329,
+     "end": 1334
+    },
+    {
+     "text": "pipers,",
+     "start": 1334,
+     "end": 1349
+    },
+    {
+     "text": "opened",
+     "start": 1355,
+     "end": 1364
+    },
+    {
+     "text": "two",
+     "start": 1364,
+     "end": 1374
+    },
+    {
+     "text": "guild",
+     "start": 1374,
+     "end": 1382
+    },
+    {
+     "text": "halls,",
+     "start": 1382,
+     "end": 1390
+    },
+    {
+     "text": "and",
+     "start": 1402,
+     "end": 1403
+    },
+    {
+     "text": "built",
+     "start": 1403,
+     "end": 1409
+    },
+    {
+     "text": "a",
+     "start": 1409,
+     "end": 1412
+    },
+    {
+     "text": "wooden",
+     "start": 1412,
+     "end": 1417
+    },
+    {
+     "text": "stage,",
+     "start": 1417,
+     "end": 1432
+    },
+    {
+     "text": "so",
+     "start": 1442,
+     "end": 1445
+    },
+    {
+     "text": "everyone",
+     "start": 1445,
+     "end": 1456
+    },
+    {
+     "text": "could",
+     "start": 1456,
+     "end": 1466
+    },
+    {
+     "text": "dance",
+     "start": 1466,
+     "end": 1472
+    },
+    {
+     "text": "properly.",
+     "start": 1472,
+     "end": 1484
+    }
+   ]
+  },
+  {
+   "line": "It only got worse. Dancers collapsed on the cobbles from exhaustion, and some chronicles say people died.",
+   "emotion": "dark",
+   "bg": "town",
+   "camera": "pull",
+   "cast": [
+    {
+     "char": "farmer",
+     "x": 0.3,
+     "expr": "sad",
+     "action": "fall"
+    },
+    {
+     "char": "baker",
+     "x": 0.62,
+     "expr": "sad",
+     "action": "shake"
+    }
+   ],
+   "shot3d": {
+    "crowd": "collapse",
+    "light": "day",
+    "keys": [
+     {
+      "frame": "medium",
+      "dir": 200,
+      "move": "pull"
+     },
+     {
+      "frame": "low",
+      "dir": 160,
+      "move": "push",
+      "on": "collapsed"
+     },
+     {
+      "frame": "wide",
+      "dir": 180,
+      "move": "rise",
+      "light": "golden",
+      "on": "died"
+     }
+    ]
+   },
+   "highlight": [
+    "died"
+   ],
+   "sound": {
+    "mood": "dance",
+    "energy": 0.7
+   },
+   "sfx": {
+    "beds": [
+     [
+      "crowd",
+      0.2
+     ]
+    ],
+    "on": {
+     "collapsed": [
+      "distant",
+      0.5
+     ],
+     "died": [
+      "ominous",
+      0.55
+     ]
+    }
+   },
+   "from": 1503,
+   "duration": 221,
+   "words": [
+    {
+     "text": "It",
+     "start": 1503,
+     "end": 1511
+    },
+    {
+     "text": "only",
+     "start": 1511,
+     "end": 1515
+    },
+    {
+     "text": "got",
+     "start": 1515,
+     "end": 1524
+    },
+    {
+     "text": "worse.",
+     "start": 1524,
+     "end": 1535
+    },
+    {
+     "text": "Dancers",
+     "start": 1560,
+     "end": 1567
+    },
+    {
+     "text": "collapsed",
+     "start": 1567,
+     "end": 1578
+    },
+    {
+     "text": "on",
+     "start": 1578,
+     "end": 1590
+    },
+    {
+     "text": "the",
+     "start": 1590,
+     "end": 1593
+    },
+    {
+     "text": "cobbles",
+     "start": 1593,
+     "end": 1605
+    },
+    {
+     "text": "from",
+     "start": 1605,
+     "end": 1610
+    },
+    {
+     "text": "exhaustion,",
+     "start": 1610,
+     "end": 1620
+    },
+    {
+     "text": "and",
+     "start": 1644,
+     "end": 1651
+    },
+    {
+     "text": "some",
+     "start": 1651,
+     "end": 1658
+    },
+    {
+     "text": "chronicles",
+     "start": 1658,
+     "end": 1672
+    },
+    {
+     "text": "say",
+     "start": 1672,
+     "end": 1680
+    },
+    {
+     "text": "people",
+     "start": 1680,
+     "end": 1695
+    },
+    {
+     "text": "died.",
+     "start": 1695,
+     "end": 1707
+    }
+   ]
+  },
+  {
+   "line": "You see, Strasbourg was starving. Families sat at empty tables with one crust of bread, after years of famine and disease.",
+   "emotion": "explaining",
+   "bg": "park",
+   "camera": "pan-right",
+   "props": [
+    {
+     "type": "bucket",
+     "x": 0.7
+    },
+    {
+     "type": "tree",
+     "x": 0.15
+    }
+   ],
+   "cast": [
+    {
+     "char": "kid",
+     "x": 0.45,
+     "expr": "sad",
+     "action": "idle"
+    }
+   ],
+   "shot3d": {
+    "crowd": "famine",
+    "light": "golden",
+    "at": [
+     0,
+     -200
+    ],
+    "keys": [
+     {
+      "frame": "wide",
+      "dir": 0,
+      "move": "push"
+     },
+     {
+      "frame": "medium",
+      "dir": 0,
+      "move": "push",
+      "on": "families"
+     },
+     {
+      "frame": "insert",
+      "dir": 0,
+      "move": "crash",
+      "on": "crust"
+     }
+    ]
+   },
+   "highlight": [
+    "starving",
+    "crust"
+   ],
+   "sound": {
+    "mood": "dark",
+    "energy": 0
+   },
+   "sfx": {
+    "beds": [
+     [
+      "wind",
+      0.2
+     ],
+     [
+      "fire",
+      0.25
+     ]
+    ],
+    "on": {
+     "starving": [
+      "eerie",
+      0.3,
+      5
+     ]
+    }
+   },
+   "from": 1724,
+   "duration": 251,
+   "words": [
+    {
+     "text": "You",
+     "start": 1724,
+     "end": 1727
+    },
+    {
+     "text": "see,",
+     "start": 1727,
+     "end": 1733
+    },
+    {
+     "text": "Strasbourg",
+     "start": 1748,
+     "end": 1764
+    },
+    {
+     "text": "was",
+     "start": 1764,
+     "end": 1771
+    },
+    {
+     "text": "starving.",
+     "start": 1771,
+     "end": 1782
+    },
+    {
+     "text": "Families",
+     "start": 1806,
+     "end": 1815
+    },
+    {
+     "text": "sat",
+     "start": 1815,
+     "end": 1827
+    },
+    {
+     "text": "at",
+     "start": 1827,
+     "end": 1832
+    },
+    {
+     "text": "empty",
+     "start": 1832,
+     "end": 1838
+    },
+    {
+     "text": "tables",
+     "start": 1838,
+     "end": 1852
+    },
+    {
+     "text": "with",
+     "start": 1852,
+     "end": 1861
+    },
+    {
+     "text": "one",
+     "start": 1861,
+     "end": 1868
+    },
+    {
+     "text": "crust",
+     "start": 1868,
+     "end": 1878
+    },
+    {
+     "text": "of",
+     "start": 1878,
+     "end": 1884
+    },
+    {
+     "text": "bread,",
+     "start": 1884,
+     "end": 1892
+    },
+    {
+     "text": "after",
+     "start": 1906,
+     "end": 1911
+    },
+    {
+     "text": "years",
+     "start": 1911,
+     "end": 1921
+    },
+    {
+     "text": "of",
+     "start": 1921,
+     "end": 1930
+    },
+    {
+     "text": "famine",
+     "start": 1930,
+     "end": 1938
+    },
+    {
+     "text": "and",
+     "start": 1938,
+     "end": 1947
+    },
+    {
+     "text": "disease.",
+     "start": 1947,
+     "end": 1955
+    }
+   ]
+  },
+  {
+   "line": "In the church stood a statue of Saint Vitus, and people believed he punished sinners by making them dance.",
+   "emotion": "explaining",
+   "bg": "room",
+   "camera": "push",
+   "caption": "ST VITUS",
+   "props": [
+    {
+     "type": "judge",
+     "x": 0.5
+    }
+   ],
+   "cast": [
+    {
+     "char": "doctor",
+     "x": 0.2,
+     "expr": "scared",
+     "action": "talk"
+    }
+   ],
+   "shot3d": {
+    "crowd": "church",
+    "light": "golden",
+    "at": [
+     40,
+     -201
+    ],
+    "keys": [
+     {
+      "frame": "wide",
+      "dir": 0,
+      "move": "push"
+     },
+     {
+      "frame": "up",
+      "dir": 0,
+      "move": "rise",
+      "on": "statue"
+     },
+     {
+      "frame": "low",
+      "dir": 10,
+      "move": "push",
+      "on": "punished"
+     }
+    ]
+   },
+   "highlight": [
+    "Saint Vitus"
+   ],
+   "sound": {
+    "mood": "dark",
+    "energy": 0
+   },
+   "sfx": {
+    "beds": [
+     [
+      "bell",
+      0.45
+     ]
+    ],
+    "on": {
+     "punished": [
+      "ominous",
+      0.4
+     ]
+    }
+   },
+   "from": 1975,
+   "duration": 217,
+   "words": [
+    {
+     "text": "In",
+     "start": 1975,
+     "end": 1980
+    },
+    {
+     "text": "the",
+     "start": 1980,
+     "end": 1984
+    },
+    {
+     "text": "church",
+     "start": 1984,
+     "end": 1990
+    },
+    {
+     "text": "stood",
+     "start": 1990,
+     "end": 2007
+    },
+    {
+     "text": "a",
+     "start": 2007,
+     "end": 2010
+    },
+    {
+     "text": "statue",
+     "start": 2010,
+     "end": 2020
+    },
+    {
+     "text": "of",
+     "start": 2020,
+     "end": 2027
+    },
+    {
+     "text": "Saint",
+     "start": 2027,
+     "end": 2033
+    },
+    {
+     "text": "Vitus,",
+     "start": 2033,
+     "end": 2048
+    },
+    {
+     "text": "and",
+     "start": 2060,
+     "end": 2066
+    },
+    {
+     "text": "people",
+     "start": 2066,
+     "end": 2072
+    },
+    {
+     "text": "believed",
+     "start": 2072,
+     "end": 2086
+    },
+    {
+     "text": "he",
+     "start": 2086,
+     "end": 2094
+    },
+    {
+     "text": "punished",
+     "start": 2094,
+     "end": 2104
+    },
+    {
+     "text": "sinners",
+     "start": 2104,
+     "end": 2117
+    },
+    {
+     "text": "by",
+     "start": 2117,
+     "end": 2146
+    },
+    {
+     "text": "making",
+     "start": 2146,
+     "end": 2155
+    },
+    {
+     "text": "them",
+     "start": 2155,
+     "end": 2162
+    },
+    {
+     "text": "dance.",
+     "start": 2162,
+     "end": 2170
+    }
+   ]
+  },
+  {
+   "line": "So when Troffea danced, her neighbours crossed themselves and whispered: curse. Then their own feet began to tap, then kick, then spin.",
+   "emotion": "insight",
+   "bg": "black",
+   "camera": "pull",
+   "cast": [
+    {
+     "char": "troffea",
+     "x": 0.3,
+     "expr": "thinking",
+     "action": "idle"
+    },
+    {
+     "char": "baker",
+     "x": 0.7,
+     "expr": "thinking",
+     "action": "talk"
+    }
+   ],
+   "shot3d": {
+    "crowd": "still",
+    "light": "golden",
+    "keys": [
+     {
+      "frame": "wide",
+      "dir": 20,
+      "move": "push"
+     },
+     {
+      "frame": "medium",
+      "dir": -30,
+      "move": "push",
+      "on": "crossed"
+     },
+     {
+      "frame": "feet",
+      "dir": 0,
+      "move": "crash",
+      "on": "feet"
+     }
+    ]
+   },
+   "highlight": [
+    "curse",
+    "feet"
+   ],
+   "sound": {
+    "mood": "dance",
+    "energy": 0.4
+   },
+   "sfx": {
+    "beds": [
+     [
+      "murmur",
+      0.2
+     ]
+    ],
+    "on": {
+     "curse": [
+      "whoosh_long",
+      0.4
+     ],
+     "spin": [
+      "whoosh_hit",
+      0.4
+     ]
+    }
+   },
+   "from": 2192,
+   "duration": 291,
+   "words": [
+    {
+     "text": "So",
+     "start": 2192,
+     "end": 2197
+    },
+    {
+     "text": "when",
+     "start": 2197,
+     "end": 2203
+    },
+    {
+     "text": "Troffea",
+     "start": 2203,
+     "end": 2218
+    },
+    {
+     "text": "danced,",
+     "start": 2218,
+     "end": 2230
+    },
+    {
+     "text": "her",
+     "start": 2245,
+     "end": 2247
+    },
+    {
+     "text": "neighbours",
+     "start": 2247,
+     "end": 2255
+    },
+    {
+     "text": "crossed",
+     "start": 2255,
+     "end": 2266
+    },
+    {
+     "text": "themselves",
+     "start": 2266,
+     "end": 2276
+    },
+    {
+     "text": "and",
+     "start": 2276,
+     "end": 2289
+    },
+    {
+     "text": "whispered:",
+     "start": 2289,
+     "end": 2296
+    },
+    {
+     "text": "curse.",
+     "start": 2312,
+     "end": 2319
+    },
+    {
+     "text": "Then",
+     "start": 2344,
+     "end": 2348
+    },
+    {
+     "text": "their",
+     "start": 2348,
+     "end": 2359
+    },
+    {
+     "text": "own",
+     "start": 2359,
+     "end": 2367
+    },
+    {
+     "text": "feet",
+     "start": 2367,
+     "end": 2375
+    },
+    {
+     "text": "began",
+     "start": 2375,
+     "end": 2386
+    },
+    {
+     "text": "to",
+     "start": 2386,
+     "end": 2392
+    },
+    {
+     "text": "tap,",
+     "start": 2392,
+     "end": 2399
+    },
+    {
+     "text": "then",
+     "start": 2418,
+     "end": 2423
+    },
+    {
+     "text": "kick,",
+     "start": 2423,
+     "end": 2431
+    },
+    {
+     "text": "then",
+     "start": 2448,
+     "end": 2453
+    },
+    {
+     "text": "spin.",
+     "start": 2453,
+     "end": 2462
+    }
+   ]
+  },
+  {
+   "line": "Finally, the council banned all music in the streets, and loaded the dancers onto carts, bound for a shrine in the hills.",
+   "emotion": "turn",
+   "bg": "town",
+   "camera": "push",
+   "props": [
+    {
+     "type": "sign",
+     "x": 0.72,
+     "text": "NO MUSIC BY ORDER"
+    }
+   ],
+   "cast": [
+    {
+     "char": "council",
+     "x": 0.2,
+     "expr": "angry",
+     "action": "point"
+    }
+   ],
+   "shot3d": {
+    "crowd": "council",
+    "light": "day",
+    "at": [
+     2,
+     54
+    ],
+    "keys": [
+     {
+      "frame": "medium",
+      "dir": 20,
+      "move": "push"
+     },
+     {
+      "frame": "wide",
+      "dir": 20,
+      "move": "pull",
+      "crowd": "pilgrims",
+      "at": [
+       -90,
+       -200
+      ],
+      "on": "loaded",
+      "props": [
+       "shrine",
+       "cart"
+      ]
+     }
+    ]
+   },
+   "highlight": [
+    "banned music"
+   ],
+   "sound": {
+    "mood": "stop",
+    "energy": 0
+   },
+   "sfx": {
+    "beds": [
+     [
+      "wind",
+      0.12
+     ]
+    ],
+    "on": {
+     "banned": [
+      "boom",
+      0.5
+     ]
+    }
+   },
+   "from": 2483,
+   "duration": 211,
+   "words": [
+    {
+     "text": "Finally,",
+     "start": 2483,
+     "end": 2494
+    },
+    {
+     "text": "the",
+     "start": 2505,
+     "end": 2509
+    },
+    {
+     "text": "council",
+     "start": 2509,
+     "end": 2518
+    },
+    {
+     "text": "banned",
+     "start": 2518,
+     "end": 2527
+    },
+    {
+     "text": "all",
+     "start": 2527,
+     "end": 2539
+    },
+    {
+     "text": "music",
+     "start": 2539,
+     "end": 2550
+    },
+    {
+     "text": "in",
+     "start": 2550,
+     "end": 2556
+    },
+    {
+     "text": "the",
+     "start": 2556,
+     "end": 2559
+    },
+    {
+     "text": "streets,",
+     "start": 2559,
+     "end": 2568
+    },
+    {
+     "text": "and",
+     "start": 2580,
+     "end": 2581
+    },
+    {
+     "text": "loaded",
+     "start": 2581,
+     "end": 2589
+    },
+    {
+     "text": "the",
+     "start": 2589,
+     "end": 2595
+    },
+    {
+     "text": "dancers",
+     "start": 2595,
+     "end": 2604
+    },
+    {
+     "text": "onto",
+     "start": 2604,
+     "end": 2611
+    },
+    {
+     "text": "carts,",
+     "start": 2611,
+     "end": 2623
+    },
+    {
+     "text": "bound",
+     "start": 2635,
+     "end": 2640
+    },
+    {
+     "text": "for",
+     "start": 2640,
+     "end": 2649
+    },
+    {
+     "text": "a",
+     "start": 2649,
+     "end": 2652
+    },
+    {
+     "text": "shrine",
+     "start": 2652,
+     "end": 2658
+    },
+    {
+     "text": "in",
+     "start": 2658,
+     "end": 2667
+    },
+    {
+     "text": "the",
+     "start": 2667,
+     "end": 2670
+    },
+    {
+     "text": "hills.",
+     "start": 2670,
+     "end": 2676
+    }
+   ]
+  },
+  {
+   "line": "There, each dancer was given a pair of red shoes and a blessing. Within days, their feet went still.",
+   "emotion": "relief",
+   "bg": "park",
+   "camera": "pan-left",
+   "caption": "RED SHOES",
+   "props": [
+    {
+     "type": "tree",
+     "x": 0.85
+    }
+   ],
+   "cast": [
+    {
+     "char": "troffea",
+     "x": 0.3,
+     "expr": "happy",
+     "action": "idle"
+    },
+    {
+     "char": "kid",
+     "x": 0.55,
+     "expr": "happy",
+     "action": "idle"
+    }
+   ],
+   "shot3d": {
+    "crowd": "shrine",
+    "light": "golden",
+    "at": [
+     -90,
+     -200
+    ],
+    "keys": [
+     {
+      "frame": "wide",
+      "dir": 0,
+      "move": "pan-left"
+     },
+     {
+      "frame": "medium",
+      "dir": 0,
+      "move": "push",
+      "on": "blessing"
+     },
+     {
+      "frame": "feet",
+      "dir": 0,
+      "move": "push",
+      "at": [
+       -90,
+       -200
+      ],
+      "on": "feet",
+      "props": [
+       "shrine",
+       "shoes"
+      ]
+     }
+    ]
+   },
+   "highlight": [
+    "red shoes",
+    "still"
+   ],
+   "sound": {
+    "mood": "calm",
+    "energy": 0
+   },
+   "sfx": {
+    "beds": [
+     [
+      "wind",
+      0.15
+     ]
+    ]
+   },
+   "from": 2694,
+   "duration": 208,
+   "words": [
+    {
+     "text": "There,",
+     "start": 2694,
+     "end": 2703
+    },
+    {
+     "text": "each",
+     "start": 2713,
+     "end": 2720
+    },
+    {
+     "text": "dancer",
+     "start": 2720,
+     "end": 2730
+    },
+    {
+     "text": "was",
+     "start": 2730,
+     "end": 2741
+    },
+    {
+     "text": "given",
+     "start": 2741,
+     "end": 2747
+    },
+    {
+     "text": "a",
+     "start": 2747,
+     "end": 2752
+    },
+    {
+     "text": "pair",
+     "start": 2752,
+     "end": 2758
+    },
+    {
+     "text": "of",
+     "start": 2758,
+     "end": 2764
+    },
+    {
+     "text": "red",
+     "start": 2764,
+     "end": 2769
+    },
+    {
+     "text": "shoes",
+     "start": 2769,
+     "end": 2779
+    },
+    {
+     "text": "and",
+     "start": 2779,
+     "end": 2794
+    },
+    {
+     "text": "a",
+     "start": 2794,
+     "end": 2796
+    },
+    {
+     "text": "blessing.",
+     "start": 2796,
+     "end": 2804
+    },
+    {
+     "text": "Within",
+     "start": 2828,
+     "end": 2833
+    },
+    {
+     "text": "days,",
+     "start": 2833,
+     "end": 2844
+    },
+    {
+     "text": "their",
+     "start": 2860,
+     "end": 2863
+    },
+    {
+     "text": "feet",
+     "start": 2863,
+     "end": 2870
+    },
+    {
+     "text": "went",
+     "start": 2870,
+     "end": 2877
+    },
+    {
+     "text": "still.",
+     "start": 2877,
+     "end": 2887
+    }
+   ]
+  },
+  {
+   "line": "So the cure for a town that couldn't stop dancing was never more music. It was silence.",
+   "emotion": "flip ending",
+   "bg": "black",
+   "camera": "push",
+   "caption": "SILENCE",
+   "cast": [
+    {
+     "char": "troffea",
+     "x": 0.5,
+     "expr": "smug",
+     "action": "idle"
+    }
+   ],
+   "shot3d": {
+    "crowd": "empty",
+    "light": "golden",
+    "at": [
+     6,
+     60
+    ],
+    "props": [
+     "drum"
+    ],
+    "keys": [
+     {
+      "frame": "wide",
+      "dir": 0,
+      "move": "push"
+     },
+     {
+      "frame": "feet",
+      "dir": 20,
+      "move": "crash",
+      "at": [
+       6,
+       60
+      ],
+      "on": "silence"
+     }
+    ]
+   },
+   "highlight": [
+    "silence"
+   ],
+   "sound": {
+    "mood": "stop",
+    "energy": 0,
+    "hits": [
+     "music"
+    ]
+   },
+   "sfx": {
+    "on": {
+     "silence": [
+      "ominous",
+      0.35
+     ]
+    }
+   },
+   "from": 2902,
+   "duration": 213,
+   "words": [
+    {
+     "text": "So",
+     "start": 2902,
+     "end": 2906
+    },
+    {
+     "text": "the",
+     "start": 2906,
+     "end": 2909
+    },
+    {
+     "text": "cure",
+     "start": 2909,
+     "end": 2917
+    },
+    {
+     "text": "for",
+     "start": 2917,
+     "end": 2924
+    },
+    {
+     "text": "a",
+     "start": 2924,
+     "end": 2927
+    },
+    {
+     "text": "town",
+     "start": 2927,
+     "end": 2935
+    },
+    {
+     "text": "that",
+     "start": 2935,
+     "end": 2941
+    },
+    {
+     "text": "couldn't",
+     "start": 2941,
+     "end": 2950
+    },
+    {
+     "text": "stop",
+     "start": 2950,
+     "end": 2956
+    },
+    {
+     "text": "dancing",
+     "start": 2956,
+     "end": 2972
+    },
+    {
+     "text": "was",
+     "start": 2972,
+     "end": 2987
+    },
+    {
+     "text": "never",
+     "start": 2987,
+     "end": 2995
+    },
+    {
+     "text": "more",
+     "start": 2995,
+     "end": 3003
+    },
+    {
+     "text": "music.",
+     "start": 3003,
+     "end": 3014
+    },
+    {
+     "text": "It",
+     "start": 3035,
+     "end": 3040
+    },
+    {
+     "text": "was",
+     "start": 3040,
+     "end": 3044
+    },
+    {
+     "text": "silence.",
+     "start": 3044,
+     "end": 3055
+    }
+   ]
+  }
+ ]
+}
