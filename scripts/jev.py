@@ -8,7 +8,7 @@ writing; Jev only judges.
   python3 scripts/jev.py ping              # check the key and model
   python3 scripts/jev.py triage <issue#>   # classify one issue (used by triage.yml)
 
-Env: JEV_API_KEY (secret), JEV_MODE = off | shadow | on (default shadow),
+Env: JEV_API_KEY (secret), JEV_MODE = off | shadow | on (default on),
 optional JEV_BASE_URL, JEV_LOG (JSONL usage log path).
 
 Every public function is safe to call: on a missing key, an API error or
@@ -26,7 +26,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 KEY = os.environ.get("JEV_API_KEY", "").strip()
 BASE = (os.environ.get("JEV_BASE_URL") or "https://api.typesafe.ai").rstrip("/")
-MODE = (os.environ.get("JEV_MODE") or "shadow").strip().lower()
+MODE = (os.environ.get("JEV_MODE") or "on").strip().lower()
 LOG = os.environ.get("JEV_LOG") or "jev-usage.jsonl"
 PRICE_PER_TOKEN = 0.042 / 1_000_000
 
@@ -36,6 +36,11 @@ try:
 except Exception:
     CFG = {}
 MODEL = CFG.get("model", "jev-latest")
+try:
+    with open(os.path.join(HERE, "..", "studio", "jev_context.md")) as f:
+        CONTEXT = f.read().strip()
+except Exception:
+    CONTEXT = ""
 _cache = {}
 _totals = {"calls": 0, "tokens": 0}
 
@@ -44,9 +49,12 @@ def enabled():
     return bool(KEY) and MODE in ("shadow", "on")
 
 
-def acting():
-    """True only when gates may change labels or skip work."""
-    return enabled() and MODE == "on"
+def acting(gate=None):
+    """True only when gates may change labels or skip work.
+    JEV_MODE=on switches on the gates listed as live in studio/jev.json."""
+    if not (enabled() and MODE == "on"):
+        return False
+    return gate is None or bool(CFG.get("live", {}).get(gate, False))
 
 
 def _summary(line):
@@ -72,6 +80,8 @@ def decide(state, questions):
     """POST /v1/systemone. Returns (answers, input_tokens) or (None, 0)."""
     if not enabled():
         return None, 0
+    if CONTEXT:  # every decision sees the studio rules and the owner's quality bar
+        state = {"studio_context": CONTEXT, "item": state}
     body = {"model": MODEL, "state": state, "questions": questions}
     h = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
     if h in _cache:
@@ -198,7 +208,8 @@ ROLES = {
     "needs:owner": "Needs the owner's decision, approval or money",
 }
 KINDS = {
-    "idea": "A new video topic or story idea",
+    "episode": "A ticket tracking one episode through the pipeline, titled [NNN-slug] Title",
+    "idea": "A new video topic or story idea not yet started",
     "fix": "Something is broken or looks wrong",
     "task": "A request for work on an existing episode or the studio",
     "question": "A question for someone to answer",
@@ -206,7 +217,7 @@ KINDS = {
 }
 
 
-def triage(title, body):
+def triage(title, body, labels=()):
     """Classify an issue. Returns {"kind", "role", "confidence", "action"} or None.
     action is "apply" (confident), "ask" (needs owner) or "ignore"."""
     if not enabled():
@@ -216,7 +227,7 @@ def triage(title, body):
         "kind": {"type": "choice", "instructions": "What kind of ticket is this?", "criteria": KINDS},
         "role": {"type": "choice", "instructions": "Which studio role should act on it next?", "criteria": ROLES},
     }
-    answers, tokens = decide({"title": title, "body": (body or "")[:4000]}, questions)
+    answers, tokens = decide({"title": title, "body": (body or "")[:4000], "current_labels": list(labels)}, questions)
     if answers is None:
         return None
     conf = min(_p(answers, "kind", "confidence"), _p(answers, "role", "confidence"))
@@ -250,7 +261,7 @@ def _triage_issue(num):
         print(f"[jev] #{num} already routed ({sorted(have)}); skipping")
         return
     v = triage(issue["title"], issue.get("body"))
-    if not v or not acting():
+    if not v or not acting("triage"):
         return
     if v["action"] == "apply":
         add = [v["role"]] + (["stage:idea"] if v["kind"] == "idea" else [])
@@ -320,7 +331,7 @@ def audit(targets):
     for i in issues:
         if i["state"] != "open" or i["title"] == "Producer report":
             continue
-        v = triage(i["title"], i.get("body")) or {}
+        v = triage(i["title"], i.get("body"), [l["name"] for l in i["labels"]]) or {}
         md.append(f"| {i['number']} | {i['title'][:50]} | {', '.join(l['name'] for l in i['labels'])} | {v.get('kind')} | {v.get('role')} | {v.get('confidence')} |")
     md.append(f"\n{totals_line()}")
     text = "\n".join(md)

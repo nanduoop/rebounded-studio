@@ -150,7 +150,7 @@ def scout():
         tags = ["stage:idea", "needs:owner"]
         if rank:
             body += f"\n<!-- jev {json.dumps(rank)} -->"
-            if jev.acting() and not rank["keep"]:
+            if jev.acting("ideas") and not rank["keep"]:
                 tags = ["stage:idea"]  # filed quietly; only the top ideas ask the owner
         gh("POST", "/issues", {"title": idea.get("title", "Untitled idea")[:80], "body": body, "labels": tags})
     print(f"[scout] opened {min(5, len(ideas))} ideas")
@@ -283,7 +283,7 @@ def write(limit=1):
                   "Only use facts you are confident are true and well documented. Output only JSON.")
         user = (f"STUDIO RULES:\n{rules[:6000]}\n\nSCHEMA (TypeScript):\n{schema}\n\nEXAMPLE scenes.json:\n{example}\n\n"
                 f"TOPIC ISSUE:\nTitle: {i['title']}\n{i.get('body') or ''}\n\n"
-                "Write a new episode on this topic. Narration total 200 to 260 words over 12 to 16 scenes (61 to 75 seconds). "
+                "Write a new episode on this topic. Narration total 230 to 280 words over 12 to 16 scenes (61 to 75 seconds). Every line must describe something that can be shown literally on screen. "
                 "Hook in scene 1, laugh beat, a 'You see...' explanation, flip ending. Use only the bg, camera, expr, action and "
                 "prop values the schema allows; every scene needs a cast or props so the picture changes. Return JSON with keys: "
                 "brief_md (facts with sources, and what is dramatized), script_md (numbered lines with emotion in brackets), "
@@ -317,7 +317,7 @@ def write(limit=1):
                                             "Codex: please review facts against brief.md and the storyboard against studio/src/types.ts."
                                             + (f"\n<!-- jev {json.dumps(verdict)} -->" if verdict else "")})
         gh("PATCH", f"/issues/{i['number']}", {"title": f"[{slug}] {ep['title']}"})
-        if verdict and not verdict["pass"] and jev.acting():
+        if verdict and not verdict["pass"] and jev.acting("script"):
             comment(i["number"], "### Handoff: Writer → Scriptwriter\n**Done:** draft in PR #%d, but the script gate (Jev) "
                     "held the render.\n**Next:** fix these, then push to the branch to render:\n%s" % (
                         pr["number"], "".join(f"- {r}\n" for r in verdict["reasons"])))

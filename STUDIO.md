@@ -96,7 +96,7 @@ Visual pass (Claude Code reading `frames/`): picture changes every 2 to 3 s, cap
 
 ## 9. Jev decision gates
 
-Jev (TypeSafe) is a cheap decision model that scores and classifies but never writes. Code: `scripts/jev.py`, thresholds: `studio/jev.json`, key: repo secret `JEV_API_KEY`. Repo variable `JEV_MODE` is `off`, `shadow` (default: log only, nothing changes) or `on`.
+Jev (TypeSafe) is a cheap decision model that scores and classifies but never writes. Code: `scripts/jev.py`, thresholds: `studio/jev.json`, key: repo secret `JEV_API_KEY`. Every call also gets `studio/jev_context.md` (channel, story rules, the owner's quality bar). Gates are **live** (`JEV_MODE` unset = `on`; set the repo variable to `shadow` to only log, or `off`). Which gates act is set by `live` in `studio/jev.json`.
 
 - **Idea gate** (scout): scores each idea's hook, truth and fit. When `on`, only the top 2 get `needs:owner`.
 - **Script gate** (auto-writer): checks the draft against section 6 and flags lines that can't be shown as a literal picture (more than 2 fails). When `on`, a failing draft gets `needs:script` with reasons instead of a render.
