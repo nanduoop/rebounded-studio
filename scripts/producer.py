@@ -28,6 +28,7 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "")
 LLAMA_KEY = os.environ.get("LLAMA_API_KEY", "")
 LLAMA_BASE = os.environ.get("LLAMA_BASE_URL") or "https://api.llama.com/compat/v1"
 LLAMA_MODEL = os.environ.get("LLAMA_MODEL") or "Llama-4-Maverick-17B-128E-Instruct-FP8"
+CODEX_PAT = os.environ.get("CODEX_PAT", "")  # owner's fine-grained token, so @codex sees a real user
 REPORT_TITLE = "Producer report"
 DONE_STAGES = {"stage:ready", "stage:posted"}
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -72,8 +73,13 @@ def set_labels(issue, add=(), remove=()):
         gh("POST", f"/issues/{issue['number']}/labels", {"labels": list(add)})
 
 
-def comment(num, body):
-    gh("POST", f"/issues/{num}/comments", {"body": body})
+def comment(num, body, token=None):
+    if token:
+        http("POST", f"{GH}/issues/{num}/comments", {"body": body}, {
+            "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json"})
+    else:
+        gh("POST", f"/issues/{num}/comments", {"body": body})
 
 
 def llama(system, user, max_tokens=900):
@@ -186,6 +192,68 @@ def router():
                     "If you're stuck, add `needs:owner` and say what you need in one line.")
             nudged += 1
     print(f"[router] routed {moved}, nudged {nudged}")
+
+
+# ---------------------------------------------------------------- dispatch
+# Hands each needs:<role> ticket to a bot that can be started without the owner.
+# Codex starts a cloud task when a connected user writes "@codex <task>" on a pull request,
+# so these comments are posted with CODEX_PAT (the owner's token). Claude Code picks up its
+# labels from its own scheduled cloud task (see STUDIO.md "Who is connected").
+CODEX_JOBS = {
+    "needs:script": "Write or fix `script.md` and `scenes.json` for this episode following STUDIO.md sections 5 and 6 "
+                    "(230-280 words, every line a literal picture). Push to this PR's branch.",
+    "needs:animation": "Make the `studio/src` changes this episode needs (new backgrounds, props or moves named in the issue). "
+                       "Keep the render passing. Push to this PR's branch.",
+    "needs:fix": "Read the latest QC report on the episode's issue and fix every failed check in `scenes.json` or `studio/src`. "
+                 "Push to this PR's branch so the render runs again.",
+}
+
+
+def comments(num):
+    try:
+        return gh("GET", f"/issues/{num}/comments?per_page=100") or []
+    except Exception:
+        return []
+
+
+def episode_id(issue):
+    m = re.search(r"\b(\d{3}-[a-z0-9-]+)", issue["title"] + " " + (issue.get("body") or ""))
+    return m.group(1) if m else None
+
+
+def episode_pr(ep):
+    if not ep:
+        return None
+    for pr in gh("GET", "/pulls?state=open&per_page=100") or []:
+        if ep in pr["title"] or ep in pr["head"]["ref"] or ep.split("-", 1)[1] in pr["head"]["ref"]:
+            return pr
+    return None
+
+
+def dispatch():
+    sent = 0
+    for i in issues():
+        ls = labels(i)
+        if "needs:owner" in ls or ls & DONE_STAGES:
+            continue
+        for label, task in CODEX_JOBS.items():
+            if label not in ls:
+                continue
+            mark = f"<!-- dispatch:codex:{label} -->"
+            if any(mark in (c.get("body") or "") for c in comments(i["number"])):
+                continue
+            pr = episode_pr(episode_id(i))
+            if not CODEX_PAT:
+                print(f"[dispatch] #{i['number']} {label}: CODEX_PAT not set, Codex can't be started automatically")
+                continue
+            target = pr["number"] if pr else i["number"]
+            comment(target, f"@codex {task}\n\nTicket: #{i['number']}. Rules: STUDIO.md. When done, post the handoff "
+                    "from STUDIO.md section 4 on the ticket and swap the labels.", token=CODEX_PAT)
+            where = f"PR #{target}" if pr else "this issue (no open PR found for the episode)"
+            comment(i["number"], f"{mark}\n### Handoff: Producer → Codex\n**Done:** sent this `{label}` job to Codex on {where}.\n"
+                    "**Next:** Codex pushes a fix; the render workflow re-runs QC.")
+            sent += 1
+    print(f"[dispatch] sent {sent} job(s) to Codex")
 
 
 # ---------------------------------------------------------------- writer
@@ -410,6 +478,7 @@ if __name__ == "__main__":
     job = sys.argv[1]
     if job == "router":
         router()
+        dispatch()
         write()
     else:
-        {"scout": scout, "report": report, "write": write, "diag": diag, "jev-ping": jev_ping}[job]()
+        {"scout": scout, "report": report, "dispatch": dispatch, "write": write, "diag": diag, "jev-ping": jev_ping}[job]()
