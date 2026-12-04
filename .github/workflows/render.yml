@@ -46,12 +46,16 @@ jobs:
           python3 scripts/build_episode.py "episodes/${{ steps.ep.outputs.episode }}"
       - name: Plan the render
         id: plan
+        env:
+          RENDER_ON: ${{ vars.RENDER_ON }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, math
           t = json.load(open("studio/public/episode/timeline.json"))
           comp = "Town3D" if t.get("engine") == "town3d" else "Episode"
-          n = 12 if comp == "Town3D" else 1
+          import os
+          mac = os.environ.get("RENDER_ON") == "mac"
+          n = 1 if (mac or comp != "Town3D") else 12
           total = t["totalFrames"]; step = math.ceil(total / n)
           parts = [{"i": i, "range": f"{i*step}-{min(total, (i+1)*step)-1}"} for i in range(n) if i*step < total]
           print(f"comp={comp}"); print("parts=" + json.dumps(parts))
@@ -63,7 +67,8 @@ jobs:
   # 2) render the picture in parallel slices (the 3D engine takes ~3 s a frame)
   chunk:
     needs: prep
-    runs-on: ubuntu-latest
+    # repo variable RENDER_ON=mac sends the picture render to the Mac (self-hosted runner, label gpu)
+    runs-on: ${{ vars.RENDER_ON == 'mac' && fromJSON('["self-hosted","gpu"]') || 'ubuntu-latest' }}
     timeout-minutes: 150
     strategy:
       fail-fast: true
@@ -80,7 +85,7 @@ jobs:
           npm --prefix studio ci --no-audit --no-fund
           cd studio && npx remotion browser ensure
       - name: Render slice ${{ matrix.part.i }}
-        run: cd studio && npx remotion render src/index.ts ${{ needs.prep.outputs.comp }} ../out/part${{ matrix.part.i }}.mp4 --frames=${{ matrix.part.range }} --codec h264 --muted --gl=swangle --concurrency 2 --timeout 240000 --log error
+        run: cd studio && npx remotion render src/index.ts ${{ needs.prep.outputs.comp }} ../out/part${{ matrix.part.i }}.mp4 --frames=${{ matrix.part.range }} --codec h264 --muted --gl=${{ vars.RENDER_ON == 'mac' && 'angle' || 'swangle' }} --concurrency ${{ vars.RENDER_ON == 'mac' && '4' || '2' }} --timeout 240000 --log error
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.part.i }}
