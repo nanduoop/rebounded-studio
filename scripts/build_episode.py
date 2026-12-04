@@ -87,10 +87,15 @@ _WHISPER = []
 
 def align_words(text: str, path: str, dur: float):
     """word timings for a recorded line: Whisper word timestamps mapped onto the script words"""
+    src = path
     try:
         if not _WHISPER:
             from faster_whisper import WhisperModel
             _WHISPER.append(WhisperModel("base.en", device="cpu", compute_type="int8"))
+        import numpy as _np  # decode with ffmpeg ourselves: the PyAV that faster-whisper ships can break on mp3
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                             capture_output=True, check=True).stdout
+        path = _np.frombuffer(pcm, _np.float32).copy()
         try:
             segs, _ = _WHISPER[0].transcribe(path, word_timestamps=True, language="en", initial_prompt=text)
             heard = [w for sg in segs for w in (sg.words or [])]
@@ -100,7 +105,7 @@ def align_words(text: str, path: str, dur: float):
     except Exception as e:
         import traceback
         print(f"[voice] alignment unavailable ({e.__class__.__name__}: {e}) at {traceback.format_exc().strip().splitlines()[-3:]}; using pauses + word length", file=sys.stderr)
-        return _pause_words(text, path, dur)
+        return _pause_words(text, src, dur)
     import difflib, re as _re
     nz = lambda x: _re.sub(r"[^a-z0-9]", "", x.lower())
     toks = text.split()
