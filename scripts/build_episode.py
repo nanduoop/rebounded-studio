@@ -51,6 +51,37 @@ def _prop_words(text: str, dur: float):
     return out
 
 
+def _pause_words(text: str, path: str, dur: float):
+    """fallback that still lands on the voice: split the line at its punctuation, match those chunks to the
+    pauses ffmpeg hears in the clip, then spread each chunk's words by length"""
+    import re as _re
+    out = subprocess.run(["ffmpeg", "-v", "info", "-i", path, "-af", "silencedetect=n=-38dB:d=0.18", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    st = [float(x) for x in _re.findall(r"silence_start: ([0-9.]+)", out)]
+    en = [float(x) for x in _re.findall(r"silence_end: ([0-9.]+)", out)]
+    pauses = [(a, b) for a, b in zip(st, en) if 0.15 < a < dur - 0.15]
+    toks = text.split()
+    breaks = [i + 1 for i, t in enumerate(toks[:-1]) if _re.search(r"[,.:;!?]$", t)]
+    if not pauses or not breaks:
+        return _prop_words(text, dur)
+    # keep the longest pauses, as many as there are punctuation breaks (or fewer)
+    pauses = sorted(sorted(pauses, key=lambda p: p[0] - p[1])[: len(breaks)])
+    # choose which breaks they belong to: the break whose length-share is nearest to each pause time
+    w = [len(t) + 2 for t in toks]; tot = sum(w); cum = [sum(w[:b]) / tot * dur for b in breaks]
+    used, chosen = set(), []
+    for a, b in pauses:
+        k = min((k for k in range(len(breaks)) if k not in used), key=lambda k: abs(cum[k] - a), default=None)
+        if k is not None: used.add(k); chosen.append((breaks[k], a, b))
+    chosen.sort()
+    words, i0, t0 = [], 0, 0.0
+    for brk, a, b in chosen + [(len(toks), dur, dur)]:
+        if brk <= i0 or a <= t0: continue
+        for x in _prop_words(" ".join(toks[i0:brk]), a - t0):
+            words.append({"text": x["text"], "start": t0 + x["start"], "end": t0 + x["end"]})
+        i0, t0 = brk, b
+    return words if len(words) == len(toks) else _prop_words(text, dur)
+
+
 _WHISPER = []
 
 
@@ -60,11 +91,16 @@ def align_words(text: str, path: str, dur: float):
         if not _WHISPER:
             from faster_whisper import WhisperModel
             _WHISPER.append(WhisperModel("base.en", device="cpu", compute_type="int8"))
-        segs, _ = _WHISPER[0].transcribe(path, word_timestamps=True, language="en", initial_prompt=text)
-        heard = [w for sg in segs for w in sg.words]
+        try:
+            segs, _ = _WHISPER[0].transcribe(path, word_timestamps=True, language="en", initial_prompt=text)
+            heard = [w for sg in segs for w in (sg.words or [])]
+        except TypeError:
+            segs, _ = _WHISPER[0].transcribe(path, word_timestamps=True)
+            heard = [w for sg in segs for w in (sg.words or [])]
     except Exception as e:
-        print(f"[voice] alignment unavailable ({e.__class__.__name__}); spreading words by length", file=sys.stderr)
-        return _prop_words(text, dur)
+        import traceback
+        print(f"[voice] alignment unavailable ({e.__class__.__name__}: {e}) at {traceback.format_exc().strip().splitlines()[-3:]}; using pauses + word length", file=sys.stderr)
+        return _pause_words(text, path, dur)
     import difflib, re as _re
     nz = lambda x: _re.sub(r"[^a-z0-9]", "", x.lower())
     toks = text.split()
