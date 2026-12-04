@@ -30,9 +30,9 @@ const glow = (col: string) => new THREE.MeshBasicMaterial({ color: col, toneMapp
 
 /** three walls + floor around (cx, cz); the open side faces -z (cameras look +z) */
 const room = (g: THREE.Group, cx: number, cz: number, w: number, d: number, h: number, wall: THREE.Material, floor: THREE.Material) => {
-  box(g, cx - w / 2, D0 - 0.2, cz - d / 2, cx + w / 2, D0 + 0.001, cz + d / 2, floor, 2);
+  box(g, cx - w / 2, D0 - 0.2, cz - d / 2, cx + w / 2, D0 + 0.02, cz + d / 2, floor, 2); // 2 cm up: no z-fight with the meadow on other GPUs
   // dark earth apron in front of the open side, so wide shots never see the meadow
-  box(g, cx - w / 2 - 8, D0 - 0.2, cz - d / 2 - 16, cx + w / 2 + 8, D0 + 0.004, cz - d / 2, lam("earthDark", () => ({ color: "#3a2a20" })));
+  box(g, cx - w / 2 - 8, D0 - 0.2, cz - d / 2 - 16, cx + w / 2 + 8, D0 + 0.015, cz - d / 2, lam("earthDark", () => ({ color: "#3a2a20" })));
   box(g, cx - w / 2, D0, cz + d / 2, cx + w / 2, D0 + h, cz + d / 2 + 0.3, wall, 3);
   box(g, cx - w / 2 - 0.3, D0, cz - d / 2, cx - w / 2, D0 + h, cz + d / 2 + 0.3, wall, 3);
   box(g, cx + w / 2, D0, cz - d / 2, cx + w / 2 + 0.3, D0 + h, cz + d / 2 + 0.3, wall, 3);
@@ -93,7 +93,7 @@ export const buildSets = (): Record<SetName, THREE.Group> => {
     const broom = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.3, 6), dark); broom.position.set(cx + 3.9, D0 + 0.7, cz + 3.4); broom.rotation.z = 0.25; g.add(broom);
     cyl(g, cx + 3.75, D0, cz + 3.4, 0.05, 0.16, 0.3, lam("straw", () => ({ color: "#b89a58" })), 10);
     const straw = lam("strawFloor", () => ({ color: "#a68a4e" }));
-    for (let i = 0; i < 26; i++) { const a = (i * 2.399) % (Math.PI * 2), r = 0.6 + (i % 7) * 0.45; const st = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.006, 0.02), straw); st.position.set(cx + Math.cos(a) * r, D0 + 0.006, cz + 0.5 + Math.sin(a) * r * 0.6); st.rotation.y = i * 1.3; g.add(st); }
+    for (let i = 0; i < 26; i++) { const a = (i * 2.399) % (Math.PI * 2), r = 0.6 + (i % 7) * 0.45; const st = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.006, 0.02), straw); st.position.set(cx + Math.cos(a) * r, D0 + 0.026, cz + 0.5 + Math.sin(a) * r * 0.6); st.rotation.y = i * 1.3; g.add(st); }
     cyl(g, cx + 1.4, D0, cz + 0.6, 0.2, 0.2, 0.45, dark, 10); // stool
     out.famine = g;
   }
