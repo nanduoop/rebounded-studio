@@ -258,6 +258,70 @@ def _triage_issue(num):
         f"Added {', '.join(f'`{a}`' for a in add)}. Change the labels if this is wrong.")})
 
 
+def _file(path, ref):
+    import base64
+    try:
+        return base64.b64decode(_gh("GET", f"/contents/{path}?ref={ref}")["content"]).decode()
+    except Exception as e:
+        print(f"[audit] can't read {path}@{ref}: {e}")
+        return None
+
+
+def _idea_from_issue(issue):
+    body = issue.get("body") or ""
+    hook = (body.split("**Hook:**", 1)[1].split("\n", 1)[0].strip() if "**Hook:**" in body else body[:200])
+    facts = [l[2:].strip() for l in body.splitlines() if l.startswith("- ")][:3]
+    return {"title": issue["title"].replace("Idea:", "").strip(), "hook": hook, "facts": facts, "why": ""}
+
+
+def audit(targets):
+    """One-off health check of existing work. targets: 'ep:<folder>@<ref>' items.
+    Scores scripts as a whole and line by line, ranks idea issues, and triages
+    open issues (never changes anything)."""
+    md = ["## Jev audit"]
+    for t in targets:
+        folder, ref = t.split("@", 1)
+        raw = _file(f"episodes/{folder}/scenes.json", ref)
+        if not raw:
+            continue
+        ep = json.loads(raw)
+        v = check_script(ep)
+        md.append(f"\n### Script {folder} ({ref})\npass: {v and v['pass']}, overall {v and v['overall']}/4")
+        for r in (v or {}).get("reasons", []):
+            md.append(f"- {r}")
+        lines = [s.get("line", "") for s in ep.get("scenes", [])]
+        state = {"title": ep.get("title"), "lines": [f"{n + 1}. {l}" for n, l in enumerate(lines)]}
+        qs = {}
+        for n, l in enumerate(lines):
+            qs[f"vis{n + 1}"] = {"type": "noul", "instructions": f"Can line {n + 1} (\"{l}\") be shown on screen literally, "
+                                 "as one clear concrete picture of people, objects or places, without abstract symbols?"}
+            qs[f"pull{n + 1}"] = {"type": "score", "instructions": f"How strongly does line {n + 1} (\"{l}\") make a viewer want to hear the next line?",
+                                  "criteria": ["Drags", "Neutral", "Interesting", "Gripping"]}
+        ans, tok = decide(state, qs)
+        _log("audit-lines", folder, ans, {"lines": len(lines)}, tok)
+        if ans:
+            md.append("\n| # | line | literal picture (yes prob) | pull (0-3) |\n|---|---|---|---|")
+            for n, l in enumerate(lines):
+                md.append(f"| {n + 1} | {l[:70]} | {_p(ans, f'vis{n + 1}'):.2f} | {_p(ans, f'pull{n + 1}', 'score'):.1f} |")
+    issues = [i for i in _gh("GET", "/issues?state=all&per_page=100") if "pull_request" not in i]
+    ideas = [i for i in issues if any(l["name"] == "stage:idea" for l in i["labels"])]
+    if ideas:
+        ranks = rank_ideas([_idea_from_issue(i) for i in ideas]) or []
+        md.append("\n### Ideas\n| # | title | state | hook | true | fit | score |\n|---|---|---|---|---|---|---|")
+        for i, r in zip(ideas, ranks):
+            md.append(f"| {i['number']} | {i['title'][:50]} | {i['state']} | {r['hook']} | {r['true_story']} | {r['fit']} | {r['score']} |")
+    md.append("\n### Triage of open issues (what Jev would label)\n| # | title | current labels | kind | role | conf |\n|---|---|---|---|---|---|")
+    for i in issues:
+        if i["state"] != "open" or i["title"] == "Producer report":
+            continue
+        v = triage(i["title"], i.get("body")) or {}
+        md.append(f"| {i['number']} | {i['title'][:50]} | {', '.join(l['name'] for l in i['labels'])} | {v.get('kind')} | {v.get('role')} | {v.get('confidence')} |")
+    md.append(f"\n{totals_line()}")
+    text = "\n".join(md)
+    print(text)
+    _summary(text)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "ping"
     if cmd == "ping":
@@ -265,6 +329,8 @@ if __name__ == "__main__":
         ans, tok = decide("The sky is blue.", {"ok": {"type": "noul", "instructions": "Is this sentence about the sky?"}})
         print(f"[jev] answer: {ans}, tokens: {tok}")
         sys.exit(0 if ans else 1)
+    elif cmd == "audit":
+        audit(sys.argv[2:])
     elif cmd == "triage":
         _triage_issue(int(sys.argv[2]))
     print(totals_line())
