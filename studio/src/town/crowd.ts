@@ -3,6 +3,7 @@
 import { bodyFront, fxNote, fxStars, Outfit, Expr, FrontOpts, KID, SKINS } from "../bridge/toon";
 import { person, blob, lidAt, hh, q, setStageLight, Stage, CamInfo, Who } from "../bridge/cast";
 import { D0, V3 } from "../bridge/story";
+import { has, drawSprite } from "./sprites";
 
 export type CrowdKind = "solo" | "few" | "many" | "doctors" | "band" | "collapse" | "sad" | "vitus" | "still" | "march" | "calm" | "none";
 
@@ -26,9 +27,40 @@ const who = (i: number, o: Outfit, okey: string): Who => ({ i, o, okey });
 const dancePhase = (t: number, i: number, hz = 1.5) => q(((t * (hz + 0.35 * hh(i, 3)) + hh(i, 4)) % 1 + 1) % 1, 12);
 const front = { side: false, mirror: false };
 
+/** which reference cut-out plays this character in this pose (null = draw the code cartoon instead) */
+let SCENE_U = 0, SCENE_T = 0;
+const spriteFor = (w: Who, fo: FrontOpts, roll?: number): string | null => {
+  const k = w.okey, ph = fo.phase ?? 0, lift = fo.lift ?? 60, e = fo.expr ?? "neutral";
+  let n: string | null = null;
+  if (k === "troffea") {
+    if (roll !== undefined) n = "troffea_collapse";
+    else if (fo.mode === "dance") n = lift < 30 ? "troffea_pained" : ["troffea_dance_a", "troffea_dance_b", "troffea_dance_c"][Math.floor(ph * 3) % 3];
+    else if (e === "relief" || e === "smile_closed" || e === "smile") n = "troffea_sit_calm";
+    else n = "troffea_stand";
+  } else if (k === "doctor") n = e === "shock" || e === "nervous" ? "doctor_shock" : SCENE_U > 0.45 ? "doctor_point" : "doctor_flask";
+  else if (k === "council") n = fo.wave !== undefined ? "council_point" : e === "relief_open" ? "council_decree" : "council_worried";
+  else if (k === "music") n = w.i % 2 ? (Math.sin(SCENE_T * 9 + w.i) > 0 ? "piper_a" : "piper_b") : (Math.sin(SCENE_T * 9 + w.i) > 0 ? "drummer_a" : "drummer_b");
+  else if (k === "kid") n = fo.mode === "sit" ? "kid_sit_sad" : fo.mode === "dance" ? `folk8_dance_${ph < 0.5 ? "a" : "b"}` : "folk8_watch";
+  else if (k.startsWith("f")) {
+    const v = w.i % 8;
+    n = fo.mode === "dance" || roll !== undefined ? `folk${v + 1}_dance_${ph < 0.5 ? "a" : "b"}` : `folk${(v % 4) + 1}_watch`;
+  }
+  return n && has(n) ? n : null;
+};
+
 const put = (out: Stage, cam: CamInfo, w: Who, x: number, z: number, fo: FrontOpts, scale = 1, y = D0, roll?: number) => {
-  const p = person(cam, w, x, y, z, front, fo, {}, scale);
-  if (roll !== undefined) p.roll = roll;
+  const sp = spriteFor(w, fo, roll);
+  // dancers hop on their pose changes
+  const hop = sp && fo.mode === "dance" ? 0.12 * (fo.lift ?? 60) / 60 * Math.abs(Math.sin(Math.PI * 2 * (fo.phase ?? 0))) : 0;
+  const p = person(cam, w, x, y + hop, z, front, fo, {}, scale);
+  if (sp) {
+    const lying = sp.endsWith("collapse") || roll !== undefined;
+    p.key = `SP|${sp}|${p.size?.[0]}`;
+    p.draw = drawSprite(sp, w.okey === "kid" ? 640 : 800);
+    p.mirror = hh(w.i, 9) > 0.5 && !w.okey.startsWith("troffea");
+    if (sp === "troffea_collapse") roll = undefined; // the picture already lies down
+    else if (lying) p.roll = roll;
+  } else if (roll !== undefined) p.roll = roll;
   out.places.push(p);
   if (roll === undefined) blob(out, x, D0, z, scale);
 };
@@ -71,6 +103,7 @@ const notes = (out: Stage, t: number, x: number, z: number, i: number) => {
 export const crowdStage = (kind: CrowdKind, cam: CamInfo, light: "day" | "golden", c: V3, t: number, u: number): Stage => {
   const out: Stage = { places: [], fx: [] };
   setStageLight(light, cam);
+  SCENE_U = u; SCENE_T = t;
   const hero = (energy: number, expr?: Expr) => {
     if (expr) put(out, cam, who(0, TROFFEA, "troffea"), c[0], c[2], { mode: "stand", expr, blink: lidAt(t, 0) });
     else dancer(out, cam, t, 0, c[0], c[2], energy, TROFFEA, "troffea");

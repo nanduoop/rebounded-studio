@@ -17,6 +17,7 @@ import { Captions, BigCaption } from "../Episode";
 import type { Timeline } from "../types";
 import { plan, at, camFor, Planned } from "./shots";
 import { crowdStage } from "./crowd";
+import { loadSprites } from "./sprites";
 
 const FPS = 30;
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
@@ -90,6 +91,7 @@ const Inner: React.FC<{ kit: Kit; plans: Planned[] }> = ({ kit, plans }) => {
 };
 
 export const TownEpisode: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
+  loadSprites();
   const f = useCurrentFrame();
   const kit = useKit();
   const plans = useMemo(() => plan(timeline.scenes), [timeline]);

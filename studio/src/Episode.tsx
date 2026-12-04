@@ -111,9 +111,17 @@ export const BigCaption: React.FC<{ text: string; t: number }> = ({ text, t }) =
 };
 
 // ---------- word-synced captions (1 to 3 words at a time) ----------
-function chunkWords(words: Word[]): Word[][] {
+const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9']/g, "");
+/** key words of a line (scenes.json "highlight") get their own caption beat, bigger and in the accent colour */
+function chunkWords(words: Word[], hi: Set<string> = new Set()): Word[][] {
   const out: Word[][] = []; let cur: Word[] = [];
   for (const w of words) {
+    if (hi.has(norm(w.text))) {
+      const last = out[out.length - 1];
+      if (!cur.length && last && last.every((x) => hi.has(norm(x.text))) && last.length < 3) last.push(w);
+      else { if (cur.length) out.push(cur); out.push([w]); }
+      cur = []; continue;
+    }
     cur.push(w);
     const long = cur.map((x) => x.text).join(" ").length > 14;
     if (cur.length >= 3 || long || /[.,!?;:]$/.test(w.text)) { out.push(cur); cur = []; }
@@ -126,7 +134,8 @@ export const Captions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   // chunk per scene so a caption never runs across a scene cut
-  const chunks = React.useMemo(() => timeline.scenes.flatMap((s) => chunkWords(s.words)), [timeline]);
+  const hi = React.useMemo(() => new Set(timeline.scenes.flatMap((s) => (s.highlight ?? []).flatMap((h) => h.split(" ").map(norm)))), [timeline]);
+  const chunks = React.useMemo(() => timeline.scenes.flatMap((s) => chunkWords(s.words, new Set((s.highlight ?? []).flatMap((h) => h.split(" ").map(norm))))), [timeline]);
   const idx = chunks.findIndex((c, i) => frame >= c[0].start && frame < (chunks[i + 1]?.[0].start ?? c[c.length - 1].end + 10));
   if (idx < 0) return null;
   const chunk = chunks[idx];
@@ -135,10 +144,12 @@ export const Captions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 330 }}>
       <div style={{ fontFamily, fontSize: 104, textAlign: "center", lineHeight: 1.05, padding: "0 70px", transform: `scale(${0.85 + pop * 0.15})` }}>
         {chunk.map((w, i) => {
-          const active = frame >= w.start && frame < w.end + 2;
+          const active = frame >= w.start && frame < w.end + 2, key = chunk.every((x) => hi.has(norm(x.text)));
+          const kick = key ? spring({ frame: frame - chunk[0].start, fps, config: { damping: 7, stiffness: 260 } }) : 1;
           return (
             <span key={i} style={{
-              color: active ? "#ffd23f" : "#ffffff", WebkitTextStroke: "12px #111", paintOrder: "stroke fill",
+              display: "inline-block", fontSize: key ? 150 : undefined, transform: key ? `scale(${0.6 + 0.4 * kick}) rotate(${-4 + 4 * kick}deg)` : undefined,
+              color: key ? "#ff5a3c" : active ? "#ffd23f" : "#ffffff", WebkitTextStroke: key ? "16px #111" : "12px #111", paintOrder: "stroke fill",
               textShadow: "0 8px 0 rgba(0,0,0,0.4)", marginRight: 22, textTransform: "uppercase",
             }}>{w.text.replace(/[.,;:]$/, "")}</span>
           );

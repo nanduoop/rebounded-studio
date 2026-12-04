@@ -82,7 +82,11 @@
       "move": "push"
      }
     ]
-   }
+   },
+   "highlight": [
+    "whole city",
+    "couldn't stop"
+   ]
   },
   {
    "line": "It began in July, in Strasbourg. One woman stepped into the street and started to dance.",
@@ -120,7 +124,10 @@
       "move": "push"
      }
     ]
-   }
+   },
+   "highlight": [
+    "one woman"
+   ]
   },
   {
    "line": "No music. No smile. Her feet were bleeding, and still she danced, for almost a week.",
@@ -151,7 +158,11 @@
       "move": "push"
      }
     ]
-   }
+   },
+   "highlight": [
+    "no music",
+    "bleeding"
+   ]
   },
   {
    "line": "Within a week, thirty people had joined her.",
@@ -194,7 +205,10 @@
       "move": "pull"
      }
     ]
-   }
+   },
+   "highlight": [
+    "thirty"
+   ]
   },
   {
    "line": "By August, it was hundreds of people, dancing day and night in the summer heat.",
@@ -243,7 +257,10 @@
       "move": "push"
      }
     ]
-   }
+   },
+   "highlight": [
+    "hundreds"
+   ]
   },
   {
    "line": "So the doctors gave their expert advice. The cure was more dancing.",
@@ -284,7 +301,10 @@
       "move": "push"
      }
     ]
-   }
+   },
+   "highlight": [
+    "more dancing"
+   ]
   },
   {
    "line": "The city hired musicians and drummers, opened two guild halls, and even built a wooden stage, so they could dance properly.",
@@ -341,7 +361,10 @@
       "move": "push"
      }
     ]
-   }
+   },
+   "highlight": [
+    "wooden stage"
+   ]
   },
   {
    "line": "It only got worse. Dancers collapsed from exhaustion, and some chronicles say people died.",
@@ -377,7 +400,10 @@
       "move": "push"
      }
     ]
-   }
+   },
+   "highlight": [
+    "died"
+   ]
   },
   {
    "line": "You see, Strasbourg was starving. Years of famine, disease and fear had pushed people to the edge.",
@@ -421,7 +447,10 @@
       "move": "push"
      }
     ]
-   }
+   },
+   "highlight": [
+    "starving"
+   ]
   },
   {
    "line": "And everyone believed Saint Vitus could curse sinners with endless dancing.",
@@ -462,7 +491,10 @@
       "move": "push"
      }
     ]
-   }
+   },
+   "highlight": [
+    "Saint Vitus"
+   ]
   },
   {
    "line": "When a whole town believes something that strongly, bodies can follow. Today we call it mass psychogenic illness.",
@@ -503,7 +535,10 @@
       "move": "push"
      }
     ]
-   }
+   },
+   "highlight": [
+    "mass psychogenic illness"
+   ]
   },
   {
    "line": "Finally, the city banned music, and sent the dancers to a shrine to pray.",
@@ -544,7 +579,10 @@
       "move": "pull"
      }
     ]
-   }
+   },
+   "highlight": [
+    "banned music"
+   ]
   },
   {
    "line": "By September, the dancing had stopped, and nobody could fully explain why.",
@@ -587,7 +625,10 @@
       "move": "push"
      }
     ]
-   }
+   },
+   "highlight": [
+    "stopped"
+   ]
   },
   {
    "line": "The cure for the dancing plague was never more music. It was silence.",
@@ -618,7 +659,10 @@
       "move": "push"
      }
     ]
-   }
+   },
+   "highlight": [
+    "silence"
+   ]
   }
  ],
  "engine": "town3d"

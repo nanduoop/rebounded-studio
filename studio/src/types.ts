@@ -40,6 +40,7 @@ export interface Scene {
   cast?: CastMember[];
   props?: PropSpec[];
   caption?: string;            // big pop-up word or number
+  highlight?: string[];        // key words of the line: own caption beat, big, accent colour
   shot3d?: import("./town/shots").Shot3D; // 3D engine only: crowd, light, subject spot, camera keys
 }
 
