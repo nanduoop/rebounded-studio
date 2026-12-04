@@ -468,7 +468,7 @@
    ]
   },
   {
-   "line": "Here's the thing. Strasbourg was starving. Families sat at empty tables with one crust of bread, after years of famine and disease.",
+   "line": "You see, Strasbourg was starving. Families sat at empty tables with one crust of bread, after years of famine and disease.",
    "emotion": "explaining",
    "bg": "park",
    "camera": "pan-right",
@@ -586,7 +586,7 @@
    ]
   },
   {
-   "line": "So when one woman started dancing, the whole town thought the same thing at once: the curse is here. And their bodies followed.",
+   "line": "So when Troffea danced, the whole town stared and whispered one word: curse. And one by one, their own feet started moving too.",
    "emotion": "insight",
    "bg": "black",
    "camera": "pull",
@@ -620,15 +620,16 @@
       "on": "whole"
      },
      {
-      "frame": "close",
+      "frame": "feet",
       "dir": 0,
       "move": "crash",
-      "on": "curse"
+      "on": "feet"
      }
     ]
    },
    "highlight": [
-    "curse"
+    "curse",
+    "feet"
    ]
   },
   {

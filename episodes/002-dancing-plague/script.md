@@ -8,9 +8,9 @@
 6. So the city's best doctors held up their flasks, thought very hard, and announced the cure. More dancing.
 7. The council hired drummers and pipers, opened two guild halls, and built a wooden stage, so everyone could dance properly.
 8. It only got worse. Dancers collapsed on the cobbles from exhaustion, and some chronicles say people died.
-9. Here's the thing. Strasbourg was starving. Families sat at empty tables with one crust of bread, after years of famine and disease.
+9. You see, Strasbourg was starving. Families sat at empty tables with one crust of bread, after years of famine and disease.
 10. And in church, they prayed to Saint Vitus, a saint they believed could punish sinners by making them dance.
-11. So when one woman started dancing, the whole town thought the same thing at once: the curse is here. And their bodies followed.
+11. So when Troffea danced, the whole town stared and whispered one word: curse. And one by one, their own feet started moving too.
 12. Finally, the council banned music in the streets, and carted the dancers up into the hills, to the saint's shrine.
 13. There they were given red shoes, prayers and rest. By September, the dancing had stopped.
 14. The cure for the dancing plague was never more music. It was silence.
