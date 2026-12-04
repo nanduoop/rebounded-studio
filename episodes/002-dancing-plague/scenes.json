@@ -93,7 +93,11 @@
    "highlight": [
     "whole city",
     "dropped"
-   ]
+   ],
+   "sound": {
+    "mood": "dance",
+    "energy": 0.9
+   }
   },
   {
    "line": "It began in July. Frau Troffea stepped out of her front door, into the street, and started to dance.",
@@ -141,7 +145,11 @@
    },
    "highlight": [
     "front door"
-   ]
+   ],
+   "sound": {
+    "mood": "dance",
+    "energy": 0.3
+   }
   },
   {
    "line": "No music. No smile. Her bare feet cracked and bled on the cobblestones, and still she danced, for six days straight.",
@@ -184,7 +192,11 @@
    },
    "highlight": [
     "bled"
-   ]
+   ],
+   "sound": {
+    "mood": "dark",
+    "energy": 0
+   }
   },
   {
    "line": "Within a week, thirty neighbours had joined her: the baker, the blacksmith, even children.",
@@ -231,7 +243,11 @@
    },
    "highlight": [
     "thirty"
-   ]
+   ],
+   "sound": {
+    "mood": "dance",
+    "energy": 0.5
+   }
   },
   {
    "line": "By August, up to four hundred people were dancing in the square, day and night, in the burning summer heat.",
@@ -291,7 +307,11 @@
    },
    "highlight": [
     "four hundred"
-   ]
+   ],
+   "sound": {
+    "mood": "dance",
+    "energy": 0.8
+   }
   },
   {
    "line": "So the city's best doctors held up their flasks, thought very hard, and announced the cure. More dancing.",
@@ -344,7 +364,11 @@
    },
    "highlight": [
     "more dancing"
-   ]
+   ],
+   "sound": {
+    "mood": "dance",
+    "energy": 0.6
+   }
   },
   {
    "line": "The council hired drummers and pipers, opened two guild halls, and built a wooden stage, so everyone could dance properly.",
@@ -417,7 +441,11 @@
    },
    "highlight": [
     "wooden stage"
-   ]
+   ],
+   "sound": {
+    "mood": "dance",
+    "energy": 1
+   }
   },
   {
    "line": "It only got worse. Dancers collapsed on the cobbles from exhaustion, and some chronicles say people died.",
@@ -464,7 +492,11 @@
    },
    "highlight": [
     "died"
-   ]
+   ],
+   "sound": {
+    "mood": "dance",
+    "energy": 0.7
+   }
   },
   {
    "line": "You see, Strasbourg was starving. Families sat at empty tables with one crust of bread, after years of famine and disease.",
@@ -519,7 +551,11 @@
    "highlight": [
     "starving",
     "crust"
-   ]
+   ],
+   "sound": {
+    "mood": "dark",
+    "energy": 0
+   }
   },
   {
    "line": "In the church stood a statue of Saint Vitus, and people believed he punished sinners by making them dance.",
@@ -570,7 +606,11 @@
    },
    "highlight": [
     "Saint Vitus"
-   ]
+   ],
+   "sound": {
+    "mood": "dark",
+    "energy": 0
+   }
   },
   {
    "line": "So when Troffea danced, her neighbours crossed themselves and whispered: curse. Then their own feet began to tap, then kick, then spin.",
@@ -617,7 +657,11 @@
    "highlight": [
     "curse",
     "feet"
-   ]
+   ],
+   "sound": {
+    "mood": "dance",
+    "energy": 0.4
+   }
   },
   {
    "line": "Finally, the council banned all music in the streets, and loaded the dancers onto carts, bound for a shrine in the hills.",
@@ -654,20 +698,28 @@
      },
      {
       "frame": "wide",
-      "dir": 0,
+      "dir": 20,
       "move": "pull",
       "crowd": "pilgrims",
       "at": [
        -90,
-       -204
+       -200
       ],
-      "on": "loaded"
+      "on": "loaded",
+      "props": [
+       "shrine",
+       "cart"
+      ]
      }
     ]
    },
    "highlight": [
     "banned music"
-   ]
+   ],
+   "sound": {
+    "mood": "stop",
+    "energy": 0
+   }
   },
   {
    "line": "There, each dancer was given a pair of red shoes and a blessing. Within days, their feet went still.",
@@ -720,16 +772,24 @@
       "move": "push",
       "at": [
        -90,
-       -198.6
+       -200
       ],
-      "on": "feet"
+      "on": "feet",
+      "props": [
+       "shrine",
+       "shoes"
+      ]
      }
     ]
    },
    "highlight": [
     "red shoes",
     "still"
-   ]
+   ],
+   "sound": {
+    "mood": "calm",
+    "energy": 0
+   }
   },
   {
    "line": "So the cure for a town that couldn't stop dancing was never more music. It was silence.",
@@ -775,7 +835,14 @@
    },
    "highlight": [
     "silence"
-   ]
+   ],
+   "sound": {
+    "mood": "stop",
+    "energy": 0,
+    "hits": [
+     "music"
+    ]
+   }
   }
  ],
  "engine": "town3d",

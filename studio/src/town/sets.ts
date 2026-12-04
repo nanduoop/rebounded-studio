@@ -13,6 +13,8 @@ export const SETS = {
   guild: [80, -200] as [number, number],
   shrine: [-90, -200] as [number, number],
   drum: [6, 60] as [number, number], // the abandoned drum in the silent square (last line)
+  cart: [-91.6, -205] as [number, number], // the cart that carried the dancers to the shrine
+  shoes: [-90, -199.1] as [number, number], // the red shoes, at Troffea's feet in the shrine feet shot
 };
 export type SetName = keyof typeof SETS;
 /** crowd kinds that live in a set (the set switches on with them) */
@@ -134,6 +136,33 @@ export const buildSets = (): Record<SetName, THREE.Group> => {
       h.scale.set(1, sy, 1); h.position.set(cx + dx, D0 - 0.5, cz + dz); g.add(h);
     });
     out.shrine = g;
+  }
+  // ---- the dancers' cart: plank bed, rails, two spoked wheels, shafts ----
+  {
+    const g = new THREE.Group(), [cx, cz] = SETS.cart;
+    const wd = lam("cartWood", () => ({ map: planksHD() }));
+    const dk = lam("cartDark", () => ({ color: "#5a3a22" }));
+    box(g, cx - 0.8, D0 + 0.7, cz - 1.6, cx + 0.8, D0 + 0.82, cz + 1.6, wd);
+    for (const sx of [-1, 1]) box(g, cx + sx * 0.8 - 0.05, D0 + 0.82, cz - 1.6, cx + sx * 0.8 + 0.05, D0 + 1.25, cz + 1.6, dk);
+    box(g, cx - 0.8, D0 + 0.82, cz + 1.55, cx + 0.8, D0 + 1.25, cz + 1.6, dk);
+    for (const sx of [-1, 1]) {
+      const w = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.06, 8, 24), dk); w.rotation.y = Math.PI / 2; w.position.set(cx + sx * 0.92, D0 + 0.55, cz); g.add(w);
+      for (let k = 0; k < 4; k++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.0, 0.05), dk); sp.position.set(cx + sx * 0.92, D0 + 0.55, cz); sp.rotation.x = (k * Math.PI) / 4; g.add(sp); }
+      box(g, cx + sx * 0.5 - 0.04, D0 + 0.62, cz - 3.4, cx + sx * 0.5 + 0.04, D0 + 0.7, cz - 1.6, dk); // shafts
+    }
+    // sacks and a slumped blanket in the bed
+    const sack = lam("sack", () => ({ color: "#b89a6a" }));
+    for (const [dx, dz] of [[-0.4, 0.9], [0.35, 1.1], [0.1, 0.5]]) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 8), sack); b.scale.set(1, 0.7, 1.2); b.position.set(cx + dx, D0 + 1.0, cz + dz); g.add(b); }
+    out.cart = g;
+  }
+  // ---- the red shoes, set at the dancer's feet ----
+  {
+    const g = new THREE.Group(), [cx, cz] = SETS.shoes;
+    const red = lam("redShoe", () => ({ color: "#c41e1e" }));
+    for (const sx of [-1, 1]) {
+      const sh = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 10), red); sh.scale.set(0.75, 0.55, 1.5); sh.position.set(cx + sx * 0.14, D0 + 0.06, cz - 0.04); g.add(sh);
+    }
+    out.shoes = g;
   }
   // ---- the drum left on the cobbles ----
   {

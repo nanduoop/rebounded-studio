@@ -110,6 +110,17 @@ def main():
     total = round(t * FPS)
     timeline = {k: v for k, v in ep.items() if k != "scenes"}
     timeline.update({"fps": FPS, "totalFrames": total, "audio": audio, "music": None, "scenes": timed})
+    if audio:  # code-generated music + sound effects mixed under the voice (scripts/sound.py)
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import sound
+            sound.design(timeline, ep["scenes"], os.path.join(OUT, "voice.mp3"), os.path.join(OUT, "mix.mp3"))
+            timeline["audio"] = "episode/mix.mp3"
+            print("[sound] music + effects mixed under the voice")
+        except Exception as e:
+            print(f"[sound] skipped ({e.__class__.__name__}: {e})", file=sys.stderr)
+            if os.environ.get("CI"):
+                sys.exit("[sound] sound design failed on CI: stopping before render")
     json.dump(timeline, open(os.path.join(OUT, "timeline.json"), "w"), indent=1)
     # AI-image episodes: ship the picture list and the pictures next to the timeline
     if os.path.exists(os.path.join(ep_dir, "images.json")):

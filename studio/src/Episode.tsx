@@ -152,7 +152,7 @@ export const Captions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
             <span key={i} style={{
               display: "inline-block", fontSize: key ? big : undefined, lineHeight: key ? 1.1 : undefined, whiteSpace: "nowrap", transform: key ? `scale(${0.6 + 0.4 * kick}) rotate(${-4 + 4 * kick}deg)` : undefined,
               color: key ? "#ff5a3c" : active ? "#ffd23f" : "#ffffff", WebkitTextStroke: key ? "16px #111" : "12px #111", paintOrder: "stroke fill",
-              textShadow: "0 8px 0 rgba(0,0,0,0.4)", marginRight: key ? "0.35em" : 22, textTransform: "uppercase",
+              textShadow: "0 8px 0 rgba(0,0,0,0.4)", marginRight: key ? "0.5em" : 22, textTransform: "uppercase",
             }}>{w.text.replace(/[.,;:]$/, "")}</span>
           );
         })}
