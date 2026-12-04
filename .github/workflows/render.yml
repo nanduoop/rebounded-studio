@@ -51,7 +51,7 @@ jobs:
           import json, math
           t = json.load(open("studio/public/episode/timeline.json"))
           comp = "Town3D" if t.get("engine") == "town3d" else "Episode"
-          n = 6 if comp == "Town3D" else 1
+          n = 12 if comp == "Town3D" else 1
           total = t["totalFrames"]; step = math.ceil(total / n)
           parts = [{"i": i, "range": f"{i*step}-{min(total, (i+1)*step)-1}"} for i in range(n) if i*step < total]
           print(f"comp={comp}"); print("parts=" + json.dumps(parts))
@@ -64,7 +64,7 @@ jobs:
   chunk:
     needs: prep
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     strategy:
       fail-fast: true
       matrix:
@@ -80,7 +80,7 @@ jobs:
           npm --prefix studio ci --no-audit --no-fund
           cd studio && npx remotion browser ensure
       - name: Render slice ${{ matrix.part.i }}
-        run: cd studio && npx remotion render src/index.ts ${{ needs.prep.outputs.comp }} ../out/part${{ matrix.part.i }}.mp4 --frames=${{ matrix.part.range }} --codec h264 --muted --gl=swangle --concurrency 2 --timeout 240000 --log error
+        run: cd studio && npx remotion render src/index.ts ${{ needs.prep.outputs.comp }} ../out/part${{ matrix.part.i }}.mp4 --frames=${{ matrix.part.range }} --codec h264 --muted --gl=swangle --concurrency 3 --timeout 240000 --log error
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.part.i }}
