@@ -81,6 +81,70 @@ def spread_words(text: str, start: float, dur: float):
 
 def main(ep_dir: str):
     spec = json.load(open(os.path.join(ep_dir, "short.json")))
+    vo = spec.get("voFile")
+    if vo:
+        vo = os.path.expanduser(os.path.join(ep_dir, vo) if not os.path.isabs(vo) else vo)
+        voice_track, scenes, t = align_vo(vo, spec["scenes"])
+    else:
+        voice_track, scenes, t = kokoro_vo(spec)
+    resolve_icons(scenes)
+    finish(spec, voice_track, scenes, t)
+
+
+def resolve_icons(scenes):
+    path = os.path.join(ROOT, "studio", "node_modules", "@iconify-json", "game-icons", "icons.json")
+    if not os.path.exists(path):
+        return
+    icons = json.load(open(path))["icons"]
+    for sc in scenes:
+        for a in sc.get("actors", []):
+            if a.get("icon"):
+                if a["icon"] not in icons:
+                    raise SystemExit(f"unknown icon {a['icon']}")
+                a["body"] = icons[a["icon"]]["body"]
+
+
+def align_vo(path, specs):
+    """one recorded take for the whole script: cut it at its longest pauses, one cut per scene change"""
+    audio = load_audio(path)
+    dur = len(audio) / SR
+    out = subprocess.run(["ffmpeg", "-v", "info", "-i", path, "-af", "silencedetect=n=-40dB:d=0.25", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", out)]
+    en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", out)]
+    sil = [(a, b) for a, b in zip(st, en) if a > 0.3 and b < dur - 0.2]
+    need = len(specs) - 1
+    # pick the longest pauses, but keep them in time order
+    cuts = sorted(sorted(sil, key=lambda ab: ab[1] - ab[0], reverse=True)[:need])
+    if len(cuts) < need:
+        raise SystemExit(f"VO has {len(cuts)} usable pauses, need {need}")
+    voice_track = np.concatenate([np.zeros(int(LEAD * SR), np.float32), audio, np.zeros(int(TAIL * SR), np.float32)])
+    bounds = [0.0] + [(a + b) / 2 for a, b in cuts] + [dur]
+    scenes = []
+    for i, sc in enumerate(specs):
+        s0, s1 = bounds[i], bounds[i + 1]
+        # speech inside the scene: from end of the previous pause to start of the next
+        sp0 = cuts[i - 1][1] if i else 0.05
+        sp1 = cuts[i][0] if i < need else dur - 0.1
+        inner = [(a, b) for a, b in zip(st, en) if sp0 < a and b < sp1]
+        chunks = chunks_of(re.sub(r"\[[^\]]*\]\s*", "", sc["line"]))
+        # split speech span at its inner pauses, as many as there are punctuation chunks
+        k = min(len(chunks) - 1, len(inner))
+        ip = sorted(sorted(inner, key=lambda ab: ab[1] - ab[0], reverse=True)[:k])
+        spans = []; a0 = sp0
+        for a, b in ip:
+            spans.append((a0, a)); a0 = b
+        spans.append((a0, sp1))
+        if len(spans) < len(chunks):  # merge leftover chunks into the last span
+            chunks = chunks[:len(spans) - 1] + [" ".join(chunks[len(spans) - 1:])]
+        words = []
+        for ch, (a, b) in zip(chunks, spans):
+            words += spread_words(ch, a + LEAD, max(0.2, b - a))
+        scenes.append({**sc, "line": re.sub(r"\[[^\]]*\]\s*", "", sc["line"]), "start": s0 + LEAD if i else 0.0, "end": s1 + LEAD, "words": words})
+    return voice_track, scenes, dur + LEAD + TAIL
+
+
+def kokoro_vo(spec):
     from kokoro_onnx import Kokoro
     kd = os.path.expanduser(os.environ.get("KOKORO_DIR", "~/tts"))
     kokoro = Kokoro(os.path.join(kd, "kokoro.onnx"), os.path.join(kd, "voices.bin"))
@@ -90,6 +154,7 @@ def main(ep_dir: str):
     t = LEAD
     scenes = []
     for i, sc in enumerate(spec["scenes"]):
+        sc = {**sc, "line": re.sub(r"\[[^\]]*\]\s*", "", sc["line"])}
         s_start = t
         words = []
         for j, ch in enumerate(chunks_of(sc["line"])):
@@ -102,7 +167,10 @@ def main(ep_dir: str):
         pieces.append(np.zeros(int(GAP * SR), np.float32)); t += GAP
         scenes.append({**sc, "start": s_start, "end": t, "words": words})
     pieces.append(np.zeros(int(TAIL * SR), np.float32)); t += TAIL
-    voice_track = np.concatenate(pieces)
+    return np.concatenate(pieces), scenes, t
+
+
+def finish(spec, voice_track, scenes, t):
 
     # frames
     for sc in scenes:
@@ -183,7 +251,7 @@ def main(ep_dir: str):
                     os.path.join(OUT, "audio.wav")], check=True)
     os.remove(raw)
     total = int(round(t * FPS))
-    timeline = {"title": spec["title"], "series": spec.get("series", "ABSURD BUT TRUE"), "fps": FPS,
+    timeline = {"style": spec.get("style", "emoji"), "title": spec["title"], "series": spec.get("series", "ABSURD BUT TRUE"), "fps": FPS,
                 "totalFrames": total, "audio": "short/audio.wav", "scenes": scenes, "sfx": cues}
     json.dump(timeline, open(os.path.join(OUT, "timeline.json"), "w"), ensure_ascii=False, indent=1)
     print(f"built {len(scenes)} scenes, {t:.1f}s, {len(cues)} sfx cues -> {OUT}")

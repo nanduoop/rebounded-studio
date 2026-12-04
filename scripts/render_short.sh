@@ -5,7 +5,8 @@ set -euo pipefail
 EP="$1"; ID="$(basename "$EP")"; ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 python3 "$ROOT/scripts/build_short.py" "$EP"
 BX="${BROWSER_EXECUTABLE:-}"; ARGS=(); [ -n "$BX" ] && ARGS=(--browser-executable="$BX")
+COMP=AbsurdShort; grep -q '"style": "ink"' "$ROOT/studio/public/short/timeline.json" && COMP=InkShort
 mkdir -p "$ROOT/out"
-(cd "$ROOT/studio" && npx remotion render src/index.ts AbsurdShort "$ROOT/out/$ID.mp4" --codec h264 --audio-codec aac \
+(cd "$ROOT/studio" && npx remotion render src/index.ts "$COMP" "$ROOT/out/$ID.mp4" --codec h264 --audio-codec aac \
   --concurrency "$(nproc)" --log=error "${ARGS[@]}")
 python3 "$ROOT/scripts/qc.py" "$ROOT/out/$ID.mp4" --frames "$ROOT/out/$ID-frames" | tail -12

@@ -8,6 +8,7 @@
     "still": "remotion still src/index.ts Episode ../out/still.png"
   },
   "dependencies": {
+    "@iconify-json/game-icons": "^1.2.4",
     "@remotion/cli": "4.0.548",
     "@remotion/fonts": "^4.0.548",
     "react": "18.3.1",
