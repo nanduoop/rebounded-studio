@@ -1,0 +1,20 @@
+{
+  "_about": "Thresholds for the Jev decision gates (scripts/jev.py). Mode is set by the repo variable JEV_MODE: off, shadow (log only, the default) or on.",
+  "model": "jev-latest",
+  "ideas": {
+    "keep_top": 2,
+    "min_true_story": 0.6,
+    "weights": {"hook": 0.6, "true_story": 0.25, "fit": 0.15}
+  },
+  "script": {
+    "min_each_rule": 0.5,
+    "min_overall": 2.5,
+    "max_title_chars": 50,
+    "min_words": 200,
+    "max_words": 280
+  },
+  "triage": {
+    "act_above": 0.8,
+    "ask_above": 0.55
+  }
+}

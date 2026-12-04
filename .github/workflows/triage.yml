@@ -1,0 +1,29 @@
+name: Triage (Jev)
+# When a front-desk bot or a person opens an issue with no stage/needs label,
+# Jev guesses what it is and who should take it. In shadow mode (default) it only
+# writes its guess to the run summary; with repo variable JEV_MODE=on it adds labels.
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+  contents: read
+jobs:
+  triage:
+    if: github.event.issue.user.login != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask Jev
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
+          JEV_MODE: ${{ vars.JEV_MODE || 'shadow' }}
+        run: python3 scripts/jev.py triage ${{ github.event.issue.number }}
+      - name: Keep Jev decision log
+        if: always() && hashFiles('jev-usage.jsonl') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: jev-triage-${{ github.event.issue.number }}-${{ github.run_id }}
+          path: jev-usage.jsonl
+          retention-days: 30

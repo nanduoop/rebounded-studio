@@ -17,6 +17,11 @@ import sys
 import urllib.error
 import urllib.request
 
+try:  # Jev decision gates; optional, never required
+    import jev
+except Exception:
+    jev = None
+
 REPO = os.environ.get("GITHUB_REPOSITORY", "nanduoop/rebounded-studio")
 GH = f"https://api.github.com/repos/{REPO}"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
@@ -129,14 +134,25 @@ def scout():
         ideas = json.loads(m.group(0)) if m else []
     except json.JSONDecodeError:
         ideas = []
-    for idea in ideas[:5]:
+    ideas = ideas[:5]
+    try:
+        ranks = jev.rank_ideas(ideas) if jev else None
+    except Exception as e:
+        print(f"[scout] jev skipped: {e}")
+        ranks = None
+    for n, idea in enumerate(ideas):
+        rank = ranks[n] if ranks else None
         body = (f"**Hook:** {idea.get('hook','')}\n\n**Facts to verify:**\n" +
                 "".join(f"- {f}\n" for f in idea.get("facts", [])) +
                 "\n**Sources to check:** " + "; ".join(idea.get("sources", [])) +
                 f"\n\n**Why it could work:** {idea.get('why','')}\n\n---\n"
                 "_Opened by the Topic scout (Llama). Owner: add `approved:topic` to start it, or close it._")
-        gh("POST", "/issues", {"title": idea.get("title", "Untitled idea")[:80], "body": body,
-                               "labels": ["stage:idea", "needs:owner"]})
+        tags = ["stage:idea", "needs:owner"]
+        if rank:
+            body += f"\n<!-- jev {json.dumps(rank)} -->"
+            if jev.acting() and not rank["keep"]:
+                tags = ["stage:idea"]  # filed quietly; only the top ideas ask the owner
+        gh("POST", "/issues", {"title": idea.get("title", "Untitled idea")[:80], "body": body, "labels": tags})
     print(f"[scout] opened {min(5, len(ideas))} ideas")
 
 
@@ -283,6 +299,11 @@ def write(limit=1):
                     "Handing to a human-grade writer.\n\n### Handoff: Writer → Scriptwriter\n**Next:** Codex or Claude, please write it.")
             set_labels(i, add=["needs:script"], remove=["needs:research"])
             continue
+        try:
+            verdict = jev.check_script(ep, str(out.get("script_md", ""))) if jev else None
+        except Exception as e:
+            print(f"[writer] jev skipped: {e}")
+            verdict = None
         slug = f"{num:03d}-{slugify(ep['title'])}"
         branch = f"ep/{slug}"
         main_sha = gh("GET", "/git/ref/heads/main")["object"]["sha"]
@@ -293,8 +314,15 @@ def write(limit=1):
         put_file(f"{folder}/scenes.json", json.dumps(ep, indent=2), branch, f"Storyboard for {slug}")
         pr = gh("POST", "/pulls", {"title": f"Episode {slug}: {ep['title']}", "head": branch, "base": "main",
                                     "body": f"Closes #{i['number']}\n\nWritten by the Llama writer from the approved idea. "
-                                            "Codex: please review facts against brief.md and the storyboard against studio/src/types.ts."})
+                                            "Codex: please review facts against brief.md and the storyboard against studio/src/types.ts."
+                                            + (f"\n<!-- jev {json.dumps(verdict)} -->" if verdict else "")})
         gh("PATCH", f"/issues/{i['number']}", {"title": f"[{slug}] {ep['title']}"})
+        if verdict and not verdict["pass"] and jev.acting():
+            comment(i["number"], "### Handoff: Writer → Scriptwriter\n**Done:** draft in PR #%d, but the script gate (Jev) "
+                    "held the render.\n**Next:** fix these, then push to the branch to render:\n%s" % (
+                        pr["number"], "".join(f"- {r}\n" for r in verdict["reasons"])))
+            set_labels(i, add=["needs:script", "stage:scripted"], remove=["needs:research", "stage:idea", "needs:owner"])
+            continue
         words = sum(len(s["line"].split()) for s in ep["scenes"])
         comment(i["number"], f"### Handoff: Writer → Renderer\n**Done:** brief, script and storyboard ({len(ep['scenes'])} scenes, "
                 f"{words} words) in PR #{pr['number']}.\n**Next:** Render + QC runs now on `{branch}`.\n"
@@ -367,10 +395,21 @@ def diag():
                 print(f"[diag] {name} chat {model}: HTTP {e.code} {e.read()[:250]!r}")
 
 
+
+def jev_ping():
+    """Check the Jev key with one tiny decision (costs a fraction of a cent)."""
+    if not jev or not jev.KEY:
+        sys.exit("[jev] JEV_API_KEY not set")
+    ans, tok = jev.decide("The sky is blue.", {"ok": {"type": "noul", "instructions": "Is this sentence about the sky?"}})
+    print(f"[jev] mode {jev.MODE}, model {jev.MODEL}, answer {ans}, tokens {tok}")
+    if ans is None:
+        sys.exit(1)
+
+
 if __name__ == "__main__":
     job = sys.argv[1]
     if job == "router":
         router()
         write()
     else:
-        {"scout": scout, "report": report, "write": write, "diag": diag}[job]()
+        {"scout": scout, "report": report, "write": write, "diag": diag, "jev-ping": jev_ping}[job]()
