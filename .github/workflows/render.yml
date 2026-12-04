@@ -85,7 +85,7 @@ jobs:
           npm --prefix studio ci --no-audit --no-fund
           cd studio && npx remotion browser ensure
       - name: Render slice ${{ matrix.part.i }}
-        run: cd studio && npx remotion render src/index.ts ${{ needs.prep.outputs.comp }} ../out/part${{ matrix.part.i }}.mp4 --frames=${{ matrix.part.range }} --codec h264 --muted --gl=${{ vars.RENDER_ON == 'mac' && 'angle' || 'swangle' }} --concurrency ${{ vars.RENDER_ON == 'mac' && '4' || '2' }} --timeout 240000 --log error
+        run: cd studio && npx remotion render src/index.ts ${{ needs.prep.outputs.comp }} ../out/part${{ matrix.part.i }}.mp4 --frames=${{ matrix.part.range }} --codec h264 --muted --gl=${{ vars.RENDER_ON == 'mac' && 'angle' || 'swangle' }} --concurrency ${{ vars.RENDER_ON == 'mac' && '4' || '$(getconf _NPROCESSORS_ONLN)' }} --timeout 240000 --log error
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.part.i }}
