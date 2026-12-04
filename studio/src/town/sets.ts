@@ -29,6 +29,8 @@ const glow = (col: string) => new THREE.MeshBasicMaterial({ color: col, toneMapp
 /** three walls + floor around (cx, cz); the open side faces -z (cameras look +z) */
 const room = (g: THREE.Group, cx: number, cz: number, w: number, d: number, h: number, wall: THREE.Material, floor: THREE.Material) => {
   box(g, cx - w / 2, D0 - 0.2, cz - d / 2, cx + w / 2, D0 + 0.001, cz + d / 2, floor, 2);
+  // dark earth apron in front of the open side, so wide shots never see the meadow
+  box(g, cx - w / 2 - 8, D0 - 0.2, cz - d / 2 - 16, cx + w / 2 + 8, D0 - 0.002, cz + d / 2 + 0.3, lam("earthDark", () => ({ color: "#3a2a20" })));
   box(g, cx - w / 2, D0, cz + d / 2, cx + w / 2, D0 + h, cz + d / 2 + 0.3, wall, 3);
   box(g, cx - w / 2 - 0.3, D0, cz - d / 2, cx - w / 2, D0 + h, cz + d / 2 + 0.3, wall, 3);
   box(g, cx + w / 2, D0, cz - d / 2, cx + w / 2 + 0.3, D0 + h, cz + d / 2 + 0.3, wall, 3);

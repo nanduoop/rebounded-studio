@@ -225,7 +225,7 @@ export class World {
     const sandG = new THREE.CircleGeometry(3.4, 32); sandG.rotateX(-Math.PI / 2);
     b.add(sandG, M.sand, new THREE.Matrix4().makeTranslation(PARK[0], D0 + 0.012, PARK[2]));
     // town mode: a cobbled church square between the main street and the clock tower (far bank)
-    if (!BR) { b.add(quadUp(6, 18.4, 44.5, 88, 3.1, 10.9, 0.013), M.cobble); b.add(quadUp(18.4, 21.4, 44.5, 51.6, 0.75, 1.8, 0.013), M.cobble); }
+    if (!BR) { b.add(quadUp(-40, 6, 37, 160, 11.5, 30.75, 0.011), M.cobble); b.add(quadUp(18.4, 60, 37, 160, 10.4, 30.75, 0.011), M.cobble); b.add(quadUp(6, 18.4, 88, 160, 3.1, 18, 0.011), M.cobble); b.add(quadUp(6, 18.4, 44.5, 88, 3.1, 10.9, 0.013), M.cobble); b.add(quadUp(18.4, 21.4, 44.5, 51.6, 0.75, 1.8, 0.013), M.cobble); }
     b.build(R);
     buildTown(R, kit, BR ? sightLines() : [], !BR);
     const n0 = R.children.length;
