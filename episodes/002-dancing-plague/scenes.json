@@ -846,5 +846,23 @@
   }
  ],
  "engine": "town3d",
- "voiceRate": "+30%"
+ "voiceRate": "+30%",
+ "voFiles": [
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/648e0a2a-c63d-4811-8fd4-255e33e81a49.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/baf145ad-33d7-45bb-b103-ba214ebef4d0.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/2d362ed6-0412-4521-a3de-b981a090b2b0.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/9840c2c2-b30b-40f5-ac2d-83edc14656e4.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/7f0fd608-30c0-4791-80e8-e6de765b3a87.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/26197476-ae10-41d4-8ed5-fac9837cd7fd.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/29a7822e-853a-49f8-8930-f1fb4e66d943.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/9bfd2d74-6a75-4351-8e1b-89c337dc77f6.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/a263b1a7-7390-47ea-aa49-63469b0cc17d.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/d8ae79f2-cd16-4f3f-bb9a-666a8a0d0b0e.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/e76008d2-b660-4ea7-8a3b-582856948a4a.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/d3be4024-9ccc-4a76-b549-ec48073ce2c5.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/dd78f371-fe0a-4048-a347-e4d43382b1e0.mp3",
+  "https://assets.vidiq.com/voiceovers/25a923b5-5f1b-49c5-89ec-c4a815603b73/e0df3a12-00e6-4ebd-9b60-4276492d3a9a.mp3"
+ ],
+ "voTempo": 1.1,
+ "voNote": "George (vidIQ/ElevenLabs), emotion-tagged, 56 vidIQ credits, owner approved Dec 4 2026"
 }

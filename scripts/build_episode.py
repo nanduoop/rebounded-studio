@@ -43,6 +43,69 @@ async def tts_scene(text: str, voice: str, path: str, rate: str):
     return words
 
 
+def _prop_words(text: str, dur: float):
+    """fallback word timings: spread words over the clip by length"""
+    toks = text.split(); w = [len(t) + 2 for t in toks]; tot = sum(w); t = 0.0; out = []
+    for tok, n in zip(toks, w):
+        d = dur * n / tot; out.append({"text": tok, "start": t, "end": t + d - 0.03}); t += d
+    return out
+
+
+_WHISPER = []
+
+
+def align_words(text: str, path: str, dur: float):
+    """word timings for a recorded line: Whisper word timestamps mapped onto the script words"""
+    try:
+        if not _WHISPER:
+            from faster_whisper import WhisperModel
+            _WHISPER.append(WhisperModel("base.en", device="cpu", compute_type="int8"))
+        segs, _ = _WHISPER[0].transcribe(path, word_timestamps=True, language="en", initial_prompt=text)
+        heard = [w for sg in segs for w in sg.words]
+    except Exception as e:
+        print(f"[voice] alignment unavailable ({e.__class__.__name__}); spreading words by length", file=sys.stderr)
+        return _prop_words(text, dur)
+    import difflib, re as _re
+    nz = lambda x: _re.sub(r"[^a-z0-9]", "", x.lower())
+    toks = text.split()
+    sm = difflib.SequenceMatcher(a=[nz(t) for t in toks], b=[nz(w.word) for w in heard], autojunk=False)
+    times = [None] * len(toks)
+    for a, b, n in sm.get_matching_blocks():
+        for k in range(n):
+            times[a + k] = (heard[b + k].start, heard[b + k].end)
+    # fill words Whisper missed by interpolating between their neighbours
+    est = _prop_words(text, dur)
+    for i in range(len(toks)):
+        if times[i] is None:
+            prev = next((times[j][1] for j in range(i - 1, -1, -1) if times[j]), 0.0)
+            nxt = next((times[j][0] for j in range(i + 1, len(toks)) if times[j]), dur)
+            run = [j for j in range(i, len(toks)) if times[j] is None]
+            run = run[: next((k for k, j in enumerate(run) if j != i + k), len(run))]
+            span = (nxt - prev) / max(1, len(run))
+            for k, j in enumerate(run):
+                times[j] = (prev + k * span, prev + (k + 1) * span - 0.03)
+    matched = sum(n for _, _, n in sm.get_matching_blocks())
+    print(f"[voice] aligned {matched}/{len(toks)} words", file=sys.stderr)
+    return [{"text": t, "start": a, "end": b} for t, (a, b) in zip(toks, times)]
+
+
+def recorded_scene(url: str, text: str, path: str, tempo: float):
+    """a pre-made voice line (e.g. vidIQ/ElevenLabs): download, speed up a touch, trim silence, align words"""
+    import urllib.request
+    raw = path + ".src.mp3"
+    for attempt in range(4):
+        try:
+            urllib.request.urlretrieve(url, raw); break
+        except Exception:
+            if attempt == 3: raise
+            import time; time.sleep(3 * 2 ** attempt)
+    trim = "silenceremove=start_periods=1:start_threshold=-45dB"
+    af = f"{trim},areverse,{trim},areverse,atempo={tempo}"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", af, "-ar", "48000", path], check=True)
+    dur = ffprobe_duration(path)
+    return align_words(text, path, dur)
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -62,7 +125,10 @@ def main():
             path = os.path.join(tmp, f"s{i:02d}.mp3")
             for attempt in range(5):  # the free voice service drops connections now and then: retry with backoff
                 try:
-                    words = asyncio.run(tts_scene(scene["line"], voice, path, rate))
+                    if ep.get("voFiles"):
+                        words = recorded_scene(ep["voFiles"][i], scene["line"], path, float(ep.get("voTempo", 1.0)))
+                    else:
+                        words = asyncio.run(tts_scene(scene["line"], voice, path, rate))
                     dur = ffprobe_duration(path)
                     clips.append((path, dur))
                     break
