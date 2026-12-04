@@ -1,0 +1,229 @@
+{
+ "title": "Napoleon Was Attacked by an Army of Rabbits 🐇 #shorts",
+ "scenes": [
+  {
+   "line": "Napoleon beat half the armies of Europe. Then he lost to rabbits.",
+   "bg": "fields",
+   "actors": [
+    {
+     "e": "🎖️",
+     "x": 0.3,
+     "anim": "bob"
+    },
+    {
+     "e": "🐇",
+     "x": 0.7,
+     "anim": "shake",
+     "at": "rabbits"
+    }
+   ],
+   "stamp": "NAPOLEON VS RABBITS",
+   "stampAt": 0.7,
+   "highlight": [
+    "armies",
+    "rabbits"
+   ]
+  },
+  {
+   "line": "In 1807, after signing a peace treaty, he wanted to celebrate with a rabbit hunt.",
+   "bg": "fields",
+   "actors": [
+    {
+     "e": "📜",
+     "x": 0.3,
+     "anim": "pop"
+    },
+    {
+     "e": "🎉",
+     "x": 0.65,
+     "anim": "pop",
+     "at": "celebrate"
+    }
+   ],
+   "stamp": "1807",
+   "stampAt": 0.4,
+   "highlight": [
+    "peace",
+    "celebrate",
+    "hunt"
+   ]
+  },
+  {
+   "line": "His chief of staff was told to arrange it. He rounded up hundreds of rabbits.",
+   "bg": "village",
+   "actors": [
+    {
+     "e": "🫡",
+     "x": 0.3,
+     "anim": "bob"
+    },
+    {
+     "e": "🐇",
+     "x": 0.6,
+     "anim": "pop",
+     "at": "rounded",
+     "size": 0.7
+    },
+    {
+     "e": "🐇",
+     "x": 0.8,
+     "anim": "pop",
+     "at": "hundreds",
+     "size": 0.7
+    }
+   ],
+   "stamp": "HUNDREDS",
+   "stampAt": 0.65,
+   "highlight": [
+    "hundreds",
+    "rabbits"
+   ]
+  },
+  {
+   "line": "One problem. They were tame rabbits, bought from farmers.",
+   "bg": "fields",
+   "actors": [
+    {
+     "e": "🐰",
+     "x": 0.5,
+     "anim": "pop",
+     "size": 1.1
+    }
+   ],
+   "stamp": "TAME",
+   "stampAt": 0.6,
+   "highlight": [
+    "tame",
+    "farmers"
+   ]
+  },
+  {
+   "line": "When the cages opened, the rabbits didn't run away. They ran straight at Napoleon.",
+   "bg": "fields",
+   "actors": [
+    {
+     "e": "🐇",
+     "x": 0.25,
+     "anim": "walk",
+     "size": 0.7
+    },
+    {
+     "e": "🐇",
+     "x": 0.5,
+     "anim": "walk",
+     "size": 0.7,
+     "at": "ran"
+    },
+    {
+     "e": "😱",
+     "x": 0.8,
+     "anim": "shake",
+     "at": "napoleon"
+    }
+   ],
+   "stamp": "CHARGE!",
+   "stampAt": 0.75,
+   "highlight": [
+    "didn't",
+    "straight",
+    "napoleon"
+   ]
+  },
+  {
+   "line": "They thought he was bringing dinner.",
+   "bg": "fields",
+   "actors": [
+    {
+     "e": "🥬",
+     "x": 0.5,
+     "anim": "grow",
+     "size": 1.1
+    }
+   ],
+   "stamp": "SNACK TIME",
+   "stampAt": 0.6,
+   "highlight": [
+    "dinner"
+   ]
+  },
+  {
+   "line": "According to a general who was there, they climbed his legs and swarmed his men.",
+   "bg": "fields",
+   "time": "dusk",
+   "actors": [
+    {
+     "e": "🐇",
+     "x": 0.3,
+     "anim": "shake",
+     "size": 0.8
+    },
+    {
+     "e": "🐇",
+     "x": 0.55,
+     "anim": "shake",
+     "size": 0.8,
+     "at": "climbed"
+    },
+    {
+     "e": "🐇",
+     "x": 0.8,
+     "anim": "shake",
+     "size": 0.8,
+     "at": "swarmed"
+    }
+   ],
+   "stamp": "OUTFLANKED",
+   "stampAt": 0.7,
+   "highlight": [
+    "climbed",
+    "swarmed"
+   ]
+  },
+  {
+   "line": "The emperor of France retreated to his carriage. The rabbits followed.",
+   "bg": "village",
+   "actors": [
+    {
+     "e": "🏃",
+     "x": 0.3,
+     "anim": "walk",
+     "size": 0.8
+    },
+    {
+     "e": "🐇",
+     "x": 0.65,
+     "anim": "walk",
+     "at": "rabbits",
+     "size": 0.8
+    }
+   ],
+   "stamp": "RETREAT",
+   "stampAt": 0.45,
+   "highlight": [
+    "retreated",
+    "followed"
+   ]
+  },
+  {
+   "line": "Generals couldn't stop him. Kings couldn't stop him. But for one afternoon, rabbits beat Napoleon.",
+   "bg": "fields",
+   "actors": [
+    {
+     "e": "🐇",
+     "x": 0.5,
+     "anim": "grow",
+     "size": 1.3
+    }
+   ],
+   "stamp": "RABBITS WIN",
+   "stampAt": 0.75,
+   "highlight": [
+    "rabbits",
+    "napoleon"
+   ]
+  }
+ ],
+ "series": "ABSURD BUT TRUE",
+ "voice": "bm_george",
+ "speed": 1.0
+}

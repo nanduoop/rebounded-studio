@@ -1,0 +1,254 @@
+{
+ "title": "Medieval Kids Drank Beer for Breakfast 🍺",
+ "series": "ABSURD BUT TRUE",
+ "voice": "bm_george",
+ "speed": 1.0,
+ "scenes": [
+  {
+   "line": "In medieval England, kids drank beer. For breakfast.",
+   "bg": "village",
+   "time": "dawn",
+   "actors": [
+    {
+     "e": "👦",
+     "x": 0.35,
+     "anim": "pop"
+    },
+    {
+     "e": "🍺",
+     "x": 0.68,
+     "anim": "slide",
+     "size": 0.8
+    }
+   ],
+   "stamp": "BEER FOR BREAKFAST",
+   "stampAt": 0.55,
+   "highlight": [
+    "beer",
+    "breakfast"
+   ]
+  },
+  {
+   "line": "Not a sip. A whole mug. Every single day.",
+   "bg": "kitchen",
+   "actors": [
+    {
+     "e": "🍺",
+     "x": 0.5,
+     "anim": "grow",
+     "size": 1.4
+    }
+   ],
+   "stamp": "EVERY. SINGLE. DAY.",
+   "stampAt": 0.6,
+   "highlight": [
+    "whole",
+    "every"
+   ]
+  },
+  {
+   "line": "Monks at Westminster Abbey got about a gallon of ale. Each. Per day.",
+   "bg": "abbey",
+   "actors": [
+    {
+     "e": "👨‍🦲",
+     "x": 0.3,
+     "anim": "bob"
+    },
+    {
+     "e": "🍺",
+     "x": 0.6,
+     "anim": "pop",
+     "size": 0.7,
+     "at": "gallon"
+    },
+    {
+     "e": "🍺",
+     "x": 0.75,
+     "anim": "pop",
+     "size": 0.7,
+     "at": "each"
+    },
+    {
+     "e": "🍺",
+     "x": 0.9,
+     "anim": "pop",
+     "size": 0.7,
+     "at": "per"
+    }
+   ],
+   "stamp": "1 GALLON A DAY",
+   "stampAt": 0.5,
+   "highlight": [
+    "gallon",
+    "each"
+   ]
+  },
+  {
+   "line": "Sailors in the Royal Navy? Also a gallon. Of beer. Before lunch.",
+   "bg": "sea",
+   "actors": [
+    {
+     "e": "⚓",
+     "x": 0.33,
+     "anim": "rock",
+     "size": 1.0
+    },
+    {
+     "e": "🍺",
+     "x": 0.68,
+     "anim": "pop",
+     "size": 0.9,
+     "at": "beer"
+    }
+   ],
+   "stamp": "ALSO A GALLON",
+   "stampAt": 0.45,
+   "highlight": [
+    "gallon",
+    "beer"
+   ]
+  },
+  {
+   "line": "The story everyone tells? The water was so filthy it would kill you.",
+   "bg": "river",
+   "time": "dusk",
+   "actors": [
+    {
+     "e": "💧",
+     "x": 0.4,
+     "anim": "bob"
+    },
+    {
+     "e": "☠️",
+     "x": 0.65,
+     "anim": "shake",
+     "at": "kill"
+    }
+   ],
+   "stamp": "DEADLY WATER?",
+   "stampAt": 0.6,
+   "highlight": [
+    "filthy",
+    "kill"
+   ]
+  },
+  {
+   "line": "Here's the twist. That's mostly a myth.",
+   "bg": "black",
+   "actors": [
+    {
+     "e": "🤔",
+     "x": 0.5,
+     "anim": "pop",
+     "size": 1.2
+    }
+   ],
+   "stamp": "MYTH",
+   "stampAt": 0.55,
+   "stampStyle": "big",
+   "highlight": [
+    "twist",
+    "myth"
+   ]
+  },
+  {
+   "line": "People drank water all the time. London even piped fresh water into the city in the twelve hundreds.",
+   "bg": "village",
+   "actors": [
+    {
+     "e": "⛲",
+     "x": 0.5,
+     "anim": "pop",
+     "size": 1.2
+    },
+    {
+     "e": "🙂",
+     "x": 0.2,
+     "anim": "walk",
+     "size": 0.7,
+     "at": "people"
+    }
+   ],
+   "stamp": "PIPED WATER · 1200s",
+   "stampAt": 0.6,
+   "highlight": [
+    "water",
+    "fresh"
+   ]
+  },
+  {
+   "line": "The real reason was food. Ale was liquid bread: cheap calories for people working in the fields all day.",
+   "bg": "fields",
+   "actors": [
+    {
+     "e": "🌾",
+     "x": 0.25,
+     "anim": "sway"
+    },
+    {
+     "e": "🍞",
+     "x": 0.5,
+     "anim": "pop",
+     "at": "liquid"
+    },
+    {
+     "e": "🍺",
+     "x": 0.75,
+     "anim": "pop",
+     "at": "bread"
+    }
+   ],
+   "stamp": "LIQUID BREAD",
+   "stampAt": 0.35,
+   "highlight": [
+    "food",
+    "bread",
+    "calories"
+   ]
+  },
+  {
+   "line": "And most of it was small beer. So weak you'd need a bucket to feel anything.",
+   "bg": "kitchen",
+   "actors": [
+    {
+     "e": "🪣",
+     "x": 0.5,
+     "anim": "grow",
+     "size": 1.2
+    }
+   ],
+   "stamp": "ABOUT 1–3% ALCOHOL",
+   "stampAt": 0.45,
+   "highlight": [
+    "small",
+    "weak",
+    "bucket"
+   ]
+  },
+  {
+   "line": "So nobody was drunk. They were just having lunch. Which is why, in medieval England, kids drank beer.",
+   "bg": "village",
+   "time": "dawn",
+   "actors": [
+    {
+     "e": "😌",
+     "x": 0.35,
+     "anim": "bob"
+    },
+    {
+     "e": "🍺",
+     "x": 0.65,
+     "anim": "bob",
+     "size": 0.8
+    }
+   ],
+   "stamp": "JUST LUNCH",
+   "stampAt": 0.35,
+   "highlight": [
+    "drunk",
+    "lunch"
+   ]
+  }
+ ]
+}

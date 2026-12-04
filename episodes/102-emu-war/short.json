@@ -1,0 +1,237 @@
+{
+ "title": "Australia Declared War on Emus. The Emus Won. 🐦 #shorts",
+ "scenes": [
+  {
+   "line": "In 1932, Australia sent soldiers with machine guns to fight birds. And lost.",
+   "bg": "fields",
+   "actors": [
+    {
+     "e": "🪖",
+     "x": 0.3,
+     "anim": "bob"
+    },
+    {
+     "e": "🐦",
+     "x": 0.7,
+     "anim": "shake",
+     "at": "birds"
+    }
+   ],
+   "stamp": "THE EMU WAR",
+   "stampAt": 0.7,
+   "highlight": [
+    "machine",
+    "birds",
+    "lost"
+   ]
+  },
+  {
+   "line": "About twenty thousand emus had invaded the wheat farms of Western Australia.",
+   "bg": "fields",
+   "actors": [
+    {
+     "e": "🐦",
+     "x": 0.2,
+     "anim": "walk",
+     "size": 0.7
+    },
+    {
+     "e": "🐦",
+     "x": 0.5,
+     "anim": "pop",
+     "size": 0.8,
+     "at": "emus"
+    },
+    {
+     "e": "🌾",
+     "x": 0.8,
+     "anim": "sway",
+     "at": "wheat"
+    }
+   ],
+   "stamp": "20,000 EMUS",
+   "stampAt": 0.4,
+   "highlight": [
+    "twenty",
+    "emus",
+    "wheat"
+   ]
+  },
+  {
+   "line": "The farmers asked for help. The army sent a major, two soldiers, and two Lewis guns.",
+   "bg": "village",
+   "actors": [
+    {
+     "e": "👨‍🌾",
+     "x": 0.25,
+     "anim": "bob"
+    },
+    {
+     "e": "🪖",
+     "x": 0.55,
+     "anim": "pop",
+     "at": "major"
+    },
+    {
+     "e": "🪖",
+     "x": 0.78,
+     "anim": "pop",
+     "at": "soldiers",
+     "size": 0.8
+    }
+   ],
+   "stamp": "OPERATION: BIRDS",
+   "stampAt": 0.6,
+   "highlight": [
+    "army",
+    "major",
+    "guns"
+   ]
+  },
+  {
+   "line": "The emus scattered into tiny groups, ran at thirty miles an hour, and simply would not stand still.",
+   "bg": "fields",
+   "actors": [
+    {
+     "e": "🐦",
+     "x": 0.3,
+     "anim": "walk",
+     "size": 0.8
+    },
+    {
+     "e": "💨",
+     "x": 0.6,
+     "anim": "pop",
+     "at": "ran"
+    },
+    {
+     "e": "🐦",
+     "x": 0.75,
+     "anim": "shake",
+     "at": "still",
+     "size": 0.8
+    }
+   ],
+   "stamp": "50 KM/H",
+   "stampAt": 0.55,
+   "highlight": [
+    "scattered",
+    "thirty",
+    "still"
+   ]
+  },
+  {
+   "line": "One ambush ended with the gun jamming. The birds just walked away.",
+   "bg": "fields",
+   "time": "dusk",
+   "actors": [
+    {
+     "e": "💥",
+     "x": 0.35,
+     "anim": "shake"
+    },
+    {
+     "e": "🐦",
+     "x": 0.7,
+     "anim": "walk",
+     "at": "birds"
+    }
+   ],
+   "stamp": "JAMMED",
+   "stampAt": 0.45,
+   "highlight": [
+    "jamming",
+    "walked"
+   ]
+  },
+  {
+   "line": "After about ten thousand bullets, the major claimed under a thousand birds.",
+   "bg": "fields",
+   "actors": [
+    {
+     "e": "🪖",
+     "x": 0.3,
+     "anim": "bob"
+    },
+    {
+     "e": "📉",
+     "x": 0.65,
+     "anim": "pop",
+     "at": "claimed"
+    }
+   ],
+   "stamp": "≈10 BULLETS PER BIRD",
+   "stampAt": 0.5,
+   "highlight": [
+    "ten",
+    "thousand",
+    "bullets"
+   ]
+  },
+  {
+   "line": "He said if we had an army with the bullet-carrying power of these birds, it would face any army in the world.",
+   "bg": "black",
+   "actors": [
+    {
+     "e": "🫡",
+     "x": 0.5,
+     "anim": "pop",
+     "size": 1.2
+    }
+   ],
+   "stamp": "RESPECT",
+   "stampAt": 0.75,
+   "highlight": [
+    "army",
+    "birds",
+    "world"
+   ]
+  },
+  {
+   "line": "The army pulled out. The newspapers mocked it. The emus kept the wheat.",
+   "bg": "village",
+   "actors": [
+    {
+     "e": "📰",
+     "x": 0.3,
+     "anim": "pop"
+    },
+    {
+     "e": "🐦",
+     "x": 0.7,
+     "anim": "bob",
+     "at": "emus"
+    }
+   ],
+   "stamp": "EMUS: 1  ARMY: 0",
+   "stampAt": 0.6,
+   "highlight": [
+    "pulled",
+    "mocked",
+    "emus"
+   ]
+  },
+  {
+   "line": "Which is why, to this day, people say Australia declared war on emus. And lost.",
+   "bg": "fields",
+   "actors": [
+    {
+     "e": "🐦",
+     "x": 0.5,
+     "anim": "grow",
+     "size": 1.2
+    }
+   ],
+   "stamp": "UNDEFEATED",
+   "stampAt": 0.6,
+   "highlight": [
+    "war",
+    "emus",
+    "lost"
+   ]
+  }
+ ],
+ "series": "ABSURD BUT TRUE",
+ "voice": "bm_george",
+ "speed": 1.0
+}

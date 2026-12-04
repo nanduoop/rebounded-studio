@@ -1,0 +1,219 @@
+{
+ "title": "London Smelled So Bad Parliament Almost Fled 🤢 #shorts",
+ "scenes": [
+  {
+   "line": "In 1858, London smelled so bad that Parliament nearly ran away from it.",
+   "bg": "river",
+   "time": "day",
+   "actors": [
+    {
+     "e": "🤢",
+     "x": 0.35,
+     "anim": "shake"
+    },
+    {
+     "e": "🏛️",
+     "x": 0.68,
+     "anim": "pop",
+     "at": "parliament"
+    }
+   ],
+   "stamp": "THE GREAT STINK",
+   "stampAt": 0.7,
+   "highlight": [
+    "smelled",
+    "bad",
+    "parliament"
+   ]
+  },
+  {
+   "line": "For centuries, the city's sewage went straight into the River Thames.",
+   "bg": "river",
+   "actors": [
+    {
+     "e": "🚽",
+     "x": 0.35,
+     "anim": "pop"
+    },
+    {
+     "e": "🌊",
+     "x": 0.68,
+     "anim": "pop",
+     "at": "thames"
+    }
+   ],
+   "stamp": "STRAIGHT IN",
+   "stampAt": 0.6,
+   "highlight": [
+    "sewage",
+    "thames"
+   ]
+  },
+  {
+   "line": "Then came a scorching summer. The river baked.",
+   "bg": "river",
+   "time": "dawn",
+   "actors": [
+    {
+     "e": "🌡️",
+     "x": 0.35,
+     "anim": "grow"
+    },
+    {
+     "e": "☀️",
+     "x": 0.7,
+     "anim": "pop",
+     "at": "river"
+    }
+   ],
+   "stamp": "HEATWAVE",
+   "stampAt": 0.5,
+   "highlight": [
+    "scorching",
+    "baked"
+   ]
+  },
+  {
+   "line": "The smell was so strong people called it the Great Stink.",
+   "bg": "river",
+   "actors": [
+    {
+     "e": "🤮",
+     "x": 0.5,
+     "anim": "shake",
+     "size": 1.2
+    }
+   ],
+   "stamp": "THE GREAT STINK",
+   "stampAt": 0.7,
+   "highlight": [
+    "smell",
+    "stink"
+   ]
+  },
+  {
+   "line": "Inside Parliament, they soaked the curtains in chemicals just to breathe.",
+   "bg": "abbey",
+   "actors": [
+    {
+     "e": "🪟",
+     "x": 0.35,
+     "anim": "pop"
+    },
+    {
+     "e": "🧪",
+     "x": 0.68,
+     "anim": "pop",
+     "at": "chemicals"
+    }
+   ],
+   "stamp": "CHEMICAL CURTAINS",
+   "stampAt": 0.6,
+   "highlight": [
+    "curtains",
+    "chemicals",
+    "breathe"
+   ]
+  },
+  {
+   "line": "Politicians talked about moving the whole government out of London.",
+   "bg": "abbey",
+   "actors": [
+    {
+     "e": "🏃",
+     "x": 0.3,
+     "anim": "walk",
+     "size": 0.8
+    },
+    {
+     "e": "🧳",
+     "x": 0.6,
+     "anim": "pop",
+     "at": "moving"
+    }
+   ],
+   "stamp": "EVACUATE?",
+   "stampAt": 0.6,
+   "highlight": [
+    "moving",
+    "government"
+   ]
+  },
+  {
+   "line": "Suddenly, after years of doing nothing, they found the money in about eighteen days.",
+   "bg": "black",
+   "actors": [
+    {
+     "e": "💰",
+     "x": 0.5,
+     "anim": "grow",
+     "size": 1.2
+    }
+   ],
+   "stamp": "18 DAYS",
+   "stampAt": 0.65,
+   "highlight": [
+    "nothing",
+    "money",
+    "eighteen"
+   ]
+  },
+  {
+   "line": "An engineer named Joseph Bazalgette built over a thousand miles of sewers.",
+   "bg": "village",
+   "actors": [
+    {
+     "e": "👷",
+     "x": 0.3,
+     "anim": "bob"
+    },
+    {
+     "e": "🧱",
+     "x": 0.6,
+     "anim": "pop",
+     "at": "built"
+    },
+    {
+     "e": "🧱",
+     "x": 0.8,
+     "anim": "pop",
+     "at": "sewers",
+     "size": 0.8
+    }
+   ],
+   "stamp": "1,100 MILES",
+   "stampAt": 0.6,
+   "highlight": [
+    "engineer",
+    "sewers"
+   ]
+  },
+  {
+   "line": "Many of them still work today. All because London smelled so bad that Parliament nearly ran away.",
+   "bg": "river",
+   "actors": [
+    {
+     "e": "✅",
+     "x": 0.35,
+     "anim": "pop"
+    },
+    {
+     "e": "🤢",
+     "x": 0.68,
+     "anim": "shake",
+     "at": "smelled"
+    }
+   ],
+   "stamp": "STILL WORKING",
+   "stampAt": 0.35,
+   "highlight": [
+    "still",
+    "today",
+    "smelled"
+   ]
+  }
+ ],
+ "series": "ABSURD BUT TRUE",
+ "voice": "bm_george",
+ "speed": 1.0
+}
