@@ -96,7 +96,7 @@ const SceneView: React.FC<{ scene: TimedScene; timeline: Timeline; index: number
   );
 };
 
-const BigCaption: React.FC<{ text: string; t: number }> = ({ text, t }) => {
+export const BigCaption: React.FC<{ text: string; t: number }> = ({ text, t }) => {
   const { fps } = useVideoConfig();
   const s = spring({ frame: t - 4, fps, config: { damping: 11, stiffness: 160 } });
   return (
@@ -122,7 +122,7 @@ function chunkWords(words: Word[]): Word[][] {
   return out;
 }
 
-const Captions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
+export const Captions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   // chunk per scene so a caption never runs across a scene cut

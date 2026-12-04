@@ -585,7 +585,11 @@ const inPark = (x: number, z: number) => z < 0 && x > 46 && x < 96 && z > -100 &
 const inMill = (x: number, z: number) => z < 0 && x > -66 && x < -14 && z > -90 && z < -54;
 const inChurch = (x: number, z: number) => (z > 0 && x > 10 && x < 38 && z > 46 && z < 84) || (z > 0 && x > 86 && x < 110 && z > 60 && z < 84);
 
-export const buildTown = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []) => {
+/** town mode leaves an open church square here (no houses, no trees) */
+let PLAZA = false;
+const inPlaza = (x: number, z: number) => PLAZA && x > -1 && x < 21 && z > 44 && z < 88;
+export const buildTown = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [], plaza = false) => {
+  PLAZA = plaza;
   const b = new Batch(), r = rng(11);
   sight = rays;
   const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length) % a.length];
@@ -605,7 +609,7 @@ export const buildTown = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []) => {
       let z = 46;
       while (z < 150) {
         const w = pick([7, 9]), h = pick([7, 8.4, 9.8]);
-        if (!inChurch(sx * 10, bank * (z + w / 2))) house(b, sx * 10, bank * (z + w / 2), sx < 0 ? Math.PI / 2 : -Math.PI / 2, w, 8, h, Math.floor(r() * 8));
+        if (!inChurch(sx * 10, bank * (z + w / 2)) && !inPlaza(sx * 10, bank * (z + w / 2))) house(b, sx * 10, bank * (z + w / 2), sx < 0 ? Math.PI / 2 : -Math.PI / 2, w, 8, h, Math.floor(r() * 8));
         z += w + (r() < 0.2 ? 3 : 0.3);
       }
     }

@@ -17,9 +17,14 @@ concurrency:
   group: render-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  render:
+  # 1) voice + timeline, and how to split the render
+  prep:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 15
+    outputs:
+      episode: ${{ steps.ep.outputs.episode }}
+      comp: ${{ steps.plan.outputs.comp }}
+      parts: ${{ steps.plan.outputs.parts }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
@@ -32,20 +37,82 @@ jobs:
           fi
           [ -z "$EP" ] && EP=$(ls episodes | sort | tail -1)
           echo "episode=$EP" >> "$GITHUB_OUTPUT"; echo "Rendering $EP"
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm, cache-dependency-path: studio/package-lock.json }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Build voice + timeline
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q edge-tts==7.4.2
+          python3 scripts/build_episode.py "episodes/${{ steps.ep.outputs.episode }}"
+      - name: Plan the render
+        id: plan
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, math
+          t = json.load(open("studio/public/episode/timeline.json"))
+          comp = "Town3D" if t.get("engine") == "town3d" else "Episode"
+          n = 6 if comp == "Town3D" else 1
+          total = t["totalFrames"]; step = math.ceil(total / n)
+          parts = [{"i": i, "range": f"{i*step}-{min(total, (i+1)*step)-1}"} for i in range(n) if i*step < total]
+          print(f"comp={comp}"); print("parts=" + json.dumps(parts))
+          PY
+          cat "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: episode-data, path: studio/public/episode, retention-days: 2 }
+
+  # 2) render the picture in parallel slices (the 3D engine takes ~3 s a frame)
+  chunk:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix:
+        part: ${{ fromJson(needs.prep.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: episode-data, path: studio/public/episode }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: studio/package-lock.json }
       - name: Install tools
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
-          pip install -q edge-tts==7.4.2
           npm --prefix studio ci --no-audit --no-fund
           cd studio && npx remotion browser ensure
-      - name: Build voice + timeline
-        run: python3 scripts/build_episode.py "episodes/${{ steps.ep.outputs.episode }}"
-      - name: Render video
-        run: cd studio && npx remotion render src/index.ts Episode ../out/video.mp4 --codec h264 --audio-codec aac --concurrency 2 --log error
+      - name: Render slice ${{ matrix.part.i }}
+        run: cd studio && npx remotion render src/index.ts ${{ needs.prep.outputs.comp }} ../out/part${{ matrix.part.i }}.mp4 --frames=${{ matrix.part.range }} --codec h264 --muted --gl=swangle --concurrency 2 --timeout 240000 --log error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part.i }}
+          path: out/part${{ matrix.part.i }}.mp4
+          retention-days: 2
+
+  # 3) join the slices, add the voice, QC, report
+  render:
+    needs: [prep, chunk]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick episode
+        id: ep
+        run: echo "episode=${{ needs.prep.outputs.episode }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: { name: episode-data, path: studio/public/episode }
+      - uses: actions/download-artifact@v4
+        with: { pattern: part-*, path: out/parts, merge-multiple: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Join slices + voice
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          ls out/parts | sort -V | sed "s|^|file 'parts/|; s|$|'|" > out/list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c copy out/picture.mp4
+          if [ -f studio/public/episode/voice.mp3 ]; then
+            ffmpeg -y -v error -i out/picture.mp4 -i studio/public/episode/voice.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest out/video.mp4
+          else
+            cp out/picture.mp4 out/video.mp4
+          fi
       - name: Automatic QC
         id: qc
         continue-on-error: true

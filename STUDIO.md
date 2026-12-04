@@ -74,6 +74,8 @@ episodes/001-molasses-flood/
 
 `scenes.json` fields: `title`, `look` (`flat` or `clay`), `voice` (an edge-tts voice name), `scenes[]` with `line`, `bg` (`town`, `sky`, `room`, `black`, `harbor`), `camera` (`push`, `pull`, `pan-left`, `pan-right`, `shake`), `cast[]` (`char`, `x` 0 to 1, `expr`, `action`), `props[]` (`tank`, `wave`, `paper`, `train`, `paint`, `judge`, `park`), and optional `caption` (big on-screen word or number). See `studio/src/types.ts` for the exact schema.
 
+**3D engine (default look from episode 002):** set `"engine": "town3d"` and give each scene a `shot3d`: `crowd` (`solo`, `few`, `many`, `doctors`, `band`, `collapse`, `sad`, `vitus`, `still`, `march`, `calm`, `none`), `light` (`day` or `golden`), optional `at` ([x, z] spot in the town square, default [6, 60]) and `keys` (1 to 3 camera shots, each `frame`: `aerial`, `wide`, `medium`, `close`, `low`, `spire`; `dir`: compass degrees, 0 = down the street, 90 = toward the church, 180 = toward the clock tower; `move`: `push`, `pull`, `pan-left`, `pan-right`, `shake`, `rise`). The cloud render splits the 3D video into 6 parallel slices, about 25 minutes in total. The engine is the MIT-licensed bridge engine from mromidev/claude-animated-shorts, adapted in `studio/src/bridge` and `studio/src/town`.
+
 ## 6. Story rules
 
 1. Hook is one impossible sentence, spoken in the first 2 seconds.

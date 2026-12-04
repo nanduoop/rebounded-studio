@@ -10,7 +10,11 @@ import { Pen, fxSign } from "./toon";
 import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, LFB, twoTone, untone } from "./shade";
 import { NOINK } from "./ink";
-import { Pool, Actor, Fx, stage, snapFx, splashFx, creakFx, SIGN_AT, SU_SWING } from "./cast";
+import { Pool, Actor, Fx, stage, snapFx, splashFx, creakFx, SIGN_AT, SU_SWING, Stage, CamInfo } from "./cast";
+import type { Cam } from "./story";
+import { STAGE_AT, STAGE_H } from "../town/crowd";
+
+export type TownFrame = { cam: Cam; light: "day" | "golden"; sunFwd: [number, number]; sunAz?: number; sunEl?: number; stage: (ci: CamInfo) => Stage; props?: string[] };
 import { FPS, D0, SHOTS, PARK, ANCHOR, SNAP, camAt, bridgeState, deckY, dropW, shapeZ, snapEnd, front, BridgeState, V3, smooth, FOREGROUND, ShotDef } from "./story";
 
 // ---------------- assets ----------------
@@ -112,8 +116,12 @@ export class World {
   private frustum = new THREE.Frustum();
   private m4 = new THREE.Matrix4(); private v = new THREE.Vector3(); private sph = new THREE.Sphere();
 
-  constructor(kit: Kit) {
+  private BR: boolean;
+  private hidden: THREE.Object3D[] = [];
+  private townProps: Record<string, THREE.Object3D> = {};
+  constructor(kit: Kit, opts: { bridge?: boolean } = {}) {
     const R = this.root, M: Mats = {};
+    const BR = opts.bridge !== false; this.BR = BR;
     // ---- sky + light ----
     // sky: 5 colour stops by elevation (textures.md 5.2 #5 + depth.md 2/6.5), written as tone-map-inverted linear values
     this.skyMat = new THREE.ShaderMaterial({
@@ -179,7 +187,7 @@ export class World {
     }
     b.add(quadUp(-900, 900, -30, 30, 225, 7.5, -0.6 - D0), M.bed);
     // towers: twin stone columns on plinths, lintel, cornice, pyramid caps, iron saddles; flag poles
-    for (const zc of [-27, 27]) {
+    if (BR) for (const zc of [-27, 27]) {
       for (const xc of [-3.35, 3.35]) {
         b.add(boxGeo(V(xc - 0.7, -0.6, zc - 0.8), V(xc + 0.7, 15.6, zc + 0.8), 2), M.tower);
         b.add(boxGeo(V(xc - 0.95, -0.6, zc - 1.05), V(xc + 0.95, 1.1, zc + 1.05), 2), M.tower);
@@ -215,8 +223,11 @@ export class World {
     b.add(beamBetween(V(PARK[0], D0 + 3.0, PARK[2] - 2.35), V(PARK[0], D0 + 3.0, PARK[2] + 2.35), 0.17), M.wood);
     const sandG = new THREE.CircleGeometry(3.4, 32); sandG.rotateX(-Math.PI / 2);
     b.add(sandG, M.sand, new THREE.Matrix4().makeTranslation(PARK[0], D0 + 0.012, PARK[2]));
+    // town mode: a cobbled church square between the main street and the clock tower (far bank)
+    if (!BR) { b.add(quadUp(6, 18.4, 44.5, 88, 3.1, 10.9, 0.013), M.cobble); b.add(quadUp(18.4, 21.4, 44.5, 51.6, 0.75, 1.8, 0.013), M.cobble); }
     b.build(R);
-    buildTown(R, kit, sightLines());
+    buildTown(R, kit, BR ? sightLines() : [], !BR);
+    const n0 = R.children.length;
 
     // water: its own mesh so the ripples can drift
     // river: depression-angle gradient + sparse marks (textures.md 5.2 #4), sun visibility captured for the bridge shadow
@@ -296,6 +307,19 @@ export class World {
       f.position.set(0, 20.75, zc); f.castShadow = true; f.frustumCulled = false;
       this.flags.push(f); R.add(f);
     }
+    if (!BR) { R.children.slice(n0).forEach((o) => { if (o !== wm) o.visible = false; }); this.hidden = R.children.slice(n0).filter((o) => o !== wm); }
+    if (!BR) {
+      // the wooden dance stage the city built (town prop "stage")
+      const g = new THREE.Group(), [sx, , sz] = STAGE_AT;
+      const top = new THREE.Mesh(boxGeo(V(sx - 2.6, D0, sz - 1.4), V(sx + 2.6, D0 + STAGE_H, sz + 1.4), 1), lam("planksHD", () => ({ map: planksHD() })));
+      g.add(top);
+      for (const [dx, dz] of [[-2.4, -1.25], [2.4, -1.25]]) {
+        const post = new THREE.Mesh(boxGeo(V(sx + dx - 0.08, D0 + STAGE_H, sz + dz - 0.08), V(sx + dx + 0.08, D0 + STAGE_H + 2.6, sz + dz + 0.08)), M.wood);
+        g.add(post);
+      }
+      g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; });
+      g.visible = false; this.townProps.stage = g; R.add(g);
+    }
     // chimney smoke
     const smokeT = smokeTex();
     for (const [top, n] of [[[-22, D0 + 30.6, -77], 7], [[-80, D0 + 24.6, 93], 6]] as const)
@@ -317,7 +341,7 @@ export class World {
     R.add(this.sign);
     this.swing = new Actor(R, swingGeo);
     // the CAM agent's near framing objects: built once, never passed through the sight-line filter, toggled per frame
-    for (const fg of FOREGROUND) {
+    if (BR) for (const fg of FOREGROUND) {
       const o = kitClone(kit, fg.kit, fg.s ?? 1);
       if (!o) continue;
       o.position.set(...fg.pos); o.rotation.y = fg.yaw ?? 0; o.visible = false;
@@ -456,6 +480,111 @@ export class World {
     for (const a of used) a.bind();
     for (const e of fused) e.bind();
     return focus;
+  }
+
+  /** town mode (no bridge story): pose camera, light, sky and cast from a generic frame spec */
+  updateTown(f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene, fr: TownFrame) {
+    const t = f / FPS, L = LIGHTS[fr.light], K = LOOK[fr.light], c = fr.cam;
+    cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
+    cam.fov = c.fov; cam.near = 0.2; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    const focus = V(...c.look), dist = cam.position.distanceTo(focus);
+    cam.layers.enable(NOINK);
+    // camera-relative sun, frozen per shot by the caller's forward direction
+    const [fx0, fz0] = fr.sunFwd, n = Math.hypot(fx0, fz0) || 1, fx = fx0 / n, fz = fz0 / n;
+    const az = THREE.MathUtils.degToRad(fr.sunAz ?? L.az), el = THREE.MathUtils.degToRad(fr.sunEl ?? L.el);
+    const hx = fx * Math.cos(az) - fz * Math.sin(az), hz = fz * Math.cos(az) + fx * Math.sin(az);
+    const sunDir = V(hx * Math.cos(el), Math.sin(el), hz * Math.cos(el)).normalize();
+    this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
+    this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI;
+    let Rr = THREE.MathUtils.clamp(dist * 1.15 + 7, 12, 95);
+    if (fr.light === "golden") Rr = Math.max(Rr, 30);
+    this.sun.position.copy(focus).addScaledVector(sunDir, 220); this.sun.target.position.copy(focus);
+    const sc = this.sun.shadow.camera;
+    sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 20; sc.far = 480; sc.updateProjectionMatrix();
+    this.sun.shadow.bias = L.bias; this.sun.shadow.normalBias = L.normalBias * (Rr / 12);
+    this.fill.intensity = 0;
+    TONE.uLitCol.value.set(...L.lit); TONE.uShadeCol.value.set(...L.shade); TONE.uShadeLift.value.set(...L.lift);
+    TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...K.bounce); TONE.uSat.value = K.sat;
+    CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad;
+    CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
+    const su = this.skyMat.uniforms;
+    K.sky.c.forEach((h, i) => untone(h, su["c" + i].value));
+    const e = K.sky.e.map((deg) => THREE.MathUtils.degToRad(deg));
+    su.e.value.set(e[1], e[2], e[3], e[4]);
+    this.sky.position.copy(cam.position);
+    untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar;
+    scene.fog = this.fog; scene.background = null;
+    const showSun = fr.light === "golden";
+    this.sunDisc.visible = this.sunHalo.visible = showSun;
+    if (showSun) {
+      this.sunDisc.position.copy(cam.position).addScaledVector(sunDir, 900);
+      this.sunDisc.scale.setScalar(2 * 900 * Math.tan(THREE.MathUtils.degToRad(1.7)));
+      this.sunHalo.position.copy(this.sunDisc.position); this.sunHalo.scale.setScalar(2 * 900 * Math.tan(THREE.MathUtils.degToRad(24)));
+      (this.sunHalo.material as THREE.SpriteMaterial).color.set(L.sunDisc).multiplyScalar(1.3);
+    }
+    for (let i = 0; i < this.clouds.length; i++) {
+      const m = this.clouds[i], mat = m.material as THREE.MeshBasicMaterial;
+      m.lookAt(cam.position.x, m.position.y, cam.position.z);
+      mat.map = this.cloudMaps[fr.light][i % 4];
+    }
+    const W = this.WU, wc = K.water;
+    untone(wc.near, W.wNearC.value); untone(wc.mid, W.wMidC.value); untone(wc.far, W.wFarC.value);
+    untone(wc.crest, W.wCrest.value); untone(wc.trough, W.wTrough.value); untone(wc.glint, W.wGlint.value);
+    W.wShade.value.set(...wc.shade); W.wTime.value = t;
+    for (const g of this.fgs) g.o.visible = false;
+    for (const o of this.hidden) o.visible = false;
+    this.sign.visible = false;
+    for (const [k, o] of Object.entries(this.townProps)) o.visible = !!fr.props?.includes(k);
+    for (const sm of this.smoke) {
+      const u = (t * 0.11 + sm.k) % 1, sz = 3 + u * 9;
+      sm.m.position.set(sm.top[0] - u * 18, sm.top[1] + u * 13 + u * u * 4, sm.top[2] + u * 3);
+      sm.m.scale.set(sz, sz, 1); sm.m.quaternion.copy(cam.quaternion);
+      sm.mat.opacity = 0.85 * (1 - u) ** 1.2;
+    }
+    const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
+    const st = fr.stage({ pos: cam.position, right, sun: sunDir });
+    this.placeCast(st, cam, L, fr.light === "golden" ? "#ffcf9e" : "#ffffff");
+    return focus;
+  }
+
+  private placeCast(st: Stage, cam: THREE.PerspectiveCamera, L: LightPreset, tint: string) {
+    this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    let ai = 0;
+    const used: Actor[] = [];
+    for (const p of st.places) {
+      const sc2 = p.scale ?? 1;
+      if (p.geo !== "swing" && !this.frustum.intersectsSphere(this.sph.set(this.v.set(p.x, p.y + 1.1 * sc2, p.z), 3.5))) continue;
+      const a = p.geo === "swing" ? this.swing : this.actor(ai++);
+      const [w, h, k] = p.size ?? [300, 500, 0.5];
+      a.r = this.pool.req(p.key, w, h, k, p.draw);
+      a.mesh.visible = true;
+      a.mesh.position.set(p.x, p.y, p.z);
+      a.mesh.rotation.set(0, p.yaw ?? Math.atan2(cam.position.x - p.x, cam.position.z - p.z), p.roll ?? 0);
+      a.mesh.scale.set(p.mirror ? -sc2 : sc2, sc2, sc2);
+      if (a.mat.emissiveMap) a.mat.emissive.set(tint);
+      a.mesh.castShadow = p.geo === "swing" ? true : L.actorShadow;
+      used.push(a);
+    }
+    for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = false;
+    if (!used.includes(this.swing)) this.swing.mesh.visible = false;
+    let fi = 0;
+    const fused: Fx[] = [];
+    for (const p of st.fx) {
+      if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(p.x, p.y, p.z), Math.max(p.w, p.h)))) continue;
+      const e = this.fx(fi++);
+      e.r = this.pool.req(p.key, p.cw, p.ch, 1, p.draw);
+      e.use(!!p.soft);
+      e.mesh.visible = true;
+      e.mesh.position.set(p.x, p.y, p.z);
+      if (p.flat) e.mesh.rotation.set(-Math.PI / 2, 0, p.rot ?? 0);
+      else { e.mesh.quaternion.copy(cam.quaternion); e.mesh.rotateZ(p.rot ?? 0); }
+      e.mesh.scale.set(p.w, p.h, 1);
+      fused.push(e);
+    }
+    for (let i = fi; i < this.fxs.length; i++) this.fxs[i].mesh.visible = false;
+    this.pool.flush();
+    for (const a of used) a.bind();
+    for (const e of fused) e.bind();
   }
 
   private poseBridge(b: BridgeState, t: number, tau: number, id: number) {
