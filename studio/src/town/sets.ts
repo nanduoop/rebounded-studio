@@ -34,6 +34,11 @@ const room = (g: THREE.Group, cx: number, cz: number, w: number, d: number, h: n
   box(g, cx - w / 2, D0, cz + d / 2, cx + w / 2, D0 + h, cz + d / 2 + 0.3, wall, 3);
   box(g, cx - w / 2 - 0.3, D0, cz - d / 2, cx - w / 2, D0 + h, cz + d / 2 + 0.3, wall, 3);
   box(g, cx + w / 2, D0, cz - d / 2, cx + w / 2 + 0.3, D0 + h, cz + d / 2 + 0.3, wall, 3);
+  // dark roof space above the walls, so no shot ever sees the town over the top
+  const dk = lam("roomDark", () => ({ color: "#241a14" }));
+  box(g, cx - w / 2 - 0.3, D0 + h, cz + d / 2, cx + w / 2 + 0.3, D0 + h + 10, cz + d / 2 + 0.3, dk);
+  box(g, cx - w / 2 - 0.3, D0 + h, cz - d / 2, cx - w / 2, D0 + h + 10, cz + d / 2 + 0.3, dk);
+  box(g, cx + w / 2, D0 + h, cz - d / 2, cx + w / 2 + 0.3, D0 + h + 10, cz + d / 2 + 0.3, dk);
 };
 
 const table = (g: THREE.Group, x: number, z: number, w: number, d: number, m: THREE.Material) => {
@@ -62,7 +67,7 @@ export const buildSets = (): Record<SetName, THREE.Group> => {
   // ---- famine home: bare table, one crust, empty baskets, a sick child's cot, grey rain at the window ----
   {
     const g = new THREE.Group(), [cx, cz] = SETS.famine;
-    room(g, cx, cz, 9, 8, 4.2, plaster, wood);
+    room(g, cx, cz - 5, 9, 18, 4.2, plaster, wood); // deep toward the camera so wide shots stay inside
     for (let i = -1; i <= 1; i++) box(g, cx - 4.5, D0 + 3.6, cz + i * 2.4 - 0.12, cx + 4.5, D0 + 3.85, cz + i * 2.4 + 0.12, beam);
     windowLight(g, cx + 1.2, D0 + 1.6, cx + 2.8, D0 + 3.0, cz + 3.98, "#a9b8c8");
     table(g, cx - 0.6, cz + 1.6, 1.8, 0.9, dark);
@@ -123,6 +128,11 @@ export const buildSets = (): Record<SetName, THREE.Group> => {
     box(g, cx - 0.7, D0, cz + 3.95, cx + 0.7, D0 + 2.2, cz + 4.0, dark); // door
     box(g, cx - 1.2, D0, cz + 1.2, cx + 1.2, D0 + 0.45, cz + 1.7, st); // stone bench
     box(g, cx - 0.8, D0 + 0.005, cz - 30, cx + 0.8, D0 + 0.02, cz + 4, lam("path", () => ({ color: "#c9b48a" }))); // path
+    // rolling hills behind the chapel (the shrine stood in the hills above Saverne)
+    [[-26, 38, 22, 0.32], [8, 48, 30, 0.28], [34, 36, 20, 0.36], [-6, 70, 40, 0.3]].forEach(([dx, dz, r, sy], i) => {
+      const h = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 16), lam("hill" + i, () => ({ color: ["#5f8a3c", "#4f7a34", "#6a9444", "#47703a"][i] })));
+      h.scale.set(1, sy, 1); h.position.set(cx + dx, D0 - 0.5, cz + dz); g.add(h);
+    });
     out.shrine = g;
   }
   // ---- the drum left on the cobbles ----

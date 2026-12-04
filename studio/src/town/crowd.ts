@@ -80,7 +80,7 @@ const scatter = (n: number, c: V3, r: number, seed: number, keepOut = 0): [numbe
   for (let k = 0; pts.length < n && k < n * 40; k++) {
     const a = hh(k, seed) * Math.PI * 2, d = keepOut + Math.sqrt(hh(k, seed + 1)) * (r - keepOut);
     const x = c[0] + Math.cos(a) * d, z = c[2] + Math.sin(a) * d;
-    if (x < -5.4 || x > 18) continue; // between the house fronts and the church wall
+    if (c[0] > -20 && c[0] < 30 && (x < -5.4 || x > 18)) continue; // in town: between the house fronts and the church wall
     if (pts.every(([px, pz]) => Math.hypot(px - x, pz - z) > 1.05)) pts.push([x, z]);
   }
   return pts;
@@ -192,7 +192,7 @@ export const crowdStage = (kind: CrowdKind, cam: CamInfo, light: "day" | "golden
       break;
     }
     case "famine": { // the starving home: mother at the bare table, the sick child on the cot
-      putSprite(out, cam, 510, "mother_sit_sad", c[0] - 0.5, c[2] + 0.95, 560);
+      putSprite(out, cam, 510, "mother_sit_sad", c[0], c[2] + 0.95, 560);
       put(out, cam, who(500, KID, "kid"), c[0] - 2.8, c[2] + 2.0, { mode: "sit", expr: "pained", blink: lidAt(t, 500) }, 0.72, D0 + 0.5);
       break;
     }

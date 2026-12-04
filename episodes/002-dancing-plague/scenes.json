@@ -121,22 +121,21 @@
     "light": "day",
     "keys": [
      {
-      "frame": "aerial",
-      "dir": 0,
-      "move": "push",
-      "crowd": "empty"
-     },
-     {
       "frame": "wide",
       "dir": 0,
-      "move": "pan-right",
-      "on": "frau"
+      "move": "push"
+     },
+     {
+      "frame": "feet",
+      "dir": 10,
+      "move": "push",
+      "on": "street"
      },
      {
       "frame": "medium",
       "dir": 30,
       "move": "crash",
-      "on": "started"
+      "on": "dance"
      }
     ]
    },
@@ -495,7 +494,7 @@
     "light": "day",
     "at": [
      0,
-     -206
+     -200
     ],
     "keys": [
      {
@@ -510,13 +509,9 @@
       "on": "families"
      },
      {
-      "frame": "close",
-      "dir": -10,
+      "frame": "insert",
+      "dir": 0,
       "move": "crash",
-      "at": [
-       -0.2,
-       -198.8
-      ],
       "on": "crust"
      }
     ]
@@ -687,7 +682,7 @@
    "emotion": "relief",
    "bg": "park",
    "camera": "pan-left",
-   "caption": "SEPTEMBER",
+   "caption": "RED SHOES",
    "props": [
     {
      "type": "tree",
@@ -791,5 +786,6 @@
    ]
   }
  ],
- "engine": "town3d"
+ "engine": "town3d",
+ "voiceRate": "+30%"
 }
