@@ -74,6 +74,8 @@ episodes/001-molasses-flood/
 
 `scenes.json` fields: `title`, `look` (`flat` or `clay`), `voice` (an edge-tts voice name), `scenes[]` with `line`, `bg` (`town`, `sky`, `room`, `black`, `harbor`), `camera` (`push`, `pull`, `pan-left`, `pan-right`, `shake`), `cast[]` (`char`, `x` 0 to 1, `expr`, `action`), `props[]` (`tank`, `wave`, `paper`, `train`, `paint`, `judge`, `park`), and optional `caption` (big on-screen word or number). See `studio/src/types.ts` for the exact schema.
 
+**3D engine (default look from episode 002):** set `"engine": "town3d"` and give each scene a `shot3d`: `crowd` (`solo`, `few`, `many`, `doctors`, `band`, `collapse`, `sad`, `vitus`, `still`, `march`, `calm`, `none`), `light` (`day` or `golden`), optional `at` ([x, z] spot in the town square, default [6, 60]) and `keys` (1 to 3 camera shots, each `frame`: `aerial`, `wide`, `medium`, `close`, `low`, `spire`; `dir`: compass degrees, 0 = down the street, 90 = toward the church, 180 = toward the clock tower; `move`: `push`, `pull`, `pan-left`, `pan-right`, `shake`, `rise`). The cloud render splits the 3D video into 12 parallel slices (about 45 to 60 minutes; the cloud runners draw 3D on the CPU, so each video uses roughly 8 runner-hours of Actions minutes). The engine is the MIT-licensed bridge engine from mromidev/claude-animated-shorts, adapted in `studio/src/bridge` and `studio/src/town`.
+
 ## 6. Story rules
 
 1. Hook is one impossible sentence, spoken in the first 2 seconds.
@@ -82,11 +84,22 @@ episodes/001-molasses-flood/
 4. Facts must be true. Anything dramatized is noted in the description.
 5. Title under 50 characters.
 
-## 7. QC checklist (every render)
+## 7. QC: nothing reaches the owner below 8/10
 
-Automatic (`scripts/qc.py`): length 61 to 180 s, 1080x1920, 30 fps, audio present, loudness about -14 LUFS, true peak under -1 dB, no silence over 1.5 s, no black frames over 0.5 s, no frozen video over 2 s.
+Claude is the QC manager and owns the verdict. Be brutally honest: say what is bad first, give a score, and never send a video that only passed the technical checks.
 
-Visual pass (Claude Code reading `frames/`): picture changes every 2 to 3 s, captions readable and in sync, characters consistent, nothing cut off at the edges, no glitches.
+Gates, in order:
+1. **Script:** hook in sentence one, "You see" turn, flip ending, 3.5 to 4 words/s, 61 to 75 s, every fact sourced in brief.md.
+2. **Storyboard:** `storyboard.md` splits every line at its key words. Each beat (1.5 to 3 s) says what is literally on screen, who holds what, the set, the light and the camera move. A line without a literal picture fails.
+3. **Still frames:** a quarter-size still per shot, checked against the storyboard and the character spec, before the full render.
+4. **Technical (automatic, `scripts/qc.py`):** length, 1080x1920, 30 fps, audio, about -14 LUFS, true peak under -1 dB, no silence over 1.5 s, no black frames over 0.5 s, no frozen video over 2 s.
+5. **Final viewing:** Claude watches at 2 frames/s and writes the score per line into `qc.md`.
+
+Scorecard (8+ to send): every line literally illustrated 3 · characters meet spec 2 · at least 4 sets and 2 light moods 1 · picture changes every 1.5 to 3 s 1 · camera grammar 1 · captions readable and in sync 1 · would the owner stop scrolling 1.
+
+Hard fails (score 0): a face or subject cut off or blocked; a shot of nothing (empty wall, sky or floor); anything from the wrong era; a wrong fact; a frame that looks like a glitch; broken or silent voice.
+
+Character spec: each named character has one signature item readable in silhouette, 2 to 3 colours and 2+ costume details, legs visible (no bottle-shaped dresses), a deadpan default face with big expressions only on the punch word, something in their hands in every shot, and at most 3 characters in focus (crowds stay in the background).
 
 ## 8. Budget
 
