@@ -527,7 +527,7 @@
    ]
   },
   {
-   "line": "And in church, they prayed to Saint Vitus, a saint they believed could punish sinners by making them dance.",
+   "line": "In the church stood a statue of Saint Vitus, and people believed he punished sinners by making them dance.",
    "emotion": "explaining",
    "bg": "room",
    "camera": "push",
@@ -567,7 +567,7 @@
        40,
        -196.5
       ],
-      "on": "saint"
+      "on": "statue"
      },
      {
       "frame": "low",
@@ -577,7 +577,7 @@
        40,
        -200
       ],
-      "on": "punish"
+      "on": "punished"
      }
     ]
    },
@@ -586,7 +586,7 @@
    ]
   },
   {
-   "line": "So when Troffea danced, the whole town stared and whispered one word: curse. And one by one, their own feet started moving too.",
+   "line": "So when Troffea danced, neighbours crossed themselves and whispered: curse. Then, one by one, their own feet started moving too.",
    "emotion": "insight",
    "bg": "black",
    "camera": "pull",
