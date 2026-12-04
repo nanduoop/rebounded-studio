@@ -165,6 +165,9 @@ def check_script(ep, script_md=""):
         "flip": "Does the last line flip, pay off or call back to the opening line?",
     }
     questions = {k: {"type": "noul", "instructions": q} for k, q in rules.items()}
+    for n, l in enumerate(lines):  # owner rule: every line must be illustrated literally
+        questions[f"vis{n + 1}"] = {"type": "noul", "instructions": f"Can line {n + 1} (\"{l}\") be shown on screen literally, "
+                                    "as one clear concrete picture of people, objects or places, without abstract symbols?"}
     questions["overall"] = {"type": "score", "instructions": "Overall, how good is this as a 60 to 75 second YouTube Shorts narration?",
                             "criteria": ["Unusable", "Weak", "Okay", "Good", "Excellent, would go viral"]}
     answers, tokens = decide(state, questions)
@@ -173,11 +176,14 @@ def check_script(ep, script_md=""):
     for k in rules:
         if _p(answers, k) < cfg.get("min_each_rule", 0.5):
             reasons.append(f"{k}: {rules[k]} (Jev says {_p(answers, k):.2f})")
+    abstract = [n + 1 for n in range(len(lines)) if _p(answers, f"vis{n + 1}") < cfg.get("min_literal", 0.5)]
+    if len(abstract) > cfg.get("max_abstract_lines", 2):
+        reasons.append(f"lines {abstract} are hard to show as a literal picture; rewrite them around something visible")
     overall = _p(answers, "overall", "score")
     if overall < cfg.get("min_overall", 2.5):
         reasons.append(f"overall score {overall:.1f}/4 is below {cfg.get('min_overall', 2.5)}")
-    v = {"pass": not reasons, "overall": round(overall, 2), "reasons": reasons}
-    _log("script", title[:60], answers, {"pass": v["pass"], "overall": v["overall"], "n_reasons": len(reasons)}, tokens)
+    v = {"pass": not reasons, "overall": round(overall, 2), "abstract_lines": abstract, "reasons": reasons}
+    _log("script", title[:60], answers, {"pass": v["pass"], "overall": v["overall"], "abstract_lines": abstract, "n_reasons": len(reasons)}, tokens)
     return v
 
 
