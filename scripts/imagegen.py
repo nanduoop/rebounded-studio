@@ -59,7 +59,7 @@ def save(res, path):
     print(f"  saved {path.name}  tokens in/out {u.get('input_tokens')}/{u.get('output_tokens')}")
 
 
-def turn(prompt, size, prev=None, refs=()):
+def turn(prompt, size, prev=None, refs=(), **_):
     body = {"model": MODEL, "tools": [{"type": "image_generation", "size": size}]}
     if refs:
         parts = [{"type": "input_text", "text": prompt}]
@@ -90,12 +90,13 @@ def main(ep):
         print(f"anchor {a['name']}")
         res = turn(f"{a['prompt']}\n\nArt style: {style}", a.get("size", "1536x1024"), prev, refs=done_refs if not prev else ())
         save(res, path); prev = res["id"]
-    if prev is None:  # all anchors on disk: start a conversation that holds them as references
+    if prev is None or (done_refs and len(done_refs) < len(spec["anchors"])):
+        # anchors (partly) on disk: start a conversation that holds ALL of them as references
         print("anchors exist; attaching them as references")
         names = ", ".join(a["name"] for a in spec["anchors"])
         res = turn(f"These are the reference sheets for our story ({names}), in this order. "
                    f"Remember each by name. Reply with one small neutral image of the first one.\n\nArt style: {style}",
-                   "1024x1024", refs=[out / f"{a['name']}.png" for a in spec["anchors"]])
+                   "1024x1024", refs=[out / f"{a['name']}.png" for a in spec["anchors"]], prev=None)
         prev = res["id"]
 
     # 2. shots: each chains from the anchor conversation (parallel, independent of each other)
