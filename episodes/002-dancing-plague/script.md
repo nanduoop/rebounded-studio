@@ -11,6 +11,6 @@
 9. You see, Strasbourg was starving. Families sat at empty tables with one crust of bread, after years of famine and disease.
 10. And in church, they prayed to Saint Vitus, a saint they believed could punish sinners by making them dance.
 11. So when Troffea danced, the whole town stared and whispered one word: curse. And one by one, their own feet started moving too.
-12. Finally, the council banned music in the streets, and carted the dancers up into the hills, to the saint's shrine.
-13. There they were given red shoes, prayers and rest. By September, the dancing had stopped.
-14. The cure for the dancing plague was never more music. It was silence.
+12. Finally, the council banned all music in the streets, and loaded the dancers onto carts, bound for a shrine in the hills.
+13. There, each dancer was given a pair of red shoes and a blessing. Within days, their feet went still.
+14. So the cure for a town that couldn't stop dancing was never more music. It was silence.

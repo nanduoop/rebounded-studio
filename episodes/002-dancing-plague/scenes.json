@@ -633,7 +633,7 @@
    ]
   },
   {
-   "line": "Finally, the council banned music in the streets, and carted the dancers up into the hills, to the saint's shrine.",
+   "line": "Finally, the council banned all music in the streets, and loaded the dancers onto carts, bound for a shrine in the hills.",
    "emotion": "turn",
    "bg": "town",
    "camera": "push",
@@ -674,7 +674,7 @@
        -90,
        -204
       ],
-      "on": "carted"
+      "on": "loaded"
      }
     ]
    },
@@ -683,7 +683,7 @@
    ]
   },
   {
-   "line": "There they were given red shoes, prayers and rest. By September, the dancing had stopped.",
+   "line": "There, each dancer was given a pair of red shoes and a blessing. Within days, their feet went still.",
    "emotion": "relief",
    "bg": "park",
    "camera": "pan-left",
@@ -725,26 +725,27 @@
       "frame": "medium",
       "dir": 0,
       "move": "push",
-      "on": "prayers"
+      "on": "blessing"
      },
      {
-      "frame": "insert",
+      "frame": "feet",
       "dir": 0,
       "move": "push",
       "at": [
        -90,
        -198.6
       ],
-      "on": "september"
+      "on": "feet"
      }
     ]
    },
    "highlight": [
-    "red shoes"
+    "red shoes",
+    "still"
    ]
   },
   {
-   "line": "The cure for the dancing plague was never more music. It was silence.",
+   "line": "So the cure for a town that couldn't stop dancing was never more music. It was silence.",
    "emotion": "flip ending",
    "bg": "black",
    "camera": "push",
