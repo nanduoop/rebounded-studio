@@ -10,7 +10,7 @@
 8. It only got worse. Dancers collapsed on the cobbles from exhaustion, and some chronicles say people died.
 9. You see, Strasbourg was starving. Families sat at empty tables with one crust of bread, after years of famine and disease.
 10. In the church stood a statue of Saint Vitus, and people believed he punished sinners by making them dance.
-11. So when Troffea danced, neighbours crossed themselves and whispered: curse. Then, one by one, their own feet started moving too.
+11. So when Troffea danced, her neighbours crossed themselves and whispered: curse. Then their own feet began to tap, then kick, then spin.
 12. Finally, the council banned all music in the streets, and loaded the dancers onto carts, bound for a shrine in the hills.
 13. There, each dancer was given a pair of red shoes and a blessing. Within days, their feet went still.
 14. So the cure for a town that couldn't stop dancing was never more music. It was silence.

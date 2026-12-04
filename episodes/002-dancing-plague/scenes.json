@@ -581,7 +581,7 @@
    ]
   },
   {
-   "line": "So when Troffea danced, neighbours crossed themselves and whispered: curse. Then, one by one, their own feet started moving too.",
+   "line": "So when Troffea danced, her neighbours crossed themselves and whispered: curse. Then their own feet began to tap, then kick, then spin.",
    "emotion": "insight",
    "bg": "black",
    "camera": "pull",
@@ -612,7 +612,7 @@
       "frame": "medium",
       "dir": -30,
       "move": "push",
-      "on": "whole"
+      "on": "crossed"
      },
      {
       "frame": "feet",
