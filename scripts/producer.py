@@ -150,7 +150,7 @@ def scout():
         tags = ["stage:idea", "needs:owner"]
         if rank:
             body += f"\n<!-- jev {json.dumps(rank)} -->"
-            if jev.acting() and not rank["keep"]:
+            if jev.acting("ideas") and not rank["keep"]:
                 tags = ["stage:idea"]  # filed quietly; only the top ideas ask the owner
         gh("POST", "/issues", {"title": idea.get("title", "Untitled idea")[:80], "body": body, "labels": tags})
     print(f"[scout] opened {min(5, len(ideas))} ideas")
@@ -317,7 +317,7 @@ def write(limit=1):
                                             "Codex: please review facts against brief.md and the storyboard against studio/src/types.ts."
                                             + (f"\n<!-- jev {json.dumps(verdict)} -->" if verdict else "")})
         gh("PATCH", f"/issues/{i['number']}", {"title": f"[{slug}] {ep['title']}"})
-        if verdict and not verdict["pass"] and jev.acting():
+        if verdict and not verdict["pass"] and jev.acting("script"):
             comment(i["number"], "### Handoff: Writer → Scriptwriter\n**Done:** draft in PR #%d, but the script gate (Jev) "
                     "held the render.\n**Next:** fix these, then push to the branch to render:\n%s" % (
                         pr["number"], "".join(f"- {r}\n" for r in verdict["reasons"])))
