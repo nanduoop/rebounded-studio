@@ -9,7 +9,7 @@ File: `video.mp4`
 | Frame rate | ✅ | 30.00 fps |
 | Audio stream | ✅ | aac 48000 Hz |
 | Loudness | ✅ | -15.8 LUFS (target -14) |
-| True peak | ✅ | -1.6 dBTP (keep under -1) |
+| True peak | ✅ | -1.7 dBTP (keep under -1) |
 | No dead air | ✅ | none |
 | No black frames | ✅ | none |
 | No frozen video | ✅ | none |
