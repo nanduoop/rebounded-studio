@@ -283,7 +283,7 @@ def write(limit=1):
                   "Only use facts you are confident are true and well documented. Output only JSON.")
         user = (f"STUDIO RULES:\n{rules[:6000]}\n\nSCHEMA (TypeScript):\n{schema}\n\nEXAMPLE scenes.json:\n{example}\n\n"
                 f"TOPIC ISSUE:\nTitle: {i['title']}\n{i.get('body') or ''}\n\n"
-                "Write a new episode on this topic. Narration total 200 to 260 words over 12 to 16 scenes (61 to 75 seconds). "
+                "Write a new episode on this topic. Narration total 230 to 280 words over 12 to 16 scenes (61 to 75 seconds). Every line must describe something that can be shown literally on screen. "
                 "Hook in scene 1, laugh beat, a 'You see...' explanation, flip ending. Use only the bg, camera, expr, action and "
                 "prop values the schema allows; every scene needs a cast or props so the picture changes. Return JSON with keys: "
                 "brief_md (facts with sources, and what is dramatized), script_md (numbered lines with emotion in brackets), "

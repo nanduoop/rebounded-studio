@@ -8,7 +8,7 @@ writing; Jev only judges.
   python3 scripts/jev.py ping              # check the key and model
   python3 scripts/jev.py triage <issue#>   # classify one issue (used by triage.yml)
 
-Env: JEV_API_KEY (secret), JEV_MODE = off | shadow | on (default shadow),
+Env: JEV_API_KEY (secret), JEV_MODE = off | shadow | on (default on),
 optional JEV_BASE_URL, JEV_LOG (JSONL usage log path).
 
 Every public function is safe to call: on a missing key, an API error or
@@ -26,7 +26,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 KEY = os.environ.get("JEV_API_KEY", "").strip()
 BASE = (os.environ.get("JEV_BASE_URL") or "https://api.typesafe.ai").rstrip("/")
-MODE = (os.environ.get("JEV_MODE") or "shadow").strip().lower()
+MODE = (os.environ.get("JEV_MODE") or "on").strip().lower()
 LOG = os.environ.get("JEV_LOG") or "jev-usage.jsonl"
 PRICE_PER_TOKEN = 0.042 / 1_000_000
 
