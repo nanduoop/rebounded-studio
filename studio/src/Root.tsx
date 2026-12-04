@@ -2,6 +2,7 @@ import React from "react";
 import { Composition, staticFile } from "remotion";
 import { EpisodeVideo } from "./Episode";
 import type { Timeline } from "./types";
+import { BridgeShort, BRIDGE_FRAMES } from "./bridge/Bridge";
 
 const FALLBACK: Timeline = {
   title: "Empty", fps: 30, totalFrames: 90, audio: null, characters: {},
@@ -9,6 +10,8 @@ const FALLBACK: Timeline = {
 };
 
 export const RemotionRoot: React.FC = () => (
+  <>
+  <Composition id="BridgeShort" component={BridgeShort} durationInFrames={BRIDGE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition
     id="Episode"
     component={EpisodeVideo}
@@ -27,4 +30,6 @@ export const RemotionRoot: React.FC = () => (
       }
     }}
   />
+
+  </>
 );
