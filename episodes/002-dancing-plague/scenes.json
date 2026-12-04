@@ -36,7 +36,7 @@
  },
  "scenes": [
   {
-   "line": "In 1518, a whole city started dancing, and couldn't stop.",
+   "line": "In 1518, a whole city started dancing, and could not stop. Some of them danced until they dropped.",
    "emotion": "urgent",
    "bg": "town",
    "camera": "shake",
@@ -86,17 +86,17 @@
       "frame": "feet",
       "dir": 10,
       "move": "shake",
-      "on": "couldn't"
+      "on": "dropped"
      }
     ]
    },
    "highlight": [
     "whole city",
-    "couldn't stop"
+    "dropped"
    ]
   },
   {
-   "line": "It began in July, in Strasbourg. One woman stepped into the street and started to dance.",
+   "line": "It began in July. Frau Troffea stepped out of her front door, into the street, and started to dance.",
    "emotion": "storytelling",
    "bg": "town",
    "camera": "pan-right",
@@ -130,7 +130,7 @@
       "frame": "wide",
       "dir": 0,
       "move": "pan-right",
-      "on": "one"
+      "on": "frau"
      },
      {
       "frame": "medium",
@@ -141,11 +141,11 @@
     ]
    },
    "highlight": [
-    "one woman"
+    "front door"
    ]
   },
   {
-   "line": "No music. No smile. Her feet were bleeding, and still she danced, for almost a week.",
+   "line": "No music. No smile. Her bare feet cracked and bled on the cobblestones, and still she danced, for six days straight.",
    "emotion": "puzzled",
    "bg": "black",
    "camera": "push",
@@ -184,12 +184,11 @@
     ]
    },
    "highlight": [
-    "no music",
-    "bleeding"
+    "bled"
    ]
   },
   {
-   "line": "Within a week, thirty people had joined her.",
+   "line": "Within a week, thirty neighbours had joined her: the baker, the blacksmith, even children.",
    "emotion": "rising",
    "bg": "town",
    "camera": "pull",
@@ -227,7 +226,7 @@
       "frame": "wide",
       "dir": 160,
       "move": "crash",
-      "on": "thirty"
+      "on": "baker"
      }
     ]
    },
@@ -236,7 +235,7 @@
    ]
   },
   {
-   "line": "By August, it was hundreds of people, dancing day and night in the summer heat.",
+   "line": "By August, up to four hundred people were dancing in the square, day and night, in the burning summer heat.",
    "emotion": "bigger",
    "bg": "town",
    "camera": "shake",
@@ -292,11 +291,11 @@
     ]
    },
    "highlight": [
-    "hundreds"
+    "four hundred"
    ]
   },
   {
-   "line": "So the doctors gave their expert advice. The cure was more dancing.",
+   "line": "So the city's best doctors held up their flasks, thought very hard, and announced the cure. More dancing.",
    "emotion": "deadpan",
    "bg": "room",
    "camera": "push",
@@ -333,7 +332,7 @@
       "dir": 0,
       "move": "push",
       "crowd": "doctor",
-      "on": "expert"
+      "on": "flasks"
      },
      {
       "frame": "close",
@@ -349,7 +348,7 @@
    ]
   },
   {
-   "line": "The city hired musicians and drummers, opened two guild halls, and even built a wooden stage, so they could dance properly.",
+   "line": "The council hired drummers and pipers, opened two guild halls, and built a wooden stage, so everyone could dance properly.",
    "emotion": "amused",
    "bg": "town",
    "camera": "pan-left",
@@ -422,7 +421,7 @@
    ]
   },
   {
-   "line": "It only got worse. Dancers collapsed from exhaustion, and some chronicles say people died.",
+   "line": "It only got worse. Dancers collapsed on the cobbles from exhaustion, and some chronicles say people died.",
    "emotion": "dark",
    "bg": "town",
    "camera": "pull",
@@ -469,7 +468,7 @@
    ]
   },
   {
-   "line": "You see, Strasbourg was starving. Years of famine, disease and fear had pushed people to the edge.",
+   "line": "Here's the thing. Strasbourg was starving. Families sat at empty tables with one crust of bread, after years of famine and disease.",
    "emotion": "explaining",
    "bg": "park",
    "camera": "pan-right",
@@ -508,7 +507,7 @@
       "frame": "medium",
       "dir": 0,
       "move": "push",
-      "on": "famine"
+      "on": "families"
      },
      {
       "frame": "close",
@@ -518,16 +517,17 @@
        -0.2,
        -198.8
       ],
-      "on": "fear"
+      "on": "crust"
      }
     ]
    },
    "highlight": [
-    "starving"
+    "starving",
+    "crust"
    ]
   },
   {
-   "line": "And everyone believed Saint Vitus could curse sinners with endless dancing.",
+   "line": "And in church, they prayed to Saint Vitus, a saint they believed could punish sinners by making them dance.",
    "emotion": "explaining",
    "bg": "room",
    "camera": "push",
@@ -577,7 +577,7 @@
        40,
        -200
       ],
-      "on": "endless"
+      "on": "punish"
      }
     ]
    },
@@ -586,7 +586,7 @@
    ]
   },
   {
-   "line": "When a whole town believes something that strongly, bodies can follow. Today we call it mass psychogenic illness.",
+   "line": "So when one woman started dancing, the whole town thought the same thing at once: the curse is here. And their bodies followed.",
    "emotion": "insight",
    "bg": "black",
    "camera": "pull",
@@ -617,22 +617,22 @@
       "frame": "medium",
       "dir": -30,
       "move": "push",
-      "on": "bodies"
+      "on": "whole"
      },
      {
       "frame": "close",
       "dir": 0,
       "move": "crash",
-      "on": "mass"
+      "on": "curse"
      }
     ]
    },
    "highlight": [
-    "mass psychogenic illness"
+    "curse"
    ]
   },
   {
-   "line": "Finally, the city banned music, and sent the dancers to a shrine to pray.",
+   "line": "Finally, the council banned music in the streets, and carted the dancers up into the hills, to the saint's shrine.",
    "emotion": "turn",
    "bg": "town",
    "camera": "push",
@@ -673,7 +673,7 @@
        -90,
        -204
       ],
-      "on": "sent"
+      "on": "carted"
      }
     ]
    },
@@ -682,7 +682,7 @@
    ]
   },
   {
-   "line": "By September, the dancing had stopped, and nobody could fully explain why.",
+   "line": "There they were given red shoes, prayers and rest. By September, the dancing had stopped.",
    "emotion": "relief",
    "bg": "park",
    "camera": "pan-left",
@@ -724,7 +724,7 @@
       "frame": "medium",
       "dir": 0,
       "move": "push",
-      "on": "stopped"
+      "on": "prayers"
      },
      {
       "frame": "insert",
@@ -734,12 +734,12 @@
        -90,
        -198.6
       ],
-      "on": "nobody"
+      "on": "september"
      }
     ]
    },
    "highlight": [
-    "stopped"
+    "red shoes"
    ]
   },
   {
