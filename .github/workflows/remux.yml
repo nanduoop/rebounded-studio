@@ -1,5 +1,5 @@
 name: Final mix (add SFX stem)
-# Takes the video from a finished render run and lays episodes/<ep>/sfx_stem.m4a (a mixed sound-effects track built
+# Takes the video from a finished render run and lays episodes/<ep>/sfx_stem.m4a (a mixed sound-effects track built (stem is reusable while timeline.json is unchanged)
 # against that render's timeline.json) on top of its soundtrack. Saves the result as episodes/<ep>/final.mp4.
 on:
   push:
