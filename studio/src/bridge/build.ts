@@ -486,18 +486,29 @@ const STYLES: Style[] = [
   { wall: "#e2c49a", shutter: "#8c3b4a", roof: "#c9775a" },              // warm sandstone
   { wall: "#e3d2b8", shutter: "#2f6a43", roof: "#8f97a8", brick: true },
 ];
+// Alsace 1518 (town mode): half-timbered plaster in soft colours, steep red-tile roofs
+const ALSACE: Style[] = [
+  { wall: "#f1e4c8", shutter: "#5a7d3a", roof: "#b4513a", timber: true },
+  { wall: "#efc9b8", shutter: "#3f5f8a", roof: "#a8483a", timber: true },
+  { wall: "#f0d98e", shutter: "#7a3b2e", roof: "#b85a40", timber: true },
+  { wall: "#c9d8d6", shutter: "#8a4a2e", roof: "#9e4636", timber: true },
+  { wall: "#e7d3a8", shutter: "#2f5f6a", roof: "#b4513a", timber: true },
+  { wall: "#d9b48a", shutter: "#3f6a3a", roof: "#a8483a" },
+  { wall: "#e9c0a0", shutter: "#5a3b2a", roof: "#b85a40", timber: true },
+  { wall: "#dfe2c4", shutter: "#8c3b4a", roof: "#9e4636", timber: true },
+];
 const roofMat = (col: string) => lam("roof" + col, () => ({ map: roofHD(col, col === "#8f97a8"), side: THREE.DoubleSide }));
 
 /** gabled house: front facade (local +z) at width w, depth d, wall height h, ridge along local x (left out if it blocks a shot) */
 export const house = (b: Batch, x: number, z: number, yaw: number, w: number, d: number, h: number, si: number, y = D0) => {
   const across = Math.abs(Math.sin(yaw)) > 0.5, hx = (across ? d : w) / 2 + 0.6, hz = (across ? w : d) / 2 + 0.6;
   if (inTheWay(x - hx, x + hx, y, y + h + d * 0.42 + 1.2, z - hz, z + hz)) return;
-  const st = STYLES[si % STYLES.length];
+  const st = (PLAZA ? ALSACE : STYLES)[si % STYLES.length];
   const m = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, y, z);
   const front = lam(`hf${si}_${w}_${h}`, () => ({ map: facadeHD(`hf${si}_${w}_${h}`, w, h, { ...st, door: true }) }));
   const side = lam(`hs${si}_${h}`, () => ({ map: facadeHD(`hs${si}_${h}`, 8, h, st) }));
   const wall = lam("wall" + st.wall, () => ({ color: st.brick ? "#c8643f" : st.wall }));
-  const hw = w / 2, hd = d / 2, rh = d * 0.42, o = 0.35;
+  const hw = w / 2, hd = d / 2, rh = d * (PLAZA ? 0.78 : 0.42), o = 0.35;
   b.add(quad(V(-hw, 0, hd), V(hw, 0, hd), V(hw, h, hd), V(-hw, h, hd)), front, m);
   b.add(quad(V(hw, 0, -hd), V(-hw, 0, -hd), V(-hw, h, -hd), V(hw, h, -hd)), side, m);
   b.add(quad(V(-hw, 0, -hd), V(-hw, 0, hd), V(-hw, h, hd), V(-hw, h, -hd)), side, m);
@@ -508,7 +519,7 @@ export const house = (b: Batch, x: number, z: number, yaw: number, w: number, d:
   b.add(quad(V(-hw - o, h - 0.25, hd + o), V(hw + o, h - 0.25, hd + o), V(hw + o, h + rh, 0), V(-hw - o, h + rh, 0), ru, rv), rm, m);
   b.add(quad(V(hw + o, h - 0.25, -hd - o), V(-hw - o, h - 0.25, -hd - o), V(-hw - o, h + rh, 0), V(hw + o, h + rh, 0), ru, rv), rm, m);
   const cx = hw * 0.45 * (si % 2 ? 1 : -1);
-  b.add(boxGeo(V(cx - 0.4, h + rh * 0.3, -hd * 0.35 - 0.4), V(cx + 0.4, h + rh + 1.1, -hd * 0.35 + 0.4), 2), lam("chim", () => ({ map: rep(brick(), 1, 1) })), m);
+  if (!PLAZA) b.add(boxGeo(V(cx - 0.4, h + rh * 0.3, -hd * 0.35 - 0.4), V(cx + 0.4, h + rh + 1.1, -hd * 0.35 + 0.4), 2), lam("chim", () => ({ map: rep(brick(), 1, 1) })), m);
   houseDetail(b, m, w, d, h, rh, cx);
 };
 
@@ -624,7 +635,9 @@ export const buildTown = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [], plaz
     }
   }
   // church on the far bank: nave, tower, spire, clock
-  const ch = lam("chapel", () => ({ map: chapelTex() })), st = lam("towerstone", () => ({ map: stoneHD("tstoneHD") })); // 2048 canvas at its own repeat 0.5 (paint.ts)
+  const SAND = ["#c8705a", "#bb6450", "#d27c63", "#b35e4b"];
+  const ch = PLAZA ? lam("sandnave", () => ({ map: stoneHD("sandHD", SAND, "#8e4a3a") })) : lam("chapel", () => ({ map: chapelTex() }));
+  const st = PLAZA ? lam("sandtower", () => ({ map: stoneHD("sandHD", SAND, "#8e4a3a") })) : lam("towerstone", () => ({ map: stoneHD("tstoneHD") })); // 2048 canvas at its own repeat 0.5 (paint.ts)
   b.add(boxGeo(V(18.5, D0, 57), V(29.5, D0 + 9, 80), 6), ch);
   const sl = roofMat("#8f97a8");
   b.add(quad(V(18.1, D0 + 8.8, 57), V(18.1, D0 + 8.8, 80.4), V(24, D0 + 13.5, 80.4), V(24, D0 + 13.5, 57), 6, 2), sl);
@@ -632,12 +645,14 @@ export const buildTown = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [], plaz
   b.add(tri(V(18.5, D0 + 9, 80), V(29.5, D0 + 9, 80), V(24, D0 + 13.5, 80)), st);
   b.add(boxGeo(V(21.4, D0, 51.6), V(26.6, D0 + 19, 57), 4), st);
   b.add(boxGeo(V(21.1, D0 + 18.6, 51.3), V(26.9, D0 + 19.4, 57.3), 4), st);
-  const spire = new THREE.ConeGeometry(4.0, 13, 4, 1);
+  const spH = PLAZA ? 30 : 13;
+  const spire = new THREE.ConeGeometry(PLAZA ? 3.2 : 4.0, spH, PLAZA ? 8 : 4, 1);
   spire.rotateY(Math.PI / 4);
-  b.add(spire, sl, new THREE.Matrix4().makeTranslation(24, D0 + 19.4 + 6.5, 54.3));
+  b.add(spire, PLAZA ? st : sl, new THREE.Matrix4().makeTranslation(24, D0 + 19.4 + spH / 2, 54.3));
   b.add(tri(V(29.5, D0 + 9, 57), V(18.5, D0 + 9, 57), V(24, D0 + 13.5, 57)), st);
   b.add(quad(V(25.1, D0 + 12.4, 51.55), V(22.9, D0 + 12.4, 51.55), V(22.9, D0 + 14.6, 51.55), V(25.1, D0 + 14.6, 51.55)), lam("clock", () => ({ map: clockTex(), alphaTest: 0.5 })));
-  // mill (near bank) + chimneys with smoke handled in the world
+  // mill (near bank) + chimneys with smoke handled in the world (not in 1518 Strasbourg)
+  if (!PLAZA) {
   const mill = lam("mill", () => ({ map: facadeHD("mill", 30, 13, { wall: "#b5543c", shutter: "#3b3f52", brick: true }) }));
   const millS = lam("mills", () => ({ map: facadeHD("mills", 12, 13, { wall: "#b5543c", shutter: "#3b3f52", brick: true }) }));
   b.add(quad(V(-58, D0, -70), V(-28, D0, -70), V(-28, D0 + 13, -70), V(-58, D0 + 13, -70)), mill);
@@ -652,6 +667,7 @@ export const buildTown = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [], plaz
   for (const [x, z, hh] of [[-22, -77, 30], [-80, 93, 24]] as const) {
     b.add(new THREE.CylinderGeometry(0.95, 1.35, hh, 14, 1, true), chim, new THREE.Matrix4().makeTranslation(x, D0 + hh / 2, z));
     b.add(new THREE.CylinderGeometry(1.15, 1.1, 1.3, 14), soot, new THREE.Matrix4().makeTranslation(x, D0 + hh + 0.3, z));
+  }
   }
   house(b, -80, 100, Math.PI, 16, 10, 9.8, 7);
   // hills around the valley
@@ -686,7 +702,7 @@ export const buildTown = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [], plaz
   prop(b, kit, "stall-green", 16, D0, 34, 3.2, Math.PI);
   prop(b, kit, "stall-red", 23.5, D0, 34.3, 3.2, Math.PI);
   prop(b, kit, "cart", -15, D0, 33.6, 2.2, 2.4);
-  prop(b, kit, "windmill", 98, D0, 72, 16, -0.6);
+  if (!PLAZA) prop(b, kit, "windmill", 98, D0, 72, 16, -0.6);
   prop(b, kit, "canoe", -19, 0.02, 27.6, 0.7, 1.5);
   prop(b, kit, "canoe", 31, 0.02, -28.2, 0.7, -1.4);
   for (let i = 0; i < 14; i++) prop(b, kit, "lily_large", (r() - 0.5) * 120, 0.03, (r() < 0.5 ? -1 : 1) * (27.2 + r() * 2.2), 0.08, r() * 6);

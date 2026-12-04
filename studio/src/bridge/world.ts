@@ -322,7 +322,7 @@ export class World {
     }
     // chimney smoke
     const smokeT = smokeTex();
-    for (const [top, n] of [[[-22, D0 + 30.6, -77], 7], [[-80, D0 + 24.6, 93], 6]] as const)
+    if (BR) for (const [top, n] of [[[-22, D0 + 30.6, -77], 7], [[-80, D0 + 24.6, 93], 6]] as const)
       for (let k = 0; k < n; k++) {
         const mat = new THREE.MeshLambertMaterial({ map: smokeT, transparent: true, depthWrite: false });
         const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
