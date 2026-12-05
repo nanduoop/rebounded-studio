@@ -8,19 +8,38 @@
       "line": "[calm] Napoleon defeated half the armies of Europe. Then he lost a battle to rabbits.",
       "actors": [
         {
-          "icon": "crossed-swords",
-          "x": 0.35,
-          "y": 0.55,
-          "size": 0.6
+          "icon": "musket",
+          "x": 0.5,
+          "y": 0.6,
+          "path": [
+            [
+              0.1,
+              0.9
+            ],
+            [
+              0.4,
+              0.9
+            ]
+          ],
+          "count": 3,
+          "size": 0.8
         },
         {
           "icon": "rabbit",
-          "x": 0.72,
+          "x": 0.5,
           "y": 0.6,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.7,
+              0.9
+            ]
+          ],
           "size": 0.6,
-          "color": "gold",
-          "at": "rabbits",
-          "motion": "grow"
+          "at": "rabbits"
         }
       ],
       "highlight": [
@@ -28,25 +47,33 @@
         "rabbits"
       ],
       "stamp": "NAPOLEON VS RABBITS",
-      "stampAt": 0.6
+      "stampAt": 0.6,
+      "set": {
+        "kind": "battle",
+        "time": "dusk",
+        "fx": [
+          "smoke"
+        ],
+        "pan": "right"
+      }
     },
     {
       "line": "[measured] In 1807, after signing a peace treaty, he wanted to celebrate with a rabbit hunt.",
       "actors": [
         {
-          "icon": "scroll-unfurled",
-          "x": 0.35,
-          "y": 0.55,
-          "size": 0.6
+          "icon": "scroll-quill",
+          "x": 0.3,
+          "y": 0.7,
+          "size": 0.7,
+          "motion": "drop"
         },
         {
           "icon": "hunting-horn",
-          "x": 0.72,
-          "y": 0.55,
-          "size": 0.5,
-          "color": "gold",
-          "at": "hunt",
-          "motion": "tilt"
+          "x": 0.7,
+          "y": 0.75,
+          "size": 0.7,
+          "motion": "tilt",
+          "at": "hunt"
         }
       ],
       "highlight": [
@@ -54,30 +81,36 @@
         "hunt"
       ],
       "stamp": "1807",
-      "stampAt": 0.4
+      "stampAt": 0.4,
+      "set": {
+        "kind": "palace",
+        "time": "day",
+        "pan": "left"
+      }
     },
     {
       "line": "[serious] His chief of staff was told to arrange it. So he gathered hundreds of rabbits.",
       "actors": [
         {
           "icon": "cage",
-          "x": 0.35,
-          "y": 0.55,
-          "size": 0.6
+          "x": 0.25,
+          "y": 0.8,
+          "size": 0.8
+        },
+        {
+          "icon": "cage",
+          "x": 0.45,
+          "y": 0.9,
+          "size": 0.7
         },
         {
           "icon": "rabbit",
-          "x": 0.62,
-          "y": 0.7,
-          "size": 0.5
-        },
-        {
-          "icon": "rabbit",
-          "x": 0.8,
-          "y": 0.5,
-          "size": 0.5,
-          "at": "hundreds",
-          "motion": "pop"
+          "x": 0.7,
+          "y": 0.85,
+          "count": 6,
+          "spread": 0.4,
+          "size": 0.6,
+          "at": "hundreds"
         }
       ],
       "highlight": [
@@ -85,25 +118,29 @@
         "hundreds"
       ],
       "stamp": "HUNDREDS",
-      "stampAt": 0.65
+      "stampAt": 0.65,
+      "set": {
+        "kind": "field",
+        "time": "day",
+        "pan": "right"
+      }
     },
     {
       "line": "[quietly] But there was one problem. They were tame rabbits, bought from farmers.",
       "actors": [
         {
           "icon": "farmer",
-          "x": 0.35,
-          "y": 0.55,
-          "size": 0.6
+          "x": 0.3,
+          "y": 0.85,
+          "size": 1.0
         },
         {
           "icon": "rabbit-head",
-          "x": 0.7,
-          "y": 0.6,
-          "size": 0.5,
-          "color": "gold",
-          "at": "tame",
-          "motion": "grow"
+          "x": 0.68,
+          "y": 0.8,
+          "size": 0.7,
+          "motion": "grow",
+          "at": "tame"
         }
       ],
       "highlight": [
@@ -111,33 +148,43 @@
         "tame"
       ],
       "stamp": "TAME",
-      "stampAt": 0.6
+      "stampAt": 0.6,
+      "set": {
+        "kind": "field",
+        "time": "day",
+        "pan": "in",
+        "seed": 8
+      }
     },
     {
       "line": "[ominous] When the cages opened, the rabbits didn't run away. They ran straight at Napoleon.",
       "actors": [
         {
-          "icon": "rabbit",
-          "x": 0.25,
-          "y": 0.7,
-          "size": 0.5,
-          "motion": "march"
+          "icon": "person",
+          "x": 0.18,
+          "y": 0.88,
+          "size": 1.0,
+          "motion": "shake",
+          "at": "straight"
         },
         {
           "icon": "rabbit",
           "x": 0.5,
-          "y": 0.5,
-          "size": 0.5,
-          "at": "straight",
-          "motion": "march"
-        },
-        {
-          "icon": "rabbit",
-          "x": 0.75,
-          "y": 0.75,
-          "size": 0.5,
-          "at": "Napoleon",
-          "motion": "march"
+          "y": 0.6,
+          "path": [
+            [
+              1.1,
+              0.85
+            ],
+            [
+              0.35,
+              0.88
+            ]
+          ],
+          "count": 8,
+          "spread": 0.45,
+          "size": 0.6,
+          "at": "ran"
         }
       ],
       "highlight": [
@@ -146,59 +193,83 @@
         "Napoleon"
       ],
       "stamp": "CHARGE",
-      "stampAt": 0.7
+      "stampAt": 0.7,
+      "set": {
+        "kind": "palace",
+        "time": "day",
+        "fx": [
+          "dust"
+        ],
+        "pan": "right",
+        "seed": 3
+      }
     },
     {
       "line": "[matter-of-fact] They thought he had brought their dinner.",
       "actors": [
         {
-          "icon": "rabbit-head",
+          "icon": "person",
           "x": 0.35,
-          "y": 0.55,
-          "size": 0.55,
-          "color": "gold"
+          "y": 0.88,
+          "size": 1.0
         },
         {
           "icon": "carrot",
-          "x": 0.72,
-          "y": 0.55,
+          "x": 0.6,
+          "y": 0.5,
           "size": 0.5,
-          "color": "red",
-          "at": "dinner",
-          "motion": "drop"
+          "motion": "drop",
+          "at": "dinner"
+        },
+        {
+          "icon": "rabbit-head",
+          "x": 0.75,
+          "y": 0.85,
+          "size": 0.6,
+          "motion": "float"
         }
       ],
       "highlight": [
         "dinner"
       ],
       "stamp": "SNACK TIME",
-      "stampAt": 0.6
+      "stampAt": 0.6,
+      "set": {
+        "kind": "palace",
+        "time": "day",
+        "pan": "in",
+        "seed": 5
+      }
     },
     {
       "line": "[thoughtful] According to a general who was there, they climbed his legs and swarmed his men.",
       "actors": [
         {
-          "icon": "rabbit",
-          "x": 0.3,
-          "y": 0.5,
-          "size": 0.5,
-          "motion": "march"
+          "icon": "musket",
+          "x": 0.4,
+          "y": 0.88,
+          "count": 3,
+          "spread": 0.4,
+          "size": 0.8,
+          "motion": "shake"
         },
         {
           "icon": "rabbit",
-          "x": 0.55,
-          "y": 0.75,
-          "size": 0.5,
-          "at": "climbed",
-          "motion": "march"
-        },
-        {
-          "icon": "rabbit",
-          "x": 0.78,
-          "y": 0.5,
-          "size": 0.5,
-          "at": "swarmed",
-          "motion": "march"
+          "x": 0.5,
+          "y": 0.6,
+          "path": [
+            [
+              0.95,
+              0.9
+            ],
+            [
+              0.4,
+              0.9
+            ]
+          ],
+          "count": 10,
+          "spread": 0.6,
+          "size": 0.55
         }
       ],
       "highlight": [
@@ -206,25 +277,55 @@
         "swarmed"
       ],
       "stamp": "OUTFLANKED",
-      "stampAt": 0.65
+      "stampAt": 0.65,
+      "set": {
+        "kind": "field",
+        "time": "day",
+        "fx": [
+          "dust"
+        ],
+        "pan": "left",
+        "seed": 6
+      }
     },
     {
       "line": "[measured] The emperor of France retreated to his carriage. And the rabbits followed him.",
       "actors": [
         {
           "icon": "old-wagon",
-          "x": 0.4,
-          "y": 0.55,
-          "size": 0.7,
-          "motion": "march"
+          "x": 0.5,
+          "y": 0.85,
+          "path": [
+            [
+              0.75,
+              0.85
+            ],
+            [
+              0.3,
+              0.85
+            ]
+          ],
+          "size": 1.1,
+          "at": "retreated"
         },
         {
           "icon": "rabbit",
-          "x": 0.78,
-          "y": 0.7,
-          "size": 0.5,
-          "at": "followed",
-          "motion": "march"
+          "x": 0.8,
+          "y": 0.9,
+          "path": [
+            [
+              1.15,
+              0.92
+            ],
+            [
+              0.62,
+              0.92
+            ]
+          ],
+          "count": 6,
+          "spread": 0.4,
+          "size": 0.55,
+          "at": "followed"
         }
       ],
       "highlight": [
@@ -232,26 +333,41 @@
         "followed"
       ],
       "stamp": "RETREAT",
-      "stampAt": 0.5
+      "stampAt": 0.5,
+      "set": {
+        "kind": "road",
+        "time": "dusk",
+        "fx": [
+          "dust"
+        ],
+        "pan": "left"
+      }
     },
     {
       "line": "[warm] Generals couldn't stop him. Kings couldn't stop him. But for one afternoon, rabbits beat Napoleon.",
       "actors": [
         {
           "icon": "laurel-crown",
-          "x": 0.35,
-          "y": 0.5,
-          "size": 0.55,
-          "color": "gold"
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.6,
+          "motion": "drop",
+          "at": "rabbits"
         },
         {
           "icon": "rabbit",
-          "x": 0.68,
-          "y": 0.62,
-          "size": 0.6,
-          "color": "gold",
-          "at": "rabbits",
+          "x": 0.5,
+          "y": 0.85,
+          "size": 1.0,
           "motion": "grow"
+        },
+        {
+          "icon": "rabbit",
+          "x": 0.25,
+          "y": 0.9,
+          "count": 4,
+          "spread": 0.3,
+          "size": 0.5
         }
       ],
       "highlight": [
@@ -260,7 +376,16 @@
         "rabbits"
       ],
       "stamp": "RABBITS WIN",
-      "stampAt": 0.6
+      "stampAt": 0.6,
+      "set": {
+        "kind": "palace",
+        "time": "dusk",
+        "fx": [
+          "glow"
+        ],
+        "pan": "in",
+        "seed": 12
+      }
     }
   ]
 }

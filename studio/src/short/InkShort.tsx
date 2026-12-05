@@ -8,6 +8,7 @@ import {
   AbsoluteFill, Audio, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing,
 } from "remotion";
 import { loadFont } from "@remotion/fonts";
+import { SetBackdrop, ISet, groundY, depthScale, easeIO } from "./Sets";
 
 loadFont({ family: "Anton", url: staticFile("fonts/anton.woff2"), weight: "400" });
 loadFont({ family: "Fraunces", url: staticFile("fonts/fraunces-latin-900-normal.woff2"), weight: "900" });
@@ -21,9 +22,9 @@ const STATION = 1500;                                 // distance between statio
 const TRAVEL = 14;                                    // frames for the camera to travel to the next station
 
 export interface IWord { text: string; f0: number; f1: number }
-export interface IIcon { icon: string; boost?: number; body?: string; x: number; y?: number; size?: number; color?: string; delay?: number; flip?: boolean; motion?: string }
+export interface IIcon { icon: string; path?: number[][]; travel?: number; count?: number; spread?: number; face?: string; boost?: number; body?: string; x: number; y?: number; size?: number; color?: string; delay?: number; flip?: boolean; motion?: string }
 export interface IScene {
-  line: string; actors?: IIcon[]; stamp?: string; stampFrame?: number; stampStyle?: string; highlight?: string[];
+  line: string; set?: ISet; actors?: IIcon[]; stamp?: string; stampFrame?: number; stampStyle?: string; highlight?: string[];
   from: number; duration: number; words: IWord[]; mood?: string;
 }
 export interface ITimeline { title: string; series: string; fps: number; totalFrames: number; audio: string | null; scenes: IScene[] }
@@ -91,6 +92,49 @@ const InkIcon: React.FC<{ a: IIcon; t: number; fps: number }> = ({ a, t, fps }) 
   );
 };
 
+// ---- a subject living inside a set: silhouette on the ground plane, moves along its path ----
+const SetActor: React.FC<{ a: IIcon; t: number; dur: number; fps: number }> = ({ a, t, dur, fps }) => {
+  const lt = t - (a.delay ?? 0);
+  if (lt < 0 || !a.body) return null;
+  const n = Math.max(1, a.count ?? 1);
+  const pts = a.path && a.path.length ? a.path : [[a.x, a.y ?? 0.5]];
+  const span = Math.max(1, a.travel ? a.travel * fps : dur - (a.delay ?? 0));
+  const col = colorOf(a.color);
+  const out: React.ReactNode[] = [];
+  for (let k = 0; k < n; k++) {
+    const kt = lt - k * 3;
+    if (kt < 0) continue;
+    const pr = pts.length > 1 ? interpolate(kt, [0, span], [0, 1], { ...clamp, easing: easeIO }) : 0;
+    const seg = Math.min(pts.length - 2, Math.floor(pr * (pts.length - 1)));
+    const lp = pts.length > 1 ? pr * (pts.length - 1) - seg : 0;
+    const P0 = pts[Math.max(0, seg)], P1 = pts[Math.min(pts.length - 1, seg + 1)];
+    const sp = a.spread ?? 0.22;
+    const jx = n > 1 ? (((k * 37) % 11) / 10 - 0.5) * sp * 1.6 : 0, jy = n > 1 ? (((k * 53) % 7) / 6 - 0.5) * sp : 0;
+    const x = (P0[0] + (P1[0] - P0[0]) * lp) + jx, y = (P0[1] + (P1[1] - P0[1]) * lp) + jy;
+    const moving = pts.length > 1 && pr > 0 && pr < 1;
+    const size = 470 * (a.size ?? 1) * depthScale(y) * (n > 1 ? 0.75 : 1);
+    const gy = groundY(y);
+    const ent = interpolate(kt, [0, 10], [0, 1], { ...clamp, easing: OUT });
+    let dy = (1 - ent) * 60, rot = 0, sc = 1;
+    if (a.motion === "drop") dy = interpolate(kt, [0, 10], [-700, 0], { ...clamp, easing: Easing.in(Easing.quad) });
+    if (a.motion === "grow") sc = interpolate(kt, [0, 30], [0.3, 1], { ...clamp, easing: OUT });
+    if (a.motion === "shake") rot = kt < 24 ? Math.sin(kt * 1.6) * 6 : 0;
+    if (a.motion === "tilt") rot = interpolate(kt, [0, 14, 24], [0, -14, -8], clamp);
+    if (a.motion === "float") dy += Math.sin((kt + k * 9) / 14) * 14;
+    const bob = moving ? Math.abs(Math.sin((kt + k * 5) / 3.2)) * -16 : 0;
+    const goingLeft = pts.length > 1 && P1[0] < P0[0];
+    const flip = (a.flip ? -1 : 1) * (goingLeft && a.face !== "fixed" ? -1 : 1);
+    out.push(
+      <div key={k} style={{ position: "absolute", left: x * 1080 - size / 2, top: gy - size + dy + bob, width: size, height: size,
+        opacity: ent, transform: `rotate(${rot}deg) scale(${sc}) scaleX(${flip})`, transformOrigin: "50% 100%", zIndex: Math.round(y * 100) }}>
+        <div style={{ position: "absolute", left: "15%", right: "15%", bottom: -14, height: 28, borderRadius: "50%", background: "rgba(20,15,10,0.35)", filter: "blur(6px)" }} />
+        <svg viewBox="0 0 512 512" width={size} height={size} style={{ position: "absolute", overflow: "visible", filter: "drop-shadow(0 0 2px rgba(255,236,190,0.6))" }}
+          dangerouslySetInnerHTML={{ __html: a.body.replace(/currentColor/g, col) }} />
+      </div>);
+  }
+  return <>{out}</>;
+};
+
 // ---- kinetic headline set in the scene: letters cascade in (waterfall), then hold ----
 const Headline: React.FC<{ text: string; t: number; big?: boolean }> = ({ text, t, big }) => {
   if (t < 0) return null;
@@ -124,7 +168,7 @@ const Headline: React.FC<{ text: string; t: number; big?: boolean }> = ({ text, 
 
 const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-const Captions: React.FC<{ words: IWord[]; t: number; hl: string[] }> = ({ words, t, hl }) => {
+const Captions: React.FC<{ words: IWord[]; t: number; hl: string[]; top?: number; fs?: number }> = ({ words, t, hl, top = 1360, fs = 112 }) => {
   if (!words.length) return null;
   const groups: IWord[][] = []; let cur: IWord[] = [];
   words.forEach((w) => { cur.push(w); if (cur.length >= 3 || /[.,?!:;]$/.test(w.text)) { groups.push(cur); cur = []; } });
@@ -134,11 +178,11 @@ const Captions: React.FC<{ words: IWord[]; t: number; hl: string[] }> = ({ words
   if (t < groups[0][0].f0 - 2) return null;
   const hls = hl.map(clean);
   return (
-    <div style={{ position: "absolute", top: 1360, left: 50, right: 50, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 22px" }}>
+    <div style={{ position: "absolute", top, left: 50, right: 50, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 22px" }}>
       {groups[g].map((w, k) => {
         const on = t >= w.f0; const key = hls.includes(clean(w.text));
         const y = on ? interpolate(t - w.f0, [0, 5], [24, 0], { ...clamp, easing: OUT }) : 24;
-        return <span key={k} style={{ fontFamily: "Anton", fontSize: 112, textTransform: "uppercase", lineHeight: 1.1, display: "inline-block",
+        return <span key={k} style={{ fontFamily: "Anton", fontSize: fs, textTransform: "uppercase", lineHeight: 1.1, display: "inline-block",
           color: key ? C.gold : "#fffaf0", opacity: on ? 1 : 0, transform: `translateY(${y}px)`,
           WebkitTextStroke: `12px ${C.ink}`, paintOrder: "stroke fill" }}>{w.text.replace(/[,;:]$/, "")}</span>;
       })}
@@ -146,7 +190,67 @@ const Captions: React.FC<{ words: IWord[]; t: number; hl: string[] }> = ({ words
   );
 };
 
+// ---- chapter card: small serif place/date line, like a documentary citation ----
+const Card: React.FC<{ text: string; t: number }> = ({ text, t }) => {
+  if (t < 0) return null;
+  const o = interpolate(t, [0, 8], [0, 1], clamp), y = interpolate(t, [0, 10], [20, 0], { ...clamp, easing: OUT });
+  return <div style={{ position: "absolute", top: 210, left: 0, right: 0, textAlign: "center", opacity: o, transform: `translateY(${y}px)` }}>
+    <span style={{ fontFamily: "Fraunces", fontWeight: 900, fontSize: 64, letterSpacing: 6, color: "#fff6e2", background: "rgba(28,34,51,0.78)", padding: "10px 30px", borderRadius: 6 }}>{text}</span>
+  </div>;
+};
+
+// ---- v3: every line inside a full illustrated set; sets sit side by side so cuts are camera pans ----
+const SetShort: React.FC<{ timeline: ITimeline }> = ({ timeline }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const scenes = timeline.scenes;
+  let idx = scenes.findIndex((s) => f < s.from + s.duration);
+  if (idx < 0) idx = scenes.length - 1;
+  const s = scenes[idx];
+  const t = f - s.from;
+  const PAN = 12;
+  const p = idx === 0 ? 1 : interpolate(t, [0, PAN], [0, 1], { ...clamp, easing: EASE });
+  const camX = (idx - 1 + p) * 1080;
+  const push = s.set?.pan === "in" ? interpolate(t, [0, s.duration], [1, 1.14]) : interpolate(t, [0, s.duration], [1.02, 1.07]);
+  const stampHit = s.stamp ? interpolate(t - (s.stampFrame ?? 15), [0, 3, 10], [1, 1.03, 1], clamp) : 1;
+  return (
+    <AbsoluteFill style={{ background: "#1c2233", overflow: "hidden" }}>
+      <AbsoluteFill style={{ transform: `scale(${push * stampHit}) translate(${-camX}px, 0px)`, transformOrigin: "540px 1200px" }}>
+        {scenes.map((sc, i) => {
+          if (Math.abs(i - idx) > 1) return null;
+          const lt = Math.max(0, f - sc.from);
+          const set = sc.set ?? { kind: "field" };
+          return (
+            <div key={i} style={{ position: "absolute", left: i * 1080, top: 0, width: 1080, height: 1920, overflow: "hidden" }}>
+              <SetBackdrop set={set} t={lt} dur={sc.duration} layer="back" />
+              {(sc.actors ?? []).map((a, k) => <SetActor key={k} a={a} t={f - sc.from} dur={sc.duration} fps={fps} />)}
+              <SetBackdrop set={set} t={lt} dur={sc.duration} layer="front" />
+            </div>
+          );
+        })}
+      </AbsoluteFill>
+      {/* paper grain + warm grade keep the ink-and-parchment identity */}
+      <AbsoluteFill style={{ mixBlendMode: "multiply", opacity: 0.32 }}>
+        <svg width={1080} height={1920}><filter id="g3"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={1} seed={3} />
+          <feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0.6 0" /></filter><rect width="100%" height="100%" filter="url(#g3)" /></svg>
+      </AbsoluteFill>
+      <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(30,18,8,0.55) 100%)" }} />
+      {s.stamp && <Card text={s.stamp} t={t - (s.stampFrame ?? 15)} />}
+      <Captions words={s.words} t={t} hl={s.highlight ?? []} top={620} fs={136} />
+      <div style={{ position: "absolute", top: 0, left: 0, height: 12, width: `${(f / Math.max(1, timeline.totalFrames)) * 100}%`, background: C.red }} />
+      <div style={{ position: "absolute", top: 120, left: 0, right: 0, textAlign: "center", fontFamily: "DM Sans", fontWeight: 800, fontSize: 36,
+        letterSpacing: 8, color: "#fff6e2", opacity: 0.8, textShadow: "0 2px 8px rgba(0,0,0,0.5)" }}>{timeline.series}</div>
+      {timeline.audio && <Audio src={staticFile(timeline.audio)} />}
+    </AbsoluteFill>
+  );
+};
+
 export const InkShort: React.FC<{ timeline: ITimeline }> = ({ timeline }) => {
+  if (timeline.scenes.some((sc) => sc.set)) return <SetShort timeline={timeline} />;
+  return <InkStrip timeline={timeline} />;
+};
+
+const InkStrip: React.FC<{ timeline: ITimeline }> = ({ timeline }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const scenes = timeline.scenes;

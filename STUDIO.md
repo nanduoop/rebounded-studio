@@ -108,7 +108,11 @@ Verdicts are saved as hidden `<!-- jev ... -->` notes on idea issues and PRs, an
 
 For volume (3 to 5 Shorts a day) we use a light 2D template instead of the 3D engine.
 
-- Script: `episodes/<NNN-slug>/short.json` (title, voice, speed, scenes with `line`, `bg`, `actors` (emoji, x, anim, size, `at` = word to appear on), `stamp`, `stampAt`, `highlight`). See `episodes/101-beer-for-breakfast/short.json`.
+- Script: `episodes/<NNN-slug>/short.json`, style `ink`. **v3 "full scene" format (Dec 5, owner feedback: show every line literally, continuous video, captions big in the middle).** Model files: `episodes/104-great-stink/short.json`, `103-byron-bear`, `105-napoleon-rabbits`.
+  - Every scene has a `set`: `kind` (city, river, road, college, palace, field, battle, outback, room), `time` (day, dusk, night, heat, smog), optional `water` (clean, sewage), `fx` list (stink, fumes, heat, smoke, rain, dust, glow), `pan` (left, right, in, up), `seed`, and extras `outfall` (river sewer pipe), `curtains` (room, a color), `london` (road skyline gets the clock tower).
+  - Pick the set that shows what the line SAYS. If the line says sewage goes into the Thames, the set is the river with sewage water and an outfall.
+  - `actors` are game-icons silhouettes standing in the set: `icon`, `x` 0..1, `y` 0..1 (ground depth: 0 far, 1 near), `size` ~0.5-1.1, `path` [[x,y],[x,y]] to walk/run across during the line, `count` + `spread` for crowds and swarms, `motion` (drop, grow, shake, tilt, float), `at` = word they appear on. Use people icons (walk, run, person, farmer, miner, vomiting), full-body animals (polar-bear, rabbit, sitting-dog), vehicles (old-wagon, sailboat). Something should be moving in every scene.
+  - `stamp` is now a small place/date/chapter card at the top (e.g. "LONDON, 1858"); captions are big, centered, karaoke style with `highlight` words in gold.
 - Build + render: `KOKORO_DIR=~/tts SFX_DIR=/path/to/sfx scripts/render_short.sh episodes/<id>` (about 2.5 min on 4 cores). Voice is local Kokoro (`bm_george`); audio is loudness-normalised to -14 LUFS.
 - SFX come from the owner's licensed library. **Never commit SFX files**: the repo is public.
 - Bars: Shorts ship at 7/10 as experiments; long form needs 9/10.
