@@ -11,20 +11,20 @@
           "icon": "australia",
           "x": 0.5,
           "y": 0.2,
-          "size": 0.5,
+          "size": 0.6,
           "color": "sepia"
         },
         {
           "icon": "brodie-helmet",
           "x": 0.28,
           "y": 0.8,
-          "size": 0.42
+          "size": 0.5
         },
         {
           "icon": "ostrich",
           "x": 0.72,
           "y": 0.8,
-          "size": 0.5,
+          "size": 0.6,
           "color": "gold",
           "at": "birds",
           "motion": "shake"
@@ -45,14 +45,14 @@
           "icon": "wheat",
           "x": 0.25,
           "y": 0.75,
-          "size": 0.45,
+          "size": 0.54,
           "color": "gold"
         },
         {
           "icon": "ostrich",
           "x": 0.55,
           "y": 0.5,
-          "size": 0.55,
+          "size": 0.66,
           "at": "emus",
           "motion": "march"
         },
@@ -60,7 +60,7 @@
           "icon": "ostrich",
           "x": 0.8,
           "y": 0.8,
-          "size": 0.4,
+          "size": 0.48,
           "motion": "march"
         }
       ],
@@ -79,13 +79,13 @@
           "icon": "farmer",
           "x": 0.25,
           "y": 0.5,
-          "size": 0.5
+          "size": 0.6
         },
         {
           "icon": "brodie-helmet",
           "x": 0.62,
           "y": 0.4,
-          "size": 0.42,
+          "size": 0.5,
           "at": "major",
           "motion": "drop"
         },
@@ -93,7 +93,7 @@
           "icon": "machine-gun",
           "x": 0.65,
           "y": 0.85,
-          "size": 0.5,
+          "size": 0.6,
           "color": "red",
           "at": "guns",
           "motion": "drop"
@@ -114,7 +114,7 @@
           "icon": "machine-gun",
           "x": 0.5,
           "y": 0.4,
-          "size": 0.7,
+          "size": 1.0,
           "color": "ink",
           "motion": "tilt"
         },
@@ -122,7 +122,7 @@
           "icon": "calendar",
           "x": 0.75,
           "y": 0.85,
-          "size": 0.35,
+          "size": 0.51,
           "color": "red",
           "at": "day",
           "motion": "drop"
@@ -142,7 +142,7 @@
           "icon": "ostrich",
           "x": 0.2,
           "y": 0.4,
-          "size": 0.35,
+          "size": 0.42,
           "at": "split",
           "motion": "march"
         },
@@ -150,7 +150,7 @@
           "icon": "ostrich",
           "x": 0.5,
           "y": 0.7,
-          "size": 0.35,
+          "size": 0.42,
           "at": "small",
           "motion": "march"
         },
@@ -158,7 +158,7 @@
           "icon": "ostrich",
           "x": 0.8,
           "y": 0.45,
-          "size": 0.35,
+          "size": 0.42,
           "at": "ran",
           "motion": "march"
         }
@@ -178,13 +178,13 @@
           "icon": "brodie-helmet",
           "x": 0.3,
           "y": 0.5,
-          "size": 0.4
+          "size": 0.58
         },
         {
           "icon": "machine-gun",
           "x": 0.62,
           "y": 0.6,
-          "size": 0.55,
+          "size": 0.8,
           "color": "red",
           "at": "jammed",
           "motion": "shake"
@@ -204,7 +204,7 @@
           "icon": "truck",
           "x": 0.35,
           "y": 0.6,
-          "size": 0.55,
+          "size": 0.8,
           "at": "truck",
           "motion": "march"
         },
@@ -212,7 +212,7 @@
           "icon": "ostrich",
           "x": 0.78,
           "y": 0.45,
-          "size": 0.45,
+          "size": 0.65,
           "color": "gold",
           "at": "faster",
           "motion": "march"
@@ -233,7 +233,7 @@
           "icon": "bullets",
           "x": 0.3,
           "y": 0.5,
-          "size": 0.45,
+          "size": 0.65,
           "color": "sepia",
           "at": "bullets",
           "motion": "drop"
@@ -242,7 +242,7 @@
           "icon": "ostrich",
           "x": 0.7,
           "y": 0.6,
-          "size": 0.55,
+          "size": 0.8,
           "at": "still",
           "motion": "grow"
         }
@@ -262,14 +262,14 @@
           "icon": "ostrich",
           "x": 0.3,
           "y": 0.55,
-          "size": 0.5,
+          "size": 0.72,
           "color": "gold"
         },
         {
           "icon": "battle-tank",
           "x": 0.72,
           "y": 0.6,
-          "size": 0.5,
+          "size": 0.72,
           "at": "tanks",
           "motion": "drop"
         }
@@ -289,14 +289,14 @@
           "icon": "brodie-helmet",
           "x": 0.3,
           "y": 0.7,
-          "size": 0.35,
+          "size": 0.51,
           "motion": "march"
         },
         {
           "icon": "ostrich",
           "x": 0.65,
           "y": 0.45,
-          "size": 0.65,
+          "size": 0.94,
           "color": "gold",
           "at": "lost",
           "motion": "grow"

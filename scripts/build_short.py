@@ -217,6 +217,9 @@ def finish(spec, voice_track, scenes, t):
             if f is None:
                 f = ws[min(len(ws) - 1, int(len(ws) * i / max(1, n) * 0.75))]["f0"] if ws and i else 0
             a["delay"] = max(0, f)
+        # never an empty frame: the earliest actor is on screen from the cut (max 0.4 s in)
+        if acts and min(a["delay"] for a in acts) > 12:
+            min(acts, key=lambda a: a["delay"])["delay"] = 6
 
     mix = voice_track * 0.95
     sfx_dir = os.environ.get("SFX_DIR")
