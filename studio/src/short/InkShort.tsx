@@ -52,7 +52,7 @@ const Paper: React.FC<{ cam: { x: number; y: number } }> = ({ cam }) => (
 const InkIcon: React.FC<{ a: IIcon; t: number; fps: number }> = ({ a, t, fps }) => {
   const lt = t - (a.delay ?? 0);
   if (lt < 0 || !a.body) return null;
-  const size = 700 * (a.size ?? 1);
+  const size = Math.min(600 * (a.size ?? 1), 600);
   const draw = interpolate(lt, [0, 12], [0, 1], { ...clamp, easing: OUT });
   const fill = interpolate(lt, [8, 16], [0, 1], clamp);
   const pop = spring({ frame: lt, fps, config: { damping: 14, stiffness: 180 } });
@@ -63,11 +63,14 @@ const InkIcon: React.FC<{ a: IIcon; t: number; fps: number }> = ({ a, t, fps }) 
   if (a.motion === "tilt") rot = interpolate(lt, [0, 14, 24], [0, -14, -8], clamp);
   if (a.motion === "shake") dx = lt < 18 ? Math.sin(lt * 2.2) * (18 - lt) : 0;
   if (a.motion === "grow") sc = interpolate(lt, [0, 30], [0.4, 1.12], { ...clamp, easing: OUT });
+  // icons live in the band between headline (ends ~640) and captions (~1340); map scene y into it
+  const band = 700 + (Math.min(Math.max(a.y ?? 0.5, 0.2), 0.8) - 0.2) / 0.6 * 560;
+  const cy = Math.min(Math.max(band, 650 + size / 2), 1340 - size / 2);
   const cx = size < 1000 ? Math.min(Math.max(a.x * 1080, size / 2 + 40), 1040 - size / 2) : a.x * 1080;
   const col = colorOf(a.color);
   const html = a.body.replace(/currentColor/g, col);
   return (
-    <div style={{ position: "absolute", left: cx - size / 2 + dx, top: (a.y ?? 0.5) * 1920 - size / 2 + dy, width: size, height: size,
+    <div style={{ position: "absolute", left: cx - size / 2 + dx, top: cy - size / 2 + dy, width: size, height: size,
       transform: `rotate(${rot}deg) scale(${sc}) scaleX(${a.flip ? -1 : 1})` }}>
       {/* soft ink bleed under the icon */}
       <div style={{ position: "absolute", inset: "12%", borderRadius: "50%", background: "rgba(120,80,40,0.16)", filter: "blur(30px)", opacity: fill }} />
