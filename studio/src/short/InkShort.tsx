@@ -72,7 +72,17 @@ const InkIcon: React.FC<{ a: IIcon; t: number; fps: number }> = ({ a, t, fps }) 
       {/* soft ink bleed under the icon */}
       <div style={{ position: "absolute", inset: "12%", borderRadius: "50%", background: "rgba(120,80,40,0.16)", filter: "blur(30px)", opacity: fill }} />
       <svg viewBox="0 0 512 512" width={size} height={size} style={{ position: "absolute", overflow: "visible" }}>
+        <defs>
+          <pattern id={`h-${a.icon}`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+            <line x1="0" y1="0" x2="0" y2="9" stroke={C.ink} strokeWidth="2.6" />
+          </pattern>
+        </defs>
+        {/* print offset: a dark engraved shadow plate */}
+        <g transform="translate(10 12)" opacity={0.22 * fill} dangerouslySetInnerHTML={{ __html: a.body.replace(/currentColor/g, C.ink) }} />
         <g dangerouslySetInnerHTML={{ __html: html.replace(/<path /g, `<path pathLength="1" stroke="${C.ink}" stroke-width="5" stroke-dasharray="1" stroke-dashoffset="${1 - draw}" fill-opacity="${fill}" `) }} />
+        {/* engraving hatch over the lower-right half of each shape */}
+        <g opacity={0.38 * fill} style={{ mixBlendMode: "multiply", clipPath: "inset(45% 0 0 30%)" }}
+          dangerouslySetInnerHTML={{ __html: a.body.replace(/currentColor/g, `url(#h-${a.icon})`).replace(/fill="[^"]*"/g, `fill="url(#h-${a.icon})"`) }} />
       </svg>
     </div>
   );
