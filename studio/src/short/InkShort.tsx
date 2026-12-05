@@ -21,7 +21,7 @@ const STATION = 1500;                                 // distance between statio
 const TRAVEL = 14;                                    // frames for the camera to travel to the next station
 
 export interface IWord { text: string; f0: number; f1: number }
-export interface IIcon { icon: string; body?: string; x: number; y?: number; size?: number; color?: string; delay?: number; flip?: boolean; motion?: string }
+export interface IIcon { icon: string; boost?: number; body?: string; x: number; y?: number; size?: number; color?: string; delay?: number; flip?: boolean; motion?: string }
 export interface IScene {
   line: string; actors?: IIcon[]; stamp?: string; stampFrame?: number; stampStyle?: string; highlight?: string[];
   from: number; duration: number; words: IWord[]; mood?: string;
@@ -52,7 +52,7 @@ const Paper: React.FC<{ cam: { x: number; y: number } }> = ({ cam }) => (
 const InkIcon: React.FC<{ a: IIcon; t: number; fps: number }> = ({ a, t, fps }) => {
   const lt = t - (a.delay ?? 0);
   if (lt < 0 || !a.body) return null;
-  const size = Math.min(600 * (a.size ?? 1), 600);
+  const size = Math.min(600 * (a.size ?? 1) * (a.boost ?? 1), 620);
   const draw = interpolate(lt, [0, 12], [0, 1], { ...clamp, easing: OUT });
   const fill = interpolate(lt, [8, 16], [0, 1], clamp);
   const pop = spring({ frame: lt, fps, config: { damping: 14, stiffness: 180 } });
@@ -95,7 +95,9 @@ const InkIcon: React.FC<{ a: IIcon; t: number; fps: number }> = ({ a, t, fps }) 
 const Headline: React.FC<{ text: string; t: number; big?: boolean }> = ({ text, t, big }) => {
   if (t < 0) return null;
   const words = text.split(" ");
-  const fs = big ? 260 : text.length > 18 ? 110 : text.length > 11 ? 140 : 170;
+  const longest = Math.max(...words.map((w) => w.length));
+  // fit: Fraunces 900 caps are ~0.72em wide; keep the longest word inside 900px
+  const fs = Math.min(big ? 260 : text.length > 18 ? 110 : text.length > 11 ? 140 : 170, 900 / (longest * 0.74));
   let k = 0;
   return (
     <div style={{ position: "absolute", top: big ? 700 : 330, left: 60, right: 60, textAlign: "center", lineHeight: 0.95 }}>
@@ -180,7 +182,7 @@ export const InkShort: React.FC<{ timeline: ITimeline }> = ({ timeline }) => {
           const lt = f - sc.from;
           return (
             <div key={i} style={{ position: "absolute", left: q.x, top: q.y, width: 1080, height: 1920 }}>
-              {(sc.actors ?? []).map((a, k) => <InkIcon key={k} a={a} t={lt} fps={fps} />)}
+              {(sc.actors ?? []).map((a, k, all) => <InkIcon key={k} a={{ ...a, boost: a.boost ?? (all.length <= 1 ? 1.35 : all.length === 2 ? 1.3 : 1.15) }} t={lt} fps={fps} />)}
             </div>
           );
         })}

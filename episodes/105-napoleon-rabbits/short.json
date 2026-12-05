@@ -69,13 +69,13 @@
           "icon": "rabbit",
           "x": 0.62,
           "y": 0.7,
-          "size": 0.35
+          "size": 0.5
         },
         {
           "icon": "rabbit",
           "x": 0.8,
           "y": 0.5,
-          "size": 0.35,
+          "size": 0.5,
           "at": "hundreds",
           "motion": "pop"
         }
@@ -120,14 +120,14 @@
           "icon": "rabbit",
           "x": 0.25,
           "y": 0.7,
-          "size": 0.35,
+          "size": 0.5,
           "motion": "march"
         },
         {
           "icon": "rabbit",
           "x": 0.5,
           "y": 0.5,
-          "size": 0.4,
+          "size": 0.5,
           "at": "straight",
           "motion": "march"
         },
@@ -135,7 +135,7 @@
           "icon": "rabbit",
           "x": 0.75,
           "y": 0.75,
-          "size": 0.35,
+          "size": 0.5,
           "at": "Napoleon",
           "motion": "march"
         }
@@ -181,14 +181,14 @@
           "icon": "rabbit",
           "x": 0.3,
           "y": 0.5,
-          "size": 0.35,
+          "size": 0.5,
           "motion": "march"
         },
         {
           "icon": "rabbit",
           "x": 0.55,
           "y": 0.75,
-          "size": 0.4,
+          "size": 0.5,
           "at": "climbed",
           "motion": "march"
         },
@@ -196,7 +196,7 @@
           "icon": "rabbit",
           "x": 0.78,
           "y": 0.5,
-          "size": 0.35,
+          "size": 0.5,
           "at": "swarmed",
           "motion": "march"
         }
@@ -222,7 +222,7 @@
           "icon": "rabbit",
           "x": 0.78,
           "y": 0.7,
-          "size": 0.35,
+          "size": 0.5,
           "at": "followed",
           "motion": "march"
         }
