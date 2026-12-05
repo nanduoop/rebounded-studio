@@ -1,0 +1,26 @@
+name: Voice (ElevenLabs)
+# Voices an episode when its episodes/<id>/vo.request.json changes on push.
+# The request names the ElevenLabs voice (by name) and settings; lines come from short.json.
+# One take per request: spends about 1 credit per character. The MP3 is uploaded as an artifact.
+on:
+  push:
+    paths:
+      - "episodes/*/vo.request.json"
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Voice changed requests
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          mkdir -p vo
+          for req in $(git diff --name-only HEAD~1 HEAD -- 'episodes/*/vo.request.json'); do
+            [ -f "$req" ] || continue
+            python3 scripts/voice_eleven.py "$req" vo
+          done
+          ls -la vo
+      - uses: actions/upload-artifact@v4
+        with: { name: vo, path: vo/, retention-days: 7 }

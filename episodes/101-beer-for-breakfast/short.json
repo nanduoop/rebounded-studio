@@ -6,7 +6,7 @@
   "speed": 1.0,
   "scenes": [
     {
-      "line": "[mischievously] In medieval England, kids drank beer. For breakfast.",
+      "line": "[calm] In medieval England, children drank beer. For breakfast.",
       "actors": [
         {
           "icon": "sunrise",
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "line": "[amused] Not a sip. A whole mug. Every single day.",
+      "line": "[serious] Not a sip. A whole mug. Every single day.",
       "actors": [
         {
           "icon": "beer-stein",
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "line": "[conspiratorial] Monks at Westminster Abbey got about a gallon of ale. Each. Per day.",
+      "line": "[measured] Now, this isn't a legend. The monks of Westminster Abbey were given about a gallon of ale. Each. Per day.",
       "actors": [
         {
           "icon": "church",
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "line": "[dry] Sailors in the Royal Navy? Also a gallon. Of beer. Before lunch.",
+      "line": "[measured] Sailors in the Royal Navy? Also a gallon. Of beer.",
       "actors": [
         {
           "icon": "galleon",
@@ -126,7 +126,7 @@
       ]
     },
     {
-      "line": "[ominous] The story everyone tells? The water was so filthy it would kill you.",
+      "line": "[ominous] And the story everyone tells is that the water was so filthy it would kill you.",
       "actors": [
         {
           "icon": "well",
@@ -152,7 +152,7 @@
       ]
     },
     {
-      "line": "[pause] [whispers] Here's the twist. That's mostly a myth.",
+      "line": "[pause] [quietly] But here's the part most people never hear. That's mostly a myth.",
       "actors": [
         {
           "icon": "scroll-unfurled",
@@ -166,12 +166,12 @@
       "stampAt": 0.5,
       "stampStyle": "big",
       "highlight": [
-        "twist",
+        "never",
         "myth"
       ]
     },
     {
-      "line": "[matter-of-fact] People drank water all the time. London even piped fresh water into the city in the twelve hundreds.",
+      "line": "[matter-of-fact] People drank water all the time. London was piping fresh water into the city back in the twelve hundreds.",
       "actors": [
         {
           "icon": "water-fountain",
@@ -197,7 +197,7 @@
       ]
     },
     {
-      "line": "[curious] The real reason was food. Ale was liquid bread: cheap calories for people working in the fields all day.",
+      "line": "[thoughtful] The real reason was food. Ale was liquid bread: cheap calories for people working in the fields all day.",
       "actors": [
         {
           "icon": "wheat",
@@ -233,7 +233,7 @@
       ]
     },
     {
-      "line": "[chuckles] And most of it was small beer. So weak you'd need a bucket to feel anything.",
+      "line": "[softly] And most of it was small beer. So weak you'd need a bucket to feel anything.",
       "actors": [
         {
           "icon": "full-metal-bucket-handle",
@@ -253,7 +253,7 @@
       ]
     },
     {
-      "line": "[warmly] So nobody was drunk. They were just having lunch. Which is why, in medieval England, kids drank beer.",
+      "line": "[warm] So nobody was drunk. They were simply having lunch. Which is why, in medieval England, children drank beer.",
       "actors": [
         {
           "icon": "fork-knife-spoon",
@@ -278,5 +278,6 @@
         "lunch"
       ]
     }
-  ]
+  ],
+  "voFile": "/home/claude/vo/101-george.mp3"
 }
