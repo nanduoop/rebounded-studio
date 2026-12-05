@@ -126,17 +126,19 @@ def align_vo(path, specs):
     exp = [total * cum[k] for k in range(need)]
     pos = [speech_at(a) for a, b in sil]; plen = [b - a for a, b in sil]
     n = len(sil); INF = 1e18
+    seg = [total * l / sum(lens) for l in lens]          # expected speech seconds per scene
+    def c(k, length):                                     # relative pace error of scene k, plus pause reward
+        return ((length - seg[k]) / seg[k]) ** 2
     cost = [[INF] * n for _ in range(need)]; back = [[-1] * n for _ in range(need)]
     for j in range(n):
-        cost[0][j] = (pos[j] - exp[0]) ** 2 - 2.0 * plen[j]
+        cost[0][j] = c(0, pos[j]) - 0.15 * plen[j]
     for k in range(1, need):
-        best, bi = INF, -1
-        for j in range(n):
-            if j and cost[k - 1][j - 1] < best:
-                best, bi = cost[k - 1][j - 1], j - 1
-            if bi >= 0:
-                cost[k][j] = best + (pos[j] - exp[k]) ** 2 - 2.0 * plen[j]; back[k][j] = bi
-    j = min(range(n), key=lambda j: cost[need - 1][j]); pick = []
+        for j in range(k, n):
+            for i in range(k - 1, j):
+                v = cost[k - 1][i] + c(k, pos[j] - pos[i]) - 0.15 * plen[j]
+                if v < cost[k][j]:
+                    cost[k][j], back[k][j] = v, i
+    j = min(range(n), key=lambda j: cost[need - 1][j] + c(need, total - pos[j])); pick = []
     for k in range(need - 1, -1, -1):
         pick.append(j); j = back[k][j]
     cuts = [sil[j] for j in reversed(pick)]
