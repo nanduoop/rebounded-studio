@@ -1,0 +1,20 @@
+name: ElevenLabs key check
+# Verifies the ELEVENLABS_API_KEY repo secret works. Read-only calls: no speech, no credits.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/elevenlabs-check.yml
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check key
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          if [ -z "$ELEVENLABS_API_KEY" ]; then echo "::error::ELEVENLABS_API_KEY secret is missing"; exit 1; fi
+          code=$(curl -s -o sub.json -w '%{http_code}' -H "xi-api-key: $ELEVENLABS_API_KEY" https://api.elevenlabs.io/v1/user/subscription)
+          echo "HTTP $code"
+          if [ "$code" != "200" ]; then echo "::error::ElevenLabs rejected the key (HTTP $code)"; exit 1; fi
+          python3 -c "import json;d=json.load(open('sub.json'));print('Plan:',d.get('tier'));print('Characters used:',d.get('character_count'),'of',d.get('character_limit'));print('Voice clones allowed:',d.get('voice_limit'),'| instant cloning:',d.get('can_use_instant_voice_cloning'))"
