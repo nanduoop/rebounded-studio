@@ -108,16 +108,38 @@ def align_vo(path, specs):
     """one recorded take for the whole script: cut it at its longest pauses, one cut per scene change"""
     audio = load_audio(path)
     dur = len(audio) / SR
-    out = subprocess.run(["ffmpeg", "-v", "info", "-i", path, "-af", "silencedetect=n=-40dB:d=0.25", "-f", "null", "-"],
+    out = subprocess.run(["ffmpeg", "-v", "info", "-i", path, "-af", "silencedetect=n=-40dB:d=0.15", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
     st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", out)]
     en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", out)]
     sil = [(a, b) for a, b in zip(st, en) if a > 0.3 and b < dur - 0.2]
     need = len(specs) - 1
-    # pick the longest pauses, but keep them in time order
-    cuts = sorted(sorted(sil, key=lambda ab: ab[1] - ab[0], reverse=True)[:need])
-    if len(cuts) < need:
-        raise SystemExit(f"VO has {len(cuts)} usable pauses, need {need}")
+    if len(sil) < need:
+        raise SystemExit(f"VO has {len(sil)} usable pauses, need {need}")
+    # choose one pause per scene change: the pauses whose position in *speech time* best matches
+    # where each scene should end by its share of the script's characters (DP, keeps time order)
+    def speech_at(t):
+        return t - sum(min(b, t) - a for a, b in sil if a < t)
+    total = speech_at(dur)
+    clean = [re.sub(r"\[[^\]]*\]\s*", "", sc["line"]) for sc in specs]
+    lens = [len(c) for c in clean]; cum = np.cumsum(lens) / sum(lens)
+    exp = [total * cum[k] for k in range(need)]
+    pos = [speech_at(a) for a, b in sil]; plen = [b - a for a, b in sil]
+    n = len(sil); INF = 1e18
+    cost = [[INF] * n for _ in range(need)]; back = [[-1] * n for _ in range(need)]
+    for j in range(n):
+        cost[0][j] = (pos[j] - exp[0]) ** 2 - 2.0 * plen[j]
+    for k in range(1, need):
+        best, bi = INF, -1
+        for j in range(n):
+            if j and cost[k - 1][j - 1] < best:
+                best, bi = cost[k - 1][j - 1], j - 1
+            if bi >= 0:
+                cost[k][j] = best + (pos[j] - exp[k]) ** 2 - 2.0 * plen[j]; back[k][j] = bi
+    j = min(range(n), key=lambda j: cost[need - 1][j]); pick = []
+    for k in range(need - 1, -1, -1):
+        pick.append(j); j = back[k][j]
+    cuts = [sil[j] for j in reversed(pick)]
     voice_track = np.concatenate([np.zeros(int(LEAD * SR), np.float32), audio, np.zeros(int(TAIL * SR), np.float32)])
     bounds = [0.0] + [(a + b) / 2 for a, b in cuts] + [dur]
     scenes = []

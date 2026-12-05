@@ -10,22 +10,22 @@
       "actors": [
         {
           "icon": "sunrise",
-          "x": 0.5,
-          "y": 0.3,
-          "size": 0.5,
+          "x": 0.72,
+          "y": 0.2,
+          "size": 0.4,
           "color": "gold"
         },
         {
           "icon": "person",
-          "x": 0.33,
-          "y": 0.52,
-          "size": 0.75
+          "x": 0.3,
+          "y": 0.8,
+          "size": 0.7
         },
         {
           "icon": "beer-stein",
-          "x": 0.7,
-          "y": 0.55,
-          "size": 0.6,
+          "x": 0.72,
+          "y": 0.8,
+          "size": 0.55,
           "color": "gold",
           "at": "beer",
           "motion": "drop"
@@ -71,21 +71,21 @@
         {
           "icon": "church",
           "x": 0.5,
-          "y": 0.4,
-          "size": 0.7,
+          "y": 0.2,
+          "size": 0.55,
           "color": "sepia"
         },
         {
           "icon": "monk-face",
-          "x": 0.3,
-          "y": 0.6,
-          "size": 0.5
+          "x": 0.25,
+          "y": 0.8,
+          "size": 0.45
         },
         {
           "icon": "barrel",
-          "x": 0.72,
-          "y": 0.6,
-          "size": 0.5,
+          "x": 0.75,
+          "y": 0.8,
+          "size": 0.45,
           "color": "red",
           "at": "gallon",
           "motion": "drop"
@@ -279,5 +279,5 @@
       ]
     }
   ],
-  "voFile": "/home/claude/vo/101-george.mp3"
+  "voFile": "/home/claude/vo/101-narrator.mp3"
 }
