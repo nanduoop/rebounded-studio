@@ -1,5 +1,53 @@
 [
  {
+  "id": "104-great-stink-v5",
+  "episode": "104-great-stink",
+  "version": "v5",
+  "title": "London Smelled So Bad Parliament Almost Fled",
+  "duration": 48.68,
+  "src": "v/104-great-stink-v5.mp4",
+  "poster": "v/104-great-stink-v5.jpg",
+  "added": "2026-12-05",
+  "lines": [
+   {
+    "t": 0.3,
+    "text": "In 1858, London smelled so bad that Parliament nearly ran away from it."
+   },
+   {
+    "t": 5.5,
+    "text": "For centuries, the city's sewage had gone straight into the River Thames."
+   },
+   {
+    "t": 10.3,
+    "text": "Then came a scorching summer. And the river began to bake."
+   },
+   {
+    "t": 14.7,
+    "text": "The smell was so strong that people simply called it the Great Stink."
+   },
+   {
+    "t": 19.9,
+    "text": "Inside Parliament, they soaked the curtains in chemicals just so they could breathe."
+   },
+   {
+    "t": 25.1,
+    "text": "And politicians seriously talked about moving the government out of London."
+   },
+   {
+    "t": 29.5,
+    "text": "Now remember, they had ignored this problem for years. Suddenly, a law passed in about eighteen days."
+   },
+   {
+    "t": 36.4,
+    "text": "An engineer named Joseph Bazalgette built more than a thousand miles of sewers."
+   },
+   {
+    "t": 41.6,
+    "text": "Many of them still work today. All because London smelled so bad that Parliament nearly ran away."
+   }
+  ]
+ },
+ {
   "id": "104-great-stink-v3",
   "episode": "104-great-stink",
   "version": "v3",
