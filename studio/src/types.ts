@@ -48,7 +48,7 @@ export interface Episode {
   title: string;
   look?: "flat" | "clay";
   voice?: string;
-  engine?: "town3d" | "flat" | "stills";  // town3d = 3D town engine, stills = AI images (images.json), default flat 2D
+  engine?: "town3d" | "flat" | "stills";  // town3d = 3D town engine, stills = AI images (images.json), flat = old 2D; default (unset) is town3d
   characters: Record<string, CharacterStyle>;
   scenes: Scene[];
 }

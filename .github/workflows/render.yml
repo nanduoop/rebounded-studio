@@ -52,7 +52,7 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, math
           t = json.load(open("studio/public/episode/timeline.json"))
-          comp = {"town3d": "Town3D", "stills": "Stills"}.get(t.get("engine"), "Episode")
+          comp = {"town3d": "Town3D", "stills": "Stills"}.get(t.get("engine", "town3d"), "Episode")  # no engine set = 3D town; "flat" = old 2D
           import os
           mac = os.environ.get("RENDER_ON") == "mac"
           n = 1 if (mac or comp != "Town3D") else 12
