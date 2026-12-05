@@ -1,237 +1,314 @@
 {
- "title": "Australia Declared War on Emus. The Emus Won. 🐦 #shorts",
- "scenes": [
-  {
-   "line": "In 1932, Australia sent soldiers with machine guns to fight birds. And lost.",
-   "bg": "fields",
-   "actors": [
+  "title": "Australia Declared War on Emus. The Emus Won.",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "voFile": "/home/claude/vo/102-narrator.mp3",
+  "scenes": [
     {
-     "e": "🪖",
-     "x": 0.3,
-     "anim": "bob"
+      "line": "[calm] In 1932, Australia sent soldiers with machine guns to fight a war against birds. And lost.",
+      "actors": [
+        {
+          "icon": "australia",
+          "x": 0.5,
+          "y": 0.2,
+          "size": 0.5,
+          "color": "sepia"
+        },
+        {
+          "icon": "brodie-helmet",
+          "x": 0.28,
+          "y": 0.8,
+          "size": 0.42
+        },
+        {
+          "icon": "ostrich",
+          "x": 0.72,
+          "y": 0.8,
+          "size": 0.5,
+          "color": "gold",
+          "at": "birds",
+          "motion": "shake"
+        }
+      ],
+      "stamp": "THE EMU WAR",
+      "stampAt": 0.6,
+      "highlight": [
+        "machine",
+        "birds",
+        "lost"
+      ]
     },
     {
-     "e": "🐦",
-     "x": 0.7,
-     "anim": "shake",
-     "at": "birds"
+      "line": "[measured] About twenty thousand emus had moved onto the wheat farms of Western Australia.",
+      "actors": [
+        {
+          "icon": "wheat",
+          "x": 0.25,
+          "y": 0.75,
+          "size": 0.45,
+          "color": "gold"
+        },
+        {
+          "icon": "ostrich",
+          "x": 0.55,
+          "y": 0.5,
+          "size": 0.55,
+          "at": "emus",
+          "motion": "march"
+        },
+        {
+          "icon": "ostrich",
+          "x": 0.8,
+          "y": 0.8,
+          "size": 0.4,
+          "motion": "march"
+        }
+      ],
+      "stamp": "20,000 EMUS",
+      "stampAt": 0.4,
+      "highlight": [
+        "twenty",
+        "emus",
+        "wheat"
+      ]
+    },
+    {
+      "line": "[serious] The farmers asked for help. The army sent a major, two soldiers, and two Lewis guns.",
+      "actors": [
+        {
+          "icon": "farmer",
+          "x": 0.25,
+          "y": 0.5,
+          "size": 0.5
+        },
+        {
+          "icon": "brodie-helmet",
+          "x": 0.62,
+          "y": 0.4,
+          "size": 0.42,
+          "at": "major",
+          "motion": "drop"
+        },
+        {
+          "icon": "machine-gun",
+          "x": 0.65,
+          "y": 0.85,
+          "size": 0.5,
+          "color": "red",
+          "at": "guns",
+          "motion": "drop"
+        }
+      ],
+      "stamp": "2 MACHINE GUNS",
+      "stampAt": 0.6,
+      "highlight": [
+        "major",
+        "two",
+        "guns"
+      ]
+    },
+    {
+      "line": "[measured] Now remember, these were machine guns. This should have been over in a day.",
+      "actors": [
+        {
+          "icon": "machine-gun",
+          "x": 0.5,
+          "y": 0.4,
+          "size": 0.7,
+          "color": "ink",
+          "motion": "tilt"
+        },
+        {
+          "icon": "calendar",
+          "x": 0.75,
+          "y": 0.85,
+          "size": 0.35,
+          "color": "red",
+          "at": "day",
+          "motion": "drop"
+        }
+      ],
+      "stamp": "ONE DAY. TOPS.",
+      "stampAt": 0.6,
+      "highlight": [
+        "machine",
+        "day"
+      ]
+    },
+    {
+      "line": "[quietly] But the emus did something no one expected. They split into small groups and ran.",
+      "actors": [
+        {
+          "icon": "ostrich",
+          "x": 0.2,
+          "y": 0.4,
+          "size": 0.35,
+          "at": "split",
+          "motion": "march"
+        },
+        {
+          "icon": "ostrich",
+          "x": 0.5,
+          "y": 0.7,
+          "size": 0.35,
+          "at": "small",
+          "motion": "march"
+        },
+        {
+          "icon": "ostrich",
+          "x": 0.8,
+          "y": 0.45,
+          "size": 0.35,
+          "at": "ran",
+          "motion": "march"
+        }
+      ],
+      "stamp": "THEY SCATTERED",
+      "stampAt": 0.7,
+      "highlight": [
+        "expected",
+        "split",
+        "ran"
+      ]
+    },
+    {
+      "line": "[matter-of-fact] When the soldiers finally got close, one of the guns jammed.",
+      "actors": [
+        {
+          "icon": "brodie-helmet",
+          "x": 0.3,
+          "y": 0.5,
+          "size": 0.4
+        },
+        {
+          "icon": "machine-gun",
+          "x": 0.62,
+          "y": 0.6,
+          "size": 0.55,
+          "color": "red",
+          "at": "jammed",
+          "motion": "shake"
+        }
+      ],
+      "stamp": "JAMMED",
+      "stampAt": 0.7,
+      "highlight": [
+        "close",
+        "jammed"
+      ]
+    },
+    {
+      "line": "[thoughtful] They even mounted a gun on a truck. But the emus were faster, and the truck couldn't aim on the rough ground.",
+      "actors": [
+        {
+          "icon": "truck",
+          "x": 0.35,
+          "y": 0.6,
+          "size": 0.55,
+          "at": "truck",
+          "motion": "march"
+        },
+        {
+          "icon": "ostrich",
+          "x": 0.78,
+          "y": 0.45,
+          "size": 0.45,
+          "color": "gold",
+          "at": "faster",
+          "motion": "march"
+        }
+      ],
+      "stamp": "EMUS: FASTER",
+      "stampAt": 0.55,
+      "highlight": [
+        "truck",
+        "faster",
+        "aim"
+      ]
+    },
+    {
+      "line": "[serious] After about a month, the army had fired thousands of bullets and the emus were still there.",
+      "actors": [
+        {
+          "icon": "bullets",
+          "x": 0.3,
+          "y": 0.5,
+          "size": 0.45,
+          "color": "sepia",
+          "at": "bullets",
+          "motion": "drop"
+        },
+        {
+          "icon": "ostrich",
+          "x": 0.7,
+          "y": 0.6,
+          "size": 0.55,
+          "at": "still",
+          "motion": "grow"
+        }
+      ],
+      "stamp": "STILL THERE",
+      "stampAt": 0.7,
+      "highlight": [
+        "month",
+        "thousands",
+        "still"
+      ]
+    },
+    {
+      "line": "[softly] The major later said the birds could face machine guns with the invulnerability of tanks.",
+      "actors": [
+        {
+          "icon": "ostrich",
+          "x": 0.3,
+          "y": 0.55,
+          "size": 0.5,
+          "color": "gold"
+        },
+        {
+          "icon": "battle-tank",
+          "x": 0.72,
+          "y": 0.6,
+          "size": 0.5,
+          "at": "tanks",
+          "motion": "drop"
+        }
+      ],
+      "stamp": "LIKE TANKS",
+      "stampAt": 0.7,
+      "highlight": [
+        "machine",
+        "invulnerability",
+        "tanks"
+      ]
+    },
+    {
+      "line": "[warm] So the army went home. And that is how Australia lost a war to emus.",
+      "actors": [
+        {
+          "icon": "brodie-helmet",
+          "x": 0.3,
+          "y": 0.7,
+          "size": 0.35,
+          "motion": "march"
+        },
+        {
+          "icon": "ostrich",
+          "x": 0.65,
+          "y": 0.45,
+          "size": 0.65,
+          "color": "gold",
+          "at": "lost",
+          "motion": "grow"
+        }
+      ],
+      "stamp": "EMUS WIN",
+      "stampAt": 0.6,
+      "highlight": [
+        "home",
+        "lost",
+        "emus"
+      ]
     }
-   ],
-   "stamp": "THE EMU WAR",
-   "stampAt": 0.7,
-   "highlight": [
-    "machine",
-    "birds",
-    "lost"
-   ]
-  },
-  {
-   "line": "About twenty thousand emus had invaded the wheat farms of Western Australia.",
-   "bg": "fields",
-   "actors": [
-    {
-     "e": "🐦",
-     "x": 0.2,
-     "anim": "walk",
-     "size": 0.7
-    },
-    {
-     "e": "🐦",
-     "x": 0.5,
-     "anim": "pop",
-     "size": 0.8,
-     "at": "emus"
-    },
-    {
-     "e": "🌾",
-     "x": 0.8,
-     "anim": "sway",
-     "at": "wheat"
-    }
-   ],
-   "stamp": "20,000 EMUS",
-   "stampAt": 0.4,
-   "highlight": [
-    "twenty",
-    "emus",
-    "wheat"
-   ]
-  },
-  {
-   "line": "The farmers asked for help. The army sent a major, two soldiers, and two Lewis guns.",
-   "bg": "village",
-   "actors": [
-    {
-     "e": "👨‍🌾",
-     "x": 0.25,
-     "anim": "bob"
-    },
-    {
-     "e": "🪖",
-     "x": 0.55,
-     "anim": "pop",
-     "at": "major"
-    },
-    {
-     "e": "🪖",
-     "x": 0.78,
-     "anim": "pop",
-     "at": "soldiers",
-     "size": 0.8
-    }
-   ],
-   "stamp": "OPERATION: BIRDS",
-   "stampAt": 0.6,
-   "highlight": [
-    "army",
-    "major",
-    "guns"
-   ]
-  },
-  {
-   "line": "The emus scattered into tiny groups, ran at thirty miles an hour, and simply would not stand still.",
-   "bg": "fields",
-   "actors": [
-    {
-     "e": "🐦",
-     "x": 0.3,
-     "anim": "walk",
-     "size": 0.8
-    },
-    {
-     "e": "💨",
-     "x": 0.6,
-     "anim": "pop",
-     "at": "ran"
-    },
-    {
-     "e": "🐦",
-     "x": 0.75,
-     "anim": "shake",
-     "at": "still",
-     "size": 0.8
-    }
-   ],
-   "stamp": "50 KM/H",
-   "stampAt": 0.55,
-   "highlight": [
-    "scattered",
-    "thirty",
-    "still"
-   ]
-  },
-  {
-   "line": "One ambush ended with the gun jamming. The birds just walked away.",
-   "bg": "fields",
-   "time": "dusk",
-   "actors": [
-    {
-     "e": "💥",
-     "x": 0.35,
-     "anim": "shake"
-    },
-    {
-     "e": "🐦",
-     "x": 0.7,
-     "anim": "walk",
-     "at": "birds"
-    }
-   ],
-   "stamp": "JAMMED",
-   "stampAt": 0.45,
-   "highlight": [
-    "jamming",
-    "walked"
-   ]
-  },
-  {
-   "line": "After about ten thousand bullets, the major claimed under a thousand birds.",
-   "bg": "fields",
-   "actors": [
-    {
-     "e": "🪖",
-     "x": 0.3,
-     "anim": "bob"
-    },
-    {
-     "e": "📉",
-     "x": 0.65,
-     "anim": "pop",
-     "at": "claimed"
-    }
-   ],
-   "stamp": "≈10 BULLETS PER BIRD",
-   "stampAt": 0.5,
-   "highlight": [
-    "ten",
-    "thousand",
-    "bullets"
-   ]
-  },
-  {
-   "line": "He said if we had an army with the bullet-carrying power of these birds, it would face any army in the world.",
-   "bg": "black",
-   "actors": [
-    {
-     "e": "🫡",
-     "x": 0.5,
-     "anim": "pop",
-     "size": 1.2
-    }
-   ],
-   "stamp": "RESPECT",
-   "stampAt": 0.75,
-   "highlight": [
-    "army",
-    "birds",
-    "world"
-   ]
-  },
-  {
-   "line": "The army pulled out. The newspapers mocked it. The emus kept the wheat.",
-   "bg": "village",
-   "actors": [
-    {
-     "e": "📰",
-     "x": 0.3,
-     "anim": "pop"
-    },
-    {
-     "e": "🐦",
-     "x": 0.7,
-     "anim": "bob",
-     "at": "emus"
-    }
-   ],
-   "stamp": "EMUS: 1  ARMY: 0",
-   "stampAt": 0.6,
-   "highlight": [
-    "pulled",
-    "mocked",
-    "emus"
-   ]
-  },
-  {
-   "line": "Which is why, to this day, people say Australia declared war on emus. And lost.",
-   "bg": "fields",
-   "actors": [
-    {
-     "e": "🐦",
-     "x": 0.5,
-     "anim": "grow",
-     "size": 1.2
-    }
-   ],
-   "stamp": "UNDEFEATED",
-   "stampAt": 0.6,
-   "highlight": [
-    "war",
-    "emus",
-    "lost"
-   ]
-  }
- ],
- "series": "ABSURD BUT TRUE",
- "voice": "bm_george",
- "speed": 1.0
+  ]
 }
