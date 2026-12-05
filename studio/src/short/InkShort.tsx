@@ -11,6 +11,7 @@ import { loadFont } from "@remotion/fonts";
 import { SetBackdrop, ISet, groundY, depthScale, easeIO } from "./Sets";
 import { figureSvg } from "./Figures";
 import { JourneyScene } from "./Journey";
+import { WestminsterScene, CommonsScene, PortraitScene, SewerMapScene } from "./Specials";
 import { THAMES_TOP } from "./Thames";
 
 loadFont({ family: "Anton", url: staticFile("fonts/anton.woff2"), weight: "400" });
@@ -126,8 +127,12 @@ const SetActor: React.FC<{ a: IIcon; t: number; dur: number; fps: number }> = ({
     if (a.motion === "tilt") rot = interpolate(kt, [0, 14, 24], [0, -14, -8], clamp);
     if (a.motion === "float") dy += Math.sin((kt + k * 9) / 14) * 14;
     const hop = a.motion === "hop" || (a.icon.includes("rabbit") && pts.length > 1);
-    const bob = hop && (moving || a.motion === "hop") ? Math.abs(Math.sin((kt + k * 7) / 5)) * -70 : moving ? Math.abs(Math.sin((kt + k * 5) / 3.2)) * (fig ? -8 : -16) : 0;
-    const swing = moving || a.motion === "walk" ? Math.sin((kt + k * 5) / 3.2) * 26 : 0;
+    const segPx = pts.slice(1).reduce((acc, q, i) => acc + Math.hypot((q[0] - pts[i][0]) * 1080, (q[1] - pts[i][1]) * 560), 0);
+    const travelled = pr * segPx;
+    const stride = Math.max(40, size * 0.42);
+    const phase = moving ? (travelled / stride) * Math.PI : a.motion === "walk" ? (kt + k * 5) / 4 : 0;
+    const swing = moving || a.motion === "walk" ? Math.sin(phase) * 24 : 0;
+    const bob = hop && (moving || a.motion === "hop") ? Math.abs(Math.sin((kt + k * 7) / 5)) * -70 : moving ? -Math.abs(Math.sin((travelled / Math.max(40, size * 0.42)) * Math.PI)) * (fig ? 7 : 16) : 0;
     const goingLeft = pts.length > 1 && P1[0] < P0[0];
     const flip = (a.flip ? -1 : 1) * (goingLeft && a.face !== "fixed" ? -1 : 1);
     out.push(
@@ -135,7 +140,7 @@ const SetActor: React.FC<{ a: IIcon; t: number; dur: number; fps: number }> = ({
         opacity: ent, transform: `rotate(${rot}deg) scale(${sc}) scaleX(${flip})`, transformOrigin: "50% 100%", zIndex: Math.round(y * 100) }}>
         <div style={{ position: "absolute", left: "15%", right: "15%", bottom: -14, height: 28, borderRadius: "50%", background: "rgba(20,15,10,0.35)", filter: "blur(6px)" }} />
         <svg viewBox="0 0 512 512" width={size} height={size} style={{ position: "absolute", overflow: "visible", filter: "drop-shadow(-4px -2px 0 rgba(255,226,160,0.55)) drop-shadow(0 0 1px rgba(255,236,190,0.5))" }}
-          dangerouslySetInnerHTML={{ __html: (fig ? figureSvg(a.icon, swing, -swing) ?? "" : a.body ?? "").replace(/currentColor/g, col) }} />
+          dangerouslySetInnerHTML={{ __html: (fig ? figureSvg(a.icon, swing, -swing, (a as any).pose) ?? "" : a.body ?? "").replace(/currentColor/g, col) }} />
       </div>);
   }
   return <>{out}</>;
@@ -205,6 +210,25 @@ const Card: React.FC<{ text: string; t: number }> = ({ text, t }) => {
   </div>;
 };
 
+// whole-scene special worlds (owner notes on 104 v5)
+const wordFrame = (sc: IScene, w?: string) => {
+  if (!w) return Math.round(sc.duration / 2);
+  const hit = sc.words.find((x) => x.text.toLowerCase().replace(/[^a-z0-9]/g, "").startsWith(w.toLowerCase()));
+  return hit ? hit.f0 : Math.round(sc.duration / 2);
+};
+const SPECIAL: Record<string, (sc: IScene, lt: number) => React.ReactNode> = {
+  journey: (sc, lt) => <JourneyScene t={lt} dur={sc.duration} />,
+  westminster: (sc, lt) => <WestminsterScene t={lt} dur={sc.duration} />,
+  commons: (sc, lt) => <CommonsScene t={lt} dur={sc.duration} uproar={(sc.set as any)?.uproar} />,
+  portrait: (sc, lt) => <PortraitScene t={lt} dur={sc.duration} />,
+  sewermap: (sc, lt) => <SewerMapScene t={lt} dur={sc.duration} />,
+  // portrait, then cut to the map on a word ("built")
+  bazalgette: (sc, lt) => {
+    const sw = wordFrame(sc, (sc.set as any)?.switchWord);
+    return lt < sw ? <PortraitScene t={lt} dur={sw} /> : <SewerMapScene t={lt - sw} dur={sc.duration - sw} />;
+  },
+};
+
 // shot sizes: wide shows the world, medium and close push in on the hero (first actor or set.hero)
 const shotStyle = (sc: IScene, lt: number): React.CSSProperties => {
   const shot = sc.set?.shot ?? "wide";
@@ -242,7 +266,7 @@ const SetShort: React.FC<{ timeline: ITimeline }> = ({ timeline }) => {
           const set = sc.set ?? { kind: "field" };
           return (
             <div key={i} style={{ position: "absolute", left: i * 1080, top: 0, width: 1080, height: 1920, overflow: "hidden" }}>
-              {set.kind === "journey" ? <JourneyScene t={lt} dur={sc.duration} /> : <div style={shotStyle(sc, lt)}>
+              {SPECIAL[set.kind] ? <>{SPECIAL[set.kind](sc, lt)}{(sc.actors ?? []).map((a, k) => <SetActor key={k} a={a} t={f - sc.from} dur={sc.duration} fps={fps} />)}</> : <div style={shotStyle(sc, lt)}>
                 <div style={{ position: "absolute", inset: 0, filter: set.shot === "close" ? "blur(5px)" : set.shot === "medium" ? "blur(2px)" : undefined }}>
                   <SetBackdrop set={{ seed: i * 13 + 5, ...set }} t={lt} dur={sc.duration} layer="back" />
                 </div>

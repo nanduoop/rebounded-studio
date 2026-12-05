@@ -142,7 +142,10 @@ export const ThamesSet: React.FC<{ time?: string; water?: string; t: number; see
       </defs>
       <rect x={X0} y={0} width={W} height={1920} fill={`url(#tsky-${time})`} />
       {L(0.08, <>
-        <circle cx={time === "heat" ? 760 : 840} cy={time === "heat" ? 300 : 260} r={time === "heat" ? 150 : 80} fill="#fff6d8" opacity={0.9} />
+        {time === "heat" && <g transform={`translate(760 300) rotate(${t * 0.3})`}>{Array.from({ length: 16 }).map((_, i) => <polygon key={i} points="-22,0 22,0 0,-620" transform={`rotate(${i * 22.5})`} fill="#fff8d0" opacity={0.22} />)}</g>}
+        {time === "heat" && <circle cx={760} cy={300} r={330 + 14 * Math.sin(t / 7)} fill="#fff3c0" opacity={0.25} />}
+        {time === "heat" && <circle cx={760} cy={300} r={240} fill="#fff6d0" opacity={0.35} />}
+        <circle cx={time === "heat" ? 760 : 840} cy={time === "heat" ? 300 : 260} r={time === "heat" ? 170 : 80} fill={time === "heat" ? "#fffbe8" : "#fff6d8"} opacity={0.95} />
         {[0, 1, 2, 3].map((i) => <g key={i} transform={`translate(${((i * 380 + t * 0.5) % 1600) - 300} ${180 + i * 110})`} fill="#ffffff" opacity={time === "smog" ? 0.25 : 0.75}>
           <ellipse cx={0} cy={0} rx={110} ry={28} /><circle cx={-30} cy={-18} r={34} /><circle cx={24} cy={-24} r={42} /></g>)}
       </>)}

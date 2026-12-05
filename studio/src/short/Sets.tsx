@@ -133,10 +133,18 @@ export const SetBackdrop: React.FC<{ set: ISet; t: number; dur: number; layer: "
           {set.kind === "sewer" && <path d="M -200 1920 L -200 -100 L 160 -100 Q 60 600 120 1920 Z" fill="#0d0b08" />}
           {set.kind === "room" && <path d="M 1300 -50 L 940 -50 Q 1010 900 960 1980 L 1300 1980 Z" fill={set.curtains ?? INK} />}
         </g>
-        {fx.includes("stink") && Array.from({ length: 9 }).map((_, i) => {
-          const ph = (t * 0.9 + i * 37) % 180, x = 80 + i * 115 + Math.sin((t + i * 40) / 25) * 30;
-          return <path key={i} d={`M ${x} ${1520 - ph * 3} q 40 -60 0 -120 q -40 -60 0 -120`} stroke="#7d8f3a" strokeWidth={26} fill="none" strokeLinecap="round"
-            opacity={0.55 * Math.sin((ph / 180) * Math.PI)} style={{ filter: "blur(6px)" }} />;
+        {fx.includes("stink") && Array.from({ length: 14 }).map((_, i) => {
+          const ph = (t * 1.1 + i * 23) % 200, life = Math.sin((ph / 200) * Math.PI);
+          const x = 40 + ((i * 83) % 1000) + Math.sin((t + i * 40) / 22) * 50, y = 1700 - ph * 4.2;
+          return <g key={i} opacity={0.5 * life} style={{ filter: "blur(10px)" }}>
+            <ellipse cx={x} cy={y} rx={70 + ph * 0.5} ry={40 + ph * 0.3} fill={i % 2 ? "#9aae3a" : "#7d8f2a"} />
+            <ellipse cx={x + 40} cy={y - 40} rx={50 + ph * 0.3} ry={30 + ph * 0.2} fill="#b8c24a" />
+          </g>;
+        })}
+        {fx.includes("stink") && Array.from({ length: 8 }).map((_, i) => {
+          const ph = (t * 0.9 + i * 37) % 180, x = 80 + i * 130 + Math.sin((t + i * 40) / 25) * 30;
+          return <path key={`c${i}`} d={`M ${x} ${1620 - ph * 3.4} q 46 -70 0 -140 q -46 -70 0 -140`} stroke="#8a9a2a" strokeWidth={30} fill="none" strokeLinecap="round"
+            opacity={0.6 * Math.sin((ph / 180) * Math.PI)} style={{ filter: "blur(4px)" }} />;
         })}
         {fx.includes("fumes") && <rect x={0} y={0} width={1080} height={1920} fill="#8a9a3c" opacity={0.18 + 0.05 * Math.sin(t / 12)} style={{ mixBlendMode: "multiply" }} />}
         {fx.includes("heat") && Array.from({ length: 7 }).map((_, i) => (

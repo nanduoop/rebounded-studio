@@ -1,7 +1,7 @@
 // Hand-built period figures for the ink Shorts (v4). 512x512 box, feet on y=500, facing right.
 // Legs and arms swing: L/R are degrees from SetActor's walk cycle (0 when standing).
 // Names start with "fig-" so the builder knows they are not game-icons.
-type Fig = (L: number, R: number) => string;
+type Fig = (L: number, R: number, pose?: string) => string;
 
 const legs = (L: number, R: number, hip = 330, w = 30, foot = 500) =>
   `<g transform="rotate(${L} 240 ${hip})"><rect x="${240 - w / 2}" y="${hip}" width="${w}" height="${foot - hip - 8}" rx="10"/><rect x="${236 - w / 2}" y="${foot - 18}" width="${w + 22}" height="18" rx="8"/></g>` +
@@ -11,7 +11,7 @@ const arm = (deg: number, x = 256, y = 185, len = 150, w = 26) =>
 
 export const FIGURES: Record<string, Fig> = {
   // Victorian gentleman: top hat, frock coat with tails, cane
-  "fig-gent": (L, R) => `<g fill="currentColor">
+  "fig-gent": (L, R, pose) => `<g fill="currentColor">
     ${legs(L, R)}
     ${arm(-R * 0.8, 236)}
     <path d="M200 175 Q256 150 312 175 L330 300 L346 372 L292 360 L256 340 L220 360 L166 372 L182 300 Z"/>
@@ -19,26 +19,26 @@ export const FIGURES: Record<string, Fig> = {
     <circle cx="258" cy="112" r="40"/>
     <path d="M272 96 q30 4 30 22 q-10 4 -26 0 z"/>
     <rect x="222" y="18" width="72" height="66" rx="5"/><rect x="204" y="78" width="108" height="14" rx="6"/>
-    ${arm(-L * 0.8 - 8, 280)}
+    ${pose === "nose" ? `${arm(198, 280, 185, 84)}` : arm(-L * 0.8 - 8, 280)}
     <rect x="${300 + L * 0.6}" y="300" width="8" height="196" rx="4" transform="rotate(${-6 + L * 0.3} 304 300)"/>
   </g>`,
   // politician / MP: tailcoat, sideburns, no hat
-  "fig-mp": (L, R) => `<g fill="currentColor">
+  "fig-mp": (L, R, pose) => `<g fill="currentColor">
     ${legs(L, R)}
     ${arm(-R * 0.8, 236)}
     <path d="M198 178 Q256 152 314 178 L330 310 L344 380 L292 362 L256 344 L220 362 L168 380 L182 310 Z"/>
     <rect x="236" y="140" width="40" height="44" rx="8"/>
     <circle cx="258" cy="108" r="40"/><path d="M218 100 Q222 58 262 60 Q298 62 300 96 Q280 76 240 84 Z"/><path d="M290 112 l26 10 l-24 8 z"/><rect x="222" y="104" width="12" height="40" rx="5"/>
-    ${arm(-L * 0.8 - 8, 280)}
+    ${pose === "nose" ? arm(198, 280, 185, 84) : arm(-L * 0.8 - 8, 280)}
   </g>`,
   // Victorian lady: bonnet, bell skirt
-  "fig-lady": (L, R) => `<g fill="currentColor">
+  "fig-lady": (L, R, pose) => `<g fill="currentColor">
     <path d="M256 250 C190 300 170 420 150 498 L362 498 C342 420 322 300 256 250 Z"/>
     <path d="M222 180 Q256 160 290 180 L300 270 L212 270 Z"/>
     ${arm(-R * 0.6, 236, 190, 120)}
     <circle cx="258" cy="128" r="36"/>
     <path d="M212 132 Q214 66 262 64 Q310 66 306 120 L292 108 Q262 86 230 112 Z"/>
-    ${arm(-L * 0.6 - 10, 280, 190, 120)}
+    ${pose === "nose" ? arm(196, 280, 190, 80) : arm(-L * 0.6 - 10, 280, 190, 120)}
   </g>`,
   // navvy / sewer worker: flat cap, rolled sleeves, shovel over shoulder
   "fig-navvy": (L, R) => `<g fill="currentColor">
@@ -105,4 +105,4 @@ export const FIGURES: Record<string, Fig> = {
     <circle cx="390" cy="224" r="22"/><ellipse cx="496" cy="312" rx="12" ry="9" fill-opacity="0.4"/>
   </g>`,
 };
-export const figureSvg = (name: string, L: number, R: number) => FIGURES[name]?.(L, R);
+export const figureSvg = (name: string, L: number, R: number, pose?: string) => FIGURES[name]?.(L, R, pose);

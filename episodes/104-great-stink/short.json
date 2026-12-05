@@ -9,28 +9,22 @@
       "actors": [
         {
           "icon": "fig-mp",
-          "x": 0.8,
-          "y": 0.2,
+          "x": 0.5,
+          "y": 0.02,
           "path": [
             [
-              0.98,
-              0.22
+              0.75,
+              0.03
             ],
             [
-              0.72,
-              0.22
+              0.15,
+              0.03
             ]
           ],
-          "count": 3,
-          "spread": 0.2,
-          "size": 0.55,
+          "count": 4,
+          "spread": 0.25,
+          "size": 0.45,
           "at": "Parliament"
-        },
-        {
-          "icon": "fig-lady",
-          "x": 0.9,
-          "y": 0.3,
-          "size": 0.6
         }
       ],
       "highlight": [
@@ -40,12 +34,7 @@
       "stamp": "LONDON, 1858",
       "stampAt": 0.6,
       "set": {
-        "kind": "thames",
-        "time": "smog",
-        "water": "sewage",
-        "fx": [
-          "stink"
-        ]
+        "kind": "westminster"
       }
     },
     {
@@ -70,15 +59,16 @@
           "y": 0.25,
           "path": [
             [
-              0.95,
+              0.97,
               0.25
             ],
             [
-              0.78,
+              0.8,
               0.25
             ]
           ],
-          "size": 0.6
+          "size": 0.6,
+          "pose": "nose"
         }
       ],
       "highlight": [
@@ -107,25 +97,35 @@
           "y": 0.22,
           "path": [
             [
-              0.97,
+              0.98,
               0.22
             ],
             [
-              0.78,
+              0.76,
               0.22
             ]
           ],
-          "size": 0.6
+          "size": 0.6,
+          "pose": "nose"
         },
         {
           "icon": "fig-gent",
           "x": 0.9,
           "y": 0.3,
-          "count": 3,
-          "spread": 0.25,
+          "path": [
+            [
+              1.06,
+              0.3
+            ],
+            [
+              0.86,
+              0.3
+            ]
+          ],
+          "count": 2,
+          "spread": 0.2,
           "size": 0.62,
-          "motion": "shake",
-          "at": "Great"
+          "pose": "nose"
         }
       ],
       "highlight": [
@@ -149,15 +149,6 @@
       "line": "[matter-of-fact] Inside Parliament, they soaked the curtains in chemicals just so they could breathe.",
       "actors": [
         {
-          "icon": "fig-mp",
-          "x": 0.5,
-          "y": 0.85,
-          "count": 5,
-          "spread": 0.7,
-          "size": 0.85,
-          "motion": "walk"
-        },
-        {
           "icon": "chemical-drop",
           "x": 0.5,
           "y": 0.15,
@@ -174,53 +165,16 @@
       "stamp": "CHEMICAL CURTAINS",
       "stampAt": 0.6,
       "set": {
-        "kind": "hall",
+        "kind": "commons",
         "time": "day",
         "fx": [
           "fumes"
-        ],
-        "curtains": "#7a2a22"
+        ]
       }
     },
     {
       "line": "[quietly] And politicians seriously talked about moving the government out of London.",
-      "actors": [
-        {
-          "icon": "old-wagon",
-          "x": 0.8,
-          "y": 0.2,
-          "path": [
-            [
-              0.98,
-              0.2
-            ],
-            [
-              0.72,
-              0.2
-            ]
-          ],
-          "size": 0.55,
-          "at": "moving"
-        },
-        {
-          "icon": "fig-mp",
-          "x": 0.85,
-          "y": 0.3,
-          "path": [
-            [
-              1.05,
-              0.3
-            ],
-            [
-              0.78,
-              0.3
-            ]
-          ],
-          "count": 4,
-          "spread": 0.3,
-          "size": 0.6
-        }
-      ],
+      "actors": [],
       "highlight": [
         "moving",
         "government"
@@ -228,36 +182,12 @@
       "stamp": "EVACUATE?",
       "stampAt": 0.6,
       "set": {
-        "kind": "thames",
-        "time": "smog",
-        "water": "sewage",
-        "fx": [
-          "stink"
-        ],
-        "seed": 44
+        "kind": "commons"
       }
     },
     {
       "line": "[measured] Now remember, they had ignored this problem for years. Suddenly, a law passed in about eighteen days.",
-      "actors": [
-        {
-          "icon": "fig-mp",
-          "x": 0.5,
-          "y": 0.85,
-          "count": 8,
-          "spread": 0.8,
-          "size": 0.85,
-          "motion": "walk"
-        },
-        {
-          "icon": "scroll-quill",
-          "x": 0.5,
-          "y": 0.2,
-          "size": 0.55,
-          "motion": "drop",
-          "at": "law"
-        }
-      ],
+      "actors": [],
       "highlight": [
         "years",
         "eighteen"
@@ -265,34 +195,13 @@
       "stamp": "18 DAYS",
       "stampAt": 0.7,
       "set": {
-        "kind": "hall",
-        "time": "day",
-        "pan": "in"
+        "kind": "commons",
+        "uproar": true
       }
     },
     {
       "line": "[thoughtful] An engineer named Joseph Bazalgette built more than a thousand miles of sewers.",
-      "actors": [
-        {
-          "icon": "fig-navvy",
-          "x": 0.5,
-          "y": 0.7,
-          "path": [
-            [
-              0.45,
-              1.0
-            ],
-            [
-              0.5,
-              0.45
-            ]
-          ],
-          "count": 4,
-          "spread": 0.35,
-          "size": 1.1,
-          "face": "fixed"
-        }
-      ],
+      "actors": [],
       "highlight": [
         "Bazalgette",
         "thousand",
@@ -301,9 +210,8 @@
       "stamp": "1,100 MILES",
       "stampAt": 0.6,
       "set": {
-        "kind": "sewer",
-        "water": "clean",
-        "pan": "in"
+        "kind": "bazalgette",
+        "switchWord": "built"
       }
     },
     {
@@ -339,7 +247,8 @@
               0.3
             ]
           ],
-          "size": 0.62
+          "size": 0.62,
+          "pose": "nose"
         }
       ],
       "highlight": [
