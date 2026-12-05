@@ -103,35 +103,29 @@
       "actors": [
         {
           "icon": "fig-lady",
-          "x": 0.5,
-          "y": 0.7,
+          "x": 0.8,
+          "y": 0.22,
           "path": [
             [
-              0.2,
-              0.88
+              0.97,
+              0.22
             ],
             [
-              0.5,
-              0.88
+              0.78,
+              0.22
             ]
           ],
-          "size": 1.0
+          "size": 0.6
         },
         {
           "icon": "fig-gent",
-          "x": 0.5,
-          "y": 0.7,
-          "path": [
-            [
-              0.0,
-              0.92
-            ],
-            [
-              0.3,
-              0.92
-            ]
-          ],
-          "size": 1.0
+          "x": 0.9,
+          "y": 0.3,
+          "count": 3,
+          "spread": 0.25,
+          "size": 0.62,
+          "motion": "shake",
+          "at": "Great"
         }
       ],
       "highlight": [
@@ -140,15 +134,14 @@
         "Stink"
       ],
       "set": {
-        "kind": "city",
+        "kind": "thames",
         "time": "smog",
+        "water": "sewage",
         "fx": [
           "stink",
           "fumes"
         ],
-        "pan": "right",
-        "shot": "medium",
-        "landmarkX": 620
+        "seed": 21
       },
       "stamp": "THE GREAT STINK"
     },
@@ -156,28 +149,21 @@
       "line": "[matter-of-fact] Inside Parliament, they soaked the curtains in chemicals just so they could breathe.",
       "actors": [
         {
-          "icon": "chemical-drop",
+          "icon": "fig-mp",
           "x": 0.5,
-          "y": 0.2,
-          "size": 0.5,
-          "motion": "drop",
-          "at": "chemicals"
+          "y": 0.85,
+          "count": 5,
+          "spread": 0.7,
+          "size": 0.85,
+          "motion": "walk"
         },
         {
-          "icon": "fig-mp",
-          "x": 0.3,
-          "y": 0.9,
-          "size": 1.0,
-          "path": [
-            [
-              0.15,
-              0.9
-            ],
-            [
-              0.4,
-              0.9
-            ]
-          ]
+          "icon": "chemical-drop",
+          "x": 0.5,
+          "y": 0.15,
+          "size": 0.45,
+          "motion": "drop",
+          "at": "chemicals"
         }
       ],
       "highlight": [
@@ -188,15 +174,12 @@
       "stamp": "CHEMICAL CURTAINS",
       "stampAt": 0.6,
       "set": {
-        "kind": "room",
+        "kind": "hall",
         "time": "day",
         "fx": [
           "fumes"
         ],
-        "pan": "in",
-        "curtains": "#7a2a22",
-        "shot": "medium",
-        "hero": 1
+        "curtains": "#7a2a22"
       }
     },
     {
@@ -204,38 +187,38 @@
       "actors": [
         {
           "icon": "old-wagon",
-          "x": 0.5,
-          "y": 0.8,
+          "x": 0.8,
+          "y": 0.2,
           "path": [
             [
-              0.9,
-              0.78
+              0.98,
+              0.2
             ],
             [
-              0.4,
-              0.78
+              0.72,
+              0.2
             ]
           ],
-          "size": 0.95,
+          "size": 0.55,
           "at": "moving"
         },
         {
           "icon": "fig-mp",
-          "x": 0.5,
-          "y": 0.98,
+          "x": 0.85,
+          "y": 0.3,
           "path": [
             [
-              0.65,
-              0.98
+              1.05,
+              0.3
             ],
             [
-              0.1,
-              0.98
+              0.78,
+              0.3
             ]
           ],
-          "count": 2,
-          "spread": 0.25,
-          "size": 0.95
+          "count": 4,
+          "spread": 0.3,
+          "size": 0.6
         }
       ],
       "highlight": [
@@ -245,14 +228,13 @@
       "stamp": "EVACUATE?",
       "stampAt": 0.6,
       "set": {
-        "kind": "road",
+        "kind": "thames",
         "time": "smog",
+        "water": "sewage",
         "fx": [
           "stink"
         ],
-        "pan": "right",
-        "london": true,
-        "landmarkX": 900
+        "seed": 44
       }
     },
     {
@@ -262,16 +244,16 @@
           "icon": "fig-mp",
           "x": 0.5,
           "y": 0.85,
-          "count": 5,
-          "spread": 0.7,
-          "size": 0.9,
+          "count": 8,
+          "spread": 0.8,
+          "size": 0.85,
           "motion": "walk"
         },
         {
           "icon": "scroll-quill",
           "x": 0.5,
           "y": 0.2,
-          "size": 0.6,
+          "size": 0.55,
           "motion": "drop",
           "at": "law"
         }
@@ -328,38 +310,36 @@
       "line": "[warm] Many of them still work today. All because London smelled so bad that Parliament nearly ran away.",
       "actors": [
         {
-          "icon": "fig-gent",
-          "x": 0.42,
-          "y": 0.9,
+          "icon": "fig-lady",
+          "x": 0.85,
+          "y": 0.22,
           "path": [
             [
-              0.45,
-              0.55
+              0.98,
+              0.22
             ],
             [
-              0.42,
-              0.92
+              0.75,
+              0.22
             ]
           ],
-          "size": 1.0,
-          "face": "fixed"
+          "size": 0.6
         },
         {
-          "icon": "fig-navvy",
-          "x": 0.65,
-          "y": 0.85,
+          "icon": "fig-gent",
+          "x": 0.92,
+          "y": 0.3,
           "path": [
             [
-              0.6,
-              0.5
+              1.05,
+              0.3
             ],
             [
-              0.66,
-              0.86
+              0.85,
+              0.3
             ]
           ],
-          "size": 0.9,
-          "face": "fixed"
+          "size": 0.62
         }
       ],
       "highlight": [
@@ -369,13 +349,13 @@
       "stamp": "STILL WORKING",
       "stampAt": 0.4,
       "set": {
-        "kind": "sewer",
+        "kind": "thames",
+        "time": "day",
         "water": "clean",
         "fx": [
           "glow"
         ],
-        "pan": "in",
-        "shot": "wide"
+        "seed": 33
       }
     }
   ]

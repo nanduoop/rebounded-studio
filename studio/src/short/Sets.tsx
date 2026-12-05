@@ -203,19 +203,25 @@ export const SetBackdrop: React.FC<{ set: ISet; t: number; dur: number; layer: "
       </g>;
       break;
     }
-    case "hall":
+    case "hall": {
+      // House of Commons, warm and colourful (owner approved the v5 colour look)
+      const wall = "#c99a62", wallDk = "#9a6a3a", glass = "#ffe3a0", bench = "#3f7a4a", floor = "#7a4a2a";
       far_ = <g>
-        <rect x={X0} y={0} width={W} height={1920} fill={mix(s1, INK, 0.6)} />
+        <rect x={X0} y={0} width={W} height={1920} fill={wall} />
+        {Array.from({ length: 30 }).map((_, i) => <line key={`pl${i}`} x1={X0 + i * 50} y1={0} x2={X0 + i * 50} y2={1080} stroke={wallDk} strokeWidth={3} opacity={0.35} />)}
         {[0, 1, 2, 3].map((i) => <g key={i}>
-          <path d={`M ${X0 + 80 + i * 360} 1000 v -560 q 110 -150 220 0 v 560 z`} fill={lit} opacity={0.8} />
-          <path d={`M ${X0 + 190 + i * 360} 440 v 560`} stroke={mix(s1, INK, 0.6)} strokeWidth={12} />
-          <path d={`M ${X0 + 80 + i * 360} 700 h 220`} stroke={mix(s1, INK, 0.6)} strokeWidth={10} />
-          <polygon points={`${X0 + 80 + i * 360},1000 ${X0 + 300 + i * 360},1000 ${X0 + 420 + i * 360},1920 ${X0 - 60 + i * 360},1920`} fill={lit} opacity={0.10 + 0.03 * Math.sin(t / 20 + i)} />
+          <path d={`M ${X0 + 80 + i * 360} 1000 v -560 q 110 -150 220 0 v 560 z`} fill={glass} stroke={wallDk} strokeWidth={14} />
+          <path d={`M ${X0 + 190 + i * 360} 440 v 560 M ${X0 + 80 + i * 360} 700 h 220`} stroke={wallDk} strokeWidth={10} />
+          {[0, 1, 2].map((k) => <rect key={k} x={X0 + 100 + i * 360 + k * 70} y={740} width={40} height={60} fill={["#c94a3a", "#3a6ac9", "#e0b030"][(i + k) % 3]} opacity={0.55} />)}
+          <polygon points={`${X0 + 80 + i * 360},1000 ${X0 + 300 + i * 360},1000 ${X0 + 420 + i * 360},1920 ${X0 - 60 + i * 360},1920`} fill="#fff1c0" opacity={0.16 + 0.04 * Math.sin(t / 20 + i)} />
         </g>)}
-        <rect x={X0} y={1080} width={W} height={900} fill={mix(s1, INK, 0.78)} />
-        {[0, 1, 2, 3, 4].map((i) => <rect key={`b${i}`} x={X0} y={1110 + i * 70 + i * i * 6} width={W} height={34 + i * 6} rx={8} fill={mix("#3f5a3a", INK, 0.4 - i * 0.05)} />)}
+        <rect x={X0} y={1060} width={W} height={40} fill={wallDk} />
+        <rect x={X0} y={1080} width={W} height={900} fill={floor} />
+        {[0, 1, 2, 3, 4].map((i) => <g key={`b${i}`}><rect x={X0} y={1110 + i * 70 + i * i * 6} width={W} height={34 + i * 6} rx={8} fill={bench} /><rect x={X0} y={1110 + i * 70 + i * i * 6} width={W} height={8} fill="#6fae6a" /></g>)}
+        <rect x={420} y={1180} width={240} height={90} fill="#6a3a1e" /><rect x={430} y={1170} width={220} height={16} fill="#2f6b3a" />
       </g>;
       break;
+    }
     case "room":
       far_ = <g>
         <rect x={X0} y={0} width={W} height={1920} fill={mix(s1, INK, 0.55)} />
