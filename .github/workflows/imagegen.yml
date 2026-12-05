@@ -23,16 +23,20 @@ jobs:
         id: ep
         run: |
           if [ -n "${{ inputs.episode }}" ]; then echo "dir=${{ inputs.episode }}" >> "$GITHUB_OUTPUT"; exit 0; fi
-          d=$(git diff --name-only HEAD~1 HEAD | grep 'images.json$' | head -1 | xargs dirname)
+          f=$(git diff --name-only HEAD~1 HEAD | grep 'images.json$' | head -1 || true)
+          d=$([ -n "$f" ] && dirname "$f" || true)
+          [ -z "$d" ] && echo "No images.json changed in this commit: nothing to make."
           echo "dir=$d" >> "$GITHUB_OUTPUT"
-      - run: pip install pillow numpy
+      - if: steps.ep.outputs.dir != ''
+        run: pip install pillow numpy
       - name: Generate
+        if: steps.ep.outputs.dir != ''
         env:
           LLAMA_API_KEY: ${{ secrets.LLAMA_API_KEY }}
           ONLY: ${{ inputs.only }}
         run: python3 scripts/imagegen.py "${{ steps.ep.outputs.dir }}"
       - name: Contact sheet
-        if: always()
+        if: always() && steps.ep.outputs.dir != ''
         run: |
           python3 - "${{ steps.ep.outputs.dir }}" <<'PY'
           import sys; from pathlib import Path; from PIL import Image
@@ -44,7 +48,7 @@ jobs:
               c.save(d/"sheet.jpg",quality=85)
           PY
       - name: Commit images
-        if: always()
+        if: always() && steps.ep.outputs.dir != ''
         run: |
           git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
           git add "${{ steps.ep.outputs.dir }}/img" || true
