@@ -6,6 +6,8 @@ on:
   push:
     paths:
       - "episodes/*/vo.request.json"
+permissions:
+  contents: write   # owner approved Dec 5 2026: the job commits episodes/<id>/vo.mp3
 jobs:
   voice:
     runs-on: ubuntu-latest
@@ -21,7 +23,10 @@ jobs:
           for req in $(git diff --name-only "$BEFORE" HEAD -- 'episodes/*/vo.request.json'); do
             [ -f "$req" ] || continue
             python3 scripts/voice_eleven.py "$req" vo
+            id=$(basename $(dirname "$req")); cp "vo/$id.mp3" "episodes/$id/vo.mp3"
           done
           ls -la vo
+          git config user.name "studio-voice-bot"; git config user.email "actions@users.noreply.github.com"
+          git add episodes/*/vo.mp3 && git commit -m "VO from ElevenLabs" && git push origin HEAD:${GITHUB_REF_NAME} || echo "nothing to commit"
       - uses: actions/upload-artifact@v4
         with: { name: vo, path: vo/, retention-days: 7 }
