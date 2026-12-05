@@ -8,37 +8,36 @@
       "line": "[calm] When his college banned dogs, the poet Lord Byron brought a bear instead.",
       "actors": [
         {
-          "icon": "walk",
+          "icon": "fig-byron",
           "x": 0.5,
-          "y": 0.6,
+          "y": 0.7,
           "path": [
             [
-              0.1,
-              0.85
+              0.15,
+              0.88
             ],
             [
-              0.45,
-              0.85
+              0.55,
+              0.88
             ]
           ],
-          "size": 0.9
+          "size": 1.0
         },
         {
-          "icon": "polar-bear",
-          "x": 0.5,
-          "y": 0.6,
+          "icon": "fig-bear",
+          "x": 0.3,
+          "y": 0.92,
           "path": [
             [
-              -0.05,
-              0.85
+              0.0,
+              0.93
             ],
             [
-              0.25,
-              0.85
+              0.32,
+              0.93
             ]
           ],
-          "size": 0.75,
-          "at": "bear"
+          "size": 0.85
         }
       ],
       "highlight": [
@@ -57,22 +56,22 @@
       "line": "[measured] This was Trinity College, Cambridge, in around eighteen oh five.",
       "actors": [
         {
-          "icon": "walk",
+          "icon": "fig-student",
           "x": 0.5,
-          "y": 0.6,
+          "y": 0.7,
           "path": [
             [
-              0.2,
-              0.95
+              0.15,
+              0.9
             ],
             [
               0.5,
-              0.95
+              0.9
             ]
           ],
-          "count": 2,
-          "size": 0.8,
-          "spread": 0.5
+          "count": 3,
+          "spread": 0.4,
+          "size": 0.95
         }
       ],
       "highlight": [
@@ -84,8 +83,7 @@
       "set": {
         "kind": "college",
         "time": "day",
-        "pan": "up",
-        "seed": 11
+        "pan": "up"
       }
     },
     {
@@ -93,17 +91,33 @@
       "actors": [
         {
           "icon": "sitting-dog",
-          "x": 0.3,
-          "y": 0.85,
+          "x": 0.4,
+          "y": 0.88,
           "size": 0.8
         },
         {
           "icon": "scroll-unfurled",
-          "x": 0.68,
-          "y": 0.7,
-          "size": 0.7,
+          "x": 0.7,
+          "y": 0.5,
+          "size": 0.5,
           "motion": "drop",
           "at": "rules"
+        },
+        {
+          "icon": "fig-byron",
+          "x": 0.2,
+          "y": 0.95,
+          "path": [
+            [
+              -0.05,
+              0.95
+            ],
+            [
+              0.18,
+              0.95
+            ]
+          ],
+          "size": 1.0
         }
       ],
       "highlight": [
@@ -117,31 +131,45 @@
         "kind": "college",
         "time": "day",
         "pan": "right",
-        "seed": 4
+        "shot": "wide"
       }
     },
     {
       "line": "[quietly] So he read those rules very carefully. And there was nothing about bears.",
       "actors": [
         {
-          "icon": "desk",
-          "x": 0.5,
-          "y": 0.85,
-          "size": 1.0
+          "icon": "fig-byron",
+          "x": 0.32,
+          "y": 0.92,
+          "size": 1.0,
+          "path": [
+            [
+              0.22,
+              0.92
+            ],
+            [
+              0.34,
+              0.92
+            ]
+          ]
         },
         {
-          "icon": "scroll-unfurled",
-          "x": 0.5,
-          "y": 0.4,
-          "size": 0.6,
-          "motion": "float",
-          "at": "rules"
+          "icon": "candle-holder",
+          "x": 0.62,
+          "y": 0.75,
+          "size": 0.5
+        },
+        {
+          "icon": "open-book",
+          "x": 0.7,
+          "y": 0.85,
+          "size": 0.6
         },
         {
           "icon": "magnifying-glass",
           "x": 0.62,
-          "y": 0.45,
-          "size": 0.45,
+          "y": 0.35,
+          "size": 0.4,
           "motion": "tilt",
           "at": "nothing"
         }
@@ -156,34 +184,35 @@
       "set": {
         "kind": "room",
         "time": "dusk",
-        "pan": "in"
+        "pan": "in",
+        "shot": "medium"
       }
     },
     {
       "line": "[matter-of-fact] He bought a tame bear and kept it in the rooms near his own.",
       "actors": [
         {
-          "icon": "polar-bear",
+          "icon": "fig-bear",
           "x": 0.5,
-          "y": 0.6,
+          "y": 0.7,
           "path": [
             [
-              0.95,
-              0.85
+              0.9,
+              0.88
             ],
             [
               0.6,
-              0.85
+              0.88
             ]
           ],
-          "size": 0.9,
+          "size": 1.0,
           "at": "bear"
         },
         {
-          "icon": "person",
-          "x": 0.25,
-          "y": 0.85,
-          "size": 0.9
+          "icon": "fig-byron",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 1.0
         }
       ],
       "highlight": [
@@ -196,51 +225,52 @@
         "kind": "college",
         "time": "night",
         "pan": "left",
-        "seed": 7
+        "shot": "wide"
       }
     },
     {
       "line": "[thoughtful] By some accounts, he walked it around town on a chain, like a very large dog.",
       "actors": [
         {
-          "icon": "walk",
+          "icon": "fig-bear",
           "x": 0.5,
-          "y": 0.85,
+          "y": 0.92,
           "path": [
             [
-              0.25,
-              0.85
+              0.15,
+              0.92
             ],
             [
-              0.75,
-              0.85
+              0.62,
+              0.92
             ]
           ],
           "size": 0.9
         },
         {
-          "icon": "polar-bear",
+          "icon": "fig-byron",
           "x": 0.3,
-          "y": 0.9,
+          "y": 0.88,
           "path": [
             [
-              -0.05,
-              0.92
+              -0.1,
+              0.88
             ],
             [
-              0.42,
-              0.92
+              0.36,
+              0.88
             ]
           ],
-          "size": 0.85
+          "size": 1.0
         },
         {
-          "icon": "person",
+          "icon": "fig-lady",
           "x": 0.88,
-          "y": 0.7,
-          "size": 0.7,
+          "y": 0.75,
+          "size": 0.85,
           "motion": "shake",
-          "at": "chain"
+          "at": "chain",
+          "flip": true
         }
       ],
       "highlight": [
@@ -252,34 +282,26 @@
       "set": {
         "kind": "road",
         "time": "day",
-        "pan": "right"
+        "pan": "right",
+        "landmark": false
       }
     },
     {
       "line": "[measured] Now remember, this was one of the oldest colleges in England. They asked him what he meant to do with it.",
       "actors": [
         {
-          "icon": "person",
-          "x": 0.5,
-          "y": 0.6,
-          "path": [
-            [
-              0.2,
-              0.85
-            ],
-            [
-              0.3,
-              0.85
-            ]
-          ],
+          "icon": "fig-student",
+          "x": 0.3,
+          "y": 0.85,
           "count": 3,
-          "size": 0.85
+          "spread": 0.4,
+          "size": 0.95
         },
         {
-          "icon": "polar-bear",
+          "icon": "fig-bear",
           "x": 0.75,
-          "y": 0.85,
-          "size": 0.8,
+          "y": 0.9,
+          "size": 0.9,
           "at": "asked"
         }
       ],
@@ -288,33 +310,26 @@
         "asked"
       ],
       "set": {
-        "kind": "college",
+        "kind": "hall",
         "time": "dusk",
-        "pan": "in",
-        "seed": 9
-      }
+        "pan": "in"
+      },
+      "stamp": "ASKED TO EXPLAIN"
     },
     {
       "line": "[softly] Byron wrote that he told them the bear should sit for a fellowship.",
       "actors": [
         {
-          "icon": "person",
-          "x": 0.25,
+          "icon": "fig-byron",
+          "x": 0.4,
           "y": 0.9,
-          "size": 0.9
-        },
-        {
-          "icon": "quill-ink",
-          "x": 0.55,
-          "y": 0.5,
-          "size": 0.5,
-          "motion": "float"
+          "size": 1.0
         },
         {
           "icon": "graduate-cap",
-          "x": 0.75,
-          "y": 0.6,
-          "size": 0.6,
+          "x": 0.65,
+          "y": 0.3,
+          "size": 0.5,
           "motion": "drop",
           "at": "fellowship"
         }
@@ -325,26 +340,27 @@
       "stamp": "DR. BEAR?",
       "stampAt": 0.65,
       "set": {
-        "kind": "room",
+        "kind": "hall",
         "time": "day",
-        "pan": "in"
+        "pan": "in",
+        "shot": "medium"
       }
     },
     {
       "line": "[warm] In other words, he wanted his bear to become a professor. And that is how Lord Byron ended up with a bear at Cambridge.",
       "actors": [
         {
-          "icon": "polar-bear",
+          "icon": "fig-bear",
           "x": 0.5,
-          "y": 0.85,
+          "y": 0.9,
           "size": 1.1,
           "motion": "grow"
         },
         {
           "icon": "graduate-cap",
-          "x": 0.5,
-          "y": 0.2,
-          "size": 0.5,
+          "x": 0.62,
+          "y": 0.35,
+          "size": 0.45,
           "motion": "drop",
           "at": "professor"
         }
@@ -362,7 +378,7 @@
           "glow"
         ],
         "pan": "left",
-        "seed": 2
+        "shot": "medium"
       }
     }
   ]

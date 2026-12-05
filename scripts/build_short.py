@@ -98,7 +98,7 @@ def resolve_icons(scenes):
     icons = json.load(open(path))["icons"]
     for sc in scenes:
         for a in sc.get("actors", []):
-            if a.get("icon"):
+            if a.get("icon") and not a["icon"].startswith("fig-"):
                 if a["icon"] not in icons:
                     raise SystemExit(f"unknown icon {a['icon']}")
                 a["body"] = icons[a["icon"]]["body"]

@@ -8,37 +8,38 @@
       "line": "[calm] Napoleon defeated half the armies of Europe. Then he lost a battle to rabbits.",
       "actors": [
         {
-          "icon": "musket",
+          "icon": "fig-soldier",
           "x": 0.5,
-          "y": 0.6,
+          "y": 0.7,
           "path": [
             [
-              0.1,
+              0.0,
               0.9
             ],
             [
-              0.4,
+              0.45,
               0.9
             ]
           ],
-          "count": 3,
-          "size": 0.8
+          "count": 4,
+          "spread": 0.4,
+          "size": 0.95
         },
         {
           "icon": "rabbit",
           "x": 0.5,
-          "y": 0.6,
+          "y": 0.7,
           "path": [
             [
               1.1,
-              0.9
+              0.92
             ],
             [
-              0.7,
-              0.9
+              0.75,
+              0.92
             ]
           ],
-          "size": 0.6,
+          "size": 0.55,
           "at": "rabbits"
         }
       ],
@@ -61,17 +62,26 @@
       "line": "[measured] In 1807, after signing a peace treaty, he wanted to celebrate with a rabbit hunt.",
       "actors": [
         {
-          "icon": "scroll-quill",
-          "x": 0.3,
-          "y": 0.7,
-          "size": 0.7,
-          "motion": "drop"
+          "icon": "fig-napoleon",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.3,
+              0.9
+            ],
+            [
+              0.45,
+              0.9
+            ]
+          ]
         },
         {
           "icon": "hunting-horn",
           "x": 0.7,
-          "y": 0.75,
-          "size": 0.7,
+          "y": 0.4,
+          "size": 0.5,
           "motion": "tilt",
           "at": "hunt"
         }
@@ -85,31 +95,32 @@
       "set": {
         "kind": "palace",
         "time": "day",
-        "pan": "left"
+        "pan": "left",
+        "shot": "medium"
       }
     },
     {
       "line": "[serious] His chief of staff was told to arrange it. So he gathered hundreds of rabbits.",
       "actors": [
         {
-          "icon": "cage",
-          "x": 0.25,
-          "y": 0.8,
-          "size": 0.8
+          "icon": "fig-soldier",
+          "x": 0.15,
+          "y": 0.85,
+          "size": 0.95
         },
         {
           "icon": "cage",
-          "x": 0.45,
-          "y": 0.9,
+          "x": 0.4,
+          "y": 0.8,
           "size": 0.7
         },
         {
           "icon": "rabbit",
           "x": 0.7,
-          "y": 0.85,
-          "count": 6,
-          "spread": 0.4,
-          "size": 0.6,
+          "y": 0.88,
+          "count": 8,
+          "spread": 0.45,
+          "size": 0.5,
           "at": "hundreds"
         }
       ],
@@ -130,15 +141,15 @@
       "actors": [
         {
           "icon": "farmer",
-          "x": 0.3,
-          "y": 0.85,
+          "x": 0.35,
+          "y": 0.88,
           "size": 1.0
         },
         {
           "icon": "rabbit-head",
           "x": 0.68,
-          "y": 0.8,
-          "size": 0.7,
+          "y": 0.85,
+          "size": 0.6,
           "motion": "grow",
           "at": "tame"
         }
@@ -153,37 +164,37 @@
         "kind": "field",
         "time": "day",
         "pan": "in",
-        "seed": 8
+        "shot": "medium"
       }
     },
     {
       "line": "[ominous] When the cages opened, the rabbits didn't run away. They ran straight at Napoleon.",
       "actors": [
         {
-          "icon": "person",
-          "x": 0.18,
-          "y": 0.88,
-          "size": 1.0,
+          "icon": "fig-napoleon",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 1.05,
           "motion": "shake",
           "at": "straight"
         },
         {
           "icon": "rabbit",
           "x": 0.5,
-          "y": 0.6,
+          "y": 0.7,
           "path": [
             [
               1.1,
-              0.85
+              0.88
             ],
             [
-              0.35,
-              0.88
+              0.38,
+              0.9
             ]
           ],
-          "count": 8,
+          "count": 10,
           "spread": 0.45,
-          "size": 0.6,
+          "size": 0.5,
           "at": "ran"
         }
       ],
@@ -200,32 +211,43 @@
         "fx": [
           "dust"
         ],
-        "pan": "right",
-        "seed": 3
+        "pan": "right"
       }
     },
     {
       "line": "[matter-of-fact] They thought he had brought their dinner.",
       "actors": [
         {
-          "icon": "person",
-          "x": 0.35,
-          "y": 0.88,
-          "size": 1.0
+          "icon": "fig-napoleon",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.3,
+              0.9
+            ],
+            [
+              0.4,
+              0.9
+            ]
+          ]
         },
         {
           "icon": "carrot",
           "x": 0.6,
-          "y": 0.5,
-          "size": 0.5,
+          "y": 0.45,
+          "size": 0.35,
           "motion": "drop",
           "at": "dinner"
         },
         {
-          "icon": "rabbit-head",
-          "x": 0.75,
-          "y": 0.85,
-          "size": 0.6,
+          "icon": "rabbit",
+          "x": 0.62,
+          "y": 0.95,
+          "count": 3,
+          "spread": 0.25,
+          "size": 0.4,
           "motion": "float"
         }
       ],
@@ -238,25 +260,25 @@
         "kind": "palace",
         "time": "day",
         "pan": "in",
-        "seed": 5
+        "shot": "close"
       }
     },
     {
       "line": "[thoughtful] According to a general who was there, they climbed his legs and swarmed his men.",
       "actors": [
         {
-          "icon": "musket",
-          "x": 0.4,
+          "icon": "fig-soldier",
+          "x": 0.35,
           "y": 0.88,
           "count": 3,
-          "spread": 0.4,
-          "size": 0.8,
+          "spread": 0.35,
+          "size": 0.95,
           "motion": "shake"
         },
         {
           "icon": "rabbit",
           "x": 0.5,
-          "y": 0.6,
+          "y": 0.7,
           "path": [
             [
               0.95,
@@ -267,9 +289,9 @@
               0.9
             ]
           ],
-          "count": 10,
+          "count": 12,
           "spread": 0.6,
-          "size": 0.55
+          "size": 0.45
         }
       ],
       "highlight": [
@@ -284,8 +306,7 @@
         "fx": [
           "dust"
         ],
-        "pan": "left",
-        "seed": 6
+        "pan": "left"
       }
     },
     {
@@ -294,37 +315,53 @@
         {
           "icon": "old-wagon",
           "x": 0.5,
-          "y": 0.85,
+          "y": 0.7,
           "path": [
             [
-              0.75,
-              0.85
+              0.7,
+              0.82
             ],
             [
               0.3,
-              0.85
+              0.82
             ]
           ],
           "size": 1.1,
           "at": "retreated"
         },
         {
-          "icon": "rabbit",
-          "x": 0.8,
-          "y": 0.9,
+          "icon": "fig-napoleon",
+          "x": 0.5,
+          "y": 0.7,
           "path": [
             [
-              1.15,
+              0.95,
               0.92
             ],
             [
-              0.62,
+              0.5,
               0.92
             ]
           ],
+          "size": 1.0
+        },
+        {
+          "icon": "rabbit",
+          "x": 0.5,
+          "y": 0.7,
+          "path": [
+            [
+              1.2,
+              0.95
+            ],
+            [
+              0.72,
+              0.95
+            ]
+          ],
           "count": 6,
-          "spread": 0.4,
-          "size": 0.55,
+          "spread": 0.35,
+          "size": 0.45,
           "at": "followed"
         }
       ],
@@ -340,34 +377,36 @@
         "fx": [
           "dust"
         ],
-        "pan": "left"
+        "pan": "left",
+        "landmark": false
       }
     },
     {
       "line": "[warm] Generals couldn't stop him. Kings couldn't stop him. But for one afternoon, rabbits beat Napoleon.",
       "actors": [
         {
+          "icon": "rabbit",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.9,
+          "motion": "hop"
+        },
+        {
           "icon": "laurel-crown",
           "x": 0.5,
           "y": 0.3,
-          "size": 0.6,
+          "size": 0.4,
           "motion": "drop",
           "at": "rabbits"
         },
         {
           "icon": "rabbit",
-          "x": 0.5,
-          "y": 0.85,
-          "size": 1.0,
-          "motion": "grow"
-        },
-        {
-          "icon": "rabbit",
           "x": 0.25,
-          "y": 0.9,
+          "y": 0.95,
           "count": 4,
           "spread": 0.3,
-          "size": 0.5
+          "size": 0.4,
+          "motion": "hop"
         }
       ],
       "highlight": [
@@ -384,7 +423,7 @@
           "glow"
         ],
         "pan": "in",
-        "seed": 12
+        "shot": "medium"
       }
     }
   ]

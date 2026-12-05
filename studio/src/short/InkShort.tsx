@@ -9,6 +9,9 @@ import {
 } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import { SetBackdrop, ISet, groundY, depthScale, easeIO } from "./Sets";
+import { figureSvg } from "./Figures";
+import { JourneyScene } from "./Journey";
+import { THAMES_TOP } from "./Thames";
 
 loadFont({ family: "Anton", url: staticFile("fonts/anton.woff2"), weight: "400" });
 loadFont({ family: "Fraunces", url: staticFile("fonts/fraunces-latin-900-normal.woff2"), weight: "900" });
@@ -95,7 +98,8 @@ const InkIcon: React.FC<{ a: IIcon; t: number; fps: number }> = ({ a, t, fps }) 
 // ---- a subject living inside a set: silhouette on the ground plane, moves along its path ----
 const SetActor: React.FC<{ a: IIcon; t: number; dur: number; fps: number }> = ({ a, t, dur, fps }) => {
   const lt = t - (a.delay ?? 0);
-  if (lt < 0 || !a.body) return null;
+  const fig = a.icon.startsWith("fig-");
+  if (lt < 0 || (!a.body && !fig)) return null;
   const n = Math.max(1, a.count ?? 1);
   const pts = a.path && a.path.length ? a.path : [[a.x, a.y ?? 0.5]];
   const span = Math.max(1, a.travel ? a.travel * fps : dur - (a.delay ?? 0));
@@ -121,15 +125,17 @@ const SetActor: React.FC<{ a: IIcon; t: number; dur: number; fps: number }> = ({
     if (a.motion === "shake") rot = kt < 24 ? Math.sin(kt * 1.6) * 6 : 0;
     if (a.motion === "tilt") rot = interpolate(kt, [0, 14, 24], [0, -14, -8], clamp);
     if (a.motion === "float") dy += Math.sin((kt + k * 9) / 14) * 14;
-    const bob = moving ? Math.abs(Math.sin((kt + k * 5) / 3.2)) * -16 : 0;
+    const hop = a.motion === "hop" || (a.icon.includes("rabbit") && pts.length > 1);
+    const bob = hop && (moving || a.motion === "hop") ? Math.abs(Math.sin((kt + k * 7) / 5)) * -70 : moving ? Math.abs(Math.sin((kt + k * 5) / 3.2)) * (fig ? -8 : -16) : 0;
+    const swing = moving || a.motion === "walk" ? Math.sin((kt + k * 5) / 3.2) * 26 : 0;
     const goingLeft = pts.length > 1 && P1[0] < P0[0];
     const flip = (a.flip ? -1 : 1) * (goingLeft && a.face !== "fixed" ? -1 : 1);
     out.push(
       <div key={k} style={{ position: "absolute", left: x * 1080 - size / 2, top: gy - size + dy + bob, width: size, height: size,
         opacity: ent, transform: `rotate(${rot}deg) scale(${sc}) scaleX(${flip})`, transformOrigin: "50% 100%", zIndex: Math.round(y * 100) }}>
         <div style={{ position: "absolute", left: "15%", right: "15%", bottom: -14, height: 28, borderRadius: "50%", background: "rgba(20,15,10,0.35)", filter: "blur(6px)" }} />
-        <svg viewBox="0 0 512 512" width={size} height={size} style={{ position: "absolute", overflow: "visible", filter: "drop-shadow(0 0 2px rgba(255,236,190,0.6))" }}
-          dangerouslySetInnerHTML={{ __html: a.body.replace(/currentColor/g, col) }} />
+        <svg viewBox="0 0 512 512" width={size} height={size} style={{ position: "absolute", overflow: "visible", filter: "drop-shadow(-4px -2px 0 rgba(255,226,160,0.55)) drop-shadow(0 0 1px rgba(255,236,190,0.5))" }}
+          dangerouslySetInnerHTML={{ __html: (fig ? figureSvg(a.icon, swing, -swing) ?? "" : a.body ?? "").replace(/currentColor/g, col) }} />
       </div>);
   }
   return <>{out}</>;
@@ -183,7 +189,7 @@ const Captions: React.FC<{ words: IWord[]; t: number; hl: string[]; top?: number
         const on = t >= w.f0; const key = hls.includes(clean(w.text));
         const y = on ? interpolate(t - w.f0, [0, 5], [24, 0], { ...clamp, easing: OUT }) : 24;
         return <span key={k} style={{ fontFamily: "Anton", fontSize: fs, textTransform: "uppercase", lineHeight: 1.1, display: "inline-block",
-          color: key ? C.gold : "#fffaf0", opacity: on ? 1 : 0, transform: `translateY(${y}px)`,
+          color: key ? C.gold : "#fffaf0", opacity: on ? 1 : (top < 1000 ? 0.38 : 0), transform: `translateY(${y}px)`,
           WebkitTextStroke: `12px ${C.ink}`, paintOrder: "stroke fill" }}>{w.text.replace(/[,;:]$/, "")}</span>;
       })}
     </div>
@@ -199,6 +205,20 @@ const Card: React.FC<{ text: string; t: number }> = ({ text, t }) => {
   </div>;
 };
 
+// shot sizes: wide shows the world, medium and close push in on the hero (first actor or set.hero)
+const shotStyle = (sc: IScene, lt: number): React.CSSProperties => {
+  const shot = sc.set?.shot ?? "wide";
+  if (shot === "wide") return { position: "absolute", inset: 0 };
+  const z0 = shot === "close" ? 1.5 : 1.3;
+  const z = z0 * interpolate(lt, [0, sc.duration], [1, 1.06]);
+  const h = (sc.actors ?? [])[(sc.set as any)?.hero ?? 0];
+  const pts = h?.path?.length ? h.path[h.path.length - 1] : [h?.x ?? 0.5, h?.y ?? 0.8];
+  const fx = pts[0] * 1080, fy = groundY(pts[1]) - 120;
+  const tx = Math.min(160 * z - 160, Math.max(1080 - 1240 * z, 540 - z * fx));
+  const ty = Math.min(0, Math.max(1920 - 1920 * z, 1700 - z * fy));
+  return { position: "absolute", inset: 0, transformOrigin: "0 0", transform: `translate(${tx}px, ${ty}px) scale(${z})` };
+};
+
 // ---- v3: every line inside a full illustrated set; sets sit side by side so cuts are camera pans ----
 const SetShort: React.FC<{ timeline: ITimeline }> = ({ timeline }) => {
   const f = useCurrentFrame();
@@ -208,11 +228,11 @@ const SetShort: React.FC<{ timeline: ITimeline }> = ({ timeline }) => {
   if (idx < 0) idx = scenes.length - 1;
   const s = scenes[idx];
   const t = f - s.from;
-  const PAN = 12;
-  const p = idx === 0 ? 1 : interpolate(t, [0, PAN], [0, 1], { ...clamp, easing: EASE });
+  const PAN = 20;
+  const p = idx === 0 ? 1 : interpolate(t, [0, PAN], [0, 1], { ...clamp, easing: Easing.bezier(0.45, 0, 0.55, 1) });
   const camX = (idx - 1 + p) * 1080;
   const push = s.set?.pan === "in" ? interpolate(t, [0, s.duration], [1, 1.14]) : interpolate(t, [0, s.duration], [1.02, 1.07]);
-  const stampHit = s.stamp ? interpolate(t - (s.stampFrame ?? 15), [0, 3, 10], [1, 1.03, 1], clamp) : 1;
+  const stampHit = 1;
   return (
     <AbsoluteFill style={{ background: "#1c2233", overflow: "hidden" }}>
       <AbsoluteFill style={{ transform: `scale(${push * stampHit}) translate(${-camX}px, 0px)`, transformOrigin: "540px 1200px" }}>
@@ -222,9 +242,13 @@ const SetShort: React.FC<{ timeline: ITimeline }> = ({ timeline }) => {
           const set = sc.set ?? { kind: "field" };
           return (
             <div key={i} style={{ position: "absolute", left: i * 1080, top: 0, width: 1080, height: 1920, overflow: "hidden" }}>
-              <SetBackdrop set={set} t={lt} dur={sc.duration} layer="back" />
-              {(sc.actors ?? []).map((a, k) => <SetActor key={k} a={a} t={f - sc.from} dur={sc.duration} fps={fps} />)}
-              <SetBackdrop set={set} t={lt} dur={sc.duration} layer="front" />
+              {set.kind === "journey" ? <JourneyScene t={lt} dur={sc.duration} /> : <div style={shotStyle(sc, lt)}>
+                <div style={{ position: "absolute", inset: 0, filter: set.shot === "close" ? "blur(5px)" : set.shot === "medium" ? "blur(2px)" : undefined }}>
+                  <SetBackdrop set={{ seed: i * 13 + 5, ...set }} t={lt} dur={sc.duration} layer="back" />
+                </div>
+                {(sc.actors ?? []).map((a, k) => <SetActor key={k} a={a} t={f - sc.from} dur={sc.duration} fps={fps} />)}
+                <SetBackdrop set={{ seed: i * 13 + 5, ...set }} t={lt} dur={sc.duration} layer="front" />
+              </div>}
             </div>
           );
         })}

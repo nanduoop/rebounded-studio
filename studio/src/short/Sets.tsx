@@ -4,6 +4,7 @@
 // All drawn in code: sky -> far skyline -> mid (river/street/field) -> subjects -> foreground silhouettes -> fx.
 import React from "react";
 import { interpolate, Easing } from "remotion";
+import { ThamesSet } from "./Thames";
 
 export interface ISet {
   kind: string;          // city | river | college | field | room | road | palace | outback | battle
@@ -12,7 +13,10 @@ export interface ISet {
   fx?: string[];         // stink | heat | smoke | rain | dust | fumes | glow
   pan?: string;          // left | right | in | up
   seed?: number;
-  london?: boolean;      // road: put the Westminster clock tower on the skyline
+  london?: boolean;
+  landmark?: boolean;    // false hides the clock tower
+  landmarkX?: number;
+  shot?: string;      // road: put the Westminster clock tower on the skyline
   outfall?: boolean;     // river: a sewer pipe in the embankment pouring into the water
   curtains?: string;     // room: heavy drapes over the window (color)
 }
@@ -99,19 +103,21 @@ export const SetBackdrop: React.FC<{ set: ISet; t: number; dur: number; layer: "
   const r = rng(set.seed ?? (set.kind.length * 7 + 3));
   // camera drift inside the set: every layer moves, nearer layers move more (parallax)
   const p = interpolate(t, [0, Math.max(1, dur)], [0, 1]);
-  const dir = set.pan === "left" ? 1 : -1;
-  const dx = (d: number) => (set.pan === "in" || set.pan === "up" ? 0 : dir * 90 * p * d);
+  const dir = -1;   // owner rule: camera drifts one way, smooth and stable
+  const dx = (d: number) => (set.pan === "in" || set.pan === "up" ? 0 : dir * 70 * p * d);
   const dy = (d: number) => (set.pan === "up" ? 120 * (1 - p) * d : 0);
   const L = (d: number, kids: React.ReactNode) => <g transform={`translate(${dx(d)} ${dy(d)})`}>{kids}</g>;
   const fx = set.fx ?? [];
 
+  if (set.kind === "thames" && layer === "back") return <ThamesSet time={time} water={set.water} t={t} seed={set.seed} outfall={set.outfall} layer="back" dx={dx} />;
   if (layer === "front") {
     // foreground silhouettes + atmosphere, drawn over the subjects
     const fr = rng((set.seed ?? 5) + 99);
     return (
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
         {L(1.6, <>
-          {set.kind !== "room" && <path d={`M ${X0} 1920 L ${X0} 1800 ${Array.from({ length: 36 }).map((_, i) => `L ${X0 + i * 40} ${1790 - fr() * 40}`).join(" ")} L ${X0 + W} 1800 L ${X0 + W} 1920 Z`} fill={INK} opacity={0.92} />}
+          {set.kind === "thames" && <ThamesSet time={time} water={set.water} t={t} seed={set.seed} layer="front" dx={(d) => dx(d) / 1.6} />}
+          {set.kind !== "room" && set.kind !== "thames" && <path d={`M ${X0} 1920 L ${X0} 1800 ${Array.from({ length: 36 }).map((_, i) => `L ${X0 + i * 40} ${1790 - fr() * 40}`).join(" ")} L ${X0 + W} 1800 L ${X0 + W} 1920 Z`} fill={INK} opacity={0.92} />}
           {(set.kind === "city" || set.kind === "river" || set.kind === "road") && <g>
             <rect x={-60} y={1250} width={16} height={560} fill={INK} /><rect x={-80} y={1230} width={56} height={40} fill={INK} />
             <circle cx={-52} cy={1250} r={60} fill={lit} opacity={time === "night" ? 0.25 : 0} />
@@ -120,6 +126,13 @@ export const SetBackdrop: React.FC<{ set: ISet; t: number; dur: number; layer: "
             {Array.from({ length: 14 }).map((_, i) => <path key={i} d={`M ${X0 + i * 110 + 30} 1800 q 10 -70 30 -110 q -4 60 6 110 z`} fill={INK} />)}
           </g>}
         </>)}
+        <g style={{ filter: "blur(7px)" }} transform={`translate(${dx(2.4)} 0)`}>
+          {(set.kind === "city" || set.kind === "river" || set.kind === "road") && <><rect x={1050} y={0} width={80} height={1920} fill={INK} /><rect x={760} y={1640} width={500} height={36} fill={INK} />{[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={790 + i * 52} y={1676} width={16} height={300} fill={INK} />)}</>}
+          {(set.kind === "college" || set.kind === "hall") && <><rect x={-120} y={0} width={190} height={1920} fill={INK} /><rect x={-150} y={0} width={260} height={90} fill={INK} /></>}
+          {(set.kind === "field" || set.kind === "palace" || set.kind === "battle" || set.kind === "outback") && Array.from({ length: 9 }).map((_, i) => <path key={i} d={`M ${i < 5 ? -60 + i * 40 : 900 + (i - 5) * 50} 1920 q ${20 + i * 3} -300 ${60 + i * 4} -${520 + (i % 3) * 120} q -10 300 30 ${520 + (i % 3) * 120} z`} fill={INK} />)}
+          {set.kind === "sewer" && <path d="M -200 1920 L -200 -100 L 160 -100 Q 60 600 120 1920 Z" fill="#0d0b08" />}
+          {set.kind === "room" && <path d="M 1300 -50 L 940 -50 Q 1010 900 960 1980 L 1300 1980 Z" fill={set.curtains ?? INK} />}
+        </g>
         {fx.includes("stink") && Array.from({ length: 9 }).map((_, i) => {
           const ph = (t * 0.9 + i * 37) % 180, x = 80 + i * 115 + Math.sin((t + i * 40) / 25) * 30;
           return <path key={i} d={`M ${x} ${1520 - ph * 3} q 40 -60 0 -120 q -40 -60 0 -120`} stroke="#7d8f3a" strokeWidth={26} fill="none" strokeLinecap="round"
@@ -150,7 +163,7 @@ export const SetBackdrop: React.FC<{ set: ISet; t: number; dur: number; layer: "
   let mid_: React.ReactNode = null, far_: React.ReactNode = null;
   switch (set.kind) {
     case "city": case "river": case "road":
-      far_ = <>{buildings(r, HORIZON - 20, 120, 300, far)}{(set.kind !== "road" || set.london) && clockTower(820, HORIZON - 10, 0.95, far, lit)}<polygon points={`300,${HORIZON - 200} 330,${HORIZON - 420} 360,${HORIZON - 200}`} fill={far} /></>;
+      far_ = <>{buildings(r, HORIZON - 20, 120, 300, far)}{(set.kind !== "road" || set.london) && set.landmark !== false && clockTower(set.landmarkX ?? 820, HORIZON - 10, 0.95, far, lit)}<polygon points={`300,${HORIZON - 200} 330,${HORIZON - 420} 360,${HORIZON - 200}`} fill={far} /></>;
       mid_ = buildings(r, HORIZON + 80, 60, 200, mid);
       break;
     case "college":
@@ -169,6 +182,40 @@ export const SetBackdrop: React.FC<{ set: ISet; t: number; dur: number; layer: "
       far_ = <>{hills(HORIZON, 30, far, 0)}{tree(200, HORIZON, 0.7, far, true)}{tree(860, HORIZON + 10, 0.9, far, true)}</>;
       mid_ = <>{tree(620, HORIZON + 140, 1.3, mid, true)}</>;
       break;
+    case "sewer": {
+      // brick tunnel receding to a vanishing point: strongest depth cue we have
+      const vx = 540, vy = 1060;
+      far_ = <g>
+        <rect x={X0} y={0} width={W} height={1920} fill="#1a1712" />
+        {Array.from({ length: 9 }).map((_, i) => {
+          const k = Math.pow(0.72, i), w = 1500 * k, h = 1700 * k, y0 = vy + 520 * k;
+          const c = mix("#8a5a3a", "#120f0b", i / 9);
+          return <g key={i}>
+            <path d={`M ${vx - w / 2} ${y0} L ${vx - w / 2} ${y0 - h * 0.45} A ${w / 2} ${h * 0.55} 0 0 1 ${vx + w / 2} ${y0 - h * 0.45} L ${vx + w / 2} ${y0} Z`} fill="none" stroke={c} strokeWidth={70 * k + 6} />
+            {i % 2 === 0 && <circle cx={vx - w / 2 + 60 * k} cy={y0 - h * 0.4} r={22 * k + 4} fill="#ffcf7a" opacity={0.9} />}
+            {i % 2 === 0 && <circle cx={vx - w / 2 + 60 * k} cy={y0 - h * 0.4} r={120 * k + 10} fill="#ffcf7a" opacity={0.18} />}
+          </g>;
+        })}
+        <path d={`M ${X0} 1920 L ${vx - 30} ${vy + 40} L ${vx + 30} ${vy + 40} L ${X0 + W} 1920 Z`} fill="#3a3326" />
+        <path d={`M 300 1920 L ${vx - 12} ${vy + 40} L ${vx + 12} ${vy + 40} L 780 1920 Z`} fill={set.water === "sewage" ? "#4e4a26" : "#40556a"} />
+        {Array.from({ length: 10 }).map((_, i) => { const ph = ((t * 0.012 + i / 10) % 1); const yy = vy + 40 + ph * ph * 880, hw = 12 + ph * ph * 230;
+          return <line key={i} x1={vx - hw} y1={yy} x2={vx + hw} y2={yy} stroke="#c9b98a" strokeWidth={2 + ph * 5} opacity={0.35} />; })}
+      </g>;
+      break;
+    }
+    case "hall":
+      far_ = <g>
+        <rect x={X0} y={0} width={W} height={1920} fill={mix(s1, INK, 0.6)} />
+        {[0, 1, 2, 3].map((i) => <g key={i}>
+          <path d={`M ${X0 + 80 + i * 360} 1000 v -560 q 110 -150 220 0 v 560 z`} fill={lit} opacity={0.8} />
+          <path d={`M ${X0 + 190 + i * 360} 440 v 560`} stroke={mix(s1, INK, 0.6)} strokeWidth={12} />
+          <path d={`M ${X0 + 80 + i * 360} 700 h 220`} stroke={mix(s1, INK, 0.6)} strokeWidth={10} />
+          <polygon points={`${X0 + 80 + i * 360},1000 ${X0 + 300 + i * 360},1000 ${X0 + 420 + i * 360},1920 ${X0 - 60 + i * 360},1920`} fill={lit} opacity={0.10 + 0.03 * Math.sin(t / 20 + i)} />
+        </g>)}
+        <rect x={X0} y={1080} width={W} height={900} fill={mix(s1, INK, 0.78)} />
+        {[0, 1, 2, 3, 4].map((i) => <rect key={`b${i}`} x={X0} y={1110 + i * 70 + i * i * 6} width={W} height={34 + i * 6} rx={8} fill={mix("#3f5a3a", INK, 0.4 - i * 0.05)} />)}
+      </g>;
+      break;
     case "room":
       far_ = <g>
         <rect x={X0} y={0} width={W} height={1920} fill={mix(s1, INK, 0.55)} />
@@ -186,11 +233,13 @@ export const SetBackdrop: React.FC<{ set: ISet; t: number; dur: number; layer: "
       </g>;
       break;
   }
-  const isRoom = set.kind === "room";
+  const isRoom = set.kind === "room" || set.kind === "sewer" || set.kind === "hall";
   return (
     <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
       <defs>
         <linearGradient id={`sky-${time}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={s0} /><stop offset="0.55" stopColor={s1} /><stop offset="0.62" stopColor={s2} /></linearGradient>
+        <linearGradient id={`haze-${time}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={s2} stopOpacity={0} /><stop offset="0.7" stopColor={s2} stopOpacity={0.55} /><stop offset="1" stopColor={s2} stopOpacity={0} /></linearGradient>
+        <linearGradient id="gshade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.5} /></linearGradient>
         <linearGradient id={`wat-${set.water}-${time}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={water[1]} /><stop offset="1" stopColor={water[2]} /></linearGradient>
       </defs>
       {!isRoom && <rect x={X0} y={0} width={W} height={1920} fill={`url(#sky-${time})`} />}
@@ -199,12 +248,16 @@ export const SetBackdrop: React.FC<{ set: ISet; t: number; dur: number; layer: "
         {time === "heat" && <circle cx={760} cy={sunY} r={300 + 12 * Math.sin(t / 8)} fill="#fff1c9" opacity={0.18} />}
         {[0, 1, 2].map((i) => <ellipse key={i} cx={((i * 430 + t * (0.6 + i * 0.2)) % 1500) - 200} cy={260 + i * 150} rx={220 - i * 40} ry={26} fill="#fff8e6" opacity={time === "night" ? 0.08 : 0.35} />)}
       </>)}
+      {!isRoom && time !== "night" && L(0.15, Array.from({ length: 5 }).map((_, i) => (
+        <polygon key={`ray${i}`} points={`760,${sunY} ${-200 + i * 260 + 40 * Math.sin(t / 40 + i)},1920 ${-60 + i * 260 + 40 * Math.sin(t / 40 + i)},1920`} fill="#fff4d6" opacity={0.07} />)))}
       {L(0.35, far_)}
+      {!isRoom && <rect x={X0} y={HORIZON - 260} width={W} height={420} fill={`url(#haze-${time})`} />}
       {fx.includes("smoke") && L(0.35, Array.from({ length: 6 }).map((_, i) => {
         const ph = (t * 0.7 + i * 30) % 120;
         return <circle key={i} cx={150 + i * 170 + ph * 0.8} cy={HORIZON - 300 - ph * 2.4} r={20 + ph * 0.5} fill={mix(far, s2, 0.4)} opacity={0.5 * (1 - ph / 120)} />;
       }))}
       {L(0.7, mid_)}
+      {!isRoom && <rect x={X0} y={HORIZON - 40} width={W} height={260} fill={`url(#haze-${time})`} opacity={0.6} />}
       {!isRoom && L(1, <>
         <rect x={X0} y={HORIZON + 160} width={W} height={800} fill={set.kind === "outback" ? "#a8693a" : set.kind === "field" || set.kind === "palace" || set.kind === "battle" ? mix("#6f7a3e", s2, 0.25) : mix(near, "#6b5a45", 0.4)} />
         {set.kind === "river" && <g>
@@ -228,6 +281,7 @@ export const SetBackdrop: React.FC<{ set: ISet; t: number; dur: number; layer: "
         </g>}
         {set.kind === "road" && Array.from({ length: 30 }).map((_, i) => <rect key={i} x={X0 + (i % 15) * 100 + (i >= 15 ? 50 : 0)} y={HORIZON + 300 + (i >= 15 ? 60 : 0)} width={90} height={50} rx={14} fill={mix(near, "#9a8a70", 0.25)} />)}
       </>)}
+      <rect x={X0} y={HORIZON + 160} width={W} height={800} fill="url(#gshade)" />
     </svg>
   );
 };

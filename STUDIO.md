@@ -112,6 +112,12 @@ For volume (3 to 5 Shorts a day) we use a light 2D template instead of the 3D en
   - Every scene has a `set`: `kind` (city, river, road, college, palace, field, battle, outback, room), `time` (day, dusk, night, heat, smog), optional `water` (clean, sewage), `fx` list (stink, fumes, heat, smoke, rain, dust, glow), `pan` (left, right, in, up), `seed`, and extras `outfall` (river sewer pipe), `curtains` (room, a color), `london` (road skyline gets the clock tower).
   - Pick the set that shows what the line SAYS. If the line says sewage goes into the Thames, the set is the river with sewage water and an outfall.
   - `actors` are game-icons silhouettes standing in the set: `icon`, `x` 0..1, `y` 0..1 (ground depth: 0 far, 1 near), `size` ~0.5-1.1, `path` [[x,y],[x,y]] to walk/run across during the line, `count` + `spread` for crowds and swarms, `motion` (drop, grow, shake, tilt, float), `at` = word they appear on. Use people icons (walk, run, person, farmer, miner, vomiting), full-body animals (polar-bear, rabbit, sitting-dog), vehicles (old-wagon, sailboat). Something should be moving in every scene.
+  - **Owner rules (Dec 5, apply to every story):**
+    1. Show the process as a continuous physical journey, never text or 2-3 icons standing in for it. Sewage example: house privy, down the pipe, along the drain under the street (gutter joins), out of the embankment, into the Thames (`set.kind: "journey"`).
+    2. Every scene is a full staged world: setting, crowd or extras, props and light all support the line (like Faith vs Fact's war scenes: hero, villain, armies, city behind). Never two figures on an empty ground.
+    3. Camera: smooth and stable, drifting in ONE direction most of the time; cuts are fine, jitter is not.
+    4. Colour: rich flat-vector palette chosen per scene (owner's Thames reference: curving river, painted water, layered round trees, soft skyline); `set.kind: "thames"`.
+    5. Period-correct landmarks (no Tower Bridge or Shard in 1858 London).
   - `stamp` is now a small place/date/chapter card at the top (e.g. "LONDON, 1858"); captions are big, centered, karaoke style with `highlight` words in gold.
 - Build + render: `KOKORO_DIR=~/tts SFX_DIR=/path/to/sfx scripts/render_short.sh episodes/<id>` (about 2.5 min on 4 cores). Voice is local Kokoro (`bm_george`); audio is loudness-normalised to -14 LUFS.
 - SFX come from the owner's licensed library. **Never commit SFX files**: the repo is public.

@@ -8,22 +8,29 @@
       "line": "[calm] In 1858, London smelled so bad that Parliament nearly ran away from it.",
       "actors": [
         {
-          "icon": "run",
-          "x": 0.5,
-          "y": 0.6,
+          "icon": "fig-mp",
+          "x": 0.8,
+          "y": 0.2,
           "path": [
             [
-              0.95,
-              0.92
+              0.98,
+              0.22
             ],
             [
-              0.35,
-              0.92
+              0.72,
+              0.22
             ]
           ],
           "count": 3,
-          "size": 0.9,
+          "spread": 0.2,
+          "size": 0.55,
           "at": "Parliament"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.9,
+          "y": 0.3,
+          "size": 0.6
         }
       ],
       "highlight": [
@@ -33,40 +40,17 @@
       "stamp": "LONDON, 1858",
       "stampAt": 0.6,
       "set": {
-        "kind": "river",
+        "kind": "thames",
         "time": "smog",
         "water": "sewage",
         "fx": [
           "stink"
-        ],
-        "pan": "right"
+        ]
       }
     },
     {
       "line": "[measured] For centuries, the city's sewage had gone straight into the River Thames.",
-      "actors": [
-        {
-          "icon": "turd",
-          "x": 0.5,
-          "y": 0.6,
-          "path": [
-            [
-              1.15,
-              0.5
-            ],
-            [
-              -0.15,
-              0.5
-            ]
-          ],
-          "count": 4,
-          "spread": 0.5,
-          "size": 0.4,
-          "motion": "float",
-          "face": "fixed",
-          "at": "sewage"
-        }
-      ],
+      "actors": [],
       "highlight": [
         "sewage",
         "Thames"
@@ -74,38 +58,27 @@
       "stamp": "STRAIGHT IN",
       "stampAt": 0.6,
       "set": {
-        "kind": "river",
-        "time": "day",
-        "water": "sewage",
-        "pan": "left",
-        "outfall": true
+        "kind": "journey"
       }
     },
     {
       "line": "[serious] Then came a scorching summer. And the river began to bake.",
       "actors": [
         {
-          "icon": "walk",
-          "x": 0.5,
-          "y": 0.9,
+          "icon": "fig-gent",
+          "x": 0.85,
+          "y": 0.25,
           "path": [
             [
-              0.2,
-              0.95
+              0.95,
+              0.25
             ],
             [
-              0.75,
-              0.95
+              0.78,
+              0.25
             ]
           ],
-          "size": 0.85
-        },
-        {
-          "icon": "vomiting",
-          "x": 0.85,
-          "y": 0.75,
-          "size": 0.55,
-          "at": "bake"
+          "size": 0.6
         }
       ],
       "highlight": [
@@ -115,41 +88,50 @@
       "stamp": "HEATWAVE",
       "stampAt": 0.5,
       "set": {
-        "kind": "river",
+        "kind": "thames",
         "time": "heat",
         "water": "sewage",
         "fx": [
           "heat",
           "stink"
         ],
-        "pan": "in"
+        "seed": 9
       }
     },
     {
       "line": "[ominous] The smell was so strong that people simply called it the Great Stink.",
       "actors": [
         {
-          "icon": "walk",
+          "icon": "fig-lady",
           "x": 0.5,
-          "y": 0.6,
+          "y": 0.7,
           "path": [
             [
-              0.15,
-              0.85
+              0.2,
+              0.88
             ],
             [
-              0.6,
-              0.85
+              0.5,
+              0.88
             ]
           ],
-          "size": 0.9
+          "size": 1.0
         },
         {
-          "icon": "vomiting",
-          "x": 0.82,
-          "y": 0.95,
-          "size": 0.85,
-          "at": "Great"
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.7,
+          "path": [
+            [
+              0.0,
+              0.92
+            ],
+            [
+              0.3,
+              0.92
+            ]
+          ],
+          "size": 1.0
         }
       ],
       "highlight": [
@@ -164,7 +146,9 @@
           "stink",
           "fumes"
         ],
-        "pan": "right"
+        "pan": "right",
+        "shot": "medium",
+        "landmarkX": 620
       },
       "stamp": "THE GREAT STINK"
     },
@@ -180,16 +164,20 @@
           "at": "chemicals"
         },
         {
-          "icon": "person",
-          "x": 0.22,
+          "icon": "fig-mp",
+          "x": 0.3,
           "y": 0.9,
-          "size": 0.9
-        },
-        {
-          "icon": "vomiting",
-          "x": 0.8,
-          "y": 0.9,
-          "size": 0.6
+          "size": 1.0,
+          "path": [
+            [
+              0.15,
+              0.9
+            ],
+            [
+              0.4,
+              0.9
+            ]
+          ]
         }
       ],
       "highlight": [
@@ -206,7 +194,9 @@
           "fumes"
         ],
         "pan": "in",
-        "curtains": "#7a2a22"
+        "curtains": "#7a2a22",
+        "shot": "medium",
+        "hero": 1
       }
     },
     {
@@ -215,37 +205,37 @@
         {
           "icon": "old-wagon",
           "x": 0.5,
-          "y": 0.6,
+          "y": 0.8,
           "path": [
             [
-              0.75,
-              0.85
+              0.9,
+              0.78
             ],
             [
-              0.05,
-              0.85
+              0.4,
+              0.78
             ]
           ],
-          "size": 1.0,
+          "size": 0.95,
           "at": "moving"
         },
         {
-          "icon": "walk",
+          "icon": "fig-mp",
           "x": 0.5,
-          "y": 0.6,
+          "y": 0.98,
           "path": [
             [
-              0.95,
-              0.95
+              0.65,
+              0.98
             ],
             [
-              0.25,
-              0.95
+              0.1,
+              0.98
             ]
           ],
-          "count": 3,
-          "size": 0.8,
-          "at": "moving"
+          "count": 2,
+          "spread": 0.25,
+          "size": 0.95
         }
       ],
       "highlight": [
@@ -261,23 +251,27 @@
           "stink"
         ],
         "pan": "right",
-        "london": true
+        "london": true,
+        "landmarkX": 900
       }
     },
     {
       "line": "[measured] Now remember, they had ignored this problem for years. Suddenly, a law passed in about eighteen days.",
       "actors": [
         {
-          "icon": "hourglass",
-          "x": 0.3,
-          "y": 0.7,
-          "size": 0.8
+          "icon": "fig-mp",
+          "x": 0.5,
+          "y": 0.85,
+          "count": 5,
+          "spread": 0.7,
+          "size": 0.9,
+          "motion": "walk"
         },
         {
           "icon": "scroll-quill",
-          "x": 0.7,
-          "y": 0.8,
-          "size": 0.8,
+          "x": 0.5,
+          "y": 0.2,
+          "size": 0.6,
           "motion": "drop",
           "at": "law"
         }
@@ -289,7 +283,7 @@
       "stamp": "18 DAYS",
       "stampAt": 0.7,
       "set": {
-        "kind": "room",
+        "kind": "hall",
         "time": "day",
         "pan": "in"
       }
@@ -298,35 +292,23 @@
       "line": "[thoughtful] An engineer named Joseph Bazalgette built more than a thousand miles of sewers.",
       "actors": [
         {
-          "icon": "miner",
+          "icon": "fig-navvy",
           "x": 0.5,
-          "y": 0.6,
+          "y": 0.7,
           "path": [
             [
-              0.0,
-              0.9
+              0.45,
+              1.0
             ],
             [
-              0.7,
-              0.9
+              0.5,
+              0.45
             ]
           ],
           "count": 4,
-          "size": 0.85,
-          "spread": 0.6
-        },
-        {
-          "icon": "brick-pile",
-          "x": 0.85,
-          "y": 0.75,
-          "size": 0.6
-        },
-        {
-          "icon": "pipes",
-          "x": 0.6,
-          "y": 0.55,
-          "size": 0.7,
-          "at": "sewers"
+          "spread": 0.35,
+          "size": 1.1,
+          "face": "fixed"
         }
       ],
       "highlight": [
@@ -337,50 +319,47 @@
       "stamp": "1,100 MILES",
       "stampAt": 0.6,
       "set": {
-        "kind": "road",
-        "time": "day",
-        "fx": [
-          "dust"
-        ],
-        "pan": "right",
-        "london": true
+        "kind": "sewer",
+        "water": "clean",
+        "pan": "in"
       }
     },
     {
       "line": "[warm] Many of them still work today. All because London smelled so bad that Parliament nearly ran away.",
       "actors": [
         {
-          "icon": "sailboat",
-          "x": 0.5,
-          "y": 0.6,
+          "icon": "fig-gent",
+          "x": 0.42,
+          "y": 0.9,
           "path": [
             [
-              0.95,
-              0.45
+              0.45,
+              0.55
             ],
             [
-              0.2,
-              0.45
+              0.42,
+              0.92
             ]
           ],
-          "size": 0.8,
+          "size": 1.0,
           "face": "fixed"
         },
         {
-          "icon": "walk",
-          "x": 0.5,
-          "y": 0.6,
+          "icon": "fig-navvy",
+          "x": 0.65,
+          "y": 0.85,
           "path": [
             [
-              0.1,
-              0.95
+              0.6,
+              0.5
             ],
             [
-              0.45,
-              0.95
+              0.66,
+              0.86
             ]
           ],
-          "size": 0.8
+          "size": 0.9,
+          "face": "fixed"
         }
       ],
       "highlight": [
@@ -390,13 +369,13 @@
       "stamp": "STILL WORKING",
       "stampAt": 0.4,
       "set": {
-        "kind": "river",
-        "time": "dusk",
+        "kind": "sewer",
         "water": "clean",
         "fx": [
           "glow"
         ],
-        "pan": "left"
+        "pan": "in",
+        "shot": "wide"
       }
     }
   ]
