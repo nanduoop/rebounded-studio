@@ -114,3 +114,12 @@ Jev (TypeSafe) is a cheap decision model that scores and classifies but never wr
 - **Triage** (`triage.yml`): new issues without labels get a kind and a `needs:` role. When `on`, confident guesses are labelled, unsure ones get `needs:owner`.
 
 Verdicts are saved as hidden `<!-- jev ... -->` notes on idea issues and PRs, and as `jev-*` workflow artifacts. Jev never replaces `qc.py` or the visual pass.
+
+## 8. Fast Shorts lane: "Absurd But True"
+
+For volume (3 to 5 Shorts a day) we use a light 2D template instead of the 3D engine.
+
+- Script: `episodes/<NNN-slug>/short.json` (title, voice, speed, scenes with `line`, `bg`, `actors` (emoji, x, anim, size, `at` = word to appear on), `stamp`, `stampAt`, `highlight`). See `episodes/101-beer-for-breakfast/short.json`.
+- Build + render: `KOKORO_DIR=~/tts SFX_DIR=/path/to/sfx scripts/render_short.sh episodes/<id>` (about 2.5 min on 4 cores). Voice is local Kokoro (`bm_george`); audio is loudness-normalised to -14 LUFS.
+- SFX come from the owner's licensed library. **Never commit SFX files**: the repo is public.
+- Bars: Shorts ship at 7/10 as experiments; long form needs 9/10.

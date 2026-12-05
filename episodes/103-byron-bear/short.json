@@ -1,0 +1,228 @@
+{
+  "title": "His College Banned Dogs, So Lord Byron Got a Bear",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "voFile": "/home/claude/vo/103-narrator.mp3",
+  "scenes": [
+    {
+      "line": "[calm] When his college banned dogs, the poet Lord Byron brought a bear instead.",
+      "actors": [
+        {
+          "icon": "quill-ink",
+          "x": 0.3,
+          "y": 0.6,
+          "size": 0.6
+        },
+        {
+          "icon": "bear-face",
+          "x": 0.7,
+          "y": 0.6,
+          "size": 0.7,
+          "color": "sepia",
+          "at": "bear",
+          "motion": "grow"
+        }
+      ],
+      "highlight": [
+        "dogs",
+        "bear"
+      ],
+      "stamp": "A PET BEAR",
+      "stampAt": 0.6
+    },
+    {
+      "line": "[measured] This was Trinity College, Cambridge, in around eighteen oh five.",
+      "actors": [
+        {
+          "icon": "castle",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.85,
+          "color": "sepia"
+        }
+      ],
+      "highlight": [
+        "Trinity",
+        "Cambridge"
+      ],
+      "stamp": "CAMBRIDGE, 1805",
+      "stampAt": 0.4
+    },
+    {
+      "line": "[serious] Byron adored his dog, Boatswain. But the rules were clear. No dogs.",
+      "actors": [
+        {
+          "icon": "sitting-dog",
+          "x": 0.3,
+          "y": 0.6,
+          "size": 0.65,
+          "color": "gold"
+        },
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.72,
+          "y": 0.55,
+          "size": 0.55,
+          "at": "rules",
+          "motion": "drop"
+        }
+      ],
+      "highlight": [
+        "Boatswain",
+        "rules",
+        "No"
+      ],
+      "stamp": "NO DOGS",
+      "stampAt": 0.65
+    },
+    {
+      "line": "[quietly] So he read those rules very carefully. And there was nothing about bears.",
+      "actors": [
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.4,
+          "y": 0.55,
+          "size": 0.75
+        },
+        {
+          "icon": "magnifying-glass",
+          "x": 0.7,
+          "y": 0.45,
+          "size": 0.45,
+          "color": "red",
+          "at": "carefully",
+          "motion": "tilt"
+        }
+      ],
+      "highlight": [
+        "carefully",
+        "nothing",
+        "bears"
+      ],
+      "stamp": "NOTHING ABOUT BEARS",
+      "stampAt": 0.6
+    },
+    {
+      "line": "[matter-of-fact] He bought a tame bear and kept it in the rooms near his own.",
+      "actors": [
+        {
+          "icon": "bear-head",
+          "x": 0.5,
+          "y": 0.55,
+          "size": 0.85,
+          "at": "tame",
+          "motion": "drop"
+        }
+      ],
+      "highlight": [
+        "tame",
+        "bear"
+      ],
+      "stamp": "ROOMMATE",
+      "stampAt": 0.6
+    },
+    {
+      "line": "[thoughtful] By some accounts, he walked it around town on a chain, like a very large dog.",
+      "actors": [
+        {
+          "icon": "bear-face",
+          "x": 0.35,
+          "y": 0.6,
+          "size": 0.65,
+          "motion": "march"
+        },
+        {
+          "icon": "chained-heart",
+          "x": 0.75,
+          "y": 0.5,
+          "size": 0.4,
+          "color": "red",
+          "at": "chain",
+          "motion": "drop"
+        }
+      ],
+      "highlight": [
+        "chain",
+        "dog"
+      ],
+      "stamp": "WALKIES",
+      "stampAt": 0.6
+    },
+    {
+      "line": "[measured] Now remember, this was one of the oldest colleges in England. They asked him what he meant to do with it.",
+      "actors": [
+        {
+          "icon": "castle",
+          "x": 0.5,
+          "y": 0.45,
+          "size": 0.7,
+          "color": "sepia"
+        },
+        {
+          "icon": "bear-face",
+          "x": 0.75,
+          "y": 0.8,
+          "size": 0.4,
+          "at": "asked",
+          "motion": "shake"
+        }
+      ],
+      "highlight": [
+        "oldest",
+        "asked"
+      ]
+    },
+    {
+      "line": "[softly] Byron wrote that he told them the bear should sit for a fellowship.",
+      "actors": [
+        {
+          "icon": "quill-ink",
+          "x": 0.3,
+          "y": 0.6,
+          "size": 0.5
+        },
+        {
+          "icon": "graduate-cap",
+          "x": 0.68,
+          "y": 0.45,
+          "size": 0.6,
+          "color": "red",
+          "at": "fellowship",
+          "motion": "drop"
+        }
+      ],
+      "highlight": [
+        "fellowship"
+      ],
+      "stamp": "DR. BEAR?",
+      "stampAt": 0.65
+    },
+    {
+      "line": "[warm] In other words, he wanted his bear to become a professor. And that is how Lord Byron ended up with a bear at Cambridge.",
+      "actors": [
+        {
+          "icon": "bear-head",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.75,
+          "color": "gold"
+        },
+        {
+          "icon": "graduate-cap",
+          "x": 0.52,
+          "y": 0.32,
+          "size": 0.45,
+          "color": "red",
+          "at": "professor",
+          "motion": "drop"
+        }
+      ],
+      "highlight": [
+        "professor",
+        "bear"
+      ],
+      "stamp": "PROFESSOR BEAR",
+      "stampAt": 0.4
+    }
+  ]
+}

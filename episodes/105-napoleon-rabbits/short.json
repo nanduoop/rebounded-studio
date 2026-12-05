@@ -1,0 +1,266 @@
+{
+  "title": "Napoleon Was Attacked by an Army of Rabbits",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "voFile": "/home/claude/vo/105-narrator.mp3",
+  "scenes": [
+    {
+      "line": "[calm] Napoleon defeated half the armies of Europe. Then he lost a battle to rabbits.",
+      "actors": [
+        {
+          "icon": "crossed-swords",
+          "x": 0.35,
+          "y": 0.55,
+          "size": 0.6
+        },
+        {
+          "icon": "rabbit",
+          "x": 0.72,
+          "y": 0.6,
+          "size": 0.6,
+          "color": "gold",
+          "at": "rabbits",
+          "motion": "grow"
+        }
+      ],
+      "highlight": [
+        "armies",
+        "rabbits"
+      ],
+      "stamp": "NAPOLEON VS RABBITS",
+      "stampAt": 0.6
+    },
+    {
+      "line": "[measured] In 1807, after signing a peace treaty, he wanted to celebrate with a rabbit hunt.",
+      "actors": [
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.35,
+          "y": 0.55,
+          "size": 0.6
+        },
+        {
+          "icon": "hunting-horn",
+          "x": 0.72,
+          "y": 0.55,
+          "size": 0.5,
+          "color": "gold",
+          "at": "hunt",
+          "motion": "tilt"
+        }
+      ],
+      "highlight": [
+        "treaty",
+        "hunt"
+      ],
+      "stamp": "1807",
+      "stampAt": 0.4
+    },
+    {
+      "line": "[serious] His chief of staff was told to arrange it. So he gathered hundreds of rabbits.",
+      "actors": [
+        {
+          "icon": "cage",
+          "x": 0.35,
+          "y": 0.55,
+          "size": 0.6
+        },
+        {
+          "icon": "rabbit",
+          "x": 0.62,
+          "y": 0.7,
+          "size": 0.5
+        },
+        {
+          "icon": "rabbit",
+          "x": 0.8,
+          "y": 0.5,
+          "size": 0.5,
+          "at": "hundreds",
+          "motion": "pop"
+        }
+      ],
+      "highlight": [
+        "arrange",
+        "hundreds"
+      ],
+      "stamp": "HUNDREDS",
+      "stampAt": 0.65
+    },
+    {
+      "line": "[quietly] But there was one problem. They were tame rabbits, bought from farmers.",
+      "actors": [
+        {
+          "icon": "farmer",
+          "x": 0.35,
+          "y": 0.55,
+          "size": 0.6
+        },
+        {
+          "icon": "rabbit-head",
+          "x": 0.7,
+          "y": 0.6,
+          "size": 0.5,
+          "color": "gold",
+          "at": "tame",
+          "motion": "grow"
+        }
+      ],
+      "highlight": [
+        "problem",
+        "tame"
+      ],
+      "stamp": "TAME",
+      "stampAt": 0.6
+    },
+    {
+      "line": "[ominous] When the cages opened, the rabbits didn't run away. They ran straight at Napoleon.",
+      "actors": [
+        {
+          "icon": "rabbit",
+          "x": 0.25,
+          "y": 0.7,
+          "size": 0.5,
+          "motion": "march"
+        },
+        {
+          "icon": "rabbit",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.5,
+          "at": "straight",
+          "motion": "march"
+        },
+        {
+          "icon": "rabbit",
+          "x": 0.75,
+          "y": 0.75,
+          "size": 0.5,
+          "at": "Napoleon",
+          "motion": "march"
+        }
+      ],
+      "highlight": [
+        "opened",
+        "straight",
+        "Napoleon"
+      ],
+      "stamp": "CHARGE",
+      "stampAt": 0.7
+    },
+    {
+      "line": "[matter-of-fact] They thought he had brought their dinner.",
+      "actors": [
+        {
+          "icon": "rabbit-head",
+          "x": 0.35,
+          "y": 0.55,
+          "size": 0.55,
+          "color": "gold"
+        },
+        {
+          "icon": "carrot",
+          "x": 0.72,
+          "y": 0.55,
+          "size": 0.5,
+          "color": "red",
+          "at": "dinner",
+          "motion": "drop"
+        }
+      ],
+      "highlight": [
+        "dinner"
+      ],
+      "stamp": "SNACK TIME",
+      "stampAt": 0.6
+    },
+    {
+      "line": "[thoughtful] According to a general who was there, they climbed his legs and swarmed his men.",
+      "actors": [
+        {
+          "icon": "rabbit",
+          "x": 0.3,
+          "y": 0.5,
+          "size": 0.5,
+          "motion": "march"
+        },
+        {
+          "icon": "rabbit",
+          "x": 0.55,
+          "y": 0.75,
+          "size": 0.5,
+          "at": "climbed",
+          "motion": "march"
+        },
+        {
+          "icon": "rabbit",
+          "x": 0.78,
+          "y": 0.5,
+          "size": 0.5,
+          "at": "swarmed",
+          "motion": "march"
+        }
+      ],
+      "highlight": [
+        "climbed",
+        "swarmed"
+      ],
+      "stamp": "OUTFLANKED",
+      "stampAt": 0.65
+    },
+    {
+      "line": "[measured] The emperor of France retreated to his carriage. And the rabbits followed him.",
+      "actors": [
+        {
+          "icon": "old-wagon",
+          "x": 0.4,
+          "y": 0.55,
+          "size": 0.7,
+          "motion": "march"
+        },
+        {
+          "icon": "rabbit",
+          "x": 0.78,
+          "y": 0.7,
+          "size": 0.5,
+          "at": "followed",
+          "motion": "march"
+        }
+      ],
+      "highlight": [
+        "retreated",
+        "followed"
+      ],
+      "stamp": "RETREAT",
+      "stampAt": 0.5
+    },
+    {
+      "line": "[warm] Generals couldn't stop him. Kings couldn't stop him. But for one afternoon, rabbits beat Napoleon.",
+      "actors": [
+        {
+          "icon": "laurel-crown",
+          "x": 0.35,
+          "y": 0.5,
+          "size": 0.55,
+          "color": "gold"
+        },
+        {
+          "icon": "rabbit",
+          "x": 0.68,
+          "y": 0.62,
+          "size": 0.6,
+          "color": "gold",
+          "at": "rabbits",
+          "motion": "grow"
+        }
+      ],
+      "highlight": [
+        "Generals",
+        "Kings",
+        "rabbits"
+      ],
+      "stamp": "RABBITS WIN",
+      "stampAt": 0.6
+    }
+  ]
+}

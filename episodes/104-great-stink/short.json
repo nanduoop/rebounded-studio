@@ -1,0 +1,217 @@
+{
+  "title": "London Smelled So Bad Parliament Almost Fled",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "voFile": "/home/claude/vo/104-narrator.mp3",
+  "scenes": [
+    {
+      "line": "[calm] In 1858, London smelled so bad that Parliament nearly ran away from it.",
+      "actors": [
+        {
+          "icon": "clock-tower",
+          "x": 0.4,
+          "y": 0.55,
+          "size": 0.8,
+          "color": "sepia"
+        },
+        {
+          "icon": "poison-gas",
+          "x": 0.72,
+          "y": 0.45,
+          "size": 0.5,
+          "color": "gold",
+          "at": "smelled",
+          "motion": "grow"
+        }
+      ],
+      "highlight": [
+        "smelled",
+        "Parliament"
+      ],
+      "stamp": "THE GREAT STINK",
+      "stampAt": 0.6
+    },
+    {
+      "line": "[measured] For centuries, the city's sewage had gone straight into the River Thames.",
+      "actors": [
+        {
+          "icon": "pipes",
+          "x": 0.3,
+          "y": 0.5,
+          "size": 0.55
+        },
+        {
+          "icon": "turd",
+          "x": 0.68,
+          "y": 0.65,
+          "size": 0.45,
+          "color": "sepia",
+          "at": "sewage",
+          "motion": "drop"
+        }
+      ],
+      "highlight": [
+        "sewage",
+        "Thames"
+      ],
+      "stamp": "STRAIGHT IN",
+      "stampAt": 0.6
+    },
+    {
+      "line": "[serious] Then came a scorching summer. And the river began to bake.",
+      "actors": [
+        {
+          "icon": "sun",
+          "x": 0.5,
+          "y": 0.45,
+          "size": 0.75,
+          "color": "gold",
+          "motion": "grow"
+        }
+      ],
+      "highlight": [
+        "scorching",
+        "bake"
+      ],
+      "stamp": "HEATWAVE",
+      "stampAt": 0.5
+    },
+    {
+      "line": "[ominous] The smell was so strong that people simply called it the Great Stink.",
+      "actors": [
+        {
+          "icon": "poison-cloud",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.85,
+          "color": "sepia",
+          "motion": "grow"
+        }
+      ],
+      "highlight": [
+        "strong",
+        "Great",
+        "Stink"
+      ]
+    },
+    {
+      "line": "[matter-of-fact] Inside Parliament, they soaked the curtains in chemicals just so they could breathe.",
+      "actors": [
+        {
+          "icon": "theater-curtains",
+          "x": 0.4,
+          "y": 0.55,
+          "size": 0.75,
+          "color": "red"
+        },
+        {
+          "icon": "chemical-drop",
+          "x": 0.75,
+          "y": 0.45,
+          "size": 0.4,
+          "color": "gold",
+          "at": "chemicals",
+          "motion": "drop"
+        }
+      ],
+      "highlight": [
+        "curtains",
+        "chemicals",
+        "breathe"
+      ],
+      "stamp": "CHEMICAL CURTAINS",
+      "stampAt": 0.6
+    },
+    {
+      "line": "[quietly] And politicians seriously talked about moving the government out of London.",
+      "actors": [
+        {
+          "icon": "clock-tower",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.75,
+          "color": "sepia",
+          "at": "moving",
+          "motion": "shake"
+        }
+      ],
+      "highlight": [
+        "moving",
+        "government"
+      ],
+      "stamp": "EVACUATE?",
+      "stampAt": 0.6
+    },
+    {
+      "line": "[measured] Now remember, they had ignored this problem for years. Suddenly, a law passed in about eighteen days.",
+      "actors": [
+        {
+          "icon": "hourglass",
+          "x": 0.35,
+          "y": 0.55,
+          "size": 0.6
+        },
+        {
+          "icon": "calendar",
+          "x": 0.7,
+          "y": 0.55,
+          "size": 0.5,
+          "color": "red",
+          "at": "eighteen",
+          "motion": "drop"
+        }
+      ],
+      "highlight": [
+        "years",
+        "eighteen"
+      ],
+      "stamp": "18 DAYS",
+      "stampAt": 0.7
+    },
+    {
+      "line": "[thoughtful] An engineer named Joseph Bazalgette built more than a thousand miles of sewers.",
+      "actors": [
+        {
+          "icon": "pipes",
+          "x": 0.5,
+          "y": 0.55,
+          "size": 0.85,
+          "color": "sepia",
+          "at": "thousand",
+          "motion": "grow"
+        }
+      ],
+      "highlight": [
+        "Bazalgette",
+        "thousand",
+        "sewers"
+      ],
+      "stamp": "1,100 MILES",
+      "stampAt": 0.6
+    },
+    {
+      "line": "[warm] Many of them still work today. All because London smelled so bad that Parliament nearly ran away.",
+      "actors": [
+        {
+          "icon": "pipes",
+          "x": 0.3,
+          "y": 0.65,
+          "size": 0.5
+        },
+        {
+          "icon": "clock-tower",
+          "x": 0.68,
+          "y": 0.5,
+          "size": 0.7,
+          "color": "sepia"
+        }
+      ],
+      "highlight": [
+        "still",
+        "today"
+      ],
+      "stamp": "STILL WORKING",
+      "stampAt": 0.4
+    }
+  ]
+}
