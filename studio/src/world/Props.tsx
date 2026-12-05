@@ -59,6 +59,81 @@ const Wave: React.FC<{ t: number; dur: number }> = ({ t, dur }) => {
   );
 };
 
+// A simple visual explainer for how molasses behaves at different scales and
+// temperatures. It uses moving paths and solid shapes only, keeping renders
+// cheap while matching the world's bold, inked construction.
+const Syrup: React.FC<{ state?: string; t: number; dur: number }> = ({ state = "slow", t, dur }) => {
+  const progress = interpolate(t, [0, Math.max(1, dur)], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  if (state === "rush") {
+    const surge = interpolate(progress, [0, 1], [-180, 170]);
+    const foam = Array.from({ length: 7 }).map((_, i) => {
+      const x = -310 + i * 105;
+      const y = -390 + Math.sin(t / 3 + i * 1.4) * 30;
+      return <circle key={i} cx={x} cy={y} r={30 + (i % 3) * 9} fill={MOLASSES_HI} stroke={INK} strokeWidth={9} />;
+    });
+    return (
+      <g transform={`translate(${surge} 0)`}>
+        <path
+          d="M-760 0 L-760 -350 Q-650 -440 -545 -365 Q-430 -505 -300 -385 Q-155 -550 -20 -405 Q135 -590 260 -420 Q390 -300 430 0 Z"
+          fill={MOLASSES}
+          stroke={INK}
+          strokeWidth={14}
+          strokeLinejoin="round"
+        />
+        <path d="M-670 -250 Q-500 -335 -340 -250 T-10 -275" fill="none" stroke={MOLASSES_HI} strokeWidth={22} strokeLinecap="round" />
+        {foam}
+        {[0, 1, 2].map((i) => (
+          <path key={i} d={`M${-520 + i * 155} ${-180 + i * 15} l85 0 l-28 -28 m28 28 l-28 28`} fill="none" stroke="#f2bd74" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />
+        ))}
+      </g>
+    );
+  }
+
+  if (state === "cold") {
+    const mercury = interpolate(progress, [0, 1], [0, 210]);
+    const slump = interpolate(progress, [0, 1], [1, 0.45]);
+    const ridges = interpolate(progress, [0, 1], [0, 1]);
+    return (
+      <g>
+        <g transform="translate(-250 -225)">
+          <rect x={-42} y={-310} width={84} height={300} rx={42} fill="#f4ead6" stroke={INK} strokeWidth={12} />
+          <circle cx={0} cy={0} r={75} fill="#f4ead6" stroke={INK} strokeWidth={12} />
+          <rect x={-15} y={-270 + mercury} width={30} height={285 - mercury} rx={15} fill="#4aa7d8" />
+          <circle cx={0} cy={0} r={45} fill="#4aa7d8" stroke={INK} strokeWidth={8} />
+          {[-240, -170, -100].map((y) => <line key={y} x1={48} y1={y} x2={82} y2={y} stroke={INK} strokeWidth={9} strokeLinecap="round" />)}
+          <path d="M110 -250 l0 155 m0 0 l-38 -42 m38 42 l38 -42" fill="none" stroke="#9ee5ff" strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+        <g transform={`translate(145 0) scale(1 ${slump})`}>
+          <path d="M-260 0 Q-300 -130 -215 -230 Q-120 -330 0 -270 Q120 -335 225 -225 Q305 -125 260 0 Z" fill={mix(MOLASSES, "#77736b", progress * 0.7)} stroke={INK} strokeWidth={14} />
+          <path d="M-180 -115 Q-80 -180 20 -120 T205 -135" fill="none" stroke={mix(MOLASSES_HI, "#b1aa99", progress)} strokeWidth={18} strokeLinecap="round" opacity={0.35 + ridges * 0.65} />
+          <path d="M-125 -55 Q-45 -100 40 -60 T175 -70" fill="none" stroke={INK} strokeWidth={9} strokeLinecap="round" opacity={ridges} />
+        </g>
+      </g>
+    );
+  }
+
+  const dropCycle = (t * 0.32) % 1;
+  const dropY = interpolate(dropCycle, [0, 1], [-255, -20]);
+  const streamW = 22 + Math.sin(t / 5) * 5;
+  return (
+    <g>
+      <path d="M-260 -455 Q-80 -525 105 -430 L70 -300 Q-80 -345 -225 -300 Z" fill="#d9893d" stroke={INK} strokeWidth={14} strokeLinejoin="round" />
+      <path d="M-225 -410 Q-75 -460 70 -385" fill="none" stroke="#ffc66f" strokeWidth={20} strokeLinecap="round" />
+      <path d={`M55 -315 Q90 -285 72 -220 L${72 + streamW} -20 L${55 - streamW} -20 Q60 -175 55 -315 Z`} fill={MOLASSES_HI} stroke={INK} strokeWidth={10} />
+      <ellipse cx={72} cy={0} rx={185 + progress * 35} ry={55 + progress * 12} fill={MOLASSES} stroke={INK} strokeWidth={14} />
+      <path d="M-50 -8 Q55 -55 160 -5" fill="none" stroke="#bc6d32" strokeWidth={18} strokeLinecap="round" />
+      <circle cx={82} cy={dropY} r={20} fill={MOLASSES_HI} stroke={INK} strokeWidth={7} />
+      {[0, 1, 2].map((i) => (
+        <path key={i} d={`M${-170 + i * 115} -500 q-28 -45 0 -90 q28 45 0 90`} fill="none" stroke="#ffcf7a" strokeWidth={11} strokeLinecap="round" opacity={0.7} />
+      ))}
+    </g>
+  );
+};
+
 const Paper: React.FC<{ text?: string; t: number }> = ({ text, t }) => {
   const s = interpolate(t, [0, 12], [0.2, 1], { extrapolateRight: "clamp" });
   const r = interpolate(t, [0, 12], [-200, -6], { extrapolateRight: "clamp" });
@@ -140,6 +215,7 @@ export const Prop: React.FC<{ spec: PropSpec; t: number; dur: number }> = ({ spe
   switch (spec.type) {
     case "tank": el = <Tank state={spec.state} t={t} dur={dur} />; break;
     case "wave": return <g transform={`translate(0 ${GROUND_Y + 160})`}><Wave t={t} dur={dur} /></g>;
+    case "syrup": el = <Syrup state={spec.state} t={t} dur={dur} />; break;
     case "paper": el = <Paper text={spec.text} t={t} />; break;
     case "train": el = <Train state={spec.state} t={t} />; break;
     case "bucket": el = <Bucket t={t} />; break;
