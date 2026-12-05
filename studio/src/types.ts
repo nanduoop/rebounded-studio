@@ -40,12 +40,15 @@ export interface Scene {
   cast?: CastMember[];
   props?: PropSpec[];
   caption?: string;            // big pop-up word or number
+  highlight?: string[];        // key words of the line: own caption beat, big, accent colour
+  shot3d?: import("./town/shots").Shot3D; // 3D engine only: crowd, light, subject spot, camera keys
 }
 
 export interface Episode {
   title: string;
   look?: "flat" | "clay";
   voice?: string;
+  engine?: "town3d" | "flat" | "stills";  // town3d = 3D town engine, stills = AI images (images.json), default flat 2D
   characters: Record<string, CharacterStyle>;
   scenes: Scene[];
 }
