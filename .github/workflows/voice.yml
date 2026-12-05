@@ -11,13 +11,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 2 }
+        with: { fetch-depth: 0 }
       - name: Voice changed requests
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          BEFORE: ${{ github.event.before }}
         run: |
           mkdir -p vo
-          for req in $(git diff --name-only HEAD~1 HEAD -- 'episodes/*/vo.request.json'); do
+          for req in $(git diff --name-only "$BEFORE" HEAD -- 'episodes/*/vo.request.json'); do
             [ -f "$req" ] || continue
             python3 scripts/voice_eleven.py "$req" vo
           done
