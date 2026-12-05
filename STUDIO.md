@@ -95,6 +95,9 @@ episodes/001-molasses-flood/
 
 ## 7. QC checklist (every render)
 
+Owner review: every Short goes on the review page and waits for the owner's per-second notes and an *Approved* status before upload. See REVIEW.md.
+
+
 Automatic (`scripts/qc.py`): length 61 to 180 s, 1080x1920, 30 fps, audio present, loudness about -14 LUFS, true peak under -1 dB, no silence over 1.5 s, no black frames over 0.5 s, no frozen video over 2 s.
 
 Visual pass (Claude Code reading `frames/`): picture changes every 2 to 3 s, captions readable and in sync, characters consistent, nothing cut off at the edges, no glitches.

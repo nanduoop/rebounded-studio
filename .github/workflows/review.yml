@@ -1,0 +1,37 @@
+name: Review notes (Jev)
+# When a sync pushes episodes/<ep>/review.json (owner notes from the review page),
+# Jev gives every open note a priority (P1 to P3), the pipeline area that owns it,
+# and whether it is a rule for every future Short. The sorted to-do list goes to the
+# run summary and the sorted files are kept as a run artifact. Read-only: nothing is
+# committed by this workflow.
+on:
+  push:
+    paths: ["episodes/**/review.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sort:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask Jev
+        env:
+          JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
+          JEV_MODE: ${{ vars.JEV_MODE || 'on' }}
+        run: |
+          shopt -s nullglob
+          files=(episodes/*/review.json)
+          [ ${#files[@]} -eq 0 ] && exit 0
+          python3 scripts/review.py triage "${files[@]}"
+          for f in "${files[@]}"; do python3 scripts/review.py todo "$f" >> "$GITHUB_STEP_SUMMARY"; echo >> "$GITHUB_STEP_SUMMARY"; done
+      - name: Keep sorted notes and Jev log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-notes-${{ github.run_id }}
+          path: |
+            episodes/*/review.json
+            jev-usage.jsonl
+          if-no-files-found: ignore
+          retention-days: 30
