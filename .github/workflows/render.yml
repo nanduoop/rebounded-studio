@@ -17,9 +17,14 @@ concurrency:
   group: render-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  render:
+  # 1) voice + timeline, and how to split the render
+  prep:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 15
+    outputs:
+      episode: ${{ steps.ep.outputs.episode }}
+      comp: ${{ steps.plan.outputs.comp }}
+      parts: ${{ steps.plan.outputs.parts }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
@@ -32,20 +37,87 @@ jobs:
           fi
           [ -z "$EP" ] && EP=$(ls episodes | sort | tail -1)
           echo "episode=$EP" >> "$GITHUB_OUTPUT"; echo "Rendering $EP"
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm, cache-dependency-path: studio/package-lock.json }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Build voice + timeline
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q edge-tts==7.4.2 numpy faster-whisper
+          python3 scripts/build_episode.py "episodes/${{ steps.ep.outputs.episode }}"
+      - name: Plan the render
+        id: plan
+        env:
+          RENDER_ON: ${{ vars.RENDER_ON }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, math
+          t = json.load(open("studio/public/episode/timeline.json"))
+          comp = {"town3d": "Town3D", "stills": "Stills"}.get(t.get("engine", "town3d"), "Episode")  # no engine set = 3D town; "flat" = old 2D
+          import os
+          mac = os.environ.get("RENDER_ON") == "mac"
+          n = 1 if (mac or comp != "Town3D") else 12
+          total = t["totalFrames"]; step = math.ceil(total / n)
+          parts = [{"i": i, "range": f"{i*step}-{min(total, (i+1)*step)-1}"} for i in range(n) if i*step < total]
+          print(f"comp={comp}"); print("parts=" + json.dumps(parts))
+          PY
+          cat "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: episode-data, path: studio/public/episode, retention-days: 2 }
+
+  # 2) render the picture in parallel slices (the 3D engine takes ~3 s a frame)
+  chunk:
+    needs: prep
+    # repo variable RENDER_ON=mac sends the picture render to the Mac (self-hosted runner, label gpu)
+    runs-on: ${{ vars.RENDER_ON == 'mac' && fromJSON('["self-hosted","gpu"]') || 'ubuntu-latest' }}
+    timeout-minutes: 150
+    strategy:
+      fail-fast: true
+      matrix:
+        part: ${{ fromJson(needs.prep.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: episode-data, path: studio/public/episode }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: studio/package-lock.json }
       - name: Install tools
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
-          pip install -q edge-tts==7.4.2
           npm --prefix studio ci --no-audit --no-fund
           cd studio && npx remotion browser ensure
-      - name: Build voice + timeline
-        run: python3 scripts/build_episode.py "episodes/${{ steps.ep.outputs.episode }}"
-      - name: Render video
-        run: cd studio && npx remotion render src/index.ts Episode ../out/video.mp4 --codec h264 --audio-codec aac --concurrency 2 --log error
+      - name: Render slice ${{ matrix.part.i }}
+        run: cd studio && npx remotion render src/index.ts ${{ needs.prep.outputs.comp }} ../out/part${{ matrix.part.i }}.mp4 --frames=${{ matrix.part.range }} --codec h264 --muted --gl=${{ vars.RENDER_ON == 'mac' && 'angle' || 'swangle' }} --concurrency ${{ vars.RENDER_ON == 'mac' && '4' || '$(getconf _NPROCESSORS_ONLN)' }} --timeout 240000 --log error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part.i }}
+          path: out/part${{ matrix.part.i }}.mp4
+          retention-days: 2
+
+  # 3) join the slices, add the voice, QC, report
+  render:
+    needs: [prep, chunk]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick episode
+        id: ep
+        run: echo "episode=${{ needs.prep.outputs.episode }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: { name: episode-data, path: studio/public/episode }
+      - uses: actions/download-artifact@v4
+        with: { pattern: part-*, path: out/parts, merge-multiple: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Join slices + voice
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          ls out/parts | sort -V | sed "s|^|file 'parts/|; s|$|'|" > out/list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c copy out/picture.mp4
+          if [ -f studio/public/episode/voice.mp3 ]; then
+            ffmpeg -y -v error -i out/picture.mp4 -i studio/public/episode/voice.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest out/video.mp4
+          else
+            cp out/picture.mp4 out/video.mp4
+          fi
       - name: Automatic QC
         id: qc
         continue-on-error: true
@@ -66,10 +138,12 @@ jobs:
         run: |
           cp out/qc.md "episodes/$EP/qc.md"
           cp out/frames/contact_sheet.jpg "episodes/$EP/contact_sheet.jpg" 2>/dev/null || true
+          # the timing of this render (cuts, words), so a sound-effects stem can be built against it
+          cp studio/public/episode/timeline.json "episodes/$EP/timeline.json" 2>/dev/null || true
           # small phone-friendly preview so people and bots can watch without downloading artifacts
           ffmpeg -y -v error -i out/video.mp4 -vf scale=540:-2 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 80k -movflags +faststart "episodes/$EP/preview.mp4" || true
           git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
-          git add "episodes/$EP/qc.md" "episodes/$EP/contact_sheet.jpg" "episodes/$EP/preview.mp4" 2>/dev/null || git add "episodes/$EP/qc.md"
+          git add "episodes/$EP/qc.md" "episodes/$EP/contact_sheet.jpg" "episodes/$EP/preview.mp4" "episodes/$EP/timeline.json" 2>/dev/null || git add "episodes/$EP/qc.md"
           git commit -qm "QC report for $EP" || true
           git push -q || echo "could not push qc.md (branch moved); report is still in the artifact"
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

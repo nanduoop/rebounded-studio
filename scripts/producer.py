@@ -321,7 +321,8 @@ def sanitize(ep):
         if props:
             out["props"] = props
         scenes.append(out)
-    return {"title": str(ep.get("title", "Untitled"))[:60], "look": "clay" if ep.get("look") != "flat" else "flat",
+    engine = ep.get("engine") if ep.get("engine") in ("town3d", "flat", "stills") else "town3d"  # 3D town is the default
+    return {"title": str(ep.get("title", "Untitled"))[:60], "engine": engine, "look": "clay" if ep.get("look") != "flat" else "flat",
             "voice": "en-US-AndrewMultilingualNeural", "characters": chars, "scenes": scenes}
 
 

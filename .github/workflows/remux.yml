@@ -1,0 +1,57 @@
+name: Final mix (add SFX stem)
+# Takes the video from a finished render run and lays episodes/<ep>/sfx_stem.m4a (a mixed sound-effects track built (stem is reusable while timeline.json is unchanged)
+# against that render's timeline.json) on top of its soundtrack. Saves the result as episodes/<ep>/final.mp4.
+on:
+  push:
+    paths: ["episodes/**/sfx_stem.m4a", ".github/workflows/remux.yml"]
+  workflow_dispatch:
+    inputs:
+      episode: { description: "Episode folder, e.g. 002-dancing-plague", required: false }
+      run_id: { description: "Render run id to take the video from (blank = latest successful on this branch)", required: false }
+      sfx_gain: { description: "SFX stem level (1.0 = as mixed)", required: false, default: "1.0" }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  mix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Which episode and render
+        id: pick
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          EP="${{ inputs.episode }}"; [ -n "$EP" ] || EP=$(git diff --name-only HEAD~1 HEAD | grep sfx_stem.m4a | head -1 | cut -d/ -f2); [ -n "$EP" ] || EP=$(ls -t episodes/*/sfx_stem.m4a 2>/dev/null | head -1 | cut -d/ -f2)
+          RID="${{ inputs.run_id }}"; [ -n "$RID" ] || RID=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/render.yml/runs?branch=$GITHUB_REF_NAME&status=success&per_page=1" --jq '.workflow_runs[0].id')
+          echo "episode=$EP" >> $GITHUB_OUTPUT; echo "run=$RID" >> $GITHUB_OUTPUT; echo "episode $EP from render $RID"
+      - uses: actions/download-artifact@v4
+        if: steps.pick.outputs.episode != ''
+        with:
+          name: render-${{ steps.pick.outputs.episode }}
+          run-id: ${{ steps.pick.outputs.run }}
+          github-token: ${{ github.token }}
+          path: out
+      - name: Mix
+        if: steps.pick.outputs.episode != ''
+        env: { EP: "${{ steps.pick.outputs.episode }}", G: "${{ inputs.sfx_gain || '1.0' }}" }
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          ls -la out
+          ffmpeg -y -v error -i out/video.mp4 -i "episodes/$EP/sfx_stem.m4a" -filter_complex \
+            "[1:a]volume=$G[s];[0:a][s]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]" \
+            -map 0:v -map "[a]" -c:v libx264 -preset slow -crf 19 -maxrate 6800k -bufsize 14M -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -movflags +faststart "episodes/$EP/final.mp4"
+          ffmpeg -y -v error -i "episodes/$EP/final.mp4" -vf scale=540:-2 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 96k -movflags +faststart "episodes/$EP/preview.mp4"
+          ls -la "episodes/$EP/final.mp4"
+          python3 scripts/qc.py "episodes/$EP/final.mp4" --report /tmp/qc.md || true
+          tail -15 /tmp/qc.md || true
+      - uses: actions/upload-artifact@v4
+        if: steps.pick.outputs.episode != ''
+        with: { name: "final-${{ steps.pick.outputs.episode }}", path: "episodes/${{ steps.pick.outputs.episode }}/final.mp4" }
+      - name: Commit
+        if: steps.pick.outputs.episode != ''
+        env: { EP: "${{ steps.pick.outputs.episode }}" }
+        run: |
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add "episodes/$EP/final.mp4" "episodes/$EP/preview.mp4"
+          git commit -qm "Final mix with SFX for $EP [skip ci]" && (git pull --rebase -q; git push -q)
