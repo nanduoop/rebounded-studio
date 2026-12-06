@@ -48,6 +48,7 @@ export interface Episode {
   title: string;
   look?: "flat" | "clay";
   voice?: string;
+  townSet?: "boston";
   engine?: "town3d" | "flat" | "stills";  // town3d = 3D town engine, stills = AI images (images.json), flat = old 2D; default (unset) is town3d
   characters: Record<string, CharacterStyle>;
   scenes: Scene[];

@@ -18,6 +18,7 @@ import type { Timeline } from "../types";
 import { plan, at, camFor, Planned } from "./shots";
 import { crowdStage } from "./crowd";
 import { loadSprites } from "./sprites";
+import { Boston } from "./Boston";
 import { SET_OF } from "./sets";
 
 const FPS = 30;
@@ -98,18 +99,22 @@ const Inner: React.FC<{ kit: Kit; plans: Planned[] }> = ({ kit, plans }) => {
   );
 };
 
+const Strasbourg: React.FC<{ plans: Planned[] }> = ({ plans }) => {
+  const kit = useKit();
+  return kit ? <Inner kit={kit} plans={plans} /> : null;
+};
+
 export const TownEpisode: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
   const f = useCurrentFrame();
-  const kit = useKit();
+  const boston = timeline.townSet === "boston";
   const plans = useMemo(() => plan(timeline.scenes), [timeline]);
-  if (!kit) return null;
   const { p } = at(plans, f);
   return (
     <AbsoluteFill style={{ background: "#cfe3f2" }}>
       <AbsoluteFill>
         <ThreeCanvas width={1080} height={1920} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
           camera={{ fov: 40, near: 0.2, far: 1500 }}>
-          <Inner kit={kit} plans={plans} />
+          {boston ? <Boston plans={plans} /> : <Strasbourg plans={plans} />}
         </ThreeCanvas>
       </AbsoluteFill>
       {/* soft vignette keeps captions readable on bright skies */}

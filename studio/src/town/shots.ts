@@ -4,6 +4,7 @@
 import type { TimedScene } from "../types";
 import type { Cam } from "../bridge/story";
 import { D0, V3 } from "../bridge/story";
+import type { BostonBeat } from "./Boston";
 import type { CrowdKind } from "./crowd";
 
 export type Frame = "aerial" | "wide" | "medium" | "close" | "low" | "feet" | "spire" | "insert" | "face" | "up";
@@ -11,7 +12,7 @@ export type Move = "push" | "pull" | "pan-left" | "pan-right" | "shake" | "rise"
 export type Move2 = Move | "crash";
 /** one camera set-up; at / crowd / props / light override the scene's so every shot can show its own literal picture,
  *  on = the word this shot cuts in on (the cut lands 2 frames before the word) */
-export type Key = { frame: Frame; dir?: number; move?: Move2; at?: [number, number]; crowd?: CrowdKind; props?: string[]; light?: "day" | "golden"; on?: string };
+export type Key = { frame: Frame; dir?: number; move?: Move2; at?: [number, number]; crowd?: CrowdKind; props?: string[]; light?: "day" | "golden"; on?: string; boston?: BostonBeat };
 export type Shot3D = { crowd?: CrowdKind; light?: "day" | "golden"; at?: [number, number]; keys?: Key[]; props?: string[] };
 
 export const SQUARE: V3 = [6, D0, 60];
