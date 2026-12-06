@@ -4,12 +4,12 @@ File: `video.mp4`
 
 | Check | Result | Detail |
 |---|---|---|
-| Length | ✅ | 75.5s (target 61 to 180s) |
+| Length | ✅ | 70.4s (target 61 to 180s) |
 | Resolution | ✅ | 1080x1920 (target 1080x1920) |
 | Frame rate | ✅ | 30.00 fps |
 | Audio stream | ✅ | aac 48000 Hz |
-| Loudness | ✅ | -15.6 LUFS (target -14) |
-| True peak | ✅ | -4.7 dBTP (keep under -1) |
+| Loudness | ✅ | -15.7 LUFS (target -14) |
+| True peak | ✅ | -1.7 dBTP (keep under -1) |
 | No dead air | ✅ | none |
 | No black frames | ✅ | none |
 | No frozen video | ✅ | none |
