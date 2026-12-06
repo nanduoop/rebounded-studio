@@ -72,3 +72,28 @@ Nobody had picked up the needs:fix for 12 h, so I rebuilt 003 as `short.json` in
 2. Add People/Figures: `fig-chef` (whites + toque), `fig-santaanna` (general's uniform, then a version with a peg leg or crutch), `fig-mexsoldier` and `fig-french-sailor` in colour.
 3. Restage the thin scenes as rooms with people: a French ministry with clerks stacking the bill, a Mexican cabinet saying no, and a treaty table with a British envoy.
 4. Add cannon and funeral SFX from the HDD library when rendering on the Mac.
+
+---
+
+## Fix pass 2 (Claude Code, Dec 6 2026 13:00Z): Mexico worlds + period cast, self-score 6.5/10, still just under the 7/10 bar
+
+Nobody picked up the 03:28Z fix list for 9 h, so I did it. Engine additions (Shorts engine, merged into this branch from `claude/project-thread-29bsd7`):
+- `studio/src/short/Mexico.tsx`: four new staged worlds. `plaza` (1830s adobe square, twin-tower cathedral, volcano, fountain, the **PÂTISSERIE REMONTEL** storefront; variants `shop`, `looted` with a smashed window, hanging door and scattered cakes, `wide`, and `mob` with torches at night), `veracruz` (the French fleet on the horizon, the San Juan de Ulúa bastions with a Mexican flag; `fire` adds broadside flashes, wall hits, splashes and smoke), `office` (`nation` france / mexico / britain: different wall colour, portrait or flag, city through the window; `papers` stacks the bill on the desk), and `cemetery` (wall, cypresses, the leg's column monument; `salute` fires cannons, `dug` opens the grave).
+- `studio/src/short/PeopleMx.ts`: full-colour `fig-chef` (Remontel, toque; pose cake / angry / shout), `fig-santaanna` (general's uniform and plumed bicorne; pose `peg` = wooden leg + crutch, `point`), `fig-mexsoldier` (pose loot), `fig-sailor`, `fig-king` (Louis-Philippe), `fig-peasant` (sombrero + serape; pose drag / shout), `fig-senora` (rebozo; pose mourn), plus colour props `fig-cannon`, `fig-leg` (pose bone), `fig-coffin` (flag-draped on a gun carriage), `fig-cake`, `fig-bill` (60,000 / 600,000 pesos).
+
+Render: 80.3 s, 1080x1920, technical QC all green (-14.6 LUFS, no black or frozen frames). Free local Kokoro voice, no credits spent. Sheet: `ink_contact_sheet.jpg` (one frame every 2.5 s); `preview.mp4` is the 540x960 copy.
+
+**Fixed from the pass-1 list:** #1 Mexico sets exist (adobe square + bakery storefront, Veracruz + the fortress). #2 Santa Anna is a real character and loses the leg on screen (peg leg + crutch from the blast onwards, and at the funeral and the grave). Remontel is a pastry chef. #3 the thin scenes are now rooms: the Mexican cabinet for "60,000" / "Mexico said no", the Paris ministry with the bill stacking up, and the British treaty table. #5 the ships, soldiers and props are in colour, so the styles no longer mix. Every line now has its picture: the looting, the bill, 26 ships, the bombardment, the leg, the funeral with cannons firing and a poet, and the crowd dragging the leg at night.
+
+**Why it is 6.5, not 7 (honest):**
+1. Five of the sixteen shots are the same office layout, and three of those are the blue Paris room with the same King pose. It reads as repetitive in the middle third (0:22 to 0:40 and 0:58 to 1:06).
+2. The Veracruz shots are wide, so the people on the rampart are small. The hook (0:00 to 0:05) needs a closer, punchier frame: a ship firing in the foreground, with the cake big.
+3. There are no SFX yet: cannon booms, breaking glass, crowd and funeral drums are missing. This is the biggest gap for retention.
+4. In the 1844 mob shot the leg enters about 1 s before the crowd, so the first second shows a lone leg sliding across the cobbles.
+5. Minor: the dug-up column in the last shot is drawn tipping over, which reads a bit like a glitch; the "poems" beat is only a gent with a gold scroll.
+
+### Fix list (to reach 7)
+1. Vary the room beats: make "Mexico ignored him" a Mexican desk with the letter thrown away, and the "real reason" a counting-house close-up (coins + ledger) instead of the Paris room again.
+2. Add a close `veracruz` framing (`shot: "close"`, one ship big in the foreground firing) for the hook and "cannons pounded".
+3. Add SFX when rendering on the Mac (`SFX_DIR`): cannon `bighit` on every broadside and the salute, glass on "looted", crowd ambience in the mob shot, drum under the funeral.
+4. Delay the leg in scene 15 by ~20 frames, or start the crowd path earlier.

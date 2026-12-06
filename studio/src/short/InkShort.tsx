@@ -13,6 +13,7 @@ import { figureSvg } from "./Figures";
 import { peopleSvg } from "./People";
 import { JourneyScene } from "./Journey";
 import { WestminsterScene, CommonsScene, PortraitScene, SewerMapScene } from "./Specials";
+import { PlazaScene, VeracruzScene, OfficeScene, CemeteryScene } from "./Mexico";
 import { THAMES_TOP } from "./Thames";
 
 loadFont({ family: "Anton", url: staticFile("fonts/anton.woff2"), weight: "400" });
@@ -255,6 +256,11 @@ const SPECIAL: Record<string, (sc: IScene, lt: number) => React.ReactNode> = {
   commons: (sc, lt) => <CommonsScene t={lt} dur={sc.duration} uproar={(sc.set as any)?.uproar} />,
   portrait: (sc, lt) => <PortraitScene t={lt} dur={sc.duration} />,
   sewermap: (sc, lt) => <SewerMapScene t={lt} dur={sc.duration} />,
+  // ep003 Pastry War worlds (Mexico.tsx): set {kind, time, variant | fire | nation, papers | dug, salute}
+  plaza: (sc, lt) => <PlazaScene t={lt} dur={sc.duration} time={sc.set?.time} variant={(sc.set as any)?.variant} />,
+  veracruz: (sc, lt) => <VeracruzScene t={lt} dur={sc.duration} time={sc.set?.time} fire={(sc.set as any)?.fire} ships={(sc.set as any)?.ships} />,
+  office: (sc, lt) => <OfficeScene t={lt} dur={sc.duration} nation={(sc.set as any)?.nation} papers={(sc.set as any)?.papers} />,
+  cemetery: (sc, lt) => <CemeteryScene t={lt} dur={sc.duration} time={sc.set?.time} dug={(sc.set as any)?.dug} salute={(sc.set as any)?.salute} />,
   // portrait, then cut to the map on a word ("built")
   bazalgette: (sc, lt) => {
     const sw = wordFrame(sc, (sc.set as any)?.switchWord);
