@@ -60,3 +60,28 @@ Characters: round toy bodies with mitten hands. Consistent, and most of them hol
 8. Put a wall or room behind the tabletop demo, not a grey void.
 9. Add a golden or overcast grade for the rescue and park, so there are 2 light moods.
 10. Characters: give the worker, company man, child and rescuer one signature item each (cap and lunch tin, top hat and paint brush, pail, helmet and rope).
+
+## Fix pass: Claude Code, Dec 6 2026 15:40Z (on top of a835e89 / c8a8059)
+
+Codex hadn't picked up the 06:17Z fix list after 9 h, so I did it in `studio/src/town/Boston.tsx` and the `shot3d` keys in `scenes.json`. Lines and voice are unchanged. Local stills (one per camera key, before the last tweaks) are in `fix_stills_v2.jpg`.
+
+| Fix | Done |
+|---|---|
+| 1. Macro wall shots | Gone. The litres, paint, crack, rivet and water-test beats are now wide or medium shots with people and an action in them: the boss painting the tank brown from the ground up, then walking away while the crack grows, and rivets shooting out with puffs and syrup jets while two people look up. |
+| 2. Rivet through plates | Rivets moved onto two side seams, so the plates sit clear of them. |
+| 3. Real wave | New `Wall`: a street-wide front with a rolling toe, a curling foam lip, lumps, flung spray and debris (a tossed cart, a barrel, planks). It has 4 different set-ups: a low shot of the worker fleeing, the aerial crest at roof height, three people running, and a horse-cart caught in the open. The worker shot isn't reused any more. |
+| 4. Tank tearing | The halves hinge at the foot and peel outward in a new low `vast` lens, with the molasses slumping out of the split and two people running. |
+| 5. Railway | Supports bent at the knee and kicked over, track dropped and tilted, nearest building fronts lean over the street, rubble and a syrup blanket. |
+| 6. Lunch | Six people with sandwiches and a lunch tin, a pushcart with an umbrella, and a "JAN 15, 1919" board. |
+| 7. Court and harbour | Raised bench with a wigged judge, an "ANARCHISTS?" easel for the blame beat, a "COMPANY LIABLE" verdict with a gavel, and 3 set-ups. The harbour has glossy water, ripple bands and a bobbing tug. |
+| 8. Tabletop | Now in a 1919 kitchen: papered wall, wainscot, window and shelf. |
+| 9. Two light moods | The golden key is a low amber sun with warm fog, clearly different from the blue winter noon. |
+| 10. Signatures | Worker: cap and lunch tin. Boss: top hat and brush. Kid: pail. Rescuer: red helmet and rope coil. New lady (skirt and bun) and judge (robe and wig). |
+| Extra | The pop-up word (e.g. "56 KM/H") now leaves after 2.5 s. Line 1's pop-up is "21 DEAD". The rescue wide shows 6 people stuck, with rescuers. |
+
+**Self-score: about 6/10, still under the 7/10 Shorts bar** (I built it, so this needs a fresh QC pass on the CI render). What's left:
+1. Characters are still round toys. The owner's "more realistic people" ask (Dec 4) needs a new body model, not just props.
+2. The wave reads as a wave now but is blocky from the aerial angle (the body is a box).
+3. The harbour water is still close in colour to the wharf in the amber light.
+4. Some medium park shots frame the people very large. The sweet-smell wisps are faint.
+5. There's no SFX yet (rivet pops, roar).

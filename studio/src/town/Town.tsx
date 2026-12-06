@@ -40,7 +40,7 @@ const useKit = () => {
 };
 
 /** lens blur strength by framing (px disc radius at infinity, 1080x1920) */
-const BLUR = { aerial: 2, wide: 6, medium: 14, close: 20, low: 12, feet: 18, spire: 6, insert: 24, face: 22, up: 10 } as const; // shallow, filmic depth of field
+const BLUR = { aerial: 2, wide: 6, medium: 14, close: 20, low: 12, feet: 18, spire: 6, insert: 24, face: 22, up: 10, vast: 4 } as const; // shallow, filmic depth of field
 
 const Inner: React.FC<{ kit: Kit; plans: Planned[] }> = ({ kit, plans }) => {
   const f = useCurrentFrame();
@@ -119,8 +119,9 @@ export const TownEpisode: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
       </AbsoluteFill>
       {/* soft vignette keeps captions readable on bright skies */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(10,6,20,0.38) 100%)" }} />
+      {/* the pop-up word lands with the line, then gets out of the way (max 2.5 s) */}
       {p.scene.caption && (
-        <Sequence from={p.scene.from} durationInFrames={p.scene.duration} layout="none">
+        <Sequence from={p.scene.from} durationInFrames={Math.min(p.scene.duration, 75)} layout="none">
           <BigCaption text={p.scene.caption} t={f - p.scene.from} />
         </Sequence>
       )}
