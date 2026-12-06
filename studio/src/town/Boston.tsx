@@ -12,7 +12,7 @@ export type BostonBeat =
 
 const ink = "#282739";
 const syrup = "#69351f";
-const foam = "#c98947";
+const foam = "#b76c35";
 const metal = "#465567";
 const brick = ["#ac6450", "#995044", "#ba745b"];
 
@@ -89,10 +89,10 @@ function Clock() {
         <Block p={[0, 0.41, -0.12]} size={[0.036, i % 3 === 0 ? 0.098 : 0.058, 0.02]} color={ink} />
       </group>;
     })}
-    <group rotation={[0, 0, -Math.PI / 9]}>
+    <group rotation={[0, 0, Math.PI / 9]}>
       <Block p={[0, 0.14, -0.14]} size={[0.034, 0.32, 0.03]} color={ink} />
     </group>
-    <group rotation={[0, 0, -4 * Math.PI / 3]}>
+    <group rotation={[0, 0, 4 * Math.PI / 3]}>
       <Block p={[0, 0.18, -0.16]} size={[0.025, 0.42, 0.025]} color={ink} />
     </group>
     <Sign p={[0, -0.74, -0.12]} width={0.75} height={0.23} text="12:40" />
@@ -131,14 +131,14 @@ function Tank({ beat, u }: { beat: BostonBeat; u: number }) {
       <Tube p={[0, 4.1, 0]} r={3.35} h={8.2} color={color} />
       {[0.2, 2.6, 5.1, 7.8].map(y => <Tube key={y} p={[0, y, 0]} r={3.42} h={0.09} color={ink} />)}
       {[0.7, 1.2, 1.7, 2.2, 2.7, 3.2].map((y, i) =>
-        <Blob key={y} p={[beat === "rivets" ? (0.45 + i * 0.14) * u : 0, y, -3.38 - (beat === "rivets" ? u * 1.8 : 0)]}
+        <Blob key={y} p={[beat === "rivets" ? (i - 2.5) * 0.14 * u : 0, y, -3.38 - (beat === "rivets" ? u * 0.60 : 0)]}
           size={[0.09, 0.09, 0.07]} color="#c1bfb3" />,
       )}
     </>}
     {beat === "tank" && <Sign p={[0, 3.4, -3.44]} text="50 FEET" width={2.4} height={0.66} />}
-    {beat === "volume" && <Sign p={[0, 2.6, -3.44]} text="8,700,000 L" width={2.6} height={0.66} />}
+    {beat === "volume" && <Sign p={[0, 2.6, -3.44]} text="8,700,000 L" width={1.54} height={0.47} />}
     {(beat === "leak" || beat === "bucket" || beat === "paint" || beat === "paint-detail") && <Blob p={[0.18, 1 - 0.7 * u, -3.46]} size={[0.09, 0.35, 0.08]} color={syrup} />}
-    {beat === "test" && <Sign p={[0, 1.8, -3.44]} text="WATER TEST?" width={2.45} height={0.62} />}
+    {beat === "test" && <Sign p={[0, 1.8, -3.44]} text="WATER TEST?" width={1.29} height={0.40} />}
   </group>;
 }
 
@@ -185,14 +185,21 @@ function Person({ at, role, stride = 0, alarm = false, shovel = false, hose = fa
 }
 
 function Surge({ u, height = 2.5, start = 4 }: { u: number; height?: number; start?: number }) {
+  const crest = (x: number) => height * (0.7 + 0.19 * Math.cos(x * 1.07 - 0.6 + u * 4.2) + 0.08 * Math.sin(x * 2.12));
+  const edge = new THREE.CatmullRomCurve3([-4.2, -3, -2, -1, 0, 1, 2, 3, 4.2].map(x =>
+    new THREE.Vector3(x, crest(x) * (Math.abs(x) > 4 ? 0.48 : 0.91), -0.64 + 0.24 * Math.sin(x - u * 4)),
+  ));
   return <group position={[0, 0, start - 3.7 * u]}>
     <Blob p={[0, 0.16, 1.5]} size={[4.25, 0.42, 5]} color={syrup} />
+    <mesh>
+      <tubeGeometry args={[edge, 36, 0.068, 7, false]} /><meshStandardMaterial color={foam} />
+    </mesh>
     {[-3, -2, -1, 0, 1, 2, 3].map((x, i) => {
-      const lift = height * (0.73 + 0.25 * Math.sin(i * 1.63 + u * 6));
+      const lift = crest(x);
       return <group key={x}>
-        <Blob p={[x, lift * 0.35, Math.sin(i) * 0.42]} size={[1.17, lift * 0.71, 1.32]} color={syrup} />
-        <Blob p={[x, lift * 0.98, -0.35 + Math.sin(i) * 0.42]} size={[0.75, 0.08, 0.31]} color={foam} />
-        <Blob p={[x * 1.06, lift * 0.76, -1.15 - i % 3 * 0.25]} size={[0.12, 0.10, 0.13]} color={foam} />
+        <Blob p={[x, lift * 0.36, Math.sin(i) * 0.16]} size={[1.45, lift * 0.67, 1.41]} color={syrup} />
+        <Blob p={[x * 1.06, lift * (0.53 + 0.27 * Math.sin(i + u * 8) ** 2), -1.25 - i % 3 * 0.14]}
+          size={[0.065, 0.078, 0.08]} color={foam} />
       </group>;
     })}
   </group>;
@@ -204,7 +211,7 @@ function Waterfront({ dirty }: { dirty: boolean }) {
     <Block p={[0, -0.26, -7]} size={[50, 0.48, 18]} color="#746254" />
     <Block p={[0, -0.02, 1.8]} size={[13, 0.23, 3]} color="#77513b" />
     {[-5, -3, 3, 5].map(x => <Tube key={x} p={[x, 0.12, 2.6]} r={0.16} h={0.8} color="#53382a" />)}
-    <group position={[-4, -0.1, 12]}>
+    <group position={[-2.3, -0.1, 8.9]}>
       <Blob p={[0, 0, 0]} size={[3.7, 0.68, 1.2]} color="#343e46" />
       <Block p={[-0.8, 0.5, 0]} size={[2.1, 0.68, 1.4]} color="#c4a78a" />
       <Tube p={[-0.85, 1.19, 0]} r={0.20} h={1.2} color={ink} />
@@ -259,11 +266,11 @@ function Explainer({ beat, u }: { beat: BostonBeat; u: number }) {
 const focus: Record<BostonBeat, V3> = {
   wave: [0, 0.26, 1], lunch: [0, 0, 0], tank: [0, 1.55, 3.4], volume: [0, 1.32, 0.6],
   leak: [0, -0.40, 0.45], bucket: [0, -0.27, 0.45], paint: [0, 0, 0.25],
-  "paint-detail": [0.12, -0.90, 0.5], seam: [0, 0.65, 0.52], clock: [0, -0.2, 0.28], rivets: [0, 0.4, 0.52], rupture: [0, 1.0, 3],
-  crest: [0, 1.05, 2.3], rush: [0, 0.1, 0.6], wreck: [0, 0.55, 3.4], train: [0, 3.43, 4.2],
-  drip: [0, -0.04, -0.01], mass: [0, 0.48, 2], cold: [0, 0, 0], thick: [0.35, -0.17, 0],
-  rescue: [0, 0, 0], trapped: [0, -0.02, 0], cleanup: [0, -0.03, 0], wash: [0, -0.14, 0], harbor: [0, 0, 4.6],
-  court: [0, 0, 0], test: [0.35, 0, 0.47], park: [0, 0, 0.87], heat: [0, 0.1, 1.1],
+  "paint-detail": [0.12, -0.90, 0.5], seam: [0, 0.65, 0.52], clock: [0, -0.11, 0.28], rivets: [0, 0.4, 0.52], rupture: [0, 1.0, 3],
+  crest: [0, 1.05, 2.3], rush: [0, 0.1, 0.6], wreck: [0, 0.55, 3.4], train: [0.45, 3.43, 2.1],
+  drip: [0, -0.04, -0.01], mass: [0, 0.48, 2], cold: [-0.12, 0.04, 0.32], thick: [0.35, -0.17, 0],
+  rescue: [0, 0, 0], trapped: [0, -0.50, 0], cleanup: [0, -0.03, 0], wash: [0, -0.14, 0], harbor: [-2.1, 0, 6.0],
+  court: [0, 0, 0], test: [0.12, 0.22, 0.47], park: [0, 0, 0.87], heat: [0, 0.1, 1.1],
 };
 
 function Set({ beat, u, frame }: { beat: BostonBeat; u: number; frame: number }) {
@@ -277,12 +284,25 @@ function Set({ beat, u, frame }: { beat: BostonBeat; u: number; frame: number })
   const stranded = beat === "rescue" || beat === "trapped";
   return <>
     {!harbor && !park && <Block p={[0, -0.15, 3]} size={[62, 0.3, 75]} color={court ? "#855d48" : "#9f8b76"} />}
-    {!table && !harbor && !park && !court && <Facades wreck={wreck} />}
+    {!table && !harbor && !park && !court && <>
+      <Facades wreck={wreck} />
+      {[-6, -2.3, 2.1, 6].map((x, i) => <group key={x}>
+        <Block p={[x, 1.9 + i % 2 * 0.7, 18.7]} size={[3.45, 3.8 + i % 2 * 1.4, 2.8]} color={brick[i % 3]} />
+        <Block p={[x, 4.04 + i % 2 * 1.4, 18.7]} size={[3.65, 0.44, 3.0]} color={ink} />
+        {[-0.9, 0.9].map(offset => <Block key={offset} p={[x + offset, 2.6, 17.27]}
+          size={[0.62, 0.85, 0.11]} color={metal} />)}
+      </group>)}
+    </>}
     {harbor && <Waterfront dirty />}
     {park && <Park />}
-    {beat === "heat" && <Person at={[-0.5, 0.06, -0.2]} role="kid" />}
+    {beat === "heat" && <Person at={[-0.12, 0.06, 0.05]} role="kid" />}
     {tank && <Tank beat={beat} u={u} />}
     {wreck && <Rail damage />}
+    {beat === "wreck" && [-1.6, -0.75, 1.1, 1.95].map((x, i) =>
+      <group key={x} position={[x, 0.27, 1 + i % 2 * 0.76]} rotation={[0.45, i * 0.52, -0.3]}>
+        <Block p={[0, 0, 0]} size={[0.94, 0.62, 0.83]} color={brick[i % 3]} />
+      </group>,
+    )}
     {wave && <Surge u={u} height={beat === "crest" ? 4 : 2.45} />}
     {beat === "rupture" && <Surge u={u} height={0.55 + 2.7 * u} start={5.0} />}
     {(beat === "wave" || beat === "rush") && <Person role="worker" at={[0.35 + u * 0.42, 0, -0.85 - 0.7 * u]}
@@ -302,10 +322,15 @@ function Set({ beat, u, frame }: { beat: BostonBeat; u: number; frame: number })
       <Tube p={[0.62, 0.19, 0.28]} r={0.24} h={0.38} color={syrup} />
     </>}
     {beat === "clock" && <Clock />}
-    {table && <Explainer beat={beat} u={u} />}
+    {table && <>
+      <Block p={[0, 2, 2.75]} size={[9, 4, 0.25]} color="#898d91" />
+      <Block p={[0, 0.68, 2.61]} size={[9, 1.35, 0.13]} color="#b4977d" />
+      <Block p={[0, 1.4, 2.53]} size={[9, 0.13, 0.18]} color="#624f44" />
+      <Explainer beat={beat} u={u} />
+    </>}
     {stranded && <>
       <Blob p={[0, 0.13, 1.6]} size={[5.6, 0.48, 6]} color={syrup} />
-      <Person role="worker" at={[0.47, -0.19, 0.24]} alarm />
+      <Person role="worker" at={[beat === "trapped" ? 0 : 0.47, -0.19, 0.24]} alarm />
       {beat === "rescue" && <Person role="officer" at={[-0.5, -0.12, -0.1]} stride={0.22 * Math.sin(frame * 0.11)} />}
     </>}
     {beat === "wash" && <>
@@ -316,7 +341,9 @@ function Set({ beat, u, frame }: { beat: BostonBeat; u: number; frame: number })
     {court && <>
       <Block p={[0, 2.7, 3]} size={[12, 5.4, 0.5]} color="#ad8a66" />
       <Block p={[0, 0.56, 1.25]} size={[2.75, 1.12, 0.65]} color="#5a382e" />
-      <Sign p={[0, 0.87, 0.915]} width={1.2} height={0.3} text="HEARING" />
+      {[-2.4, -1.2, 0, 1.2, 2.4].map(x => <Block key={x} p={[x, 1.9, 2.71]}
+        size={[0.14, 3.8, 0.15]} color="#86674e" />)}
+      <Sign p={[0.42, 0.87, 0.915]} width={0.98} height={0.3} text="HEARING" />
       <Person role="boss" at={[-0.5, 0, 0.36]} />
     </>}
   </>;
