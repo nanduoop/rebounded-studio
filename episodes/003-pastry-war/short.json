@@ -1,0 +1,743 @@
+{
+ "title": "France Went to War Over a Cake Shop",
+ "series": "ABSURD BUT TRUE",
+ "style": "ink",
+ "voice": "bm_george",
+ "scenes": [
+  {
+   "line": "[urgent] In 1838, France went to war with Mexico over a cake shop.",
+   "set": {
+    "kind": "veracruz",
+    "fire": true,
+    "ships": 7
+   },
+   "actors": [
+    {
+     "icon": "fig-cannon",
+     "x": 0.2,
+     "y": 0.08,
+     "size": 0.55
+    },
+    {
+     "icon": "fig-mexsoldier",
+     "x": 0.45,
+     "y": 0.12,
+     "size": 0.42,
+     "count": 3,
+     "spread": 0.25,
+     "path": [
+      [
+       0.1,
+       0.12
+      ],
+      [
+       0.5,
+       0.12
+      ]
+     ]
+    },
+    {
+     "icon": "fig-cake",
+     "x": 0.74,
+     "y": 0.1,
+     "size": 0.62,
+     "motion": "grow",
+     "delay": 14
+    }
+   ],
+   "highlight": [
+    "war",
+    "cake"
+   ],
+   "stamp": "MEXICO, 1838",
+   "stampAt": 0.2
+  },
+  {
+   "line": "[warm] A French pastry chef, Remontel, ran a little bakery near Mexico City.",
+   "set": {
+    "kind": "plaza",
+    "time": "day",
+    "variant": "shop"
+   },
+   "actors": [
+    {
+     "icon": "fig-chef",
+     "x": 0.4,
+     "y": 0.6,
+     "size": 0.86,
+     "pose": "cake",
+     "path": [
+      [
+       0.15,
+       0.65
+      ],
+      [
+       0.42,
+       0.57
+      ]
+     ]
+    },
+    {
+     "icon": "fig-senora",
+     "x": 0.85,
+     "y": 0.75,
+     "size": 0.69,
+     "path": [
+      [
+       1.05,
+       0.77
+      ],
+      [
+       0.75,
+       0.75
+      ]
+     ]
+    },
+    {
+     "icon": "fig-peasant",
+     "x": 0.1,
+     "y": 0.95,
+     "size": 0.8,
+     "path": [
+      [
+       -0.1,
+       0.95
+      ],
+      [
+       0.3,
+       0.95
+      ]
+     ]
+    }
+   ],
+   "highlight": [
+    "pastry",
+    "Remontel",
+    "bakery"
+   ],
+   "stamp": "REMONTEL'S BAKERY",
+   "stampAt": 0.4
+  },
+  {
+   "line": "[tense] Then Mexican army officers stormed in and looted it.",
+   "set": {
+    "kind": "plaza",
+    "time": "dusk",
+    "variant": "looted"
+   },
+   "actors": [
+    {
+     "icon": "fig-mexsoldier",
+     "x": 0.4,
+     "y": 0.7000000000000001,
+     "size": 0.71,
+     "pose": "loot",
+     "count": 3,
+     "spread": 0.3,
+     "path": [
+      [
+       0.7,
+       0.6
+      ],
+      [
+       -0.1,
+       0.8
+      ]
+     ]
+    },
+    {
+     "icon": "fig-chef",
+     "x": 0.8,
+     "y": 0.55,
+     "size": 0.71,
+     "pose": "angry",
+     "motion": "shake",
+     "delay": 20
+    }
+   ],
+   "highlight": [
+    "officers",
+    "looted"
+   ],
+   "stamp": "LOOTED",
+   "stampAt": 0.75
+  },
+  {
+   "line": "[deadpan] His shop was worth less than a thousand pesos. He demanded sixty thousand.",
+   "set": {
+    "kind": "office",
+    "nation": "mexico"
+   },
+   "actors": [
+    {
+     "icon": "fig-chef",
+     "x": 0.28,
+     "y": 0.8,
+     "size": 0.98,
+     "pose": "shout"
+    },
+    {
+     "icon": "fig-bill",
+     "x": 0.7,
+     "y": 0.75,
+     "size": 0.78,
+     "pose": "60k",
+     "motion": "grow",
+     "delay": 40
+    }
+   ],
+   "highlight": [
+    "thousand",
+    "sixty"
+   ],
+   "stamp": "60,000 PESOS",
+   "stampAt": 0.7
+  },
+  {
+   "line": "[storytelling] Mexico ignored him. So he wrote a complaint to the King of France.",
+   "set": {
+    "kind": "office",
+    "nation": "france"
+   },
+   "actors": [
+    {
+     "icon": "fig-king",
+     "x": 0.65,
+     "y": 0.75,
+     "size": 1.04,
+     "pose": "write"
+    },
+    {
+     "icon": "envelope",
+     "x": 0.3,
+     "y": 0.65,
+     "size": 0.33,
+     "color": "gold",
+     "motion": "drop",
+     "delay": 30
+    }
+   ],
+   "highlight": [
+    "ignored",
+    "King"
+   ],
+   "stamp": "TO THE KING",
+   "stampAt": 0.6
+  },
+  {
+   "line": "[building] France was already angry about Mexico's debts, so it piled everything into one giant bill.",
+   "set": {
+    "kind": "office",
+    "nation": "france",
+    "papers": true
+   },
+   "actors": [
+    {
+     "icon": "fig-mp",
+     "x": 0.5,
+     "y": 0.95,
+     "size": 1.04,
+     "count": 2,
+     "spread": 0.5,
+     "path": [
+      [
+       1.05,
+       0.95
+      ],
+      [
+       0.6,
+       0.95
+      ]
+     ]
+    },
+    {
+     "icon": "fig-king",
+     "x": 0.2,
+     "y": 0.7,
+     "size": 0.91
+    }
+   ],
+   "highlight": [
+    "angry",
+    "giant",
+    "bill"
+   ]
+  },
+  {
+   "line": "[firm] Six hundred thousand pesos. Mexico said no.",
+   "set": {
+    "kind": "office",
+    "nation": "mexico"
+   },
+   "actors": [
+    {
+     "icon": "fig-bill",
+     "x": 0.35,
+     "y": 0.7,
+     "size": 0.81,
+     "motion": "drop"
+    },
+    {
+     "icon": "fig-mp",
+     "x": 0.72,
+     "y": 0.8,
+     "size": 0.94,
+     "flip": true
+    },
+    {
+     "icon": "fig-mexsoldier",
+     "x": 0.92,
+     "y": 0.6,
+     "size": 0.72,
+     "flip": true
+    }
+   ],
+   "highlight": [
+    "Six",
+    "hundred",
+    "no"
+   ],
+   "stamp": "600,000",
+   "stampAt": 0.15
+  },
+  {
+   "line": "[ominous] So France sent twenty-six warships and blockaded the Mexican coast.",
+   "set": {
+    "kind": "veracruz",
+    "ships": 10
+   },
+   "actors": [
+    {
+     "icon": "fig-mexsoldier",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.4,
+     "count": 4,
+     "spread": 0.6,
+     "path": [
+      [
+       0.2,
+       0.1
+      ],
+      [
+       0.7,
+       0.1
+      ]
+     ]
+    }
+   ],
+   "highlight": [
+    "twenty-six",
+    "warships",
+    "blockaded"
+   ],
+   "stamp": "26 WARSHIPS",
+   "stampAt": 0.45
+  },
+  {
+   "line": "[intense] In November, French cannons pounded the sea fortress guarding Veracruz.",
+   "set": {
+    "kind": "veracruz",
+    "fire": true,
+    "ships": 8
+   },
+   "actors": [
+    {
+     "icon": "fig-mexsoldier",
+     "x": 0.4,
+     "y": 0.12,
+     "size": 0.42,
+     "count": 4,
+     "spread": 0.4,
+     "path": [
+      [
+       0.9,
+       0.12
+      ],
+      [
+       0.1,
+       0.12
+      ]
+     ]
+    },
+    {
+     "icon": "fig-cannon",
+     "x": 0.82,
+     "y": 0.06,
+     "size": 0.5,
+     "flip": true
+    }
+   ],
+   "highlight": [
+    "cannons",
+    "fortress",
+    "Veracruz"
+   ],
+   "stamp": "VERACRUZ",
+   "stampAt": 0.8
+  },
+  {
+   "line": "[heroic] Retired general Santa Anna came charging back to save the day.",
+   "set": {
+    "kind": "plaza",
+    "time": "day",
+    "variant": "wide"
+   },
+   "actors": [
+    {
+     "icon": "fig-santaanna",
+     "x": 0.45,
+     "y": 0.75,
+     "size": 0.98,
+     "pose": "point",
+     "path": [
+      [
+       -0.1,
+       0.8
+      ],
+      [
+       0.45,
+       0.75
+      ]
+     ]
+    },
+    {
+     "icon": "fig-mexsoldier",
+     "x": 0.2,
+     "y": 0.6,
+     "size": 0.63,
+     "count": 4,
+     "spread": 0.35,
+     "path": [
+      [
+       -0.25,
+       0.6
+      ],
+      [
+       0.25,
+       0.57
+      ]
+     ]
+    }
+   ],
+   "highlight": [
+    "Santa",
+    "Anna",
+    "charging"
+   ],
+   "stamp": "GEN. SANTA ANNA",
+   "stampAt": 0.35
+  },
+  {
+   "line": "[grim] Instead, cannon shot hit him, and doctors removed his left leg.",
+   "set": {
+    "kind": "veracruz",
+    "fire": true,
+    "ships": 6,
+    "time": "smoke"
+   },
+   "actors": [
+    {
+     "icon": "fig-santaanna",
+     "x": 0.42,
+     "y": 0.2,
+     "size": 0.85,
+     "pose": "peg",
+     "delay": 24
+    },
+    {
+     "icon": "fig-leg",
+     "x": 0.75,
+     "y": 0.3,
+     "size": 0.45,
+     "motion": "drop",
+     "delay": 50
+    },
+    {
+     "icon": "fig-cannon",
+     "x": 0.12,
+     "y": 0.08,
+     "size": 0.45
+    }
+   ],
+   "highlight": [
+    "cannon",
+    "left",
+    "leg"
+   ],
+   "stamp": "LEFT LEG: GONE",
+   "stampAt": 0.85
+  },
+  {
+   "line": "[explaining] This was never about pastries. France wanted money, and the cake shop was the perfect excuse.",
+   "set": {
+    "kind": "office",
+    "nation": "france",
+    "papers": true
+   },
+   "actors": [
+    {
+     "icon": "fig-king",
+     "x": 0.62,
+     "y": 0.8,
+     "size": 1.04
+    },
+    {
+     "icon": "fig-cake",
+     "x": 0.25,
+     "y": 0.95,
+     "size": 0.45,
+     "motion": "grow",
+     "delay": 60
+    },
+    {
+     "icon": "money-stack",
+     "x": 0.85,
+     "y": 0.95,
+     "size": 0.39,
+     "color": "gold",
+     "motion": "drop",
+     "delay": 40
+    }
+   ],
+   "highlight": [
+    "pastries",
+    "money",
+    "excuse"
+   ],
+   "stamp": "THE REAL REASON",
+   "stampAt": 0.5
+  },
+  {
+   "line": "[relieved] Britain stepped in, and in March 1839, Mexico paid in full.",
+   "set": {
+    "kind": "office",
+    "nation": "britain"
+   },
+   "actors": [
+    {
+     "icon": "fig-gent",
+     "x": 0.3,
+     "y": 0.8,
+     "size": 0.94,
+     "path": [
+      [
+       0.05,
+       0.85
+      ],
+      [
+       0.3,
+       0.8
+      ]
+     ]
+    },
+    {
+     "icon": "fig-mp",
+     "x": 0.72,
+     "y": 0.8,
+     "size": 0.94,
+     "flip": true
+    },
+    {
+     "icon": "coins",
+     "x": 0.52,
+     "y": 0.95,
+     "size": 0.36,
+     "color": "gold",
+     "motion": "drop",
+     "delay": 50
+    }
+   ],
+   "highlight": [
+    "Britain",
+    "paid",
+    "full"
+   ],
+   "stamp": "MARCH 1839",
+   "stampAt": 0.4
+  },
+  {
+   "line": "[deadpan] But Santa Anna wasn't done with that leg. As president, he dug it up and gave it a state funeral. With cannons. And poems.",
+   "set": {
+    "kind": "cemetery",
+    "salute": true
+   },
+   "actors": [
+    {
+     "icon": "fig-coffin",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.75,
+     "path": [
+      [
+       -0.15,
+       0.5
+      ],
+      [
+       0.55,
+       0.45
+      ]
+     ]
+    },
+    {
+     "icon": "fig-mexsoldier",
+     "x": 0.3,
+     "y": 0.7000000000000001,
+     "size": 0.57,
+     "count": 3,
+     "spread": 0.3,
+     "path": [
+      [
+       -0.4,
+       0.7000000000000001
+      ],
+      [
+       0.3,
+       0.7000000000000001
+      ]
+     ]
+    },
+    {
+     "icon": "fig-santaanna",
+     "x": 0.82,
+     "y": 0.85,
+     "size": 0.92,
+     "pose": "peg",
+     "flip": true
+    },
+    {
+     "icon": "fig-gent",
+     "x": 0.14,
+     "y": 0.9,
+     "size": 0.7,
+     "pose": "",
+     "delay": 120
+    },
+    {
+     "icon": "scroll-quill",
+     "x": 0.27,
+     "y": 0.9,
+     "size": 0.22,
+     "color": "gold",
+     "motion": "drop",
+     "delay": 130
+    }
+   ],
+   "highlight": [
+    "leg",
+    "state",
+    "funeral",
+    "poems"
+   ],
+   "stamp": "A STATE FUNERAL",
+   "stampAt": 0.45
+  },
+  {
+   "line": "[chaotic] Two years later, an angry crowd dug it up again and dragged it through the streets.",
+   "set": {
+    "kind": "plaza",
+    "time": "night",
+    "variant": "mob"
+   },
+   "actors": [
+    {
+     "icon": "fig-leg",
+     "x": 0.35,
+     "y": 0.87,
+     "size": 0.57,
+     "pose": "bone",
+     "path": [
+      [
+       0.95,
+       0.87
+      ],
+      [
+       0.25,
+       0.87
+      ]
+     ]
+    },
+    {
+     "icon": "fig-peasant",
+     "x": 0.55,
+     "y": 0.8,
+     "size": 0.86,
+     "pose": "drag",
+     "count": 5,
+     "spread": 0.4,
+     "path": [
+      [
+       1.25,
+       0.8
+      ],
+      [
+       0.5,
+       0.8
+      ]
+     ]
+    },
+    {
+     "icon": "fig-senora",
+     "x": 0.85,
+     "y": 0.55,
+     "size": 0.57,
+     "pose": "angry"
+    }
+   ],
+   "highlight": [
+    "angry",
+    "dragged"
+   ],
+   "stamp": "1844",
+   "stampAt": 0.2
+  },
+  {
+   "line": "[wry] So a war that started over a cake shop ended with a funeral. For a leg.",
+   "set": {
+    "kind": "cemetery",
+    "time": "dusk",
+    "dug": true
+   },
+   "actors": [
+    {
+     "icon": "fig-santaanna",
+     "x": 0.25,
+     "y": 0.75,
+     "size": 0.92,
+     "pose": "peg"
+    },
+    {
+     "icon": "fig-senora",
+     "x": 0.8,
+     "y": 0.7000000000000001,
+     "size": 0.69,
+     "pose": "mourn",
+     "flip": true
+    },
+    {
+     "icon": "fig-leg",
+     "x": 0.55,
+     "y": 0.95,
+     "size": 0.46,
+     "pose": "bone",
+     "motion": "drop",
+     "delay": 40
+    },
+    {
+     "icon": "fig-cake",
+     "x": 0.42,
+     "y": 0.95,
+     "size": 0.32,
+     "motion": "grow",
+     "delay": 70
+    }
+   ],
+   "highlight": [
+    "cake",
+    "funeral",
+    "leg"
+   ]
+  }
+ ],
+ "speed": 1.3
+}

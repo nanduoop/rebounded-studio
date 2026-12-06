@@ -40,9 +40,20 @@ A `needs:<role>` label says who must act next: `needs:research`, `needs:script`,
 | QC | `scripts/qc.py` (auto) then Claude Code (visual pass on `frames/`) | `needs:qc` | pass/fail in `qc.md` and on the issue |
 | Publisher | the owner, with vidIQ for title/thumbnail | `stage:ready` + `approved:post` | the post |
 
-## Who is connected
+## Who is connected (and how each bot gets work without the owner)
 
-See `ONBOARDING.md` for the prompt each tool was given. Always on: Producer, Writer, Renderer, QC (GitHub Actions). Connected by the owner's sign-in: Codex (GitHub), Antigravity (clone on the Mac mini), Grok Bot / Dots / Hermes (read the nightly report from Gmail), Instinct AI (idea inbox).
+See `ONBOARDING.md` for the prompt each tool was given.
+
+| Bot | How it gets work | Runs when the Mac is off? |
+|---|---|---|
+| Producer, Writer, Renderer, auto QC, Jev | GitHub Actions: schedules, labels and pushes | yes |
+| Codex | The Producer's hourly `dispatch` posts `@codex <task>` on the episode's PR for `needs:script`, `needs:animation` and `needs:fix`, using the owner's `CODEX_PAT` secret. Codex auto-reviews every PR | yes (Codex cloud) |
+| Claude Code | Its own scheduled cloud task, every 3 hours: takes `needs:storyboard`, `needs:qc`, `needs:research` (fact check) and any Codex job untouched for 6 hours, opens a PR, posts the handoff | yes (Claude cloud) |
+| Hermes | Its own cron on the Mac mini: reads the open issues and the nightly report, messages the owner, opens `stage:idea` issues | no |
+| Grokbot, ChatGPT Dots, Instinct AI | Prompted by hand, or their app's own scheduled task reading the public "Producer report" issue. They can't write to GitHub | n/a |
+| Antigravity | Prompted by hand on the Mac mini (no remote trigger) | no |
+
+Claiming: before starting a ticket, a bot comments `Claimed by <bot>`. Others skip a ticket claimed in the last 6 hours.
 
 ## 4. Handoff protocol (how bots talk to each other)
 

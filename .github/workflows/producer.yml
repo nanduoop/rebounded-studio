@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "scout, router, write, report, diag, jev-ping or jev-audit"
+        description: "scout, router, dispatch, write, report, diag, jev-ping or jev-audit"
         required: true
         default: report
 permissions:
@@ -40,6 +40,7 @@ jobs:
           LLAMA_API_KEY: ${{ secrets.LLAMA_API_KEY }}
           LLAMA_BASE_URL: ${{ vars.LLAMA_BASE_URL }}
           LLAMA_MODEL: ${{ vars.LLAMA_MODEL }}
+          CODEX_PAT: ${{ secrets.CODEX_PAT }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
