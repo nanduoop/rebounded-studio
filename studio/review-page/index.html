@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thimbleworth Review Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet editing suite at night; the footage is the only bright thing.
+   IDEA: a cutting-room review desk: reel rack, monitor, timeline with grease-pencil pins, notes pad.
+   PICTURE: the vertical Short itself, large, with a timeline of pins under it.
+   COLOUR and TYPE: graphite ground, warm paper panel, one grease-pencil orange for pins; Archivo + Inter.
+   LAYOUT: reels left, monitor centre, notes right; below 900px it stacks monitor, notes, reels. */
+:root{color-scheme:light dark;
+--bg:light-dark(#e9e7e2,#141518);--panel:light-dark(#f7f5f0,#1d1f23);--line:light-dark(#d4d0c7,#2c2f35);
+--ink:light-dark(#18191b,#ecebe7);--mute:light-dark(#5f6168,#9a9ca3);--pin:#ff6a2b;--ok:light-dark(#2f7d4f,#5cc98a);--work:light-dark(#9a6b00,#e9b949);--chip:light-dark(#ebe8e1,#26292e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--chip);border-radius:8px;min-height:40px;padding:0 12px}
+button:focus-visible,textarea:focus-visible,select:focus-visible,.reel:focus-visible,.track:focus-visible{outline:2px solid var(--pin);outline-offset:2px}
+header{display:flex;align-items:center;gap:14px;padding:14px max(2vw,14px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font:800 22px/1.05 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
+header .sub{color:var(--mute);font-size:13px}
+#conn{margin-inline-start:auto;font-size:13px;color:var(--mute)}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr) 380px;gap:0;min-height:calc(100vh - 62px)}
+.rack{border-inline-end:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.reel{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;padding:8px;border-radius:10px;border:1px solid transparent;background:none;text-align:start;min-height:0;height:auto}
+.reel img{width:44px;height:78px;object-fit:cover;border-radius:5px;background:#000}
+.reel b{display:block;font-weight:600;font-size:13px;line-height:1.3}
+.reel small{color:var(--mute);font-size:12px}
+.reel[aria-current=true]{background:var(--panel);border-color:var(--line)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:5px;vertical-align:1px;background:var(--mute)}
+.st-changes .dot,.dot.st-changes{background:var(--pin)}.st-approved .dot,.dot.st-approved{background:var(--ok)}
+.stage{padding:16px clamp(12px,2vw,28px);display:flex;flex-direction:column;align-items:center;gap:12px}
+.titlebar{width:100%;max-width:640px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.titlebar h2{font:600 20px/1.15 Archivo,sans-serif;margin:0;flex:1 1 260px;text-wrap:balance}
+.monitor{position:relative;height:min(64vh,720px);aspect-ratio:9/16;max-width:100%;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -18px #000c}
+video{width:100%;height:100%;display:block;background:#000}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#ccc;font-size:14px;background:#000}
+.flash{position:absolute;inset-inline:10px;bottom:12px;background:#000c;color:#fff;border-left:3px solid var(--pin);padding:8px 10px;border-radius:6px;font-size:14px;pointer-events:none;opacity:0;transition:opacity .2s}
+.flash.on{opacity:1}
+.transport{width:100%;max-width:640px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tc{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.track{position:relative;width:100%;max-width:640px;height:54px;cursor:pointer;touch-action:none;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+.track .fill{position:absolute;inset-block:0;inset-inline-start:0;background:light-dark(#0000000d,#ffffff10);border-radius:8px 0 0 8px;pointer-events:none}
+.track .head{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);pointer-events:none}
+.track .pin{position:absolute;top:6px;width:14px;height:14px;margin-inline-start:-7px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pin);border:2px solid var(--panel);padding:0;min-height:0}
+.track .pin.done{background:var(--ok)}.track .pin.doing{background:var(--work)}
+.track .rng{position:absolute;top:24px;height:4px;background:var(--pin);opacity:.55;border-radius:2px;pointer-events:none}
+.track .tick{position:absolute;bottom:0;height:12px;width:1px;background:var(--line);pointer-events:none}
+.lines{width:100%;max-width:640px;display:flex;flex-direction:column;gap:2px}
+.lines button{border:0;background:none;text-align:start;min-height:34px;padding:4px 8px;border-radius:6px;display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;color:var(--mute);font-size:14px}
+.lines button.cur{background:var(--panel);color:var(--ink)}
+.lines .tc{color:var(--mute);font-weight:500}
+.note{font-size:12px;color:var(--mute);width:100%;max-width:640px}
+.pad{border-inline-start:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;max-height:calc(100vh - 62px);position:sticky;top:0}
+.compose{padding:14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.compose .at{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.at .tc{color:var(--pin)}
+textarea{width:100%;min-height:76px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);font-size:16px}
+.kinds{display:flex;gap:6px;flex-wrap:wrap}
+.kinds button{min-height:32px;font-size:13px;padding:0 10px;border-radius:99px}
+.kinds button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.go{background:var(--pin);border-color:var(--pin);color:#fff;font-weight:600}
+.filters{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
+.filters button{min-height:32px;font-size:13px;border-radius:99px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.filters .count{margin-inline-start:auto;font-size:13px;color:var(--mute)}
+#list{overflow:auto;padding:6px 0;flex:1}
+.c{padding:10px 14px;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.c.active{background:light-dark(#ff6a2b14,#ff6a2b1a)}
+.c .meta{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mute);flex-wrap:wrap}
+.c .meta .tcb{min-height:28px;padding:0 8px;font-size:13px;color:var(--pin);font-weight:600;font-variant-numeric:tabular-nums;background:none;border-color:var(--pin)}
+.c .txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.c.done .txt{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}
+.c .reply{font-size:13px;border-inline-start:2px solid var(--ok);padding-inline-start:8px;color:var(--mute)}
+.c .acts{display:flex;gap:6px;flex-wrap:wrap}
+.c .acts button{min-height:30px;font-size:12px;padding:0 9px}
+.tag{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--chip);border:1px solid var(--line);color:var(--ink)}
+.tag.p1{background:var(--pin);color:#fff;border-color:var(--pin)}
+.empty{padding:28px 18px;color:var(--mute);font-size:14px}
+.banner{margin:10px 14px;padding:8px 10px;border-radius:8px;background:var(--chip);font-size:13px;color:var(--mute)}
+.banner:empty{display:none}
+kbd{font:12px Inter;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+@media(max-width:1100px){.wrap{grid-template-columns:200px minmax(0,1fr) 330px}}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.rack{order:3;flex-direction:row;overflow-x:auto;border:0;border-top:1px solid var(--line)}.reel{flex:0 0 220px}.pad{order:2;position:static;max-height:none;border:0;border-top:1px solid var(--line)}.monitor{height:min(70vh,640px)}}
+@media(prefers-reduced-motion:reduce){.flash{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Thimbleworth review room</h1>
+  <span class="sub">Click the timeline, write the change, it is pinned to that second. The studio reads every open note.</span>
+  <span id="conn">Connecting to notes…</span>
+</header>
+<div class="wrap">
+  <nav class="rack" id="rack" aria-label="Videos"></nav>
+  <main class="stage">
+    <div class="titlebar">
+      <h2 id="vtitle">Loading reels…</h2>
+      <select id="vstate" aria-label="Video status">
+        <option value="review">In review</option>
+        <option value="changes">Changes requested</option>
+        <option value="approved">Approved, make it a template</option>
+      </select>
+    </div>
+    <div class="monitor"><video id="vid" playsinline preload="auto"></video><div id="load">Loading video…</div><div class="flash" id="flash"></div></div>
+    <div class="transport">
+      <button id="play" aria-label="Play or pause">Play</button>
+      <button id="back" aria-label="Back one second">−1s</button>
+      <button id="fwd" aria-label="Forward one second">+1s</button>
+      <button id="frb" aria-label="Back one frame">‹ frame</button>
+      <button id="frf" aria-label="Forward one frame">frame ›</button>
+      <span class="tc" id="tc">0:00.0 / 0:00.0</span>
+      <select id="rate" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    </div>
+    <div class="track" id="track" tabindex="0" role="slider" aria-label="Timeline" aria-valuemin="0"><div class="fill" id="fill"></div><div class="head" id="head"></div></div>
+    <div class="note"><kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> 1 s · <kbd>,</kbd><kbd>.</kbd> one frame · <kbd>C</kbd> write a note at this second. Script lines below are placed by word count, so their times are close, not exact.</div>
+    <div class="lines" id="lines"></div>
+  </main>
+  <aside class="pad">
+    <div class="compose">
+      <div class="at">Note at <span class="tc" id="at">0:00.0</span><span id="rngTxt" class="tc"></span>
+        <button id="rngBtn" style="min-height:30px;font-size:12px">Set end here</button></div>
+      <textarea id="txt" placeholder="What should change at this moment? e.g. show the sewage pouring out of the pipe here, slower pan, caption too small"></textarea>
+      <div class="kinds" id="kinds"></div>
+      <button class="go" id="add">Pin note</button>
+    </div>
+    <div class="banner" id="banner"></div>
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+  </aside>
+</div>
+<script>
+{
+const KINDS=[["visual","Visual"],["motion","Motion"],["caption","Caption"],["voice","Voice"],["sound","Sound/SFX"],["timing","Timing"],["script","Script"],["other","Other"]];
+const STATUS={open:"Open",doing:"In progress",done:"Done",wontfix:"Won't do"};
+const FPS=30;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=t=>{t=Math.max(0,+t||0);const m=Math.floor(t/60),s=(t%60);return m+":"+(s<10?"0":"")+s.toFixed(1)};
+let videos=[],cur=null,db=null,user=null,me=null,canWrite=true,unsub=null,unsubV=null,comments=[],vstates={},filter="open",kind="visual",rangeEnd=null,activeId=null,blobUrl=null;
+const vid=$("vid"),track=$("track");
+try{const k=localStorage.getItem("tw-kind");if(k)kind=k}catch(e){}
+
+$("kinds").innerHTML=KINDS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===kind}">${l}</button>`).join("");
+$("kinds").onclick=e=>{const b=e.target.closest("button");if(!b)return;kind=b.dataset.k;try{localStorage.setItem("tw-kind",kind)}catch(_){}for(const x of $("kinds").children)x.setAttribute("aria-pressed",x.dataset.k===kind)};
+$("filters").innerHTML=[["open","Open"],["doing","In progress"],["done","Done"],["all","All"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===filter}">${l}</button>`).join("")+`<span class="count" id="count"></span>`;
+$("filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;for(const x of $("filters").querySelectorAll("button"))x.setAttribute("aria-pressed",x.dataset.f===filter);renderList()};
+
+function lineAt(t){if(!cur)return -1;let i=-1;cur.lines.forEach((l,n)=>{if(t>=l.t)i=n});return i}
+function renderRack(){
+  $("rack").innerHTML=videos.map(v=>{const st=vstates[v.id]||"review";return `<button class="reel st-${st}" data-id="${esc(v.id)}" aria-current="${cur&&cur.id===v.id}"><img src="${esc(v.poster)}" alt=""><span><b>${esc(v.title)}</b><small><span class="dot"></span>${esc(v.episode.slice(0,3))} · ${esc(v.version)} · ${fmt(v.duration).replace(/\.\d$/,"")}</small></span></button>`}).join("");
+}
+$("rack").onclick=e=>{const b=e.target.closest(".reel");if(b)location.hash=b.dataset.id};
+function renderLines(){
+  $("lines").innerHTML=cur.lines.map((l,i)=>`<button data-t="${l.t}" data-i="${i}"><span class="tc">≈${fmt(l.t)}</span><span>${i+1}. ${esc(l.text)}</span></button>`).join("");
+}
+$("lines").onclick=e=>{const b=e.target.closest("button");if(b)seek(+b.dataset.t)};
+function renderTrack(){
+  const d=cur?cur.duration:1;track.setAttribute("aria-valuemax",d.toFixed(1));
+  let h=`<div class="fill" id="fill"></div>`;
+  for(let s=5;s<d;s+=5)h+=`<div class="tick" style="left:${s/d*100}%"></div>`;
+  for(const c of comments){const x=Math.min(100,c.t/d*100);
+    if(c.t2!=null&&c.t2>c.t)h+=`<div class="rng" style="left:${x}%;width:${(Math.min(d,c.t2)-c.t)/d*100}%"></div>`;
+    h+=`<button class="pin ${c.status==="done"||c.status==="wontfix"?"done":c.status==="doing"?"doing":""}" data-id="${esc(c.id)}" style="left:${x}%" title="${esc(fmt(c.t)+"  "+c.text.slice(0,80))}" aria-label="Note at ${fmt(c.t)}"></button>`}
+  h+=`<div class="head" id="head"></div>`;track.innerHTML=h;tick();
+}
+function renderList(){
+  const shown=comments.filter(c=>filter==="all"||c.status===filter||(filter==="done"&&c.status==="wontfix"));
+  const open=comments.filter(c=>c.status==="open").length;
+  $("count").textContent=`${open} open · ${comments.length} total`;
+  if(!shown.length){$("list").innerHTML=`<div class="empty">${comments.length?"Nothing here in this filter.":"No notes on this video yet. Pause on a moment, write what should change, and pin it."}</div>`;return}
+  $("list").innerHTML=shown.map(c=>{const li=c.line!=null&&c.line>=0?`line ${c.line+1}`:"";const j=c.jev||{};
+    return `<div class="c ${c.status==="done"||c.status==="wontfix"?"done":""} ${c.id===activeId?"active":""}" data-id="${esc(c.id)}">
+    <div class="meta"><button class="tcb" data-seek="${c.t}">${fmt(c.t)}${c.t2!=null?"–"+fmt(c.t2):""}</button>
+    <span class="tag">${esc((KINDS.find(k=>k[0]===c.kind)||[,c.kind])[1])}</span>
+    ${j.priority?`<span class="tag p${esc(j.priority)}" title="Jev priority${j.area?", "+esc(j.area):""}">P${esc(j.priority)}</span>`:""}
+    <span>${esc(STATUS[c.status]||c.status)}</span><span>${esc(li)}</span><span data-by="${esc(c.by||"")}"></span></div>
+    <div class="txt">${esc(c.text)}</div>
+    ${c.reply?`<div class="reply">Studio: ${esc(c.reply)}</div>`:""}
+    ${canWrite?`<div class="acts">${c.status!=="done"?`<button data-act="done">Mark done</button>`:`<button data-act="open">Reopen</button>`}${c.status==="open"?`<button data-act="doing">In progress</button>`:""}<button data-act="edit">Edit</button><button data-act="del">Delete</button></div>`:""}
+  </div>`}).join("");
+  names();
+}
+async function names(){
+  if(!user)return;const ids=[...new Set(comments.map(c=>c.by).filter(Boolean))];if(!ids.length)return;
+  const ps=await user.profiles(ids);for(const el of $("list").querySelectorAll("[data-by]")){const p=ps[el.dataset.by];if(p)el.textContent=p.name||""}
+}
+$("list").onclick=async e=>{
+  const s=e.target.closest("[data-seek]");if(s){seek(+s.dataset.seek);return}
+  const a=e.target.closest("[data-act]");const card=e.target.closest(".c");if(!card)return;
+  const c=comments.find(x=>x.id===card.dataset.id);if(!c)return;
+  if(!a){activeId=c.id;seek(c.t);renderList();return}
+  const ref=db.collection(`videos/${cur.id}/comments`).doc(c.id);const act=a.dataset.act;
+  try{
+    if(act==="done"||act==="open"||act==="doing")await ref.update({status:act,updatedAt:Date.now()});
+    else if(act==="del"){if(a.dataset.sure){await ref.delete()}else{a.dataset.sure=1;a.textContent="Tap again to delete";setTimeout(()=>{if(a.isConnected){delete a.dataset.sure;a.textContent="Delete"}},3000)}}
+    else if(act==="edit"){const t=card.querySelector(".txt");if(t.isContentEditable){await ref.update({text:t.textContent.trim().slice(0,2000),updatedAt:Date.now()})}else{t.contentEditable="true";t.focus();a.textContent="Save"}}
+  }catch(err){banner("That change was not saved: "+(err&&err.code||"error")+".")}
+};
+function banner(t){$("banner").textContent=t}
+
+function tick(){
+  const d=cur?cur.duration:1,t=vid.currentTime||0,x=Math.min(100,t/d*100);
+  const h=$("head"),f=$("fill");if(h)h.style.left=x+"%";if(f)f.style.width=x+"%";
+  $("tc").textContent=`${fmt(t)} / ${fmt(d)}`;$("at").textContent=fmt(t);track.setAttribute("aria-valuenow",t.toFixed(1));
+  $("rngTxt").textContent=rangeEnd!=null&&rangeEnd>t?" to "+fmt(rangeEnd):"";
+  const li=lineAt(t);for(const b of $("lines").children)b.classList.toggle("cur",+b.dataset.i===li);
+  const near=comments.find(c=>c.status!=="done"&&c.status!=="wontfix"&&t>=c.t&&t<(c.t2!=null&&c.t2>c.t?c.t2:c.t+1.5));
+  const fl=$("flash");if(near){fl.textContent=near.text;fl.classList.add("on")}else fl.classList.remove("on");
+}
+vid.addEventListener("timeupdate",tick);vid.addEventListener("seeked",tick);
+vid.addEventListener("play",()=>$("play").textContent="Pause");vid.addEventListener("pause",()=>$("play").textContent="Play");
+let raf=0;const loop=()=>{tick();if(!vid.paused)raf=requestAnimationFrame(loop)};vid.addEventListener("play",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)});
+function seek(t){if(!cur)return;vid.currentTime=Math.max(0,Math.min(cur.duration-0.05,t));tick()}
+const toggle=()=>{if(vid.paused){vid.play().catch(()=>{})}else vid.pause()};
+$("play").onclick=toggle;$("back").onclick=()=>seek(vid.currentTime-1);$("fwd").onclick=()=>seek(vid.currentTime+1);
+$("frb").onclick=()=>{vid.pause();seek(vid.currentTime-1/FPS)};$("frf").onclick=()=>{vid.pause();seek(vid.currentTime+1/FPS)};
+$("rate").onchange=e=>vid.playbackRate=+e.target.value;
+$("rngBtn").onclick=()=>{const t=vid.currentTime;if(rangeEnd!=null){rangeEnd=null;$("rngBtn").textContent="Set end here"}else{rangeEnd=t;$("rngBtn").textContent="Clear end";banner("End set at "+fmt(t)+". Now scrub back to where the change starts and pin the note.")}tick()};
+let drag=false;
+const posT=e=>{const r=track.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*(cur?cur.duration:0)};
+track.addEventListener("pointerdown",e=>{const p=e.target.closest(".pin");if(p){const c=comments.find(x=>x.id===p.dataset.id);if(c){vid.pause();activeId=c.id;seek(c.t);renderList();const el=$("list").querySelector(`[data-id="${CSS.escape(c.id)}"]`);el&&el.scrollIntoView({block:"nearest"})}return}drag=true;track.setPointerCapture(e.pointerId);vid.pause();seek(posT(e))});
+track.addEventListener("pointermove",e=>{if(drag)seek(posT(e))});
+track.addEventListener("pointerup",()=>{drag=false;$("txt").focus({preventScroll:true})});
+track.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){seek(vid.currentTime-1);e.preventDefault()}if(e.key==="ArrowRight"){seek(vid.currentTime+1);e.preventDefault()}});
+document.addEventListener("keydown",e=>{
+  const typing=e.target.matches("textarea,input,select,[contenteditable=true]");
+  if(typing){if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)&&e.target.id==="txt"){e.preventDefault();add()}return}
+  if(e.key===" "){e.preventDefault();toggle()}else if(e.key==="ArrowLeft"&&e.target!==track)seek(vid.currentTime-1);else if(e.key==="ArrowRight"&&e.target!==track)seek(vid.currentTime+1);
+  else if(e.key===","){vid.pause();seek(vid.currentTime-1/FPS)}else if(e.key==="."){vid.pause();seek(vid.currentTime+1/FPS)}
+  else if(e.key==="c"||e.key==="C"){e.preventDefault();vid.pause();$("txt").focus()}
+});
+$("txt").addEventListener("focus",()=>vid.pause());
+$("add").onclick=()=>add();
+let adding=false;
+async function add(){
+  const text=$("txt").value.trim();if(!text||!cur||adding)return;
+  if(!db){banner("Notes can't be saved here yet (not connected). Your text is still in the box.");return}
+  const t=Math.round(vid.currentTime*10)/10;let t2=rangeEnd!=null&&rangeEnd>t?Math.round(rangeEnd*10)/10:null;
+  adding=true;$("add").disabled=true;
+  try{await db.collection(`videos/${cur.id}/comments`).add({t,t2,text:text.slice(0,2000),kind,status:"open",line:lineAt(t),lineText:(cur.lines[lineAt(t)]||{}).text||"",video:cur.id,episode:cur.episode,version:cur.version,by:me&&me.id||null,createdAt:Date.now(),updatedAt:Date.now()});
+    $("txt").value="";rangeEnd=null;$("rngBtn").textContent="Set end here";banner("");
+    if((vstates[cur.id]||"review")==="review")setState("changes");
+  }catch(err){banner(err&&err.code==="invalid_argument"?"You can view notes but not add them on this link.":"Not saved ("+(err&&err.code||"error")+"). Your text is still in the box.")}
+  adding=false;$("add").disabled=false;
+}
+async function setState(s){if(!db||!cur)return;vstates[cur.id]=s;$("vstate").value=s;renderRack();try{await db.doc(`videos/${cur.id}`).set({state:s,episode:cur.episode,version:cur.version,updatedAt:Date.now()})}catch(err){banner("Status not saved ("+(err&&err.code||"error")+").")}}
+$("vstate").onchange=e=>setState(e.target.value);
+
+async function open(id){
+  const v=videos.find(x=>x.id===id)||videos[0];if(!v)return;
+  if(cur&&cur.id===v.id)return;cur=v;activeId=null;rangeEnd=null;comments=[];
+  $("vtitle").textContent=v.title;$("vstate").value=vstates[v.id]||"review";
+  renderRack();renderLines();renderTrack();renderList();
+  $("load").style.display="grid";$("load").textContent="Loading video…";
+  try{
+    const r=await fetch(v.src);if(!r.ok)throw new Error(r.status);
+    const total=+r.headers.get("content-length")||0,rd=r.body.getReader(),parts=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$("load").textContent=`Loading video… ${(got/1048576).toFixed(1)}${total?" of "+(total/1048576).toFixed(1):""} MB`}
+    if(cur!==v)return;if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(new Blob(parts,{type:"video/mp4"}));vid.src=blobUrl;
+  }catch(e){vid.src=v.src}
+  vid.addEventListener("loadeddata",()=>$("load").style.display="none",{once:true});
+  subscribe();
+}
+function subscribe(){
+  if(!db||!cur)return;if(unsub)unsub();
+  const v=cur;const timer=setTimeout(()=>{$("conn").textContent="Notes can't be reached yet"},10000);
+  unsub=db.collection(`videos/${v.id}/comments`).orderBy("t").onSnapshot(s=>{if(cur!==v)return;if(!s.metadata.fromCache){clearTimeout(timer);$("conn").textContent="Notes saved live"}
+    comments=s.docs.map(d=>({id:d.id,...d.data()}));renderTrack();renderList()},err=>{clearTimeout(timer);$("conn").textContent="Notes unavailable ("+err.code+")"});
+}
+window.addEventListener("hashchange",()=>open(location.hash.slice(1)));
+
+(async()=>{
+  try{videos=await (await fetch("videos.json")).json()}catch(e){$("vtitle").textContent="Couldn't load the reel list.";return}
+  videos.sort((a,b)=>(b.added||"").localeCompare(a.added||""));
+  renderRack();open(location.hash.slice(1));
+})();
+(async()=>{
+  if(!window.claude){$("conn").textContent="Open this page on claude.ai to save notes";return}
+  [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+  if(!db){$("conn").textContent="Sign in to see and save notes";return}
+  if(user){me=await user.me();const cw=await user.can("data.write");if(cw===false){canWrite=false;$("add").disabled=true;$("txt").placeholder="You can read notes on this link but not add them."}}
+  $("conn").textContent="Loading notes…";
+  unsubV=db.collection("videos").onSnapshot(s=>{vstates={};for(const d of s.docs)vstates[d.id]=(d.data()||{}).state||"review";if(cur)$("vstate").value=vstates[cur.id]||"review";renderRack()},()=>{});
+  subscribe();
+})();
+}
+</script>
+</body>
+</html>
