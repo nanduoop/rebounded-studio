@@ -1,0 +1,617 @@
+{
+  "title": "The Day It Rained Meat in Kentucky",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1876, on a clear and sunny day, it started raining meat in Kentucky.",
+      "actors": [
+        {
+          "icon": "wood-cabin",
+          "x": 0.72,
+          "y": 0.15,
+          "size": 0.9
+        },
+        {
+          "icon": "sheep",
+          "x": 0.5,
+          "y": 0.6,
+          "path": [
+            [
+              0.15,
+              0.55
+            ],
+            [
+              0.45,
+              0.6
+            ]
+          ],
+          "count": 3,
+          "spread": 0.3,
+          "size": 0.5
+        },
+        {
+          "icon": "farmer",
+          "x": 0.3,
+          "y": 0.85,
+          "size": 0.95,
+          "motion": "tilt",
+          "at": "raining"
+        },
+        {
+          "icon": "meat",
+          "x": 0.55,
+          "y": 0.8,
+          "count": 10,
+          "spread": 0.7,
+          "size": 0.32,
+          "motion": "drop",
+          "at": "raining"
+        }
+      ],
+      "highlight": [
+        "clear",
+        "raining",
+        "meat"
+      ],
+      "stamp": "KENTUCKY, 1876",
+      "stampAt": 0.4,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 4
+      }
+    },
+    {
+      "line": "[measured] Mrs. Crouch was on her farm near Olympia Springs, making soap outside her house.",
+      "actors": [
+        {
+          "icon": "wood-cabin",
+          "x": 0.7,
+          "y": 0.3,
+          "size": 1.0
+        },
+        {
+          "icon": "cauldron",
+          "x": 0.45,
+          "y": 0.85,
+          "size": 0.6,
+          "motion": "float"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.3,
+          "y": 0.88,
+          "path": [
+            [
+              0.1,
+              0.9
+            ],
+            [
+              0.32,
+              0.88
+            ]
+          ],
+          "size": 1.0
+        },
+        {
+          "icon": "sheep",
+          "x": 0.8,
+          "y": 0.6,
+          "path": [
+            [
+              0.95,
+              0.6
+            ],
+            [
+              0.78,
+              0.62
+            ]
+          ],
+          "count": 2,
+          "spread": 0.2,
+          "size": 0.45
+        }
+      ],
+      "highlight": [
+        "Crouch",
+        "soap"
+      ],
+      "stamp": "BATH COUNTY",
+      "stampAt": 0.5,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 7,
+        "shot": "medium"
+      }
+    },
+    {
+      "line": "[ominous] Then, out of a cloudless sky, flakes of red meat came drifting down all around her.",
+      "actors": [
+        {
+          "icon": "wood-cabin",
+          "x": 0.72,
+          "y": 0.3,
+          "size": 1.0
+        },
+        {
+          "icon": "cauldron",
+          "x": 0.45,
+          "y": 0.85,
+          "size": 0.6
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 1.0,
+          "motion": "shake",
+          "at": "meat"
+        },
+        {
+          "icon": "meat",
+          "x": 0.5,
+          "y": 0.75,
+          "count": 14,
+          "spread": 0.8,
+          "size": 0.3,
+          "motion": "drop",
+          "at": "flakes"
+        }
+      ],
+      "highlight": [
+        "cloudless",
+        "meat"
+      ],
+      "stamp": "11 AM, MARCH 3",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "pan": "up",
+        "seed": 7
+      }
+    },
+    {
+      "line": "[measured] Most pieces were two inches across. A few were four. They covered a patch of farmland the size of a football field.",
+      "actors": [
+        {
+          "icon": "meat",
+          "x": 0.5,
+          "y": 0.7,
+          "count": 16,
+          "spread": 0.9,
+          "size": 0.28
+        },
+        {
+          "icon": "steak",
+          "x": 0.62,
+          "y": 0.9,
+          "size": 0.55,
+          "motion": "grow",
+          "at": "four"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.8,
+          "path": [
+            [
+              0.05,
+              0.82
+            ],
+            [
+              0.9,
+              0.78
+            ]
+          ],
+          "size": 0.9
+        },
+        {
+          "icon": "wood-cabin",
+          "x": 0.15,
+          "y": 0.1,
+          "size": 0.7
+        }
+      ],
+      "highlight": [
+        "two",
+        "four",
+        "football"
+      ],
+      "stamp": "100 x 50 YARDS",
+      "stampAt": 0.7,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "pan": "left",
+        "seed": 12,
+        "shot": "wide"
+      }
+    },
+    {
+      "line": "[softly] She said it looked like it was snowing meat. She and her husband took it as a sign from God.",
+      "actors": [
+        {
+          "icon": "church",
+          "x": 0.8,
+          "y": 0.05,
+          "size": 0.6,
+          "motion": "grow",
+          "at": "God"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.38,
+          "y": 0.88,
+          "size": 1.0
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.55,
+          "y": 0.88,
+          "path": [
+            [
+              0.8,
+              0.9
+            ],
+            [
+              0.55,
+              0.88
+            ]
+          ],
+          "size": 1.0
+        },
+        {
+          "icon": "meat",
+          "x": 0.5,
+          "y": 0.8,
+          "count": 10,
+          "spread": 0.8,
+          "size": 0.28,
+          "motion": "drop",
+          "at": "snowing"
+        }
+      ],
+      "highlight": [
+        "snowing",
+        "God"
+      ],
+      "stamp": "A SIGN?",
+      "stampAt": 0.75,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "in",
+        "seed": 7,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] Now remember, nobody knew what this stuff was. So two local men did the obvious thing. They ate it.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.4,
+          "y": 0.88,
+          "path": [
+            [
+              0.0,
+              0.88
+            ],
+            [
+              0.38,
+              0.88
+            ]
+          ],
+          "count": 2,
+          "spread": 0.25,
+          "size": 1.0
+        },
+        {
+          "icon": "meat",
+          "x": 0.6,
+          "y": 0.85,
+          "count": 6,
+          "spread": 0.4,
+          "size": 0.28
+        },
+        {
+          "icon": "eating",
+          "x": 0.55,
+          "y": 0.6,
+          "size": 0.5,
+          "motion": "grow",
+          "at": "ate"
+        }
+      ],
+      "highlight": [
+        "nobody",
+        "ate"
+      ],
+      "stamp": "TASTE TEST",
+      "stampAt": 0.85,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 12
+      }
+    },
+    {
+      "line": "[calm] Their verdict? Probably mutton. Maybe venison.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "count": 2,
+          "spread": 0.2,
+          "size": 1.0,
+          "motion": "tilt",
+          "at": "verdict"
+        },
+        {
+          "icon": "sheep",
+          "x": 0.62,
+          "y": 0.8,
+          "size": 0.6,
+          "motion": "grow",
+          "at": "mutton"
+        },
+        {
+          "icon": "deer",
+          "x": 0.82,
+          "y": 0.7,
+          "path": [
+            [
+              1.05,
+              0.7
+            ],
+            [
+              0.82,
+              0.7
+            ]
+          ],
+          "size": 0.6,
+          "at": "venison"
+        }
+      ],
+      "highlight": [
+        "mutton",
+        "venison"
+      ],
+      "stamp": "VERDICT",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 12,
+        "shot": "medium"
+      }
+    },
+    {
+      "line": "[measured] Scientists argued over it. One blamed algae. Others found lung, muscle and cartilage under the microscope.",
+      "actors": [
+        {
+          "icon": "newspaper",
+          "x": 0.7,
+          "y": 0.4,
+          "size": 0.45,
+          "motion": "drop",
+          "at": "argued"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.85,
+          "path": [
+            [
+              0.1,
+              0.85
+            ],
+            [
+              0.32,
+              0.85
+            ]
+          ],
+          "count": 3,
+          "spread": 0.3,
+          "size": 0.95
+        },
+        {
+          "icon": "microscope",
+          "x": 0.62,
+          "y": 0.9,
+          "size": 0.6,
+          "motion": "tilt",
+          "at": "microscope"
+        },
+        {
+          "icon": "magnifying-glass",
+          "x": 0.75,
+          "y": 0.6,
+          "size": 0.4,
+          "motion": "float",
+          "at": "lung"
+        }
+      ],
+      "highlight": [
+        "algae",
+        "lung",
+        "microscope"
+      ],
+      "stamp": "THE EXPERTS",
+      "stampAt": 0.5,
+      "set": {
+        "kind": "room",
+        "time": "day",
+        "curtains": "#5a2f2a",
+        "pan": "in",
+        "landmark": false
+      }
+    },
+    {
+      "line": "[ominous] But here's the part nobody saw coming. The best explanation is a flock of vultures, throwing up their lunch.",
+      "actors": [
+        {
+          "icon": "vulture",
+          "x": 0.5,
+          "y": 0.3,
+          "path": [
+            [
+              1.05,
+              0.25
+            ],
+            [
+              0.4,
+              0.3
+            ]
+          ],
+          "count": 6,
+          "spread": 0.5,
+          "size": 0.6,
+          "motion": "float",
+          "at": "vultures"
+        },
+        {
+          "icon": "vomiting",
+          "x": 0.62,
+          "y": 0.55,
+          "size": 0.45,
+          "motion": "grow",
+          "at": "throwing"
+        },
+        {
+          "icon": "meat",
+          "x": 0.5,
+          "y": 0.85,
+          "count": 8,
+          "spread": 0.7,
+          "size": 0.28,
+          "motion": "drop",
+          "at": "throwing"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.2,
+          "y": 0.92,
+          "size": 0.95,
+          "motion": "shake",
+          "at": "vultures"
+        }
+      ],
+      "highlight": [
+        "vultures",
+        "lunch"
+      ],
+      "stamp": "VULTURES",
+      "stampAt": 0.7,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "left",
+        "seed": 21,
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "line": "[warm] Bath County still holds a festival for it. Because once, on a clear day, it rained meat in Kentucky.",
+      "actors": [
+        {
+          "icon": "flying-flag",
+          "x": 0.7,
+          "y": 0.2,
+          "size": 0.5,
+          "motion": "float"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.5,
+          "y": 0.8,
+          "path": [
+            [
+              0.05,
+              0.8
+            ],
+            [
+              0.5,
+              0.82
+            ]
+          ],
+          "count": 3,
+          "spread": 0.4,
+          "size": 0.9
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.6,
+          "y": 0.9,
+          "path": [
+            [
+              1.0,
+              0.9
+            ],
+            [
+              0.62,
+              0.88
+            ]
+          ],
+          "count": 3,
+          "spread": 0.4,
+          "size": 0.95
+        },
+        {
+          "icon": "cauldron",
+          "x": 0.42,
+          "y": 0.92,
+          "size": 0.55,
+          "at": "festival"
+        },
+        {
+          "icon": "meat",
+          "x": 0.5,
+          "y": 0.7,
+          "count": 6,
+          "spread": 0.7,
+          "size": 0.26,
+          "motion": "drop",
+          "at": "rained"
+        }
+      ],
+      "highlight": [
+        "festival",
+        "rained",
+        "meat"
+      ],
+      "stamp": "STILL CELEBRATED",
+      "stampAt": 0.4,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 4,
+        "fx": [
+          "glow"
+        ]
+      }
+    }
+  ]
+}
