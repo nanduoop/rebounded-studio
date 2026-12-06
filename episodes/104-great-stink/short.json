@@ -1,0 +1,286 @@
+{
+  "title": "London Smelled So Bad Parliament Almost Fled",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "voFile": "/home/claude/vo/104-narrator.mp3",
+  "scenes": [
+    {
+      "line": "[calm] In 1858, London smelled so bad that Parliament nearly ran away from it.",
+      "actors": [
+        {
+          "icon": "fig-mp",
+          "x": 0.5,
+          "y": 0.02,
+          "path": [
+            [
+              0.75,
+              0.03
+            ],
+            [
+              0.15,
+              0.03
+            ]
+          ],
+          "count": 4,
+          "spread": 0.25,
+          "size": 0.45,
+          "at": "Parliament"
+        }
+      ],
+      "highlight": [
+        "smelled",
+        "Parliament"
+      ],
+      "stamp": "LONDON, 1858",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "westminster"
+      }
+    },
+    {
+      "line": "[measured] For centuries, the city's sewage had gone straight into the River Thames.",
+      "actors": [],
+      "highlight": [
+        "sewage",
+        "Thames"
+      ],
+      "stamp": "STRAIGHT IN",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "journey"
+      }
+    },
+    {
+      "line": "[serious] Then came a scorching summer. And the river began to bake.",
+      "actors": [],
+      "highlight": [
+        "scorching",
+        "bake"
+      ],
+      "stamp": "HEATWAVE",
+      "stampAt": 0.5,
+      "set": {
+        "kind": "thames",
+        "time": "heat",
+        "water": "sewage",
+        "fx": [
+          "heat",
+          "stink"
+        ],
+        "seed": 9,
+        "walkers": [
+          {
+            "fig": "fig-gent",
+            "side": 1,
+            "u0": 0.5,
+            "u1": 0.66,
+            "lane": 0.4,
+            "pose": "nose",
+            "look": 0
+          },
+          {
+            "fig": "fig-lady",
+            "side": 1,
+            "u0": 0.74,
+            "u1": 0.6,
+            "lane": 0.75,
+            "pose": "nose",
+            "look": 1,
+            "delay": 10
+          },
+          {
+            "fig": "fig-gent",
+            "side": 1,
+            "u0": 0.3,
+            "u1": 0.42,
+            "lane": 0.6,
+            "pose": "nose",
+            "look": 3
+          }
+        ]
+      }
+    },
+    {
+      "line": "[ominous] The smell was so strong that people simply called it the Great Stink.",
+      "actors": [],
+      "highlight": [
+        "strong",
+        "Great",
+        "Stink"
+      ],
+      "set": {
+        "kind": "thames",
+        "time": "smog",
+        "water": "sewage",
+        "fx": [
+          "stink",
+          "fumes"
+        ],
+        "seed": 21,
+        "walkers": [
+          {
+            "fig": "fig-lady",
+            "side": 1,
+            "u0": 0.52,
+            "u1": 0.68,
+            "lane": 0.45,
+            "pose": "nose",
+            "look": 0
+          },
+          {
+            "fig": "fig-gent",
+            "side": 1,
+            "u0": 0.78,
+            "u1": 0.62,
+            "lane": 0.7,
+            "pose": "nose",
+            "look": 1
+          },
+          {
+            "fig": "fig-gent",
+            "side": 1,
+            "u0": 0.36,
+            "u1": 0.48,
+            "lane": 0.3,
+            "pose": "nose",
+            "look": 2,
+            "delay": 15
+          },
+          {
+            "fig": "fig-mp",
+            "side": -1,
+            "u0": 0.32,
+            "u1": 0.44,
+            "lane": 0.5,
+            "pose": "nose",
+            "look": 1
+          }
+        ]
+      },
+      "stamp": "THE GREAT STINK"
+    },
+    {
+      "line": "[matter-of-fact] Inside Parliament, they soaked the curtains in chemicals just so they could breathe.",
+      "actors": [
+        {
+          "icon": "chemical-drop",
+          "x": 0.5,
+          "y": 0.15,
+          "size": 0.45,
+          "motion": "drop",
+          "at": "chemicals"
+        }
+      ],
+      "highlight": [
+        "curtains",
+        "chemicals",
+        "breathe"
+      ],
+      "stamp": "CHEMICAL CURTAINS",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "commons",
+        "time": "day",
+        "fx": [
+          "fumes"
+        ]
+      }
+    },
+    {
+      "line": "[quietly] And politicians seriously talked about moving the government out of London.",
+      "actors": [],
+      "highlight": [
+        "moving",
+        "government"
+      ],
+      "stamp": "EVACUATE?",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "commons"
+      }
+    },
+    {
+      "line": "[measured] Now remember, they had ignored this problem for years. Suddenly, a law passed in about eighteen days.",
+      "actors": [],
+      "highlight": [
+        "years",
+        "eighteen"
+      ],
+      "stamp": "18 DAYS",
+      "stampAt": 0.7,
+      "set": {
+        "kind": "commons",
+        "uproar": true
+      }
+    },
+    {
+      "line": "[thoughtful] An engineer named Joseph Bazalgette built more than a thousand miles of sewers.",
+      "actors": [],
+      "highlight": [
+        "Bazalgette",
+        "thousand",
+        "sewers"
+      ],
+      "stamp": "1,100 MILES",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "bazalgette",
+        "switchWord": "built"
+      }
+    },
+    {
+      "line": "[warm] Many of them still work today. All because London smelled so bad that Parliament nearly ran away.",
+      "actors": [],
+      "highlight": [
+        "still",
+        "today"
+      ],
+      "stamp": "STILL WORKING",
+      "stampAt": 0.4,
+      "set": {
+        "kind": "thames",
+        "time": "day",
+        "water": "clean",
+        "fx": [
+          "glow"
+        ],
+        "seed": 33,
+        "walkers": [
+          {
+            "fig": "fig-lady",
+            "side": 1,
+            "u0": 0.5,
+            "u1": 0.68,
+            "lane": 0.4,
+            "look": 2
+          },
+          {
+            "fig": "fig-gent",
+            "side": 1,
+            "u0": 0.56,
+            "u1": 0.72,
+            "lane": 0.75,
+            "look": 4
+          },
+          {
+            "fig": "fig-gent",
+            "side": 1,
+            "u0": 0.8,
+            "u1": 0.64,
+            "lane": 0.55,
+            "look": 0,
+            "delay": 20
+          },
+          {
+            "fig": "fig-lady",
+            "side": -1,
+            "u0": 0.34,
+            "u1": 0.46,
+            "lane": 0.5,
+            "look": 4
+          }
+        ]
+      }
+    }
+  ]
+}

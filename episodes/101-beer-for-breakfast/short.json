@@ -1,0 +1,283 @@
+{
+  "title": "Medieval Kids Drank Beer for Breakfast",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "voice": "bm_george",
+  "speed": 1.0,
+  "scenes": [
+    {
+      "line": "[calm] In medieval England, children drank beer. For breakfast.",
+      "actors": [
+        {
+          "icon": "sunrise",
+          "x": 0.72,
+          "y": 0.2,
+          "size": 0.4,
+          "color": "gold"
+        },
+        {
+          "icon": "person",
+          "x": 0.3,
+          "y": 0.8,
+          "size": 0.7
+        },
+        {
+          "icon": "beer-stein",
+          "x": 0.72,
+          "y": 0.8,
+          "size": 0.55,
+          "color": "gold",
+          "at": "beer",
+          "motion": "drop"
+        }
+      ],
+      "stamp": "BEER FOR BREAKFAST",
+      "stampAt": 0.62,
+      "highlight": [
+        "beer",
+        "breakfast"
+      ]
+    },
+    {
+      "line": "[serious] Not a sip. A whole mug. Every single day.",
+      "actors": [
+        {
+          "icon": "beer-stein",
+          "x": 0.5,
+          "y": 0.53,
+          "size": 0.85,
+          "color": "gold",
+          "motion": "grow"
+        },
+        {
+          "icon": "calendar",
+          "x": 0.82,
+          "y": 0.38,
+          "size": 0.35,
+          "at": "every",
+          "motion": "drop"
+        }
+      ],
+      "stamp": "EVERY SINGLE DAY",
+      "stampAt": 0.6,
+      "highlight": [
+        "whole",
+        "every"
+      ]
+    },
+    {
+      "line": "[measured] Now, this isn't a legend. The monks of Westminster Abbey were given about a gallon of ale. Each. Per day.",
+      "actors": [
+        {
+          "icon": "church",
+          "x": 0.5,
+          "y": 0.2,
+          "size": 0.55,
+          "color": "sepia"
+        },
+        {
+          "icon": "monk-face",
+          "x": 0.25,
+          "y": 0.8,
+          "size": 0.45
+        },
+        {
+          "icon": "barrel",
+          "x": 0.75,
+          "y": 0.8,
+          "size": 0.45,
+          "color": "red",
+          "at": "gallon",
+          "motion": "drop"
+        }
+      ],
+      "stamp": "A GALLON A DAY",
+      "stampAt": 0.5,
+      "highlight": [
+        "gallon",
+        "each"
+      ]
+    },
+    {
+      "line": "[measured] Sailors in the Royal Navy? Also a gallon. Of beer.",
+      "actors": [
+        {
+          "icon": "galleon",
+          "x": 0.45,
+          "y": 0.5,
+          "size": 0.95,
+          "motion": "march"
+        },
+        {
+          "icon": "beer-stein",
+          "x": 0.8,
+          "y": 0.62,
+          "size": 0.4,
+          "color": "gold",
+          "at": "beer",
+          "motion": "drop"
+        }
+      ],
+      "stamp": "ALSO A GALLON",
+      "stampAt": 0.45,
+      "highlight": [
+        "gallon",
+        "beer"
+      ]
+    },
+    {
+      "line": "[ominous] And the story everyone tells is that the water was so filthy it would kill you.",
+      "actors": [
+        {
+          "icon": "well",
+          "x": 0.38,
+          "y": 0.55,
+          "size": 0.7
+        },
+        {
+          "icon": "poison-bottle",
+          "x": 0.7,
+          "y": 0.5,
+          "size": 0.45,
+          "color": "red",
+          "at": "kill",
+          "motion": "shake"
+        }
+      ],
+      "stamp": "DEADLY WATER?",
+      "stampAt": 0.6,
+      "highlight": [
+        "filthy",
+        "kill"
+      ]
+    },
+    {
+      "line": "[pause] [quietly] But here's the part most people never hear. That's mostly a myth.",
+      "actors": [
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.8,
+          "color": "sepia"
+        }
+      ],
+      "stamp": "MYTH",
+      "stampAt": 0.5,
+      "stampStyle": "big",
+      "highlight": [
+        "never",
+        "myth"
+      ]
+    },
+    {
+      "line": "[matter-of-fact] People drank water all the time. London was piping fresh water into the city back in the twelve hundreds.",
+      "actors": [
+        {
+          "icon": "water-fountain",
+          "x": 0.5,
+          "y": 0.55,
+          "size": 0.85
+        },
+        {
+          "icon": "water-drop",
+          "x": 0.22,
+          "y": 0.45,
+          "size": 0.3,
+          "color": "sepia",
+          "at": "fresh",
+          "motion": "drop"
+        }
+      ],
+      "stamp": "PIPED WATER, 1200s",
+      "stampAt": 0.6,
+      "highlight": [
+        "water",
+        "fresh"
+      ]
+    },
+    {
+      "line": "[thoughtful] The real reason was food. Ale was liquid bread: cheap calories for people working in the fields all day.",
+      "actors": [
+        {
+          "icon": "wheat",
+          "x": 0.22,
+          "y": 0.55,
+          "size": 0.55,
+          "color": "gold"
+        },
+        {
+          "icon": "bread",
+          "x": 0.5,
+          "y": 0.55,
+          "size": 0.55,
+          "color": "sepia",
+          "at": "bread",
+          "motion": "drop"
+        },
+        {
+          "icon": "sickle",
+          "x": 0.78,
+          "y": 0.55,
+          "size": 0.45,
+          "at": "fields",
+          "motion": "tilt"
+        }
+      ],
+      "stamp": "LIQUID BREAD",
+      "stampAt": 0.35,
+      "highlight": [
+        "food",
+        "bread",
+        "calories"
+      ]
+    },
+    {
+      "line": "[softly] And most of it was small beer. So weak you'd need a bucket to feel anything.",
+      "actors": [
+        {
+          "icon": "full-metal-bucket-handle",
+          "x": 0.5,
+          "y": 0.55,
+          "size": 0.9,
+          "color": "sepia",
+          "motion": "grow"
+        }
+      ],
+      "stamp": "1 TO 3% ALCOHOL",
+      "stampAt": 0.45,
+      "highlight": [
+        "small",
+        "weak",
+        "bucket"
+      ]
+    },
+    {
+      "line": "[warm] So nobody was drunk. They were simply having lunch. Which is why, in medieval England, children drank beer.",
+      "actors": [
+        {
+          "icon": "fork-knife-spoon",
+          "x": 0.3,
+          "y": 0.55,
+          "size": 0.55
+        },
+        {
+          "icon": "beer-stein",
+          "x": 0.68,
+          "y": 0.55,
+          "size": 0.6,
+          "color": "gold",
+          "at": "lunch",
+          "motion": "drop"
+        }
+      ],
+      "stamp": "JUST LUNCH",
+      "stampAt": 0.35,
+      "highlight": [
+        "drunk",
+        "lunch"
+      ]
+    }
+  ],
+  "voFile": "/home/claude/vo/101-narrator.mp3"
+}

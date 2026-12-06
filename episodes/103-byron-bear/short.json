@@ -1,0 +1,385 @@
+{
+  "title": "His College Banned Dogs, So Lord Byron Got a Bear",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "voFile": "/home/claude/vo/103-narrator.mp3",
+  "scenes": [
+    {
+      "line": "[calm] When his college banned dogs, the poet Lord Byron brought a bear instead.",
+      "actors": [
+        {
+          "icon": "fig-byron",
+          "x": 0.5,
+          "y": 0.7,
+          "path": [
+            [
+              0.15,
+              0.88
+            ],
+            [
+              0.55,
+              0.88
+            ]
+          ],
+          "size": 1.0
+        },
+        {
+          "icon": "fig-bear",
+          "x": 0.3,
+          "y": 0.92,
+          "path": [
+            [
+              0.0,
+              0.93
+            ],
+            [
+              0.32,
+              0.93
+            ]
+          ],
+          "size": 0.85
+        }
+      ],
+      "highlight": [
+        "dogs",
+        "bear"
+      ],
+      "stamp": "A PET BEAR",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "college",
+        "time": "dusk",
+        "pan": "right"
+      }
+    },
+    {
+      "line": "[measured] This was Trinity College, Cambridge, in around eighteen oh five.",
+      "actors": [
+        {
+          "icon": "fig-student",
+          "x": 0.5,
+          "y": 0.7,
+          "path": [
+            [
+              0.15,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "count": 3,
+          "spread": 0.4,
+          "size": 0.95
+        }
+      ],
+      "highlight": [
+        "Trinity",
+        "Cambridge"
+      ],
+      "stamp": "CAMBRIDGE, 1805",
+      "stampAt": 0.4,
+      "set": {
+        "kind": "college",
+        "time": "day",
+        "pan": "up"
+      }
+    },
+    {
+      "line": "[serious] Byron adored his dog, Boatswain. But the rules were clear. No dogs.",
+      "actors": [
+        {
+          "icon": "sitting-dog",
+          "x": 0.4,
+          "y": 0.88,
+          "size": 0.8
+        },
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.7,
+          "y": 0.5,
+          "size": 0.5,
+          "motion": "drop",
+          "at": "rules"
+        },
+        {
+          "icon": "fig-byron",
+          "x": 0.2,
+          "y": 0.95,
+          "path": [
+            [
+              -0.05,
+              0.95
+            ],
+            [
+              0.18,
+              0.95
+            ]
+          ],
+          "size": 1.0
+        }
+      ],
+      "highlight": [
+        "Boatswain",
+        "rules",
+        "No"
+      ],
+      "stamp": "NO DOGS",
+      "stampAt": 0.65,
+      "set": {
+        "kind": "college",
+        "time": "day",
+        "pan": "right",
+        "shot": "wide"
+      }
+    },
+    {
+      "line": "[quietly] So he read those rules very carefully. And there was nothing about bears.",
+      "actors": [
+        {
+          "icon": "fig-byron",
+          "x": 0.32,
+          "y": 0.92,
+          "size": 1.0,
+          "path": [
+            [
+              0.22,
+              0.92
+            ],
+            [
+              0.34,
+              0.92
+            ]
+          ]
+        },
+        {
+          "icon": "candle-holder",
+          "x": 0.62,
+          "y": 0.75,
+          "size": 0.5
+        },
+        {
+          "icon": "open-book",
+          "x": 0.7,
+          "y": 0.85,
+          "size": 0.6
+        },
+        {
+          "icon": "magnifying-glass",
+          "x": 0.62,
+          "y": 0.35,
+          "size": 0.4,
+          "motion": "tilt",
+          "at": "nothing"
+        }
+      ],
+      "highlight": [
+        "carefully",
+        "nothing",
+        "bears"
+      ],
+      "stamp": "NOTHING ABOUT BEARS",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "room",
+        "time": "dusk",
+        "pan": "in",
+        "shot": "medium"
+      }
+    },
+    {
+      "line": "[matter-of-fact] He bought a tame bear and kept it in the rooms near his own.",
+      "actors": [
+        {
+          "icon": "fig-bear",
+          "x": 0.5,
+          "y": 0.7,
+          "path": [
+            [
+              0.9,
+              0.88
+            ],
+            [
+              0.6,
+              0.88
+            ]
+          ],
+          "size": 1.0,
+          "at": "bear"
+        },
+        {
+          "icon": "fig-byron",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 1.0
+        }
+      ],
+      "highlight": [
+        "tame",
+        "bear"
+      ],
+      "stamp": "ROOMMATE",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "college",
+        "time": "night",
+        "pan": "left",
+        "shot": "wide"
+      }
+    },
+    {
+      "line": "[thoughtful] By some accounts, he walked it around town on a chain, like a very large dog.",
+      "actors": [
+        {
+          "icon": "fig-bear",
+          "x": 0.5,
+          "y": 0.92,
+          "path": [
+            [
+              0.15,
+              0.92
+            ],
+            [
+              0.62,
+              0.92
+            ]
+          ],
+          "size": 0.9
+        },
+        {
+          "icon": "fig-byron",
+          "x": 0.3,
+          "y": 0.88,
+          "path": [
+            [
+              -0.1,
+              0.88
+            ],
+            [
+              0.36,
+              0.88
+            ]
+          ],
+          "size": 1.0
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.88,
+          "y": 0.75,
+          "size": 0.85,
+          "motion": "shake",
+          "at": "chain",
+          "flip": true
+        }
+      ],
+      "highlight": [
+        "chain",
+        "dog"
+      ],
+      "stamp": "WALKIES",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "road",
+        "time": "day",
+        "pan": "right",
+        "landmark": false
+      }
+    },
+    {
+      "line": "[measured] Now remember, this was one of the oldest colleges in England. They asked him what he meant to do with it.",
+      "actors": [
+        {
+          "icon": "fig-student",
+          "x": 0.3,
+          "y": 0.85,
+          "count": 3,
+          "spread": 0.4,
+          "size": 0.95
+        },
+        {
+          "icon": "fig-bear",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.9,
+          "at": "asked"
+        }
+      ],
+      "highlight": [
+        "oldest",
+        "asked"
+      ],
+      "set": {
+        "kind": "hall",
+        "time": "dusk",
+        "pan": "in"
+      },
+      "stamp": "ASKED TO EXPLAIN"
+    },
+    {
+      "line": "[softly] Byron wrote that he told them the bear should sit for a fellowship.",
+      "actors": [
+        {
+          "icon": "fig-byron",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 1.0
+        },
+        {
+          "icon": "graduate-cap",
+          "x": 0.65,
+          "y": 0.3,
+          "size": 0.5,
+          "motion": "drop",
+          "at": "fellowship"
+        }
+      ],
+      "highlight": [
+        "fellowship"
+      ],
+      "stamp": "DR. BEAR?",
+      "stampAt": 0.65,
+      "set": {
+        "kind": "hall",
+        "time": "day",
+        "pan": "in",
+        "shot": "medium"
+      }
+    },
+    {
+      "line": "[warm] In other words, he wanted his bear to become a professor. And that is how Lord Byron ended up with a bear at Cambridge.",
+      "actors": [
+        {
+          "icon": "fig-bear",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 1.1,
+          "motion": "grow"
+        },
+        {
+          "icon": "graduate-cap",
+          "x": 0.62,
+          "y": 0.35,
+          "size": 0.45,
+          "motion": "drop",
+          "at": "professor"
+        }
+      ],
+      "highlight": [
+        "professor",
+        "bear"
+      ],
+      "stamp": "PROFESSOR BEAR",
+      "stampAt": 0.4,
+      "set": {
+        "kind": "college",
+        "time": "dusk",
+        "fx": [
+          "glow"
+        ],
+        "pan": "left",
+        "shot": "medium"
+      }
+    }
+  ]
+}
