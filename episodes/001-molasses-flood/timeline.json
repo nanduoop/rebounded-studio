@@ -1,0 +1,1913 @@
+{
+ "title": "The Day Boston Drowned in Syrup",
+ "look": "clay",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "characters": {
+  "worker": {
+   "color": "#3d7cc9",
+   "hat": "cap",
+   "hatColor": "#24456e"
+  },
+  "lady": {
+   "color": "#d9534f",
+   "hat": "hair",
+   "hatColor": "#5a3220"
+  },
+  "kid": {
+   "color": "#f2b134",
+   "hat": "cap",
+   "hatColor": "#c0392b",
+   "size": 0.75
+  },
+  "boss": {
+   "color": "#4b4b55",
+   "hat": "bowler",
+   "hatColor": "#1f1f24"
+  },
+  "judge": {
+   "color": "#222228",
+   "hat": "wig"
+  }
+ },
+ "engine": "town3d",
+ "townSet": "boston",
+ "voiceRate": "+43%",
+ "fps": 30,
+ "totalFrames": 2112,
+ "audio": "episode/mix.mp3",
+ "music": null,
+ "scenes": [
+  {
+   "line": "Syrup killed twenty-one Bostonians.",
+   "emotion": "urgent",
+   "bg": "town",
+   "camera": "shake",
+   "caption": "21 DEAD",
+   "cast": [
+    {
+     "char": "worker",
+     "x": 0.75,
+     "expr": "scared",
+     "action": "run",
+     "toX": 0.95
+    }
+   ],
+   "props": [
+    {
+     "type": "wave"
+    }
+   ],
+   "shot3d": {
+    "light": "day",
+    "keys": [
+     {
+      "boston": "wave",
+      "frame": "low",
+      "dir": 0,
+      "move": "shake"
+     }
+    ]
+   },
+   "from": 0,
+   "duration": 67,
+   "words": [
+    {
+     "text": "Syrup",
+     "start": 2,
+     "end": 9
+    },
+    {
+     "text": "killed",
+     "start": 10,
+     "end": 20
+    },
+    {
+     "text": "twenty-one",
+     "start": 22,
+     "end": 31
+    },
+    {
+     "text": "Bostonians",
+     "start": 31,
+     "end": 50
+    }
+   ]
+  },
+  {
+   "line": "It was January of 1919, but strangely warm. People were outside, enjoying lunch.",
+   "emotion": "calm",
+   "bg": "town",
+   "camera": "pan-right",
+   "cast": [
+    {
+     "char": "worker",
+     "x": 0.25,
+     "expr": "happy",
+     "action": "talk"
+    },
+    {
+     "char": "lady",
+     "x": 0.55,
+     "expr": "laugh",
+     "action": "idle"
+    },
+    {
+     "char": "kid",
+     "x": 0.8,
+     "expr": "happy",
+     "action": "jump"
+    }
+   ],
+   "shot3d": {
+    "light": "day",
+    "keys": [
+     {
+      "boston": "lunch",
+      "frame": "wide",
+      "dir": -7,
+      "move": "pull"
+     },
+     {
+      "boston": "lunch",
+      "frame": "medium",
+      "dir": 7,
+      "move": "pan-right",
+      "on": "People"
+     }
+    ]
+   },
+   "from": 67,
+   "duration": 141,
+   "words": [
+    {
+     "text": "It",
+     "start": 69,
+     "end": 70
+    },
+    {
+     "text": "was",
+     "start": 70,
+     "end": 73
+    },
+    {
+     "text": "January",
+     "start": 74,
+     "end": 85
+    },
+    {
+     "text": "of",
+     "start": 85,
+     "end": 86
+    },
+    {
+     "text": "1919",
+     "start": 86,
+     "end": 107
+    },
+    {
+     "text": "but",
+     "start": 112,
+     "end": 115
+    },
+    {
+     "text": "strangely",
+     "start": 115,
+     "end": 127
+    },
+    {
+     "text": "warm",
+     "start": 128,
+     "end": 136
+    },
+    {
+     "text": "People",
+     "start": 144,
+     "end": 149
+    },
+    {
+     "text": "were",
+     "start": 149,
+     "end": 151
+    },
+    {
+     "text": "outside",
+     "start": 151,
+     "end": 164
+    },
+    {
+     "text": "enjoying",
+     "start": 170,
+     "end": 182
+    },
+    {
+     "text": "lunch",
+     "start": 182,
+     "end": 192
+    }
+   ]
+  },
+  {
+   "line": "Above them stood a steel tank, fifty feet tall, holding eight point seven million litres of molasses.",
+   "emotion": "ominous",
+   "bg": "town",
+   "camera": "pull",
+   "props": [
+    {
+     "type": "tank",
+     "x": 0.55
+    }
+   ],
+   "cast": [
+    {
+     "char": "worker",
+     "x": 0.2,
+     "expr": "surprised",
+     "action": "idle"
+    }
+   ],
+   "shot3d": {
+    "light": "day",
+    "keys": [
+     {
+      "boston": "tank",
+      "frame": "aerial",
+      "dir": 0,
+      "move": "rise"
+     },
+     {
+      "boston": "volume",
+      "frame": "wide",
+      "dir": 12,
+      "move": "push",
+      "on": "holding"
+     }
+    ]
+   },
+   "from": 208,
+   "duration": 149,
+   "words": [
+    {
+     "text": "Above",
+     "start": 210,
+     "end": 217
+    },
+    {
+     "text": "them",
+     "start": 217,
+     "end": 220
+    },
+    {
+     "text": "stood",
+     "start": 220,
+     "end": 226
+    },
+    {
+     "text": "a",
+     "start": 226,
+     "end": 227
+    },
+    {
+     "text": "steel",
+     "start": 227,
+     "end": 235
+    },
+    {
+     "text": "tank",
+     "start": 236,
+     "end": 245
+    },
+    {
+     "text": "fifty",
+     "start": 250,
+     "end": 258
+    },
+    {
+     "text": "feet",
+     "start": 258,
+     "end": 263
+    },
+    {
+     "text": "tall",
+     "start": 264,
+     "end": 272
+    },
+    {
+     "text": "holding",
+     "start": 281,
+     "end": 286
+    },
+    {
+     "text": "eight",
+     "start": 289,
+     "end": 293
+    },
+    {
+     "text": "point",
+     "start": 293,
+     "end": 299
+    },
+    {
+     "text": "seven",
+     "start": 299,
+     "end": 309
+    },
+    {
+     "text": "million",
+     "start": 309,
+     "end": 319
+    },
+    {
+     "text": "litres",
+     "start": 319,
+     "end": 325
+    },
+    {
+     "text": "of",
+     "start": 325,
+     "end": 326
+    },
+    {
+     "text": "molasses",
+     "start": 326,
+     "end": 341
+    }
+   ]
+  },
+  {
+   "line": "It leaked so badly that neighborhood kids brought pails to catch the drips and take them home.",
+   "emotion": "amused",
+   "bg": "town",
+   "camera": "push",
+   "props": [
+    {
+     "type": "tank",
+     "x": 0.62,
+     "state": "leak"
+    },
+    {
+     "type": "bucket",
+     "x": 0.33,
+     "scale": 1.2
+    }
+   ],
+   "cast": [
+    {
+     "char": "kid",
+     "x": 0.22,
+     "expr": "happy",
+     "action": "idle"
+    }
+   ],
+   "shot3d": {
+    "light": "day",
+    "keys": [
+     {
+      "boston": "leak",
+      "frame": "medium",
+      "dir": -15,
+      "move": "pan-right"
+     },
+     {
+      "boston": "bucket",
+      "frame": "medium",
+      "dir": 12,
+      "move": "push",
+      "on": "brought"
+     }
+    ]
+   },
+   "from": 357,
+   "duration": 132,
+   "words": [
+    {
+     "text": "It",
+     "start": 359,
+     "end": 362
+    },
+    {
+     "text": "leaked",
+     "start": 362,
+     "end": 367
+    },
+    {
+     "text": "so",
+     "start": 367,
+     "end": 378
+    },
+    {
+     "text": "badly",
+     "start": 379,
+     "end": 390
+    },
+    {
+     "text": "that",
+     "start": 390,
+     "end": 394
+    },
+    {
+     "text": "neighborhood",
+     "start": 394,
+     "end": 406
+    },
+    {
+     "text": "kids",
+     "start": 406,
+     "end": 414
+    },
+    {
+     "text": "brought",
+     "start": 414,
+     "end": 421
+    },
+    {
+     "text": "pails",
+     "start": 421,
+     "end": 429
+    },
+    {
+     "text": "to",
+     "start": 429,
+     "end": 431
+    },
+    {
+     "text": "catch",
+     "start": 431,
+     "end": 437
+    },
+    {
+     "text": "the",
+     "start": 437,
+     "end": 439
+    },
+    {
+     "text": "drips",
+     "start": 439,
+     "end": 449
+    },
+    {
+     "text": "and",
+     "start": 457,
+     "end": 459
+    },
+    {
+     "text": "take",
+     "start": 459,
+     "end": 464
+    },
+    {
+     "text": "them",
+     "start": 464,
+     "end": 466
+    },
+    {
+     "text": "home",
+     "start": 466,
+     "end": 473
+    }
+   ]
+  },
+  {
+   "line": "The company's fix? They painted the tank brown, so nobody could see the leaks. Brown paint could hide brown syrup. It could do nothing for the steel.",
+   "emotion": "deadpan",
+   "bg": "town",
+   "camera": "pan-left",
+   "caption": "BROWN PAINT",
+   "props": [
+    {
+     "type": "tank",
+     "x": 0.6,
+     "state": "painted"
+    }
+   ],
+   "cast": [
+    {
+     "char": "boss",
+     "x": 0.22,
+     "expr": "smug",
+     "action": "point"
+    }
+   ],
+   "shot3d": {
+    "light": "day",
+    "keys": [
+     {
+      "boston": "paint",
+      "frame": "medium",
+      "dir": 0,
+      "move": "pull"
+     },
+     {
+      "boston": "paint",
+      "frame": "wide",
+      "dir": -20,
+      "move": "push",
+      "on": "so"
+     },
+     {
+      "boston": "seam",
+      "frame": "wide",
+      "dir": 10,
+      "move": "push",
+      "on": "It"
+     }
+    ]
+   },
+   "from": 489,
+   "duration": 201,
+   "words": [
+    {
+     "text": "The",
+     "start": 491,
+     "end": 493
+    },
+    {
+     "text": "company's",
+     "start": 493,
+     "end": 501
+    },
+    {
+     "text": "fix",
+     "start": 501,
+     "end": 513
+    },
+    {
+     "text": "They",
+     "start": 522,
+     "end": 523
+    },
+    {
+     "text": "painted",
+     "start": 523,
+     "end": 528
+    },
+    {
+     "text": "the",
+     "start": 528,
+     "end": 530
+    },
+    {
+     "text": "tank",
+     "start": 530,
+     "end": 536
+    },
+    {
+     "text": "brown",
+     "start": 536,
+     "end": 544
+    },
+    {
+     "text": "so",
+     "start": 553,
+     "end": 556
+    },
+    {
+     "text": "nobody",
+     "start": 556,
+     "end": 566
+    },
+    {
+     "text": "could",
+     "start": 566,
+     "end": 569
+    },
+    {
+     "text": "see",
+     "start": 569,
+     "end": 574
+    },
+    {
+     "text": "the",
+     "start": 574,
+     "end": 576
+    },
+    {
+     "text": "leaks",
+     "start": 576,
+     "end": 588
+    },
+    {
+     "text": "Brown",
+     "start": 597,
+     "end": 603
+    },
+    {
+     "text": "paint",
+     "start": 603,
+     "end": 609
+    },
+    {
+     "text": "could",
+     "start": 609,
+     "end": 612
+    },
+    {
+     "text": "hide",
+     "start": 613,
+     "end": 620
+    },
+    {
+     "text": "brown",
+     "start": 620,
+     "end": 626
+    },
+    {
+     "text": "syrup",
+     "start": 626,
+     "end": 635
+    },
+    {
+     "text": "It",
+     "start": 643,
+     "end": 645
+    },
+    {
+     "text": "could",
+     "start": 645,
+     "end": 647
+    },
+    {
+     "text": "do",
+     "start": 647,
+     "end": 649
+    },
+    {
+     "text": "nothing",
+     "start": 649,
+     "end": 660
+    },
+    {
+     "text": "for",
+     "start": 660,
+     "end": 662
+    },
+    {
+     "text": "the",
+     "start": 662,
+     "end": 663
+    },
+    {
+     "text": "steel",
+     "start": 663,
+     "end": 674
+    }
+   ]
+  },
+  {
+   "line": "At twelve forty, people heard a sound like machine guns. The rivets were popping.",
+   "emotion": "tense",
+   "bg": "town",
+   "camera": "shake",
+   "props": [
+    {
+     "type": "tank",
+     "x": 0.6,
+     "state": "shake"
+    }
+   ],
+   "cast": [
+    {
+     "char": "lady",
+     "x": 0.2,
+     "expr": "scared",
+     "action": "shake"
+    }
+   ],
+   "shot3d": {
+    "light": "day",
+    "keys": [
+     {
+      "boston": "clock",
+      "frame": "medium",
+      "dir": 0,
+      "move": "push"
+     },
+     {
+      "boston": "rivets",
+      "frame": "wide",
+      "dir": 0,
+      "move": "shake",
+      "on": "like"
+     }
+    ]
+   },
+   "from": 690,
+   "duration": 113,
+   "words": [
+    {
+     "text": "At",
+     "start": 692,
+     "end": 694
+    },
+    {
+     "text": "twelve",
+     "start": 694,
+     "end": 702
+    },
+    {
+     "text": "forty",
+     "start": 702,
+     "end": 711
+    },
+    {
+     "text": "people",
+     "start": 716,
+     "end": 724
+    },
+    {
+     "text": "heard",
+     "start": 724,
+     "end": 727
+    },
+    {
+     "text": "a",
+     "start": 728,
+     "end": 728
+    },
+    {
+     "text": "sound",
+     "start": 728,
+     "end": 736
+    },
+    {
+     "text": "like",
+     "start": 736,
+     "end": 738
+    },
+    {
+     "text": "machine",
+     "start": 738,
+     "end": 747
+    },
+    {
+     "text": "guns",
+     "start": 747,
+     "end": 758
+    },
+    {
+     "text": "The",
+     "start": 767,
+     "end": 768
+    },
+    {
+     "text": "rivets",
+     "start": 768,
+     "end": 775
+    },
+    {
+     "text": "were",
+     "start": 775,
+     "end": 777
+    },
+    {
+     "text": "popping",
+     "start": 777,
+     "end": 787
+    }
+   ]
+  },
+  {
+   "line": "Then the steel split open. In seconds, everything in the tank was loose in the street.",
+   "emotion": "shock",
+   "bg": "town",
+   "camera": "shake",
+   "props": [
+    {
+     "type": "tank",
+     "x": 0.55,
+     "state": "burst"
+    }
+   ],
+   "shot3d": {
+    "light": "day",
+    "keys": [
+     {
+      "boston": "rupture",
+      "frame": "vast",
+      "dir": 0,
+      "move": "shake"
+     },
+     {
+      "boston": "rush",
+      "frame": "wide",
+      "dir": 20,
+      "move": "pan-right",
+      "on": "everything"
+     }
+    ]
+   },
+   "from": 803,
+   "duration": 120,
+   "words": [
+    {
+     "text": "Then",
+     "start": 805,
+     "end": 806
+    },
+    {
+     "text": "the",
+     "start": 806,
+     "end": 808
+    },
+    {
+     "text": "steel",
+     "start": 808,
+     "end": 817
+    },
+    {
+     "text": "split",
+     "start": 817,
+     "end": 825
+    },
+    {
+     "text": "open",
+     "start": 825,
+     "end": 832
+    },
+    {
+     "text": "In",
+     "start": 841,
+     "end": 843
+    },
+    {
+     "text": "seconds",
+     "start": 843,
+     "end": 857
+    },
+    {
+     "text": "everything",
+     "start": 863,
+     "end": 871
+    },
+    {
+     "text": "in",
+     "start": 871,
+     "end": 872
+    },
+    {
+     "text": "the",
+     "start": 872,
+     "end": 874
+    },
+    {
+     "text": "tank",
+     "start": 874,
+     "end": 881
+    },
+    {
+     "text": "was",
+     "start": 882,
+     "end": 886
+    },
+    {
+     "text": "loose",
+     "start": 886,
+     "end": 893
+    },
+    {
+     "text": "in",
+     "start": 893,
+     "end": 895
+    },
+    {
+     "text": "the",
+     "start": 895,
+     "end": 896
+    },
+    {
+     "text": "street",
+     "start": 896,
+     "end": 906
+    }
+   ]
+  },
+  {
+   "line": "A wall of molasses, eight metres high, raced down the street at fifty-six kilometres an hour.",
+   "emotion": "fast",
+   "bg": "town",
+   "camera": "pan-right",
+   "caption": "56 KM/H",
+   "props": [
+    {
+     "type": "wave"
+    }
+   ],
+   "cast": [
+    {
+     "char": "worker",
+     "x": 0.55,
+     "expr": "scared",
+     "action": "run",
+     "toX": 1
+    },
+    {
+     "char": "kid",
+     "x": 0.75,
+     "expr": "scared",
+     "action": "run",
+     "toX": 1
+    }
+   ],
+   "shot3d": {
+    "light": "day",
+    "keys": [
+     {
+      "boston": "crest",
+      "frame": "aerial",
+      "dir": 0,
+      "move": "pull"
+     },
+     {
+      "boston": "street",
+      "frame": "low",
+      "dir": -20,
+      "move": "shake",
+      "on": "street"
+     }
+    ]
+   },
+   "from": 923,
+   "duration": 144,
+   "words": [
+    {
+     "text": "A",
+     "start": 925,
+     "end": 926
+    },
+    {
+     "text": "wall",
+     "start": 926,
+     "end": 935
+    },
+    {
+     "text": "of",
+     "start": 935,
+     "end": 936
+    },
+    {
+     "text": "molasses",
+     "start": 936,
+     "end": 952
+    },
+    {
+     "text": "eight",
+     "start": 958,
+     "end": 961
+    },
+    {
+     "text": "metres",
+     "start": 961,
+     "end": 968
+    },
+    {
+     "text": "high",
+     "start": 968,
+     "end": 977
+    },
+    {
+     "text": "raced",
+     "start": 986,
+     "end": 992
+    },
+    {
+     "text": "down",
+     "start": 992,
+     "end": 996
+    },
+    {
+     "text": "the",
+     "start": 996,
+     "end": 997
+    },
+    {
+     "text": "street",
+     "start": 997,
+     "end": 1006
+    },
+    {
+     "text": "at",
+     "start": 1014,
+     "end": 1016
+    },
+    {
+     "text": "fifty-six",
+     "start": 1016,
+     "end": 1029
+    },
+    {
+     "text": "kilometres",
+     "start": 1030,
+     "end": 1041
+    },
+    {
+     "text": "an",
+     "start": 1041,
+     "end": 1042
+    },
+    {
+     "text": "hour",
+     "start": 1042,
+     "end": 1051
+    }
+   ]
+  },
+  {
+   "line": "It crushed buildings and twisted the steel supports of the elevated railway.",
+   "emotion": "intense",
+   "bg": "harbor",
+   "camera": "shake",
+   "props": [
+    {
+     "type": "train",
+     "x": 0.5,
+     "state": "tipped"
+    },
+    {
+     "type": "wave"
+    }
+   ],
+   "shot3d": {
+    "light": "day",
+    "keys": [
+     {
+      "boston": "wreck",
+      "frame": "wide",
+      "dir": -12,
+      "move": "shake"
+     },
+     {
+      "boston": "train",
+      "frame": "wide",
+      "dir": 15,
+      "move": "rise",
+      "on": "supports"
+     }
+    ]
+   },
+   "from": 1067,
+   "duration": 108,
+   "words": [
+    {
+     "text": "It",
+     "start": 1069,
+     "end": 1071
+    },
+    {
+     "text": "crushed",
+     "start": 1072,
+     "end": 1081
+    },
+    {
+     "text": "buildings",
+     "start": 1082,
+     "end": 1095
+    },
+    {
+     "text": "and",
+     "start": 1098,
+     "end": 1101
+    },
+    {
+     "text": "twisted",
+     "start": 1101,
+     "end": 1111
+    },
+    {
+     "text": "the",
+     "start": 1111,
+     "end": 1113
+    },
+    {
+     "text": "steel",
+     "start": 1113,
+     "end": 1121
+    },
+    {
+     "text": "supports",
+     "start": 1121,
+     "end": 1134
+    },
+    {
+     "text": "of",
+     "start": 1134,
+     "end": 1135
+    },
+    {
+     "text": "the",
+     "start": 1135,
+     "end": 1138
+    },
+    {
+     "text": "elevated",
+     "start": 1138,
+     "end": 1148
+    },
+    {
+     "text": "railway",
+     "start": 1148,
+     "end": 1159
+    }
+   ]
+  },
+  {
+   "line": "You see, we think syrup is slow. But a giant mass of it moves fast, and as it cooled in the winter air, it turned thick, like wet cement.",
+   "emotion": "explaining",
+   "bg": "room",
+   "camera": "push",
+   "cast": [
+    {
+     "char": "worker",
+     "x": 0.5,
+     "expr": "thinking",
+     "action": "talk"
+    }
+   ],
+   "shot3d": {
+    "light": "day",
+    "keys": [
+     {
+      "boston": "drip",
+      "frame": "medium",
+      "dir": 0,
+      "move": "push"
+     },
+     {
+      "boston": "mass",
+      "frame": "wide",
+      "dir": -25,
+      "move": "push",
+      "on": "But"
+     },
+     {
+      "boston": "cold",
+      "frame": "medium",
+      "dir": 0,
+      "move": "push",
+      "on": "cooled"
+     },
+     {
+      "boston": "thick",
+      "frame": "close",
+      "dir": 0,
+      "move": "pan-right",
+      "on": "thick"
+     }
+    ]
+   },
+   "from": 1175,
+   "duration": 224,
+   "words": [
+    {
+     "text": "You",
+     "start": 1177,
+     "end": 1179
+    },
+    {
+     "text": "see",
+     "start": 1179,
+     "end": 1183
+    },
+    {
+     "text": "we",
+     "start": 1183,
+     "end": 1186
+    },
+    {
+     "text": "think",
+     "start": 1186,
+     "end": 1189
+    },
+    {
+     "text": "syrup",
+     "start": 1189,
+     "end": 1198
+    },
+    {
+     "text": "is",
+     "start": 1201,
+     "end": 1203
+    },
+    {
+     "text": "slow",
+     "start": 1203,
+     "end": 1216
+    },
+    {
+     "text": "But",
+     "start": 1225,
+     "end": 1226
+    },
+    {
+     "text": "a",
+     "start": 1226,
+     "end": 1228
+    },
+    {
+     "text": "giant",
+     "start": 1228,
+     "end": 1239
+    },
+    {
+     "text": "mass",
+     "start": 1239,
+     "end": 1251
+    },
+    {
+     "text": "of",
+     "start": 1251,
+     "end": 1253
+    },
+    {
+     "text": "it",
+     "start": 1253,
+     "end": 1254
+    },
+    {
+     "text": "moves",
+     "start": 1254,
+     "end": 1265
+    },
+    {
+     "text": "fast",
+     "start": 1265,
+     "end": 1279
+    },
+    {
+     "text": "and",
+     "start": 1289,
+     "end": 1295
+    },
+    {
+     "text": "as",
+     "start": 1303,
+     "end": 1306
+    },
+    {
+     "text": "it",
+     "start": 1306,
+     "end": 1309
+    },
+    {
+     "text": "cooled",
+     "start": 1309,
+     "end": 1317
+    },
+    {
+     "text": "in",
+     "start": 1317,
+     "end": 1318
+    },
+    {
+     "text": "the",
+     "start": 1318,
+     "end": 1320
+    },
+    {
+     "text": "winter",
+     "start": 1320,
+     "end": 1328
+    },
+    {
+     "text": "air",
+     "start": 1329,
+     "end": 1336
+    },
+    {
+     "text": "it",
+     "start": 1345,
+     "end": 1347
+    },
+    {
+     "text": "turned",
+     "start": 1347,
+     "end": 1354
+    },
+    {
+     "text": "thick",
+     "start": 1354,
+     "end": 1363
+    },
+    {
+     "text": "like",
+     "start": 1363,
+     "end": 1366
+    },
+    {
+     "text": "wet",
+     "start": 1366,
+     "end": 1371
+    },
+    {
+     "text": "cement",
+     "start": 1371,
+     "end": 1383
+    }
+   ]
+  },
+  {
+   "line": "Rescuers struggled to wade through it. People were stuck in the syrup and wreckage. About a hundred and fifty were injured.",
+   "emotion": "grim",
+   "bg": "town",
+   "camera": "pull",
+   "cast": [
+    {
+     "char": "worker",
+     "x": 0.35,
+     "expr": "sad",
+     "action": "shake"
+    },
+    {
+     "char": "lady",
+     "x": 0.65,
+     "expr": "scared",
+     "action": "panic"
+    }
+   ],
+   "shot3d": {
+    "light": "golden",
+    "keys": [
+     {
+      "boston": "rescue",
+      "frame": "medium",
+      "dir": 0,
+      "move": "pull"
+     },
+     {
+      "boston": "trapped",
+      "frame": "medium",
+      "dir": -15,
+      "move": "push",
+      "on": "People"
+     },
+     {
+      "boston": "rescue",
+      "frame": "wide",
+      "dir": 10,
+      "move": "pull",
+      "on": "About"
+     }
+    ]
+   },
+   "from": 1399,
+   "duration": 175,
+   "words": [
+    {
+     "text": "Rescuers",
+     "start": 1401,
+     "end": 1415
+    },
+    {
+     "text": "struggled",
+     "start": 1418,
+     "end": 1433
+    },
+    {
+     "text": "to",
+     "start": 1436,
+     "end": 1438
+    },
+    {
+     "text": "wade",
+     "start": 1438,
+     "end": 1448
+    },
+    {
+     "text": "through",
+     "start": 1448,
+     "end": 1456
+    },
+    {
+     "text": "it",
+     "start": 1456,
+     "end": 1459
+    },
+    {
+     "text": "People",
+     "start": 1468,
+     "end": 1472
+    },
+    {
+     "text": "were",
+     "start": 1472,
+     "end": 1474
+    },
+    {
+     "text": "stuck",
+     "start": 1474,
+     "end": 1481
+    },
+    {
+     "text": "in",
+     "start": 1481,
+     "end": 1483
+    },
+    {
+     "text": "the",
+     "start": 1483,
+     "end": 1484
+    },
+    {
+     "text": "syrup",
+     "start": 1484,
+     "end": 1494
+    },
+    {
+     "text": "and",
+     "start": 1497,
+     "end": 1500
+    },
+    {
+     "text": "wreckage",
+     "start": 1500,
+     "end": 1514
+    },
+    {
+     "text": "About",
+     "start": 1522,
+     "end": 1526
+    },
+    {
+     "text": "a",
+     "start": 1527,
+     "end": 1527
+    },
+    {
+     "text": "hundred",
+     "start": 1527,
+     "end": 1533
+    },
+    {
+     "text": "and",
+     "start": 1533,
+     "end": 1534
+    },
+    {
+     "text": "fifty",
+     "start": 1534,
+     "end": 1545
+    },
+    {
+     "text": "were",
+     "start": 1546,
+     "end": 1549
+    },
+    {
+     "text": "injured",
+     "start": 1549,
+     "end": 1558
+    }
+   ]
+  },
+  {
+   "line": "The cleanup took weeks. Crews washed the streets with salt water. The harbour stayed brown until summer.",
+   "emotion": "reflective",
+   "bg": "harbor",
+   "camera": "pan-left",
+   "caption": "WEEKS",
+   "cast": [
+    {
+     "char": "worker",
+     "x": 0.4,
+     "expr": "sad",
+     "action": "idle"
+    }
+   ],
+   "shot3d": {
+    "light": "golden",
+    "keys": [
+     {
+      "boston": "cleanup",
+      "frame": "medium",
+      "dir": 0,
+      "move": "pan-left"
+     },
+     {
+      "boston": "wash",
+      "frame": "medium",
+      "dir": 0,
+      "move": "push",
+      "on": "streets"
+     },
+     {
+      "boston": "harbor",
+      "frame": "wide",
+      "dir": 0,
+      "move": "pull",
+      "on": "stayed"
+     }
+    ]
+   },
+   "from": 1574,
+   "duration": 150,
+   "words": [
+    {
+     "text": "The",
+     "start": 1576,
+     "end": 1577
+    },
+    {
+     "text": "cleanup",
+     "start": 1577,
+     "end": 1584
+    },
+    {
+     "text": "took",
+     "start": 1585,
+     "end": 1589
+    },
+    {
+     "text": "weeks",
+     "start": 1589,
+     "end": 1601
+    },
+    {
+     "text": "Crews",
+     "start": 1610,
+     "end": 1617
+    },
+    {
+     "text": "washed",
+     "start": 1617,
+     "end": 1625
+    },
+    {
+     "text": "the",
+     "start": 1625,
+     "end": 1626
+    },
+    {
+     "text": "streets",
+     "start": 1626,
+     "end": 1636
+    },
+    {
+     "text": "with",
+     "start": 1636,
+     "end": 1639
+    },
+    {
+     "text": "salt",
+     "start": 1639,
+     "end": 1647
+    },
+    {
+     "text": "water",
+     "start": 1647,
+     "end": 1656
+    },
+    {
+     "text": "The",
+     "start": 1665,
+     "end": 1665
+    },
+    {
+     "text": "harbour",
+     "start": 1666,
+     "end": 1671
+    },
+    {
+     "text": "stayed",
+     "start": 1671,
+     "end": 1677
+    },
+    {
+     "text": "brown",
+     "start": 1677,
+     "end": 1687
+    },
+    {
+     "text": "until",
+     "start": 1690,
+     "end": 1697
+    },
+    {
+     "text": "summer",
+     "start": 1697,
+     "end": 1707
+    }
+   ]
+  },
+  {
+   "line": "In court, the company blamed anarchists. But the tank had never even been properly tested with water. After years of hearings, the company was held responsible.",
+   "emotion": "indignant",
+   "bg": "room",
+   "camera": "push",
+   "props": [
+    {
+     "type": "judge",
+     "x": 0.5
+    }
+   ],
+   "cast": [
+    {
+     "char": "boss",
+     "x": 0.2,
+     "expr": "angry",
+     "action": "talk"
+    },
+    {
+     "char": "judge",
+     "x": 0.5,
+     "expr": "angry",
+     "action": "idle"
+    }
+   ],
+   "shot3d": {
+    "light": "day",
+    "keys": [
+     {
+      "boston": "blame",
+      "frame": "medium",
+      "dir": 0,
+      "move": "push"
+     },
+     {
+      "boston": "test",
+      "frame": "wide",
+      "dir": -10,
+      "move": "push",
+      "on": "tank"
+     },
+     {
+      "boston": "verdict",
+      "frame": "medium",
+      "dir": -8,
+      "move": "push",
+      "on": "After"
+     }
+    ]
+   },
+   "from": 1724,
+   "duration": 219,
+   "words": [
+    {
+     "text": "In court",
+     "start": 1726,
+     "end": 1738
+    },
+    {
+     "text": "the",
+     "start": 1743,
+     "end": 1745
+    },
+    {
+     "text": "company",
+     "start": 1745,
+     "end": 1752
+    },
+    {
+     "text": "blamed",
+     "start": 1752,
+     "end": 1761
+    },
+    {
+     "text": "anarchists",
+     "start": 1761,
+     "end": 1777
+    },
+    {
+     "text": "But",
+     "start": 1785,
+     "end": 1787
+    },
+    {
+     "text": "the",
+     "start": 1787,
+     "end": 1789
+    },
+    {
+     "text": "tank",
+     "start": 1789,
+     "end": 1795
+    },
+    {
+     "text": "had",
+     "start": 1795,
+     "end": 1798
+    },
+    {
+     "text": "never",
+     "start": 1798,
+     "end": 1805
+    },
+    {
+     "text": "even",
+     "start": 1805,
+     "end": 1809
+    },
+    {
+     "text": "been",
+     "start": 1809,
+     "end": 1814
+    },
+    {
+     "text": "properly",
+     "start": 1814,
+     "end": 1825
+    },
+    {
+     "text": "tested",
+     "start": 1825,
+     "end": 1833
+    },
+    {
+     "text": "with",
+     "start": 1833,
+     "end": 1836
+    },
+    {
+     "text": "water",
+     "start": 1836,
+     "end": 1846
+    },
+    {
+     "text": "After",
+     "start": 1855,
+     "end": 1861
+    },
+    {
+     "text": "years",
+     "start": 1861,
+     "end": 1869
+    },
+    {
+     "text": "of",
+     "start": 1869,
+     "end": 1871
+    },
+    {
+     "text": "hearings",
+     "start": 1871,
+     "end": 1886
+    },
+    {
+     "text": "the",
+     "start": 1890,
+     "end": 1892
+    },
+    {
+     "text": "company",
+     "start": 1892,
+     "end": 1900
+    },
+    {
+     "text": "was",
+     "start": 1901,
+     "end": 1904
+    },
+    {
+     "text": "held",
+     "start": 1904,
+     "end": 1910
+    },
+    {
+     "text": "responsible",
+     "start": 1910,
+     "end": 1926
+    }
+   ]
+  },
+  {
+   "line": "Today there is a park by the water. For years, locals said hot days still smelled sweet.",
+   "emotion": "soft",
+   "bg": "park",
+   "camera": "pull",
+   "props": [
+    {
+     "type": "tree",
+     "x": 0.18
+    },
+    {
+     "type": "bench",
+     "x": 0.62
+    },
+    {
+     "type": "sign",
+     "x": 0.8,
+     "text": "LANGONE PARK"
+    }
+   ],
+   "cast": [
+    {
+     "char": "kid",
+     "x": 0.45,
+     "expr": "thinking",
+     "action": "idle"
+    }
+   ],
+   "shot3d": {
+    "light": "golden",
+    "keys": [
+     {
+      "boston": "park",
+      "frame": "wide",
+      "dir": 0,
+      "move": "pull"
+     },
+     {
+      "boston": "heat",
+      "frame": "medium",
+      "dir": 0,
+      "move": "push",
+      "on": "years"
+     },
+     {
+      "boston": "park",
+      "frame": "medium",
+      "dir": -12,
+      "move": "push",
+      "on": "smelled"
+     }
+    ]
+   },
+   "from": 1943,
+   "duration": 169,
+   "words": [
+    {
+     "text": "Today",
+     "start": 1945,
+     "end": 1950
+    },
+    {
+     "text": "there",
+     "start": 1950,
+     "end": 1952
+    },
+    {
+     "text": "is",
+     "start": 1952,
+     "end": 1954
+    },
+    {
+     "text": "a",
+     "start": 1954,
+     "end": 1955
+    },
+    {
+     "text": "park",
+     "start": 1955,
+     "end": 1964
+    },
+    {
+     "text": "by",
+     "start": 1964,
+     "end": 1967
+    },
+    {
+     "text": "the",
+     "start": 1967,
+     "end": 1969
+    },
+    {
+     "text": "water",
+     "start": 1969,
+     "end": 1978
+    },
+    {
+     "text": "For",
+     "start": 1988,
+     "end": 1990
+    },
+    {
+     "text": "years",
+     "start": 1990,
+     "end": 2001
+    },
+    {
+     "text": "locals",
+     "start": 2006,
+     "end": 2013
+    },
+    {
+     "text": "said",
+     "start": 2013,
+     "end": 2016
+    },
+    {
+     "text": "hot",
+     "start": 2016,
+     "end": 2024
+    },
+    {
+     "text": "days",
+     "start": 2024,
+     "end": 2033
+    },
+    {
+     "text": "still",
+     "start": 2036,
+     "end": 2043
+    },
+    {
+     "text": "smelled",
+     "start": 2043,
+     "end": 2050
+    },
+    {
+     "text": "sweet",
+     "start": 2050,
+     "end": 2059
+    }
+   ]
+  }
+ ]
+}
