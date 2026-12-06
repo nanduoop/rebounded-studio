@@ -15,3 +15,48 @@ File: `video.mp4`
 | No frozen video | ✅ | none |
 
 **Next:** AI visual pass on `frames/` (picture changes every 2 to 3 s, captions readable and in sync, characters consistent, nothing cut off, no glitches). See STUDIO.md section 7.
+
+## Visual pass: Claude Code, Dec 6 2026 06:20Z (render a835e89, PR #23)
+
+Watched `preview.mp4` at 1 frame/s (70 frames) against `storyboard.md`. Format is a 70 s 9:16 Short, so the bar is 7/10.
+
+**Score: 4/10, FAIL.** This is a big step up from the 2/10 Strasbourg render: it is Boston now, with a tank, a flood, an elevated railway, a rescue, a courtroom and Langone Park. But a third of the runtime is close-ups of a blank tank wall, and the molasses doesn't read as a deadly wave.
+
+### Hard fails
+1. **Shots of nothing:** 0:18 to 0:22 is about 5 s of plain brown wall with rivets (the "brown paint" line). 0:12 to 0:13 and 0:24 to 0:26 are a rivet and a blob on a grey wall. 0:56 is brown ground with a post (the harbour boat doesn't read as a boat or as water). 0:44 to 0:46 is a grey void behind the tabletop.
+2. **Glitch:** a tank rivet renders through the middle of the "8,700,000 L" plate (0:09 to 0:11) and through the "WATER TEST?" plate (1:00 to 1:01).
+
+### By line
+| # | Line | Verdict |
+|---|---|---|
+| 1 | Syrup killed 21 | OK-ish: worker in front of the molasses. No "21" on screen, and the molasses looks like a soft loaf, not a threat. |
+| 2 | January 1919, warm, lunch | Weak: two small toys on an empty street. No lunch, no crowd, nothing says warm or winter. |
+| 3 | 50 ft tank, 8.7 M litres | Tank wide shot is good. The litres beat is a wall close-up with the plate and the glitch. |
+| 4 | Kids with pails | Good idea (child with pail at the tank), but it's preceded by 2 s of a rivet macro. |
+| 5 | Painted it brown | FAIL: the company man appears for 2 s, then 5 s of brown wall. Show him painting, with the leak still dripping beside the brush. |
+| 6 | 12:40, machine-gun rivets | Clock is good. Rivets popping are invisible: three static spheres on grey. |
+| 7 | Steel split open | Unreadable: two dark slabs at the frame edges. The tank tearing needs a wide shot. |
+| 8 | 8 m wall at 56 km/h | Weak: the same worker shot is reused 4 times (0:00, 0:29, 0:33 to 0:35). The wave never towers over buildings or people. "56 KM/H" holds 5 s. |
+| 9 | Crushed buildings, twisted railway | Partly: a carriage on one straight pole with a few bricks. Nothing is twisted or crushed. |
+| 10 | "You see" cooling demo | Readable: jug, pan, thermometer, spoon. But it's on a grey void, and the cut back to the street is the same flood shot again. |
+| 11 | Rescuers, 150 injured | Best section: people waist-deep. The close-up at 0:49 to 0:50 crops the hat. "150 injured" is two tiny figures. |
+| 12 | Cleanup, salt water, brown harbour | Worker with hose is OK. The harbour doesn't read. |
+| 13 | Court, anarchists, water test | Static: same man and HEARING card for 6 of 8 s. Anarchists aren't shown. |
+| 14 | Park, smelled sweet | Nice ending set. The last 2 s are an empty sign and bench. |
+
+### Scorecard
+Lines literally illustrated 1.5/3 · characters 0.5/2 · sets and light 0.5/1 (5 sets, but one light mood: the "golden" shots read the same as day) · picture change 0.5/1 (5 s holds at 0:18 and in court) · camera 0.5/1 · captions 1/1 (readable and in sync) · stop the scroll 0.5/1 → **4/10**.
+
+Characters: round toy bodies with mitten hands. Consistent, and most of them hold something, but nobody has a signature item, and they don't meet the owner's "more realistic people" ask (Dec 4).
+
+### Fix list (priority order)
+1. Cut every macro wall shot (0:09 to 0:13, 0:18 to 0:26, 1:00 to 1:01). Replace them with medium shots that have a person and an action in them: plate on the tank with the street below, the company man painting, rivets visibly shooting out with the tank wall bulging.
+2. Fix the rivet poking through the plates: move the plates off the rivet rows, or put them in front (z-offset).
+3. Build a real wave: a tall front edge, higher than the first floor, sweeping *over* people, carts and a building front, filmed from a low angle. Show it in 3 different shots and don't reuse the same worker shot.
+4. Show the tank tearing in a wide shot: shell halves peeling out and molasses flooding from the base.
+5. Railway: bend the supports and tilt the track, and push a building front over.
+6. Line 2: put a street crowd at lunch (sandwiches, a cart, coats open in the sun) and add a "January 15, 1919" card.
+7. Court: an anarchist pamphlet or headline insert, a judge, and 2+ setups. Harbour: water that reads as water, with a boat.
+8. Put a wall or room behind the tabletop demo, not a grey void.
+9. Add a golden or overcast grade for the rescue and park, so there are 2 light moods.
+10. Characters: give the worker, company man, child and rescuer one signature item each (cap and lunch tin, top hat and paint brush, pail, helmet and rope).
