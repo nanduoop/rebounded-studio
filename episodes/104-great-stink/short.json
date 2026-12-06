@@ -52,25 +52,7 @@
     },
     {
       "line": "[serious] Then came a scorching summer. And the river began to bake.",
-      "actors": [
-        {
-          "icon": "fig-gent",
-          "x": 0.85,
-          "y": 0.25,
-          "path": [
-            [
-              0.97,
-              0.25
-            ],
-            [
-              0.8,
-              0.25
-            ]
-          ],
-          "size": 0.6,
-          "pose": "nose"
-        }
-      ],
+      "actors": [],
       "highlight": [
         "scorching",
         "bake"
@@ -85,49 +67,42 @@
           "heat",
           "stink"
         ],
-        "seed": 9
+        "seed": 9,
+        "walkers": [
+          {
+            "fig": "fig-gent",
+            "side": 1,
+            "u0": 0.5,
+            "u1": 0.66,
+            "lane": 0.4,
+            "pose": "nose",
+            "look": 0
+          },
+          {
+            "fig": "fig-lady",
+            "side": 1,
+            "u0": 0.74,
+            "u1": 0.6,
+            "lane": 0.75,
+            "pose": "nose",
+            "look": 1,
+            "delay": 10
+          },
+          {
+            "fig": "fig-gent",
+            "side": 1,
+            "u0": 0.3,
+            "u1": 0.42,
+            "lane": 0.6,
+            "pose": "nose",
+            "look": 3
+          }
+        ]
       }
     },
     {
       "line": "[ominous] The smell was so strong that people simply called it the Great Stink.",
-      "actors": [
-        {
-          "icon": "fig-lady",
-          "x": 0.8,
-          "y": 0.22,
-          "path": [
-            [
-              0.98,
-              0.22
-            ],
-            [
-              0.76,
-              0.22
-            ]
-          ],
-          "size": 0.6,
-          "pose": "nose"
-        },
-        {
-          "icon": "fig-gent",
-          "x": 0.9,
-          "y": 0.3,
-          "path": [
-            [
-              1.06,
-              0.3
-            ],
-            [
-              0.86,
-              0.3
-            ]
-          ],
-          "count": 2,
-          "spread": 0.2,
-          "size": 0.62,
-          "pose": "nose"
-        }
-      ],
+      "actors": [],
       "highlight": [
         "strong",
         "Great",
@@ -141,7 +116,46 @@
           "stink",
           "fumes"
         ],
-        "seed": 21
+        "seed": 21,
+        "walkers": [
+          {
+            "fig": "fig-lady",
+            "side": 1,
+            "u0": 0.52,
+            "u1": 0.68,
+            "lane": 0.45,
+            "pose": "nose",
+            "look": 0
+          },
+          {
+            "fig": "fig-gent",
+            "side": 1,
+            "u0": 0.78,
+            "u1": 0.62,
+            "lane": 0.7,
+            "pose": "nose",
+            "look": 1
+          },
+          {
+            "fig": "fig-gent",
+            "side": 1,
+            "u0": 0.36,
+            "u1": 0.48,
+            "lane": 0.3,
+            "pose": "nose",
+            "look": 2,
+            "delay": 15
+          },
+          {
+            "fig": "fig-mp",
+            "side": -1,
+            "u0": 0.32,
+            "u1": 0.44,
+            "lane": 0.5,
+            "pose": "nose",
+            "look": 1
+          }
+        ]
       },
       "stamp": "THE GREAT STINK"
     },
@@ -216,41 +230,7 @@
     },
     {
       "line": "[warm] Many of them still work today. All because London smelled so bad that Parliament nearly ran away.",
-      "actors": [
-        {
-          "icon": "fig-lady",
-          "x": 0.85,
-          "y": 0.22,
-          "path": [
-            [
-              0.98,
-              0.22
-            ],
-            [
-              0.75,
-              0.22
-            ]
-          ],
-          "size": 0.6
-        },
-        {
-          "icon": "fig-gent",
-          "x": 0.92,
-          "y": 0.3,
-          "path": [
-            [
-              1.05,
-              0.3
-            ],
-            [
-              0.85,
-              0.3
-            ]
-          ],
-          "size": 0.62,
-          "pose": "nose"
-        }
-      ],
+      "actors": [],
       "highlight": [
         "still",
         "today"
@@ -264,7 +244,42 @@
         "fx": [
           "glow"
         ],
-        "seed": 33
+        "seed": 33,
+        "walkers": [
+          {
+            "fig": "fig-lady",
+            "side": 1,
+            "u0": 0.5,
+            "u1": 0.68,
+            "lane": 0.4,
+            "look": 2
+          },
+          {
+            "fig": "fig-gent",
+            "side": 1,
+            "u0": 0.56,
+            "u1": 0.72,
+            "lane": 0.75,
+            "look": 4
+          },
+          {
+            "fig": "fig-gent",
+            "side": 1,
+            "u0": 0.8,
+            "u1": 0.64,
+            "lane": 0.55,
+            "look": 0,
+            "delay": 20
+          },
+          {
+            "fig": "fig-lady",
+            "side": -1,
+            "u0": 0.34,
+            "u1": 0.46,
+            "lane": 0.5,
+            "look": 4
+          }
+        ]
       }
     }
   ]

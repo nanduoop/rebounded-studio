@@ -109,7 +109,7 @@ export const SetBackdrop: React.FC<{ set: ISet; t: number; dur: number; layer: "
   const L = (d: number, kids: React.ReactNode) => <g transform={`translate(${dx(d)} ${dy(d)})`}>{kids}</g>;
   const fx = set.fx ?? [];
 
-  if (set.kind === "thames" && layer === "back") return <ThamesSet time={time} water={set.water} t={t} seed={set.seed} outfall={set.outfall} layer="back" dx={dx} />;
+  if (set.kind === "thames" && layer === "back") return <ThamesSet time={time} water={set.water} t={t} seed={set.seed} outfall={set.outfall} walkers={(set as any).walkers} layer="back" dx={dx} />;
   if (layer === "front") {
     // foreground silhouettes + atmosphere, drawn over the subjects
     const fr = rng((set.seed ?? 5) + 99);

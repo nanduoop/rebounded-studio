@@ -10,6 +10,7 @@ import {
 import { loadFont } from "@remotion/fonts";
 import { SetBackdrop, ISet, groundY, depthScale, easeIO } from "./Sets";
 import { figureSvg } from "./Figures";
+import { peopleSvg } from "./People";
 import { JourneyScene } from "./Journey";
 import { WestminsterScene, CommonsScene, PortraitScene, SewerMapScene } from "./Specials";
 import { THAMES_TOP } from "./Thames";
@@ -140,7 +141,7 @@ const SetActor: React.FC<{ a: IIcon; t: number; dur: number; fps: number }> = ({
         opacity: ent, transform: `rotate(${rot}deg) scale(${sc}) scaleX(${flip})`, transformOrigin: "50% 100%", zIndex: Math.round(y * 100) }}>
         <div style={{ position: "absolute", left: "15%", right: "15%", bottom: -14, height: 28, borderRadius: "50%", background: "rgba(20,15,10,0.35)", filter: "blur(6px)" }} />
         <svg viewBox="0 0 512 512" width={size} height={size} style={{ position: "absolute", overflow: "visible", filter: "drop-shadow(-4px -2px 0 rgba(255,226,160,0.55)) drop-shadow(0 0 1px rgba(255,236,190,0.5))" }}
-          dangerouslySetInnerHTML={{ __html: (fig ? figureSvg(a.icon, swing, -swing, (a as any).pose) ?? "" : a.body ?? "").replace(/currentColor/g, col) }} />
+          dangerouslySetInnerHTML={{ __html: (fig && !a.color ? peopleSvg(a.icon, swing, -swing, (a as any).pose, k) : undefined) ?? (fig ? figureSvg(a.icon, swing, -swing, (a as any).pose) ?? "" : a.body ?? "").replace(/currentColor/g, col) }} />
       </div>);
   }
   return <>{out}</>;
@@ -196,6 +197,38 @@ const Captions: React.FC<{ words: IWord[]; t: number; hl: string[]; top?: number
         return <span key={k} style={{ fontFamily: "Anton", fontSize: fs, textTransform: "uppercase", lineHeight: 1.1, display: "inline-block",
           color: key ? C.gold : "#fffaf0", opacity: on ? 1 : (top < 1000 ? 0.38 : 0), transform: `translateY(${y}px)`,
           WebkitTextStroke: `12px ${C.ink}`, paintOrder: "stroke fill" }}>{w.text.replace(/[,;:]$/, "")}</span>;
+      })}
+    </div>
+  );
+};
+
+// v7 captions (owner note on 104 v6: full-screen type too eye-catching; smaller and better animated).
+// Smaller, only spoken words show, each word springs up and settles, key words get a gold underline that draws in.
+const SoftCaptions: React.FC<{ words: IWord[]; t: number; hl: string[]; top?: number; fs?: number }> = ({ words, t, hl, top = 700, fs = 74 }) => {
+  if (!words.length) return null;
+  const groups: IWord[][] = []; let cur: IWord[] = [];
+  words.forEach((w) => { cur.push(w); if (cur.length >= 4 || /[.,?!:;]$/.test(w.text)) { groups.push(cur); cur = []; } });
+  if (cur.length) groups.push(cur);
+  let g = groups.findIndex((gr) => t < gr[gr.length - 1].f1 + 4);
+  if (g < 0) g = groups.length - 1;
+  if (t < groups[0][0].f0 - 2) return null;
+  const gr = groups[g];
+  const end = gr[gr.length - 1].f1 + 4, next = groups[g + 1];
+  const out = next ? interpolate(t, [end - 3, end], [1, 0], clamp) : 1;
+  const hls = hl.map(clean);
+  return (
+    <div style={{ position: "absolute", top, left: 110, right: 110, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 18px", opacity: out }}>
+      {gr.map((w, k) => {
+        const lt = t - w.f0; const on = lt >= 0; const key = hls.includes(clean(w.text));
+        const sp = on ? spring({ frame: lt, fps: 30, config: { damping: 12, stiffness: 180, mass: 0.6 } }) : 0;
+        const y = (1 - sp) * 26, sc = 0.82 + 0.18 * sp;
+        const ul = key && on ? interpolate(lt, [2, 9], [0, 1], { ...clamp, easing: OUT }) : 0;
+        return <span key={k} style={{ position: "relative", fontFamily: "Anton", fontSize: fs, textTransform: "uppercase", lineHeight: 1.12, display: "inline-block",
+          color: key ? C.gold : "#fffaf0", opacity: on ? Math.min(1, sp * 1.4) : 0, transform: `translateY(${y}px) scale(${sc})`, transformOrigin: "50% 80%",
+          WebkitTextStroke: `7px ${C.ink}`, paintOrder: "stroke fill", textShadow: "0 5px 14px rgba(20,14,8,0.35)" }}>
+          {w.text.replace(/[,;:]$/, "")}
+          {key && <span style={{ position: "absolute", left: 0, bottom: 2, height: 9, width: `${ul * 100}%`, background: C.gold, borderRadius: 5, boxShadow: `0 0 0 4px ${C.ink}` }} />}
+        </span>;
       })}
     </div>
   );
@@ -284,7 +317,7 @@ const SetShort: React.FC<{ timeline: ITimeline }> = ({ timeline }) => {
       </AbsoluteFill>
       <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(30,18,8,0.55) 100%)" }} />
       {s.stamp && <Card text={s.stamp} t={t - (s.stampFrame ?? 15)} />}
-      <Captions words={s.words} t={t} hl={s.highlight ?? []} top={620} fs={136} />
+      <SoftCaptions words={s.words} t={t} hl={s.highlight ?? []} />
       <div style={{ position: "absolute", top: 0, left: 0, height: 12, width: `${(f / Math.max(1, timeline.totalFrames)) * 100}%`, background: C.red }} />
       <div style={{ position: "absolute", top: 120, left: 0, right: 0, textAlign: "center", fontFamily: "DM Sans", fontWeight: 800, fontSize: 36,
         letterSpacing: 8, color: "#fff6e2", opacity: 0.8, textShadow: "0 2px 8px rgba(0,0,0,0.5)" }}>{timeline.series}</div>

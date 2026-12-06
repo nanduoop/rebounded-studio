@@ -3,6 +3,10 @@
 // trees, a stone bridge, a soft pale skyline and boats with wakes. Drawn in code, not traced; 1858-correct
 // landmarks (Westminster clock tower, Victoria Tower, St Paul's dome; no Tower Bridge, no Shard).
 import React from "react";
+import { peopleSvg } from "./People";
+import { figureSvg } from "./Figures";
+
+export interface Walker { fig: string; side?: number; u0: number; u1?: number; lane?: number; pose?: string; look?: number; speed?: number; delay?: number }
 
 const X0 = -160, W = 1400;
 const rng = (seed: number) => { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); };
@@ -72,7 +76,7 @@ const Skyline: React.FC<{ pal: Pal; y: number }> = ({ pal, y }) => {
   );
 };
 
-export const ThamesSet: React.FC<{ time?: string; water?: string; t: number; seed?: number; outfall?: boolean; boats?: boolean; layer: "back" | "front"; dx: (d: number) => number }> = ({ time = "day", water, t, seed = 3, outfall, boats = true, layer, dx }) => {
+export const ThamesSet: React.FC<{ time?: string; water?: string; t: number; seed?: number; outfall?: boolean; boats?: boolean; walkers?: Walker[]; layer: "back" | "front"; dx: (d: number) => number }> = ({ time = "day", water, t, seed = 3, outfall, boats = true, walkers = [], layer, dx }) => {
   const base = PALS[time] ?? PALS.day;
   const pal: Pal = water === "sewage" ? { ...base, water0: "#9c8f45", water1: "#56481f", hi: "#d9c98a" } : water === "clean" ? { ...base, water0: PALS.day.water0, water1: PALS.day.water1, hi: "#ffffff" } : base;
   const r = rng(seed);
@@ -93,14 +97,52 @@ export const ThamesSet: React.FC<{ time?: string; water?: string; t: number; see
     </g>;
   }
 
-  // trees along both banks, sorted far to near
-  const trees: { x: number; y: number; s: number }[] = [];
+  // v7: a paved embankment promenade runs along both banks (people walk HERE, never on the trees);
+  // trees stand behind it, sorted far to near together with the walkers so near trees hide far people
+  const wallOut = (u: number) => hw(u) + 40 * (0.3 + u);
+  const pw = (u: number) => 36 + 200 * u;
+  const prom = (side: number) => {
+    const inner = us.map((u) => [cx(u) + side * wallOut(u), yAt(u) + 6 * u]);
+    const outer = us.map((u) => [cx(u) + side * (wallOut(u) + pw(u)), yAt(u) + 6 * u]);
+    return `M ${inner.map((p) => p.join(" ")).join(" L ")} L ${outer.slice().reverse().map((p) => p.join(" ")).join(" L ")} Z`;
+  };
+  const paving = mixc(pal.stone, "#ffffff", 0.35), kerb = mixc(pal.stoneDk, "#000000", 0.1);
+  const items: { y: number; el: React.ReactNode }[] = [];
   for (let i = 0; i < 48; i++) {
     const u = 0.05 + r() * 0.85, side = r() > 0.5 ? 1 : -1;
-    const x = cx(u) + side * (hw(u) + 60 + r() * 260 * (0.4 + u));
-    trees.push({ x, y: yAt(u) + 20, s: 0.35 + Math.pow(u, 1.2) * 2.0 });
+    const x = cx(u) + side * (wallOut(u) + pw(u) + 40 + r() * 260 * (0.4 + u));
+    const tr = { x, y: yAt(u) + 20, s: 0.35 + Math.pow(u, 1.2) * 2.0 };
+    items.push({ y: tr.y, el: <Tree key={`t${i}`} x={tr.x} y={tr.y} s={tr.s} pal={pal} r={r} /> });
   }
-  trees.sort((a, b) => a.y - b.y);
+  // gas lamps along the river railing
+  for (let i = 0; i < 6; i++) for (const side of [-1, 1]) {
+    const u = 0.1 + i * 0.15, x = cx(u) + side * (wallOut(u) + 6 + 8 * u), y = yAt(u) + 6 * u, s = 0.2 + 0.9 * u;
+    items.push({ y: y - 1, el: <g key={`l${i}${side}`} transform={`translate(${x} ${y}) scale(${s})`}>
+      <rect x={-5} y={-230} width={10} height={230} fill="#2a2a30" /><rect x={-14} y={-12} width={28} height={12} fill="#2a2a30" />
+      <path d="M-20 -232 L20 -232 L14 -272 L-14 -272 Z" fill="#fff2b0" stroke="#2a2a30" strokeWidth={5} /><path d="M-22 -272 L22 -272 L0 -292 Z" fill="#2a2a30" />
+    </g> });
+  }
+  walkers.forEach((w, i) => {
+    const lt = Math.max(0, t - (w.delay ?? 0));
+    const v = (w.speed ?? 0.0011) * Math.sign((w.u1 ?? w.u0 - 0.2) - w.u0);
+    const lim = w.u1 ?? w.u0 - 0.2;
+    let u = w.u0 + v * lt; if ((v > 0 && u > lim) || (v < 0 && u < lim)) u = lim;
+    const side = w.side ?? 1, lane = w.lane ?? 0.45;
+    const x = cx(u) + side * (wallOut(u) + pw(u) * lane), y = yAt(u) + 6 * u;
+    const s = 0.08 + 0.6 * Math.pow(u, 1.1);
+    const moving = u !== lim;
+    const sw = moving ? Math.sin((lt * Math.abs(v) * 2600) + i) * 22 : 0;
+    const bob = moving ? -Math.abs(Math.sin(lt * Math.abs(v) * 2600 + i)) * 6 : 0;
+    // face the way they move on screen
+    const dxdu = (cx(u + 0.01) + side * (wallOut(u + 0.01) + pw(u + 0.01) * lane)) - x;
+    const flip = (dxdu * v) < 0 ? -1 : 1;
+    const svg = peopleSvg(w.fig, sw, -sw, w.pose, w.look ?? i) ?? (figureSvg(w.fig, sw, -sw, w.pose) ?? "").replace(/currentColor/g, "#1c2233");
+    items.push({ y, el: <g key={`w${i}`} transform={`translate(${x} ${y + bob * s}) scale(${s * flip} ${s}) translate(-256 -500)`}>
+      <ellipse cx={256} cy={502} rx={110} ry={16} fill="#000" opacity={0.22} />
+      <g dangerouslySetInnerHTML={{ __html: svg }} />
+    </g> });
+  });
+  items.sort((a, b) => a.y - b.y);
   // water highlight strokes drift downstream (toward camera)
   const strokes = Array.from({ length: 34 }).map((_, i) => {
     const u = ((i * 0.618 + t * 0.0016) % 1), side = ((i * 37) % 100) / 100 - 0.5;
@@ -154,9 +196,10 @@ export const ThamesSet: React.FC<{ time?: string; water?: string; t: number; see
         <rect x={X0} y={THAMES_TOP - 6} width={W} height={1200} fill={`url(#tgr-${time})`} />
         {/* soft bands of light on the grass */}
         {[0.15, 0.35, 0.6].map((u, i) => <ellipse key={i} cx={cx(u) + (i % 2 ? 1 : -1) * (hw(u) + 260)} cy={yAt(u) + 40} rx={260 + 300 * u} ry={40 + 60 * u} fill="#ffffff" opacity={0.12} />)}
+        <path d={prom(-1)} fill={paving} stroke={kerb} strokeWidth={3} /><path d={prom(1)} fill={paving} stroke={kerb} strokeWidth={3} />
         <path d={wallL} fill={pal.stone} /><path d={wallR} fill={pal.stoneDk} />
         <path d={river} fill={`url(#twa-${time}-${water})`} />
-        {strokes}{debris}
+        <clipPath id={`rclip-${time}-${water}`}><path d={river} /></clipPath><g clipPath={`url(#rclip-${time}-${water})`}>{strokes}{debris}</g>
         {/* old Westminster Bridge: stone arches across the far reach */}
         <g>
           <rect x={cx(bu) - hw(bu) - 80} y={by - 46} width={2 * hw(bu) + 160} height={26} fill={pal.stone} />
@@ -170,7 +213,7 @@ export const ThamesSet: React.FC<{ time?: string; water?: string; t: number; see
         </g>}
         {boats && boat((0.2 + t * 0.0018) % 1, 0, "st")}
         {boats && boat(1 - ((0.3 + t * 0.0012) % 1), 1, "rw")}
-        {trees.map((tr, i) => <Tree key={i} x={tr.x} y={tr.y} s={tr.s} pal={pal} r={r} />)}
+        {items.map((it) => it.el)}
       </>)}
       {time === "smog" && <rect x={X0} y={0} width={W} height={1920} fill="#b5a860" opacity={0.18} />}
     </svg>
