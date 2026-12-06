@@ -1,0 +1,598 @@
+{
+  "title": "America and Britain Almost Went to War Over a Pig",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1859, America and Britain nearly went to war. Over one pig.",
+      "actors": [
+        {
+          "icon": "fig-soldier",
+          "x": 0.2,
+          "y": 0.8,
+          "path": [
+            [
+              -0.05,
+              0.85
+            ],
+            [
+              0.25,
+              0.85
+            ]
+          ],
+          "count": 3,
+          "spread": 0.3,
+          "size": 0.9
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.8,
+          "y": 0.8,
+          "path": [
+            [
+              1.05,
+              0.85
+            ],
+            [
+              0.75,
+              0.85
+            ]
+          ],
+          "count": 3,
+          "spread": 0.3,
+          "size": 0.9,
+          "flip": true
+        },
+        {
+          "icon": "pig",
+          "x": 0.5,
+          "y": 0.92,
+          "size": 0.6,
+          "motion": "grow",
+          "at": "pig"
+        }
+      ],
+      "highlight": [
+        "war",
+        "pig"
+      ],
+      "stamp": "SAN JUAN ISLAND, 1859",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "smoke"
+        ],
+        "pan": "in",
+        "seed": 3
+      }
+    },
+    {
+      "line": "[measured] Both countries claimed the same little island, and their settlers farmed it side by side.",
+      "actors": [
+        {
+          "icon": "wood-cabin",
+          "x": 0.25,
+          "y": 0.2,
+          "size": 0.85
+        },
+        {
+          "icon": "barn",
+          "x": 0.75,
+          "y": 0.2,
+          "size": 0.9
+        },
+        {
+          "icon": "farmer",
+          "x": 0.3,
+          "y": 0.8,
+          "path": [
+            [
+              0.15,
+              0.82
+            ],
+            [
+              0.35,
+              0.8
+            ]
+          ],
+          "size": 0.95
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.7,
+          "y": 0.8,
+          "path": [
+            [
+              0.85,
+              0.82
+            ],
+            [
+              0.65,
+              0.8
+            ]
+          ],
+          "size": 0.95
+        },
+        {
+          "icon": "sheep",
+          "x": 0.55,
+          "y": 0.5,
+          "path": [
+            [
+              0.45,
+              0.5
+            ],
+            [
+              0.6,
+              0.52
+            ]
+          ],
+          "count": 4,
+          "spread": 0.3,
+          "size": 0.45
+        }
+      ],
+      "highlight": [
+        "same",
+        "side"
+      ],
+      "stamp": "SHARED ISLAND",
+      "stampAt": 0.5,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[measured] Then one June morning, an American farmer named Lyman Cutlar caught a pig eating his potatoes.",
+      "actors": [
+        {
+          "icon": "wood-cabin",
+          "x": 0.75,
+          "y": 0.25,
+          "size": 0.9
+        },
+        {
+          "icon": "farmer",
+          "x": 0.25,
+          "y": 0.88,
+          "path": [
+            [
+              0.1,
+              0.9
+            ],
+            [
+              0.28,
+              0.88
+            ]
+          ],
+          "size": 1.0,
+          "motion": "shake",
+          "at": "caught"
+        },
+        {
+          "icon": "potato",
+          "x": 0.6,
+          "y": 0.9,
+          "count": 5,
+          "spread": 0.25,
+          "size": 0.25
+        },
+        {
+          "icon": "pig",
+          "x": 0.62,
+          "y": 0.85,
+          "size": 0.65,
+          "motion": "hop",
+          "at": "pig"
+        }
+      ],
+      "highlight": [
+        "Cutlar",
+        "pig",
+        "potatoes"
+      ],
+      "stamp": "JUNE 15, 1859",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 7,
+        "shot": "medium"
+      }
+    },
+    {
+      "line": "[ominous] So he shot it. The pig belonged to the British Hudson's Bay Company.",
+      "actors": [
+        {
+          "icon": "farmer",
+          "x": 0.3,
+          "y": 0.88,
+          "size": 1.0
+        },
+        {
+          "icon": "musket",
+          "x": 0.42,
+          "y": 0.6,
+          "size": 0.45,
+          "motion": "tilt",
+          "at": "shot"
+        },
+        {
+          "icon": "pig",
+          "x": 0.65,
+          "y": 0.9,
+          "size": 0.6,
+          "motion": "tilt",
+          "at": "shot"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.85,
+          "y": 0.75,
+          "path": [
+            [
+              1.05,
+              0.75
+            ],
+            [
+              0.85,
+              0.75
+            ]
+          ],
+          "count": 2,
+          "spread": 0.15,
+          "size": 0.85,
+          "at": "British"
+        }
+      ],
+      "highlight": [
+        "shot",
+        "British"
+      ],
+      "stamp": "HUDSON'S BAY CO.",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "smoke"
+        ],
+        "pan": "left",
+        "seed": 7
+      }
+    },
+    {
+      "line": "[measured] The farmer offered ten dollars. The British threatened to arrest him. So America sent soldiers.",
+      "actors": [
+        {
+          "icon": "fig-soldier",
+          "x": 0.5,
+          "y": 0.8,
+          "path": [
+            [
+              -0.1,
+              0.85
+            ],
+            [
+              0.55,
+              0.85
+            ]
+          ],
+          "count": 6,
+          "spread": 0.45,
+          "size": 0.9,
+          "at": "soldiers"
+        },
+        {
+          "icon": "flag-objective",
+          "x": 0.75,
+          "y": 0.4,
+          "size": 0.6,
+          "motion": "drop",
+          "at": "America"
+        },
+        {
+          "icon": "bugle-call",
+          "x": 0.2,
+          "y": 0.35,
+          "size": 0.4,
+          "motion": "tilt",
+          "at": "sent"
+        }
+      ],
+      "highlight": [
+        "ten",
+        "arrest",
+        "soldiers"
+      ],
+      "stamp": "CAPT. PICKETT",
+      "stampAt": 0.7,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "dust"
+        ],
+        "pan": "right",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[ominous] Britain answered with warships. Soon there were five, carrying two thousand men and 167 guns.",
+      "actors": [
+        {
+          "icon": "galleon",
+          "x": 0.5,
+          "y": 0.1,
+          "path": [
+            [
+              1.1,
+              0.12
+            ],
+            [
+              0.55,
+              0.12
+            ]
+          ],
+          "count": 5,
+          "spread": 0.7,
+          "size": 0.75,
+          "at": "warships"
+        },
+        {
+          "icon": "cannon",
+          "x": 0.3,
+          "y": 0.9,
+          "count": 3,
+          "spread": 0.4,
+          "size": 0.5,
+          "motion": "grow",
+          "at": "guns"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.7,
+          "y": 0.85,
+          "count": 4,
+          "spread": 0.35,
+          "size": 0.85
+        }
+      ],
+      "highlight": [
+        "warships",
+        "167"
+      ],
+      "stamp": "167 GUNS",
+      "stampAt": 0.75,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "smoke"
+        ],
+        "pan": "left",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[softly] The Americans dug in with 461 soldiers and fourteen cannons. Everyone waited for the first shot.",
+      "actors": [
+        {
+          "icon": "cannon",
+          "x": 0.35,
+          "y": 0.75,
+          "count": 4,
+          "spread": 0.5,
+          "size": 0.6
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.5,
+          "y": 0.9,
+          "count": 7,
+          "spread": 0.7,
+          "size": 0.85,
+          "motion": "walk"
+        },
+        {
+          "icon": "campfire",
+          "x": 0.8,
+          "y": 0.6,
+          "size": 0.45,
+          "motion": "float"
+        }
+      ],
+      "highlight": [
+        "461",
+        "first",
+        "shot"
+      ],
+      "stamp": "STANDOFF",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "battle",
+        "landmark": false,
+        "time": "night",
+        "fx": [
+          "smoke",
+          "glow"
+        ],
+        "pan": "in",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[calm] But here's the part. A British admiral refused to start a war over a squabble about a pig.",
+      "actors": [
+        {
+          "icon": "galleon",
+          "x": 0.6,
+          "y": 0.12,
+          "size": 0.9
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 1.05,
+          "motion": "shake",
+          "at": "refused"
+        },
+        {
+          "icon": "pig-face",
+          "x": 0.68,
+          "y": 0.45,
+          "size": 0.45,
+          "motion": "drop",
+          "at": "pig"
+        }
+      ],
+      "highlight": [
+        "refused",
+        "squabble",
+        "pig"
+      ],
+      "stamp": "ADM. BAYNES",
+      "stampAt": 0.4,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 19,
+        "shot": "medium"
+      }
+    },
+    {
+      "line": "[measured] So both armies just shared the island for twelve years, until a German Kaiser gave it to America.",
+      "actors": [
+        {
+          "icon": "fig-soldier",
+          "x": 0.25,
+          "y": 0.85,
+          "path": [
+            [
+              0.15,
+              0.85
+            ],
+            [
+              0.35,
+              0.85
+            ]
+          ],
+          "count": 3,
+          "spread": 0.25,
+          "size": 0.85
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.75,
+          "y": 0.85,
+          "path": [
+            [
+              0.85,
+              0.85
+            ],
+            [
+              0.65,
+              0.85
+            ]
+          ],
+          "count": 3,
+          "spread": 0.25,
+          "size": 0.85,
+          "flip": true
+        },
+        {
+          "icon": "campfire",
+          "x": 0.5,
+          "y": 0.8,
+          "size": 0.5
+        },
+        {
+          "icon": "imperial-crown",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.45,
+          "motion": "drop",
+          "at": "Kaiser"
+        }
+      ],
+      "highlight": [
+        "shared",
+        "twelve",
+        "Kaiser"
+      ],
+      "stamp": "1859 TO 1872",
+      "stampAt": 0.5,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "glow"
+        ],
+        "pan": "right",
+        "seed": 23
+      }
+    },
+    {
+      "line": "[warm] Two empires, thousands of men, 167 guns. And in the whole war, the only casualty was the pig.",
+      "actors": [
+        {
+          "icon": "pig",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.9,
+          "motion": "float"
+        },
+        {
+          "icon": "laurel-crown",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "pig"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.5,
+          "y": 0.6,
+          "count": 6,
+          "spread": 0.8,
+          "size": 0.7
+        }
+      ],
+      "highlight": [
+        "167",
+        "only",
+        "pig"
+      ],
+      "stamp": "CASUALTIES: 1 PIG",
+      "stampAt": 0.7,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "glow"
+        ],
+        "pan": "in",
+        "seed": 29,
+        "shot": "medium"
+      }
+    }
+  ]
+}
