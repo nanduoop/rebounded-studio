@@ -97,3 +97,26 @@ Render: 80.3 s, 1080x1920, technical QC all green (-14.6 LUFS, no black or froze
 2. Add a close `veracruz` framing (`shot: "close"`, one ship big in the foreground firing) for the hook and "cannons pounded".
 3. Add SFX when rendering on the Mac (`SFX_DIR`): cannon `bighit` on every broadside and the salute, glass on "looted", crowd ambience in the mob shot, drum under the funeral.
 4. Delay the leg in scene 15 by ~20 frames, or start the crowd path earlier.
+
+---
+
+## Fix pass 3 (Claude Code, Dec 6 2026 21:25Z): self-score 6.8/10, still just under the 7/10 bar
+
+The 12:58Z list sat for 8 h with no Codex commit, so I did it. No credits spent (free Kokoro voice again; ElevenLabs VO has not been made for 003). Render: 80.3 s, 1080x1920, technical QC all green (-14.6 LUFS, no black or frozen frames). Sheet: `ink_contact_sheet.jpg` (one frame every 2.5 s), `preview.mp4` is 540x960.
+
+**Fixed from the pass-2 list:**
+1. Room variety: the run of identical offices is broken up. "Worth less than a thousand / demanded sixty thousand" now plays outside the smashed bakery, with the chef shouting next to the 60,000 bill. "Mexico ignored him" is the Mexican cabinet, with the letter dropped on the floor and the chef storming in. "The real reason" is a new **counting house** (`office` nation `bank`: ledger shelves, a strongbox with a spinning dial, coin stacks growing on the desk, franc sacks), not the Paris room again. There are now 4 different rooms (Mexico, Paris, counting house, London) and the Paris room appears once.
+2. Close ship: `veracruz` now takes `near: true`, which adds one French warship big in the foreground, firing broadsides with cannonballs arcing at the fort. It's used on the hook and on "cannons pounded".
+3. Not done: SFX still need the Mac render with `SFX_DIR`.
+4. 1844 mob: the crowd now leads and the leg is dragged behind them, so there's no lone leg sliding in first. The first ~1 s is the empty torch-lit plaza on "Two years later", which works as an establishing beat.
+
+**Why it is 6.8, not 7 (honest):**
+1. Still no SFX: no cannon booms, glass, crowd or drums. This is the biggest retention gap, and it only needs the Mac render.
+2. The same `fig-mp` official stands in for the Mexican minister, the Paris clerk, the banker and the British envoy, so characters blur across rooms. They need distinct figures (Mexican minister in a sash, a French banker in a waistcoat).
+3. The big foreground ship's sails are plain cream boxes. They need shading or curve to look like canvas.
+4. Minor, carried over: the tipped column in the last shot, and "poems" is only a gent with a scroll.
+
+### Fix list (to reach 7)
+1. Render on the Mac with `SFX_DIR`: cannon `bighit` on every broadside (hook, 0:33-0:37, 0:46) and the funeral salute, glass on "looted", crowd under the mob, drum under the funeral.
+2. Add `fig-minister` (Mexican sash) and `fig-banker` to PeopleMx.ts, and use them in scenes 5, 7 and 12.
+3. Shade the sails on the `near` ship.

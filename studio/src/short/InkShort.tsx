@@ -258,7 +258,7 @@ const SPECIAL: Record<string, (sc: IScene, lt: number) => React.ReactNode> = {
   sewermap: (sc, lt) => <SewerMapScene t={lt} dur={sc.duration} />,
   // ep003 Pastry War worlds (Mexico.tsx): set {kind, time, variant | fire | nation, papers | dug, salute}
   plaza: (sc, lt) => <PlazaScene t={lt} dur={sc.duration} time={sc.set?.time} variant={(sc.set as any)?.variant} />,
-  veracruz: (sc, lt) => <VeracruzScene t={lt} dur={sc.duration} time={sc.set?.time} fire={(sc.set as any)?.fire} ships={(sc.set as any)?.ships} />,
+  veracruz: (sc, lt) => <VeracruzScene t={lt} dur={sc.duration} time={sc.set?.time} fire={(sc.set as any)?.fire} ships={(sc.set as any)?.ships} near={(sc.set as any)?.near} />,
   office: (sc, lt) => <OfficeScene t={lt} dur={sc.duration} nation={(sc.set as any)?.nation} papers={(sc.set as any)?.papers} />,
   cemetery: (sc, lt) => <CemeteryScene t={lt} dur={sc.duration} time={sc.set?.time} dug={(sc.set as any)?.dug} salute={(sc.set as any)?.salute} />,
   // portrait, then cut to the map on a word ("built")

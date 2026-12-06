@@ -9,38 +9,33 @@
    "set": {
     "kind": "veracruz",
     "fire": true,
-    "ships": 7
+    "ships": 5,
+    "near": true
    },
    "actors": [
     {
-     "icon": "fig-cannon",
-     "x": 0.2,
-     "y": 0.08,
-     "size": 0.55
-    },
-    {
      "icon": "fig-mexsoldier",
-     "x": 0.45,
+     "x": 0.55,
      "y": 0.12,
      "size": 0.42,
      "count": 3,
      "spread": 0.25,
      "path": [
       [
-       0.1,
+       0.35,
        0.12
       ],
       [
-       0.5,
+       0.7,
        0.12
       ]
      ]
     },
     {
      "icon": "fig-cake",
-     "x": 0.74,
+     "x": 0.22,
      "y": 0.1,
-     "size": 0.62,
+     "size": 0.6,
      "motion": "grow",
      "delay": 14
     }
@@ -165,21 +160,22 @@
   {
    "line": "[deadpan] His shop was worth less than a thousand pesos. He demanded sixty thousand.",
    "set": {
-    "kind": "office",
-    "nation": "mexico"
+    "kind": "plaza",
+    "time": "dusk",
+    "variant": "looted"
    },
    "actors": [
     {
      "icon": "fig-chef",
-     "x": 0.28,
-     "y": 0.8,
-     "size": 0.98,
+     "x": 0.3,
+     "y": 0.75,
+     "size": 0.9,
      "pose": "shout"
     },
     {
      "icon": "fig-bill",
-     "x": 0.7,
-     "y": 0.75,
+     "x": 0.72,
+     "y": 0.8,
      "size": 0.78,
      "pose": "60k",
      "motion": "grow",
@@ -197,24 +193,42 @@
    "line": "[storytelling] Mexico ignored him. So he wrote a complaint to the King of France.",
    "set": {
     "kind": "office",
-    "nation": "france"
+    "nation": "mexico"
    },
    "actors": [
     {
-     "icon": "fig-king",
-     "x": 0.65,
-     "y": 0.75,
-     "size": 1.04,
-     "pose": "write"
+     "icon": "fig-mp",
+     "x": 0.7,
+     "y": 0.78,
+     "size": 1.0,
+     "flip": true
     },
     {
      "icon": "envelope",
-     "x": 0.3,
-     "y": 0.65,
-     "size": 0.33,
+     "x": 0.42,
+     "y": 0.92,
+     "size": 0.3,
      "color": "gold",
      "motion": "drop",
-     "delay": 30
+     "delay": 10
+    },
+    {
+     "icon": "fig-chef",
+     "x": 0.18,
+     "y": 0.85,
+     "size": 0.9,
+     "pose": "angry",
+     "delay": 40,
+     "path": [
+      [
+       -0.1,
+       0.88
+      ],
+      [
+       0.18,
+       0.85
+      ]
+     ]
     }
    ],
    "highlight": [
@@ -267,7 +281,9 @@
    "line": "[firm] Six hundred thousand pesos. Mexico said no.",
    "set": {
     "kind": "office",
-    "nation": "mexico"
+    "nation": "mexico",
+    "shot": "close",
+    "hero": 0
    },
    "actors": [
     {
@@ -339,7 +355,8 @@
    "set": {
     "kind": "veracruz",
     "fire": true,
-    "ships": 8
+    "ships": 6,
+    "near": true
    },
    "actors": [
     {
@@ -359,13 +376,6 @@
        0.12
       ]
      ]
-    },
-    {
-     "icon": "fig-cannon",
-     "x": 0.82,
-     "y": 0.06,
-     "size": 0.5,
-     "flip": true
     }
    ],
    "highlight": [
@@ -472,27 +482,26 @@
    "line": "[explaining] This was never about pastries. France wanted money, and the cake shop was the perfect excuse.",
    "set": {
     "kind": "office",
-    "nation": "france",
-    "papers": true
+    "nation": "bank"
    },
    "actors": [
     {
-     "icon": "fig-king",
-     "x": 0.62,
-     "y": 0.8,
-     "size": 1.04
+     "icon": "fig-mp",
+     "x": 0.5,
+     "y": 0.78,
+     "size": 1.0
     },
     {
      "icon": "fig-cake",
-     "x": 0.25,
+     "x": 0.2,
      "y": 0.95,
-     "size": 0.45,
+     "size": 0.42,
      "motion": "grow",
      "delay": 60
     },
     {
      "icon": "money-stack",
-     "x": 0.85,
+     "x": 0.78,
      "y": 0.95,
      "size": 0.39,
      "color": "gold",
@@ -648,11 +657,11 @@
      "pose": "bone",
      "path": [
       [
-       0.95,
+       1.2,
        0.87
       ],
       [
-       0.25,
+       0.62,
        0.87
       ]
      ]
@@ -667,11 +676,11 @@
      "spread": 0.4,
      "path": [
       [
-       1.25,
+       0.92,
        0.8
       ],
       [
-       0.5,
+       0.25,
        0.8
       ]
      ]

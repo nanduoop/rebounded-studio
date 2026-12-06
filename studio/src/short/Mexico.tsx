@@ -154,7 +154,7 @@ const Ship: React.FC<{ x: number; y: number; s: number; t: number; fire?: boolea
     {fire && [0, 1, 2].map((i) => { const ph = ((t + k * 13 + i * 13) % 40) / 40; return <circle key={`sm${i}`} cx={-250 - ph * 140} cy={40 - ph * 70} r={30 + ph * 70} fill="#e8e0d0" opacity={0.7 * (1 - ph)} />; })}
   </g>;
 };
-export const VeracruzScene: React.FC<{ t: number; dur: number; fire?: boolean; time?: string; ships?: number }> = ({ t, dur, fire, time = "day", ships = 6 }) => {
+export const VeracruzScene: React.FC<{ t: number; dur: number; fire?: boolean; time?: string; ships?: number; near?: boolean }> = ({ t, dur, fire, time = "day", ships = 6, near }) => {
   const hits = fire ? [0, 1, 2, 3].map((i) => ((t + i * 19) % 46)) : [];
   return (
     <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
@@ -196,6 +196,11 @@ export const VeracruzScene: React.FC<{ t: number; dur: number; fire?: boolean; t
             <circle cx={x - 20} cy={1230 - k * 120} r={50 + k * 80} fill="#8a8274" opacity={0.6} />
           </g> : <g key={i} opacity={1 - k}><path d={`M ${x - 40} 1600 Q ${x} ${1600 - 260 * Math.sin(k * Math.PI)} ${x + 40} 1600 Z`} fill="#dff0f4" /><ellipse cx={x} cy={1600} rx={60 + k * 60} ry={12} fill="#eef6f8" /></g>;
         })}
+        {/* near: one French warship big in the foreground, broadside firing at the fort */}
+        {near && <g>
+          <Ship k={3} t={t} fire x={800} y={1740} s={1.2} />
+          {[0, 1].map((i) => { const ph = ((t + 3 * 13 + i * 20) % 40) / 40; return ph < 0.5 ? <circle key={`ball${i}`} cx={512 - ph * 2 * 300} cy={1794 - ph * 2 * 420 + ph * ph * 4 * 140} r={12} fill={INK} /> : null; })}
+        </g>}
         {fire && Array.from({ length: 5 }).map((_, i) => { const ph = ((t * 0.8 + i * 24) % 120) / 120; return <circle key={`s${i}`} cx={-100 + i * 260 + ph * 80} cy={1240 - ph * 500} r={60 + ph * 120} fill="#6a6458" opacity={0.45 * (1 - ph)} />; })}
       </g>
     </svg>
@@ -206,6 +211,7 @@ export const VeracruzScene: React.FC<{ t: number; dur: number; fire?: boolean; t
 export const OfficeScene: React.FC<{ t: number; dur: number; nation?: string; papers?: boolean }> = ({ t, dur, nation = "france", papers }) => {
   const P = nation === "mexico" ? { wall: "#2f6a4a", trim: "#e0b44a", floor: "#6a3a1e", drape: "#b8282e" }
     : nation === "britain" ? { wall: "#7a2a2e", trim: "#e0b44a", floor: "#4a2e1c", drape: "#1f3a6e" }
+    : nation === "bank" ? { wall: "#4a4a2a", trim: "#c8a040", floor: "#3a2a1a", drape: "#2a4a3a" }
     : { wall: "#2e4a8a", trim: "#e0b44a", floor: "#7a4a2a", drape: "#8a1f2a" };
   const stack = papers ? interpolate(t, [0, dur * 0.8], [2, 16], clamp) : 0;
   return (
@@ -244,8 +250,19 @@ export const OfficeScene: React.FC<{ t: number; dur: number; nation?: string; pa
           <g transform="translate(400 -20)"><rect x={-20} y={-30} width={40} height={30} fill="#2a2a34" stroke={INK} strokeWidth={3} /><path d="M 0 -30 q 30 -70 60 -90" stroke="#fbf8f0" strokeWidth={6} fill="none" /></g>
           {Array.from({ length: Math.floor(stack) }).map((_, i) => <rect key={i} x={150 + (i % 2) * 6} y={-30 - i * 12} width={150} height={12} fill={i % 3 ? "#f4ecd8" : "#e8dcc0"} stroke={INK} strokeWidth={2} />)}
           {papers && <rect x={150} y={-30 - Math.floor(stack) * 12 - interpolate((t % 20) / 20, [0, 1], [180, 0])} width={150} height={12} fill="#f4ecd8" stroke={INK} strokeWidth={2} opacity={stack >= 16 ? 0 : 1} />}
+          {nation === "bank" && <g>
+            {[0, 1, 2, 3, 4].map((c) => Array.from({ length: 4 + ((c * 3) % 5) + Math.floor(interpolate(t, [0, dur * 0.7], [0, 4], clamp)) }).map((_, i) => <ellipse key={`${c}-${i}`} cx={40 + c * 46} cy={-24 - i * 9} rx={20} ry={6} fill={i % 2 ? "#e8c45a" : "#d4a83a"} stroke={INK} strokeWidth={2} />))}
+            <g transform="translate(300 -40) rotate(-4)"><rect x={0} y={-10} width={170} height={30} fill="#7a1f1f" stroke={INK} strokeWidth={4} /><rect x={8} y={-18} width={154} height={10} fill="#f4ecd8" stroke={INK} strokeWidth={2} /><line x1={85} y1={-18} x2={85} y2={20} stroke={INK} strokeWidth={3} /></g>
+          </g>}
           {nation === "britain" && <g transform="translate(200 -24)"><rect x={0} y={-6} width={110} height={10} fill="#f4ecd8" stroke={INK} strokeWidth={3} /><circle cx={90} cy={-2} r={12} fill="#b8282e" stroke={INK} strokeWidth={3} /></g>}
         </g>
+        {nation === "bank" && <g>
+          <g transform="translate(150 360)"><rect x={-120} y={-10} width={240} height={300} fill="#5a3a1e" stroke={INK} strokeWidth={6} />
+            {[0, 1, 2].map((r) => Array.from({ length: 9 }).map((_, i) => <rect key={`${r}-${i}`} x={-108 + i * 24} y={10 + r * 95} width={20} height={78} fill={["#7a1f1f", "#1f3a6e", "#2e5a3a", "#8a6a2a"][(i + r) % 4]} stroke={INK} strokeWidth={2} />))}</g>
+          <g transform="translate(860 1330)"><rect x={-110} y={-170} width={220} height={190} rx={10} fill="#3a3a44" stroke={INK} strokeWidth={6} /><circle cx={0} cy={-80} r={40} fill="#5a5a66" stroke="#c8a040" strokeWidth={6} />
+            {[0, 1, 2, 3].map((k) => <line key={k} x1={0} y1={-80} x2={Math.cos(k * 1.57 + t / 20) * 36} y2={-80 + Math.sin(k * 1.57 + t / 20) * 36} stroke="#c8a040" strokeWidth={5} />)}</g>
+          {[[120, 1400], [230, 1420], [60, 1460]].map(([x, y], i) => <g key={i} transform={`translate(${x} ${y})`}><path d="M -50 0 Q -70 -70 -20 -90 L -30 -110 L 30 -110 L 20 -90 Q 70 -70 50 0 Z" fill="#c8a870" stroke={INK} strokeWidth={5} /><text x={0} y={-30} textAnchor="middle" fontSize={40} fontWeight={800} fill={INK}>₣</text></g>)}
+        </g>}
         {/* chandelier */}
         <g transform={`translate(420 ${-20 + Math.sin(t / 30) * 3})`}><rect x={-3} y={0} width={6} height={200} fill={P.trim} /><path d="M -120 220 Q 0 290 120 220" stroke={P.trim} strokeWidth={10} fill="none" />
           {[-120, -60, 0, 60, 120].map((x) => <g key={x}><rect x={x - 5} y={190 + Math.abs(x) * 0.2} width={10} height={30} fill="#fbf8f0" /><circle cx={x} cy={180 + Math.abs(x) * 0.2} r={8} fill="#ffd25a" /><circle cx={x} cy={180 + Math.abs(x) * 0.2} r={30} fill="#ffd25a" opacity={0.2} /></g>)}</g>
