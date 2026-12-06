@@ -50,3 +50,25 @@ The technical table above passes, but the picture does not. This was rendered on
 6. Draw the setting in its period: a low adobe and stone town, cobbles, and 1830s uniforms.
 7. Keep every character fully inside the frame, and don't crossfade crowds over other scenes.
 8. Trim to about 75 s.
+
+---
+
+## Fix pass (Claude Code, Dec 6 2026 03:30Z): ported to the Shorts ink-scene format, self-score 5/10, still below the 7/10 bar
+
+Nobody had picked up the needs:fix for 12 h, so I rebuilt 003 as `short.json` in the owner-approved Shorts look (InkShort v7, the 104 Great Stink format) instead of the rejected 2D stick engine. The voice is free local Kokoro (`bm_george`, speed 1.3) and no credits were spent. Render: 80.3 s, technical QC all green (-14.6 LUFS). The contact sheet is `ink_contact_sheet.jpg`, one frame every 5 s. To render it you need the InkShort engine on `claude/project-thread-29bsd7` (PR #13): `scripts/render_short.sh episodes/003-pastry-war`. No SFX were used; add the owner's SFX library on the Mac.
+
+**Fixed from the 3/10 list:** the black void is gone (#2). The leftover "THE BOSTON POST" prop is gone (#3). The modern skyline and tarmac are replaced with a period town and 1830s figures (#6). The runtime is cut from 91 to 80 s and the script tightened (#8). Every scene now has camera drift plus walkers, ships or crowds, so nothing holds still for 5 to 9 s (#4). The script beats now have on-screen objects: a fleet of 6 ships, a fort under fire, a cannon blast plus the leg, a coffin procession plus a cannon plus poems, and the crowd dragging the leg (#5).
+
+**Why it is still 5/10 (honest):**
+1. Too many scenes are thin: two or three icons on an empty ground (the bill, "Mexico said no", "perfect excuse", Britain). That breaks the owner's "full staged world" rule.
+2. The settings read as Europe, not Mexico. The skyline is a church-spire town, and Britain and the French King share the same generic palace. There is no adobe or Veracruz harbour set, and no San Juan de Ulúa fortress (it is a small fort icon).
+3. There is no Santa Anna character. He is a cavalry icon, then a leg icon. His one leg (crutch or peg leg) never appears on him, and the whole story turns on that leg.
+4. Remontel is the generic top-hat gent with a gold chef-hat icon, not a pastry chef.
+5. The ships and soldiers are dark silhouettes next to the full-colour gent, so the styles mix.
+6. There are no SFX yet: no cannon booms, crowd or funeral drums.
+
+### Fix list for the next pass (engine work, belongs on the Shorts engine branch)
+1. Add Mexico sets to Sets.tsx: an adobe and stone 1830s town square with a bakery storefront (sign "PÂTISSERIE REMONTEL"), and a Veracruz sea set with the San Juan de Ulúa fortress walls plus a ship line, cannon flashes and splash.
+2. Add People/Figures: `fig-chef` (whites + toque), `fig-santaanna` (general's uniform, then a version with a peg leg or crutch), `fig-mexsoldier` and `fig-french-sailor` in colour.
+3. Restage the thin scenes as rooms with people: a French ministry with clerks stacking the bill, a Mexican cabinet saying no, and a treaty table with a British envoy.
+4. Add cannon and funeral SFX from the HDD library when rendering on the Mac.
