@@ -42,7 +42,7 @@
    "emotion": "urgent",
    "bg": "town",
    "camera": "shake",
-   "caption": "1919",
+   "caption": "21 DEAD",
    "cast": [
     {
      "char": "worker",
@@ -62,7 +62,7 @@
     "keys": [
      {
       "boston": "wave",
-      "frame": "wide",
+      "frame": "low",
       "dir": 0,
       "move": "shake"
      }
@@ -236,8 +236,8 @@
      },
      {
       "boston": "volume",
-      "frame": "medium",
-      "dir": 0,
+      "frame": "wide",
+      "dir": 12,
       "move": "push",
       "on": "holding"
      }
@@ -363,14 +363,14 @@
     "keys": [
      {
       "boston": "leak",
-      "frame": "insert",
-      "dir": 0,
-      "move": "push"
+      "frame": "medium",
+      "dir": -15,
+      "move": "pan-right"
      },
      {
       "boston": "bucket",
       "frame": "medium",
-      "dir": 0,
+      "dir": 12,
       "move": "push",
       "on": "brought"
      }
@@ -497,18 +497,18 @@
       "move": "pull"
      },
      {
-      "boston": "paint-detail",
-      "frame": "close",
-      "dir": 0,
+      "boston": "paint",
+      "frame": "wide",
+      "dir": -20,
       "move": "push",
       "on": "so"
      },
      {
       "boston": "seam",
-      "frame": "insert",
-      "dir": 0,
+      "frame": "wide",
+      "dir": 10,
       "move": "push",
-      "on": "hide"
+      "on": "It"
      }
     ]
    },
@@ -683,7 +683,7 @@
      },
      {
       "boston": "rivets",
-      "frame": "close",
+      "frame": "wide",
       "dir": 0,
       "move": "shake",
       "on": "like"
@@ -782,14 +782,14 @@
     "keys": [
      {
       "boston": "rupture",
-      "frame": "wide",
+      "frame": "vast",
       "dir": 0,
       "move": "shake"
      },
      {
       "boston": "rush",
       "frame": "wide",
-      "dir": 0,
+      "dir": 20,
       "move": "pan-right",
       "on": "everything"
      }
@@ -917,9 +917,9 @@
       "move": "pull"
      },
      {
-      "boston": "rush",
-      "frame": "wide",
-      "dir": 0,
+      "boston": "street",
+      "frame": "low",
+      "dir": -20,
       "move": "shake",
       "on": "street"
      }
@@ -1031,13 +1031,13 @@
      {
       "boston": "wreck",
       "frame": "wide",
-      "dir": 0,
+      "dir": -12,
       "move": "shake"
      },
      {
       "boston": "train",
       "frame": "wide",
-      "dir": 0,
+      "dir": 15,
       "move": "rise",
       "on": "supports"
      }
@@ -1133,7 +1133,7 @@
      {
       "boston": "mass",
       "frame": "wide",
-      "dir": 0,
+      "dir": -25,
       "move": "push",
       "on": "But"
      },
@@ -1333,15 +1333,15 @@
      },
      {
       "boston": "trapped",
-      "frame": "close",
-      "dir": 0,
+      "frame": "medium",
+      "dir": -15,
       "move": "push",
       "on": "People"
      },
      {
       "boston": "rescue",
       "frame": "wide",
-      "dir": 0,
+      "dir": 10,
       "move": "pull",
       "on": "About"
      }
@@ -1615,23 +1615,22 @@
     "light": "day",
     "keys": [
      {
-      "boston": "court",
+      "boston": "blame",
       "frame": "medium",
       "dir": 0,
       "move": "push"
      },
      {
       "boston": "test",
-      "frame": "medium",
-      "dir": 0,
+      "frame": "wide",
+      "dir": -10,
       "move": "push",
-      "on": "tank",
-      "light": "day"
+      "on": "tank"
      },
      {
-      "boston": "court",
+      "boston": "verdict",
       "frame": "medium",
-      "dir": -13,
+      "dir": -8,
       "move": "push",
       "on": "After"
      }
@@ -1814,7 +1813,7 @@
      {
       "boston": "park",
       "frame": "medium",
-      "dir": 0,
+      "dir": -12,
       "move": "push",
       "on": "smelled"
      }
