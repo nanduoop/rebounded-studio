@@ -912,9 +912,9 @@
     "keys": [
      {
       "boston": "crest",
-      "frame": "aerial",
+      "frame": "tower",
       "dir": 0,
-      "move": "pull"
+      "move": "push"
      },
      {
       "boston": "street",
@@ -1132,9 +1132,9 @@
      },
      {
       "boston": "mass",
-      "frame": "wide",
-      "dir": -25,
-      "move": "push",
+      "frame": "low",
+      "dir": 0,
+      "move": "shake",
       "on": "But"
      },
      {
@@ -1630,7 +1630,7 @@
      {
       "boston": "verdict",
       "frame": "medium",
-      "dir": -8,
+      "dir": 8,
       "move": "push",
       "on": "After"
      }
@@ -1813,7 +1813,7 @@
      {
       "boston": "park",
       "frame": "medium",
-      "dir": -12,
+      "dir": 0,
       "move": "push",
       "on": "smelled"
      }
