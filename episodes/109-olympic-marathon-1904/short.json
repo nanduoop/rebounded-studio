@@ -1,0 +1,696 @@
+{
+  "title": "The 1904 Olympic Marathon Was Won by a Car",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1904, the first man to finish the Olympic marathon had ridden eleven miles of it in a car.",
+      "actors": [
+        {
+          "icon": "run",
+          "x": 0.5,
+          "y": 0.85,
+          "path": [
+            [
+              0.1,
+              0.88
+            ],
+            [
+              0.6,
+              0.85
+            ]
+          ],
+          "count": 3,
+          "spread": 0.3,
+          "size": 0.85
+        },
+        {
+          "icon": "jeep",
+          "x": 0.5,
+          "y": 0.6,
+          "path": [
+            [
+              -0.2,
+              0.6
+            ],
+            [
+              1.2,
+              0.6
+            ]
+          ],
+          "at": "car",
+          "size": 0.8
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.85,
+          "y": 0.3,
+          "count": 4,
+          "spread": 0.3,
+          "size": 0.6
+        }
+      ],
+      "highlight": [
+        "Olympic",
+        "eleven",
+        "car"
+      ],
+      "stamp": "ST. LOUIS, 1904",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "heat",
+        "fx": [
+          "dust",
+          "heat"
+        ],
+        "pan": "right",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[measured] It was August in St. Louis. Ninety degrees, dirt roads, and thirty-two men lined up.",
+      "actors": [
+        {
+          "icon": "run",
+          "x": 0.5,
+          "y": 0.85,
+          "path": [
+            [
+              0.3,
+              0.86
+            ],
+            [
+              0.7,
+              0.84
+            ]
+          ],
+          "count": 8,
+          "spread": 0.7,
+          "at": "thirty-two",
+          "size": 0.8
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.25,
+          "y": 0.35,
+          "count": 5,
+          "spread": 0.4,
+          "size": 0.6
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.75,
+          "y": 0.35,
+          "count": 4,
+          "spread": 0.35,
+          "size": 0.6
+        },
+        {
+          "icon": "flag-objective",
+          "x": 0.15,
+          "y": 0.6,
+          "motion": "drop",
+          "at": "lined",
+          "size": 0.5
+        }
+      ],
+      "highlight": [
+        "Ninety",
+        "dirt",
+        "thirty-two"
+      ],
+      "stamp": "AUGUST 30, 1904",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "heat",
+        "fx": [
+          "dust",
+          "heat"
+        ],
+        "pan": "in",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[ominous] The organizer believed thirst was good for runners. So the whole course had just one water stop.",
+      "actors": [
+        {
+          "icon": "well",
+          "x": 0.75,
+          "y": 0.3,
+          "motion": "grow",
+          "at": "one",
+          "size": 0.7
+        },
+        {
+          "icon": "run",
+          "x": 0.4,
+          "y": 0.85,
+          "path": [
+            [
+              0.0,
+              0.86
+            ],
+            [
+              0.5,
+              0.84
+            ]
+          ],
+          "count": 4,
+          "spread": 0.45,
+          "size": 0.85
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.2,
+          "y": 0.4,
+          "motion": "shake",
+          "at": "believed",
+          "size": 0.65
+        }
+      ],
+      "highlight": [
+        "thirst",
+        "one",
+        "water"
+      ],
+      "stamp": "1 WATER STOP",
+      "stampAt": 0.7,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "heat",
+        "fx": [
+          "heat",
+          "dust"
+        ],
+        "pan": "right",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[measured] A Cuban mailman, Félix Carvajal, ran in long trousers after gambling away his travel money.",
+      "actors": [
+        {
+          "icon": "run",
+          "x": 0.5,
+          "y": 0.86,
+          "path": [
+            [
+              0.15,
+              0.88
+            ],
+            [
+              0.6,
+              0.86
+            ]
+          ],
+          "at": "Carvajal",
+          "size": 1.0
+        },
+        {
+          "icon": "trousers",
+          "x": 0.78,
+          "y": 0.35,
+          "motion": "drop",
+          "at": "trousers",
+          "size": 0.4
+        },
+        {
+          "icon": "coins",
+          "x": 0.25,
+          "y": 0.35,
+          "motion": "tilt",
+          "at": "gambling",
+          "size": 0.4
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.85,
+          "y": 0.6,
+          "count": 3,
+          "spread": 0.25,
+          "size": 0.6
+        }
+      ],
+      "highlight": [
+        "mailman",
+        "trousers",
+        "gambling"
+      ],
+      "stamp": "FÉLIX CARVAJAL, CUBA",
+      "stampAt": 0.4,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "dust"
+        ],
+        "pan": "right",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[warm] Halfway, he ate rotten apples from an orchard, got cramps, and took a nap. He still finished fourth.",
+      "actors": [
+        {
+          "icon": "fruit-tree",
+          "x": 0.5,
+          "y": 0.25,
+          "count": 5,
+          "spread": 0.9,
+          "size": 0.9
+        },
+        {
+          "icon": "shiny-apple",
+          "x": 0.45,
+          "y": 0.55,
+          "count": 4,
+          "spread": 0.3,
+          "motion": "drop",
+          "at": "apples",
+          "size": 0.3
+        },
+        {
+          "icon": "person",
+          "x": 0.5,
+          "y": 0.85,
+          "motion": "tilt",
+          "at": "nap",
+          "size": 0.95
+        },
+        {
+          "icon": "sleepy",
+          "x": 0.62,
+          "y": 0.6,
+          "motion": "float",
+          "at": "nap",
+          "size": 0.35
+        },
+        {
+          "icon": "run",
+          "x": 0.8,
+          "y": 0.85,
+          "path": [
+            [
+              1.1,
+              0.86
+            ],
+            [
+              0.7,
+              0.84
+            ]
+          ],
+          "count": 2,
+          "spread": 0.2,
+          "size": 0.7
+        }
+      ],
+      "highlight": [
+        "rotten",
+        "nap",
+        "fourth"
+      ],
+      "stamp": "4TH PLACE",
+      "stampAt": 0.85,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 19,
+        "shot": "medium"
+      }
+    },
+    {
+      "line": "[measured] Another runner, Len Taunyane, was chased a mile off course by wild dogs.",
+      "actors": [
+        {
+          "icon": "run",
+          "x": 0.6,
+          "y": 0.85,
+          "path": [
+            [
+              0.3,
+              0.86
+            ],
+            [
+              1.1,
+              0.8
+            ]
+          ],
+          "at": "chased",
+          "size": 0.9
+        },
+        {
+          "icon": "jumping-dog",
+          "x": 0.3,
+          "y": 0.88,
+          "path": [
+            [
+              -0.2,
+              0.9
+            ],
+            [
+              0.85,
+              0.84
+            ]
+          ],
+          "count": 3,
+          "spread": 0.2,
+          "at": "dogs",
+          "size": 0.6
+        },
+        {
+          "icon": "barn",
+          "x": 0.2,
+          "y": 0.25,
+          "size": 0.8
+        },
+        {
+          "icon": "windmill",
+          "x": 0.75,
+          "y": 0.2,
+          "size": 0.8
+        }
+      ],
+      "highlight": [
+        "chased",
+        "mile",
+        "dogs"
+      ],
+      "stamp": "LEN TAUNYANE",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "dust"
+        ],
+        "pan": "right",
+        "seed": 23
+      }
+    },
+    {
+      "line": "[measured] Meanwhile, Fred Lorz got cramps at mile nine, hopped in a car, and rode eleven miles.",
+      "actors": [
+        {
+          "icon": "run",
+          "x": 0.3,
+          "y": 0.86,
+          "motion": "shake",
+          "at": "cramps",
+          "size": 0.9
+        },
+        {
+          "icon": "jeep",
+          "x": 0.5,
+          "y": 0.65,
+          "path": [
+            [
+              -0.25,
+              0.65
+            ],
+            [
+              1.25,
+              0.62
+            ]
+          ],
+          "at": "car",
+          "size": 0.85
+        },
+        {
+          "icon": "run",
+          "x": 0.7,
+          "y": 0.86,
+          "path": [
+            [
+              0.55,
+              0.87
+            ],
+            [
+              0.9,
+              0.86
+            ]
+          ],
+          "count": 2,
+          "spread": 0.2,
+          "size": 0.75
+        }
+      ],
+      "highlight": [
+        "cramps",
+        "car",
+        "eleven"
+      ],
+      "stamp": "FRED LORZ, MILE 9",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "heat",
+        "fx": [
+          "dust",
+          "heat"
+        ],
+        "pan": "right",
+        "seed": 29
+      }
+    },
+    {
+      "line": "[calm] When the car broke down, he jogged into the stadium first, and the crowd cheered him as the winner.",
+      "actors": [
+        {
+          "icon": "car-wheel",
+          "x": 0.2,
+          "y": 0.6,
+          "motion": "tilt",
+          "at": "broke",
+          "size": 0.4
+        },
+        {
+          "icon": "run",
+          "x": 0.5,
+          "y": 0.86,
+          "path": [
+            [
+              0.1,
+              0.88
+            ],
+            [
+              0.55,
+              0.86
+            ]
+          ],
+          "at": "jogged",
+          "size": 1.0
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.35,
+          "count": 7,
+          "spread": 0.8,
+          "motion": "float",
+          "at": "cheered",
+          "size": 0.6
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.5,
+          "y": 0.45,
+          "count": 5,
+          "spread": 0.7,
+          "size": 0.6
+        },
+        {
+          "icon": "checkered-flag",
+          "x": 0.8,
+          "y": 0.55,
+          "motion": "drop",
+          "at": "winner",
+          "size": 0.55
+        }
+      ],
+      "highlight": [
+        "broke",
+        "first",
+        "winner"
+      ],
+      "stamp": "\"WINNER\"",
+      "stampAt": 0.8,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "glow"
+        ],
+        "pan": "in",
+        "seed": 31
+      }
+    },
+    {
+      "line": "[ominous] But here's the part. The real winner, Thomas Hicks, was kept going with egg whites, brandy and strychnine. Rat poison.",
+      "actors": [
+        {
+          "icon": "run",
+          "x": 0.5,
+          "y": 0.86,
+          "path": [
+            [
+              0.3,
+              0.87
+            ],
+            [
+              0.5,
+              0.86
+            ]
+          ],
+          "motion": "shake",
+          "at": "Hicks",
+          "size": 1.0
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.75,
+          "y": 0.8,
+          "path": [
+            [
+              0.85,
+              0.82
+            ],
+            [
+              0.65,
+              0.8
+            ]
+          ],
+          "count": 2,
+          "spread": 0.15,
+          "size": 0.85
+        },
+        {
+          "icon": "raw-egg",
+          "x": 0.25,
+          "y": 0.4,
+          "motion": "drop",
+          "at": "egg",
+          "size": 0.35
+        },
+        {
+          "icon": "wine-bottle",
+          "x": 0.5,
+          "y": 0.35,
+          "motion": "drop",
+          "at": "brandy",
+          "size": 0.4
+        },
+        {
+          "icon": "poison-bottle",
+          "x": 0.75,
+          "y": 0.35,
+          "motion": "drop",
+          "at": "strychnine",
+          "size": 0.45
+        }
+      ],
+      "highlight": [
+        "Hicks",
+        "strychnine",
+        "poison"
+      ],
+      "stamp": "THOMAS HICKS",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "heat",
+        "fx": [
+          "heat",
+          "dust"
+        ],
+        "pan": "in",
+        "seed": 37,
+        "shot": "medium"
+      }
+    },
+    {
+      "line": "[softly] He won in the slowest time in Olympic history. Because in 1904, the fastest thing in the marathon was a car.",
+      "actors": [
+        {
+          "icon": "run",
+          "x": 0.4,
+          "y": 0.86,
+          "path": [
+            [
+              0.2,
+              0.87
+            ],
+            [
+              0.45,
+              0.86
+            ]
+          ],
+          "size": 0.9
+        },
+        {
+          "icon": "stopwatch",
+          "x": 0.25,
+          "y": 0.35,
+          "motion": "grow",
+          "at": "slowest",
+          "size": 0.45
+        },
+        {
+          "icon": "jeep",
+          "x": 0.5,
+          "y": 0.65,
+          "path": [
+            [
+              -0.25,
+              0.65
+            ],
+            [
+              1.25,
+              0.63
+            ]
+          ],
+          "at": "car",
+          "size": 0.85
+        },
+        {
+          "icon": "laurel-crown",
+          "x": 0.7,
+          "y": 0.35,
+          "motion": "drop",
+          "at": "won",
+          "size": 0.4
+        }
+      ],
+      "highlight": [
+        "slowest",
+        "fastest",
+        "car"
+      ],
+      "stamp": "3:28:53",
+      "stampAt": 0.4,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "dust",
+          "glow"
+        ],
+        "pan": "right",
+        "seed": 41
+      }
+    }
+  ]
+}
