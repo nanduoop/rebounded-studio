@@ -40,7 +40,7 @@ const useKit = () => {
 };
 
 /** lens blur strength by framing (px disc radius at infinity, 1080x1920) */
-const BLUR = { aerial: 2, wide: 6, medium: 14, close: 20, low: 12, feet: 18, spire: 6, insert: 24, face: 22, up: 10, vast: 4 } as const; // shallow, filmic depth of field
+const BLUR = { aerial: 2, wide: 6, medium: 14, close: 20, low: 12, feet: 18, spire: 6, insert: 24, face: 22, up: 10, vast: 4, tower: 6 } as const; // shallow, filmic depth of field
 
 const Inner: React.FC<{ kit: Kit; plans: Planned[] }> = ({ kit, plans }) => {
   const f = useCurrentFrame();

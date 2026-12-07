@@ -7,7 +7,7 @@ import { D0, V3 } from "../bridge/story";
 import type { BostonBeat } from "./Boston";
 import type { CrowdKind } from "./crowd";
 
-export type Frame = "aerial" | "wide" | "medium" | "close" | "low" | "feet" | "spire" | "insert" | "face" | "up" | "vast";
+export type Frame = "aerial" | "wide" | "medium" | "close" | "low" | "feet" | "spire" | "insert" | "face" | "up" | "vast" | "tower";
 export type Move = "push" | "pull" | "pan-left" | "pan-right" | "shake" | "rise";
 export type Move2 = Move | "crash";
 /** one camera set-up; at / crowd / props / light override the scene's so every shot can show its own literal picture,
@@ -30,6 +30,7 @@ const LENS: Record<Frame, { d: number; y: number; ly: number; fov: number }> = {
   face: { d: 1.25, y: 1.62, ly: 1.6, fov: 28 },
   up: { d: 4.4, y: 1.0, ly: 3.1, fov: 46 },
   spire: { d: 5.5, y: 0.9, ly: 1.4, fov: 50 },
+  tower: { d: 5, y: 0.5, ly: 3.0, fov: 55 }, // street level, tilted up: something taller than the houses
   vast: { d: 19, y: 3.5, ly: 3.2, fov: 46 }, // low and far back: a whole tank or wave front in a 9:16 frame
 };
 

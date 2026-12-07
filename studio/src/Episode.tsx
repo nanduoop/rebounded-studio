@@ -135,8 +135,10 @@ export const Captions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
   const { fps } = useVideoConfig();
   // chunk per scene so a caption never runs across a scene cut
   const hi = React.useMemo(() => new Set(timeline.scenes.flatMap((s) => (s.highlight ?? []).flatMap((h) => h.split(" ").map(norm)))), [timeline]);
-  const chunks = React.useMemo(() => timeline.scenes.flatMap((s) => chunkWords(s.words, new Set((s.highlight ?? []).flatMap((h) => h.split(" ").map(norm))))), [timeline]);
-  const idx = chunks.findIndex((c, i) => frame >= c[0].start && frame < (chunks[i + 1]?.[0].start ?? c[c.length - 1].end + 10));
+  const chunks = React.useMemo(() => timeline.scenes.flatMap((s) => chunkWords(s.words, new Set((s.highlight ?? []).flatMap((h) => h.split(" ").map(norm))))
+    .map((c) => Object.assign(c, { cut: s.from + s.duration }))), [timeline]);
+  // a caption leaves at the next caption or at its scene's cut, whichever is first
+  const idx = chunks.findIndex((c, i) => frame >= c[0].start && frame < Math.min(chunks[i + 1]?.[0].start ?? c[c.length - 1].end + 10, c.cut));
   if (idx < 0) return null;
   const chunk = chunks[idx];
   const pop = spring({ frame: frame - chunk[0].start, fps, config: { damping: 12, stiffness: 220 } });
