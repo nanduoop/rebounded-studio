@@ -128,6 +128,70 @@ function Rail({ damage = false }: { damage?: boolean }) {
   </group>;
 }
 
+/** the leak: a thin glossy ribbon of molasses running down the plate seam, pooling at the foot,
+ *  and drops falling off the bottom lip into a pail that slowly fills (tank-local, front face is z = -3.35) */
+const TRICKLE: [number, number][] = [[0.18, 2.6], [0.2, 2.2], [0.17, 1.8], [0.21, 1.4], [0.19, 1.0], [0.2, 0.62]];
+function Trickle({ u }: { u: number }) {
+  const t = u * 4;
+  const wet = useSyrupMat("#5a2a10", 0.08);
+  const zf = (x: number) => -Math.sqrt(3.42 ** 2 - x * x) - 0.02;
+  return <>
+    {/* the split in the seam it weeps from */}
+    <Block p={[0.18, 2.75, zf(0.18) + 0.01]} size={[0.035, 0.35, 0.02]} color="#1b0f0a" />
+    {TRICKLE.slice(0, -1).map(([x, y], i) => {
+      const [x2, y2] = TRICKLE[i + 1];
+      const len = Math.hypot(x2 - x, y2 - y), w = 0.035 + 0.012 * i + 0.006 * Math.sin(t * 6 + i);
+      return <mesh key={i} position={[(x + x2) / 2, (y + y2) / 2, zf((x + x2) / 2) - w * 0.4]} rotation={[0, 0, Math.atan2(x2 - x, y - y2)]} material={wet}>
+        <cylinderGeometry args={[w, w * 1.05, len + 0.04, 10]} />
+      </mesh>;
+    })}
+    {/* a bead swelling at the lip of the bottom ring, then falling */}
+    <mesh position={[0.2, 0.56, zf(0.2) - 0.1]} scale={[0.07, 0.09 + 0.05 * ((t * 1.5) % 1), 0.07]} material={wet}><sphereGeometry args={[1, 14, 10]} /></mesh>
+    {[0, 0.5].map(o => {
+      const q = (t * 1.5 + o) % 1;
+      return <mesh key={o} position={[0.2, 0.5 - 0.3 * q * q, zf(0.2) - 0.12 - 0.05 * q]} scale={[0.045, 0.07 + 0.05 * q, 0.045]} material={wet}><sphereGeometry args={[1, 12, 8]} /></mesh>;
+    })}
+    {/* a tin pail under the drip, filling up */}
+    <group position={[0.2, 0, zf(0.2) - 0.32]}>
+      <Tube p={[0, 0.13, 0]} r={0.16} top={0.21} h={0.26} color="#a2adad" />
+      <mesh position={[0, 0.26, 0]}><torusGeometry args={[0.21, 0.014, 6, 24]} /><meshStandardMaterial color="#6f7a7a" /></mesh>
+      <mesh position={[0, 0.09 + 0.12 * u, 0]} rotation={[-Math.PI / 2, 0, 0]} material={wet}><circleGeometry args={[0.165 + 0.04 * u, 24]} /></mesh>
+    </group>
+    {/* a sticky puddle spreading at the foot of the tank */}
+    <mesh position={[0.45, 0.012, zf(0.4) - 0.25]} rotation={[-Math.PI / 2, 0, 0]} scale={[1.6, 0.7, 1]} material={wet}><circleGeometry args={[0.32, 28]} /></mesh>
+  </>;
+}
+
+/** the crack under the fresh paint: one jagged split that zig-zags up the plate and opens as it climbs,
+ *  a pale scraped edge along it, and a rivet at its top end popping out */
+const CRACK: [number, number][] = [[0.15, 1.0], [0.32, 1.45], [0.08, 1.9], [0.36, 2.4], [0.1, 2.85], [0.4, 3.35], [0.16, 3.8], [0.44, 4.3], [0.22, 4.8], [0.5, 5.3], [0.3, 5.8]];
+function Crack({ u }: { u: number }) {
+  const grow = Math.min(1, 0.25 + u * 1.3), open = Math.min(1, u * 1.6);
+  const zf = (x: number) => -Math.sqrt(3.37 ** 2 - x * x) - 0.025;
+  const n = CRACK.length - 1, upto = grow * n;
+  const top = CRACK[Math.min(n, Math.ceil(upto))];
+  const pop = Math.max(0, (u - 0.55) / 0.45);
+  return <>
+    {CRACK.slice(0, -1).map(([x, y], i) => {
+      if (i >= upto) return null;
+      const part = Math.min(1, upto - i);
+      const [x2b, y2b] = CRACK[i + 1];
+      const x2 = x + (x2b - x) * part, y2 = y + (y2b - y) * part;
+      const len = Math.hypot(x2 - x, y2 - y);
+      const w = (0.03 + 0.07 * open) * (1 - 0.5 * i / n);
+      return <group key={i} position={[(x + x2) / 2, (y + y2) / 2, zf((x + x2) / 2)]} rotation={[0, 0, -Math.atan2(x2 - x, y2 - y)]}>
+        <Block p={[0, 0, -0.005]} size={[w + 0.03, len + 0.04, 0.012]} color="#8e6a52" />
+        <Block p={[0, 0, -0.012]} size={[w, len + 0.03, 0.014]} color="#120905" />
+      </group>;
+    })}
+    {/* the rivet at the crack's tip shears off */}
+    <group position={[top[0] + 0.05 + 1.4 * pop, top[1] + 0.15 + 0.6 * pop - 2.5 * pop * pop, zf(top[0]) - 0.04 - 1.2 * pop]} rotation={[pop * 9, 0, pop * 6]}>
+      <Blob p={[0, 0, 0]} size={[0.07, 0.07, 0.06]} color="#c1bfb3" />
+    </group>
+    {pop > 0 && pop < 0.3 && <Blob p={[top[0] + 0.05, top[1] + 0.15, zf(top[0]) - 0.06]} size={[0.22 - 0.5 * pop, 0.22 - 0.5 * pop, 0.08]} color="#f4efe2" />}
+  </>;
+}
+
 /** rivets sit on two vertical seams off to the sides, so no plate is ever pierced by one */
 const SEAM_X = 1.95, SEAM_Z = -Math.sqrt(3.38 ** 2 - SEAM_X ** 2);
 const RIVET_Y = [0.6, 1.25, 1.9, 2.55, 3.2, 3.85, 4.5, 5.15, 5.8, 6.45, 7.1];
@@ -180,20 +244,8 @@ function Tank({ beat, u }: { beat: BostonBeat; u: number }) {
     </group>}
     {beat === "tank" && <Sign p={[0, 4.4, -3.44]} text="50 FEET" width={2.6} height={0.72} />}
     {beat === "volume" && <Sign p={[0, 4.4, -3.44]} text="8,700,000 L" width={3.0} height={0.82} />}
-    {(beat === "leak" || beat === "bucket" || beat === "paint" || beat === "paint-detail" || beat === "seam") && <>
-      {/* a weeping seam with drips that never stop */}
-      <Block p={[0.18, 1.7, -3.42]} size={[0.05, 1.6, 0.04]} color="#2a1810" />
-      {[0, 0.33, 0.66].map(o => {
-        const q = (u * 2.2 + o) % 1;
-        return <Blob key={o} p={[0.18, 0.95 - 0.9 * q, -3.5]} size={[0.07, 0.12 + 0.08 * q, 0.07]} color={syrup} />;
-      })}
-    </>}
-    {beat === "seam" && [0, 1, 2, 3, 4].map(i =>
-      // the crack keeps growing under the fresh paint
-      <group key={i} position={[0.18 + (i % 2 ? 0.14 : -0.06), 2.5 + i * 0.42 * Math.min(1, u * 1.5 + 0.3), -3.44]} rotation={[0, 0, i % 2 ? 0.6 : -0.6]}>
-        <Block p={[0, 0, 0]} size={[0.11, 0.6, 0.04]} color="#1b0f0a" />
-      </group>,
-    )}
+    {(beat === "leak" || beat === "bucket") && <Trickle u={u} />}
+    {beat === "seam" && <Crack u={u} />}
     {beat === "test" && <Sign p={[0, 4.4, -3.44]} text="WATER TEST?" width={2.8} height={0.8} />}
   </group>;
 }
@@ -210,6 +262,52 @@ type Role = keyof typeof people;
 type Item = "tin" | "pail" | "brush" | "rope" | "sandwich" | "paper" | "gavel" | "bag" | "none";
 /** each regular has one thing you recognise them by */
 const SIGNATURE: Record<Role, Item> = { worker: "tin", kid: "pail", boss: "brush", officer: "rope", lady: "sandwich", judge: "gavel" };
+
+/** each regular gets their own face, so they aren't one doll in different jackets:
+ *  the worker a dark moustache and heavy brows, the company man grey mutton-chops and a curled moustache,
+ *  the kid a ginger fringe, freckles and red cheeks, the lady rouge and a red mouth, the judge white brows and spectacles */
+const FACE: Record<Role, { skin: string; brow: string; browW: number; tilt: number }> = {
+  worker: { skin: "#e6bf98", brow: "#3a2414", browW: 0.03, tilt: 0 },
+  kid: { skin: "#f7dcc0", brow: "#b5602a", browW: 0.018, tilt: -0.15 },
+  officer: { skin: "#d6a57c", brow: "#2a1c14", browW: 0.024, tilt: 0.05 },
+  boss: { skin: "#f2d6bf", brow: "#9a958c", browW: 0.026, tilt: 0.3 },
+  lady: { skin: "#f3d9bc", brow: "#4a2a1e", browW: 0.014, tilt: -0.1 },
+  judge: { skin: "#ecd2b8", brow: "#f4f1ea", browW: 0.03, tilt: 0.2 },
+};
+
+function Face({ role, alarm }: { role: Role; alarm: boolean }) {
+  const f = FACE[role];
+  const big = role === "kid" ? 1.2 : 1; // the kid's eyes are bigger
+  const browY = alarm ? 1.565 : 1.545;
+  return <>
+    {[-0.092, 0.092].map(x => <Blob key={x} p={[x, 1.48, -0.245]} size={[0.027 * big, 0.031 * big, 0.021]} color={ink} />)}
+    {/* brows: angled in for the smug company man, raised when frightened */}
+    {[-1, 1].map(s => <group key={s} position={[s * 0.095, browY, -0.236]} rotation={[0, 0, (alarm ? -0.25 : f.tilt) * -s]}>
+      <Block p={[0, 0, 0]} size={[0.085, f.browW, 0.02]} color={f.brow} />
+    </group>)}
+    <Blob p={[0, 1.42, -0.262]} size={[0.034, 0.042, 0.03]} color={new THREE.Color(f.skin).multiplyScalar(0.88).getStyle()} />
+    {/* the big O only when frightened; otherwise a short mouth line */}
+    <Blob p={[0, 1.345, -0.25]} size={[alarm ? 0.051 : 0.045, alarm ? 0.061 : 0.012, 0.018]} color={role === "lady" ? "#9e2b2b" : ink} />
+    {role === "worker" && <Blob p={[0, 1.385, -0.256]} size={[0.085, 0.024, 0.022]} color="#3a2414" />}
+    {role === "boss" && <>
+      {/* curled grey moustache and mutton-chop whiskers */}
+      {[-1, 1].map(s => <group key={s}>
+        <group position={[s * 0.05, 1.385, -0.256]} rotation={[0, 0, s * -0.35]}><Blob p={[0, 0, 0]} size={[0.06, 0.02, 0.02]} color="#bdb8ae" /></group>
+        <Blob p={[s * 0.205, 1.4, -0.12]} size={[0.06, 0.12, 0.09]} color="#bdb8ae" />
+      </group>)}
+    </>}
+    {role === "kid" && <>
+      {/* ginger fringe under the cap, freckles, red cheeks */}
+      {[-0.11, -0.04, 0.04, 0.11].map((x, i) => <Blob key={x} p={[x, 1.6, -0.21]} size={[0.06, 0.05 + 0.012 * (i % 2), 0.04]} color="#c2652c" />)}
+      {[-1, 1].map(s => <Blob key={s} p={[s * 0.14, 1.4, -0.205]} size={[0.045, 0.03, 0.015]} color="#e8857a" />)}
+      {[[-0.12, 1.44], [-0.155, 1.425], [0.12, 1.44], [0.155, 1.425]].map(([x, y]) => <Blob key={x + ":" + y} p={[x, y, -0.218]} size={[0.008, 0.008, 0.006]} color="#a8562c" />)}
+    </>}
+    {role === "lady" && [-1, 1].map(s => <Blob key={s} p={[s * 0.14, 1.4, -0.205]} size={[0.045, 0.028, 0.015]} color="#e79a8a" />)}
+    {role === "judge" && [-1, 1].map(s => <mesh key={s} position={[s * 0.092, 1.48, -0.262]}>
+      <torusGeometry args={[0.045, 0.007, 6, 18]} /><meshStandardMaterial color="#c9a64a" />
+    </mesh>)}
+  </>;
+}
 
 function Person({ at, role, stride = 0, alarm = false, shovel = false, hose = false, item, coat: coatOver, turn = 0, wave = 0 }: {
   at: V3; role: Role; stride?: number; alarm?: boolean; shovel?: boolean; hose?: boolean; item?: Item; coat?: string; turn?: number; wave?: number;
@@ -239,9 +337,8 @@ function Person({ at, role, stride = 0, alarm = false, shovel = false, hose = fa
     <Block p={[0, 1.16, -0.25]} size={[0.12, 0.23, 0.035]} color={trim} />
     {[0.88, 1.01].map(y => <Blob key={y} p={[0, y, -0.25]} size={[0.032, 0.032, 0.02]} color={trim} />)}
     <Blob p={[0, 1.44, 0]} size={[0.28, 0.31, 0.22]} color={ink} />
-    <Blob p={[0, 1.43, -0.042]} size={[0.25, 0.28, 0.21]} color="#f1d8b9" />
-    {[-0.092, 0.092].map(x => <Blob key={x} p={[x, 1.48, -0.245]} size={[0.027, 0.031, 0.021]} color={ink} />)}
-    <Blob p={[0, 1.36, -0.25]} size={[0.051, alarm ? 0.061 : 0.013, 0.018]} color={ink} />
+    <Blob p={[0, 1.43, -0.042]} size={[0.25, 0.28, 0.21]} color={FACE[role].skin} />
+    <Face role={role} alarm={alarm} />
     {role === "boss" ? <>
       {/* top hat */}
       <Tube p={[0, 1.66, 0]} r={0.33} h={0.05} color={hat} />
@@ -586,6 +683,78 @@ function Explainer({ beat, u, t }: { beat: BostonBeat; u: number; t: number }) {
   </>;
 }
 
+/** "crews washed the streets with salt water": a fireman's hose from a hydrant throws a real jet onto the brown street,
+ *  the cobbles come up clean and wet behind it, a second man broom-sweeps the brown wash into a drain */
+function Wash({ u, t }: { u: number; t: number }) {
+  // matte materials: a glossy env-mapped sheet goes white at this grazing angle
+  const muck = useMemo(() => new THREE.MeshStandardMaterial({ color: "#5a2c12", roughness: 0.55 }), []);
+  const clean = useMemo(() => new THREE.MeshStandardMaterial({ color: "#6f6d68", roughness: 0.35 }), []);
+  useEffect(() => () => { muck.dispose(); clean.dispose(); }, [muck, clean]);
+  const N: V3 = [-0.2, 0.92, 0.55];
+  // the jet sweeps slowly across the street
+  const I: V3 = [0.15 + 0.35 * Math.sin(u * 2.4), 0, -0.45];
+  const jet = (s: number): V3 => [N[0] + (I[0] - N[0]) * s, N[1] + (I[1] - N[1]) * s + 0.35 * 4 * s * (1 - s), N[2] + (I[2] - N[2]) * s];
+  const drain: V3 = [0.8, 0, -0.7];
+  return <>
+    {/* the street still under brown syrup, and the strip already washed */}
+    <mesh position={[0, 0.012, 1]} rotation={[-Math.PI / 2, 0, 0]} material={muck}><planeGeometry args={[7, 7]} /></mesh>
+    <mesh position={[-0.35, 0.02, -0.6]} rotation={[-Math.PI / 2, 0, 0.25]} scale={[1, 0.55 + 0.35 * u, 1]} material={clean}><circleGeometry args={[1.05, 32]} /></mesh>
+    {Array.from({ length: 10 }, (_, i) => <Block key={i} p={[-1.2 + (i % 5) * 0.32, 0.024, -0.95 + Math.floor(i / 5) * 0.32]} size={[0.28, 0.01, 0.28]} color="#76746e" />)}
+    {/* hydrant and the hose snaking to the man */}
+    <group position={[-0.95, 0, 2.3]}>
+      <Tube p={[0, 0.35, 0]} r={0.14} h={0.7} color="#b3392c" />
+      <Blob p={[0, 0.72, 0]} size={[0.15, 0.1, 0.15]} color="#b3392c" />
+      <Tube p={[0.15, 0.45, 0]} r={0.05} h={0.12} color="#8a2a20" />
+    </group>
+    {[[-0.85, 2.25], [-0.55, 1.8], [-0.75, 1.3], [-0.45, 0.9], [-0.3, 0.7]].slice(0, -1).map(([x, z], i) => {
+      const [x2, z2] = [[-0.55, 1.8], [-0.75, 1.3], [-0.45, 0.9], [-0.3, 0.7]][i];
+      return <mesh key={i} position={[(x + x2) / 2, 0.05 + (i === 3 ? 0.25 : 0), (z + z2) / 2]} rotation={[Math.PI / 2, 0, -Math.atan2(x2 - x, z2 - z)]}>
+        <cylinderGeometry args={[0.05, 0.05, Math.hypot(x2 - x, z2 - z) + 0.05, 8]} /><meshStandardMaterial color="#3f3a2b" />
+      </mesh>;
+    })}
+    {/* the hoseman braced, holding the brass nozzle with both hands */}
+    <Person role="officer" at={[-0.42, 0, 0.78]} turn={-0.55} item="none" wave={1.0} stride={0.12} />
+    <group position={N} rotation={[0, 0, 0]}>
+      <mesh rotation={[0, 0, 0]} position={[0, 0, 0]}><sphereGeometry args={[0.06, 10, 8]} /><meshStandardMaterial color="#c9a14a" metalness={0.6} roughness={0.3} /></mesh>
+    </group>
+    {/* the jet: a solid white-blue arc that breaks into spray, and the splash where it hits */}
+    {Array.from({ length: 44 }, (_, i) => {
+      const s = ((i + (t * 8) % 1) / 44);
+      const p = jet(s);
+      return <mesh key={i} position={p} scale={[0.045 + 0.03 * s, 0.045 + 0.03 * s, 0.045 + 0.03 * s]}>
+        <sphereGeometry args={[1, 10, 8]} /><meshStandardMaterial color="#e3f3fa" transparent opacity={0.85} roughness={0.1} />
+      </mesh>;
+    })}
+    {Array.from({ length: 14 }, (_, i) => {
+      const q = (t * 2.2 + i * 0.37) % 1, a = i * 2.4;
+      return <mesh key={i} position={[I[0] + Math.cos(a) * 0.5 * q, 0.04 + 0.5 * q - 0.7 * q * q, I[2] + Math.sin(a) * 0.35 * q]} scale={[0.03, 0.03, 0.03]}>
+        <sphereGeometry args={[1, 8, 6]} /><meshStandardMaterial color="#f2fbff" transparent opacity={1 - q} />
+      </mesh>;
+    })}
+    <mesh position={[I[0], 0.03, I[2]]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.28, 24]} /><meshStandardMaterial color="#e7f3f5" transparent opacity={0.7} /></mesh>
+    {/* brown wash running toward the drain */}
+    {Array.from({ length: 12 }, (_, i) => {
+      const q = (t * 0.8 + i / 12) % 1;
+      return <mesh key={i} position={[I[0] + (drain[0] - I[0]) * q, 0.03, I[2] + (drain[2] - I[2]) * q + 0.05 * Math.sin(i * 3)]} rotation={[-Math.PI / 2, 0, 0.6]} scale={[0.14, 0.06, 1]}>
+        <circleGeometry args={[1, 14]} /><meshStandardMaterial color={i % 3 ? "#7a4a26" : "#d9c7a6"} roughness={0.2} />
+      </mesh>;
+    })}
+    <group position={drain}>
+      <Block p={[0, 0.02, 0]} size={[0.5, 0.03, 0.32]} color="#1c1c20" />
+      {[-0.16, -0.08, 0, 0.08, 0.16].map(x => <Block key={x} p={[x, 0.04, 0]} size={[0.025, 0.02, 0.3]} color="#5a5a60" />)}
+    </group>
+    {/* the sweeper, broom down, pushing it all to the drain */}
+    <Person role="worker" at={[0.62, 0, 0.55]} turn={0.6} item="none" wave={0.7} coat="#5a6f3a" />
+    <group position={[0.62, 0, 0.55]} rotation={[0, 0.6, 0]}>
+      <group position={[0.22, 0.95, -0.28]} rotation={[-0.75, 0, 0.25 * Math.sin(t * 5)]}>
+        <Block p={[0, -0.5, 0]} size={[0.035, 1.1, 0.035]} color="#a87949" />
+        <Block p={[0, -1.06, 0]} size={[0.42, 0.1, 0.12]} color="#5b3a26" />
+        {Array.from({ length: 8 }, (_, i) => <Block key={i} p={[-0.18 + i * 0.05, -1.15, 0]} size={[0.02, 0.1, 0.06]} color="#d2b779" />)}
+      </group>
+    </group>
+  </>;
+}
+
 /** a 1919 kitchen behind the tabletop demo: papered wall, wainscot, a frosty window, a shelf */
 function Kitchen() {
   return <>
@@ -614,7 +783,8 @@ const focus: Record<BostonBeat, V3> = {
   court: [0, 0.3, 0.6], blame: [-0.85, 0, 0.36], test: [0, 0.9, 0.6], verdict: [-0.3, 0.45, 1.6], park: [0, 0, 0.87], heat: [0, 0.1, 1.1],
 };
 
-const MASS = { z0: 8, speed: 11 };
+const MASS = { z0: 17, speed: 19 };
+const LAMPS: [number, number][] = [[-3.7, 9], [3.7, 6], [-3.7, 3.5], [3.7, 0.5], [-3.7, -2]];
 
 function Set({ beat, u, frame }: { beat: BostonBeat; u: number; frame: number }) {
   const t = frame / 30;
@@ -684,17 +854,30 @@ function Set({ beat, u, frame }: { beat: BostonBeat; u: number; frame: number })
       <Person role="worker" at={[0.3, 0, -0.6 - 1.2 * u]} alarm stride={run(3)} item="none" coat="#5a6f3a" />
     </>}
     {beat === "mass" && <>
-      {/* "moves fast": the camera runs backwards just ahead of the wave; wreckage whips past the lens */}
-      <Wall u={u} t={t} height={5.2} z0={MASS.z0} speed={MASS.speed} debris={false} />
-      {Array.from({ length: 10 }, (_, i) => {
-        const q = (u * 2.4 + i * 0.31) % 1, zf = MASS.z0 - MASS.speed * u;
-        const x = (-1.5 + ((i * 0.83) % 3)) * (1 - 0.5 * q), y = 4.2 * (1 - q) + 1.2 * q + 0.3 * Math.sin(i * 2.1);
-        const spin = q * 9 + i;
-        return <group key={i} position={[x, y, zf - 1.5 - 9.5 * q]} rotation={[spin, i, spin * 0.7]}>
-          {i % 3 === 0 ? <Tube p={[0, 0, 0]} r={0.26} top={0.22} h={0.62} color="#7c5131" />
-            : i % 3 === 1 ? <Block p={[0, 0, 0]} size={[1.4, 0.1, 0.26]} color="#a37a52" />
-            : <Block p={[0, 0, 0]} size={[0.42, 0.26, 0.3]} color={brick[i % 3]} />}
+      {/* "moves fast": from the pavement, the front races down the street toward us; lamp posts snap and a wagon is flipped as it arrives */}
+      <Wall u={u} t={t} height={5.6} z0={MASS.z0} speed={MASS.speed} debris={false} />
+      {LAMPS.map(([x, z], i) => {
+        const toe = MASS.z0 - MASS.speed * u - 3.2, hit = Math.max(0, Math.min(1, (z - toe) / 1.6));
+        const carry = Math.max(0, z - toe - 1.2) * 0.85;
+        return <group key={i} position={[x, -0.6 * hit * hit, z - carry]} rotation={[-1.35 * hit, 0, (i % 2 ? 0.3 : -0.3) * hit]}>
+          <Block p={[0, 1.6, 0]} size={[0.1, 3.2, 0.1]} color={ink} />
+          <Block p={[0, 3.25, 0]} size={[0.3, 0.38, 0.3]} color="#e8d9a8" />
+          <Block p={[0, 3.48, 0]} size={[0.38, 0.08, 0.38]} color={ink} />
         </group>;
+      })}
+      {(() => {
+        const z = 3, toe = MASS.z0 - MASS.speed * u - 3.2, hit = Math.max(0, Math.min(1, (z - toe) / 2.2));
+        return <group position={[1.5, 0.1 + 2.6 * hit, z - Math.max(0, z - toe - 0.8) * 0.9]} rotation={[-2.6 * hit, 0.4, 0.8 * hit]}>
+          <Block p={[0, 0.7, 0]} size={[1.4, 0.4, 2.2]} color="#8c5a33" />
+          {[-0.75, 0.75].map(x => <mesh key={x} position={[x, 0.4, 0.3]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.4, 0.4, 0.07, 14]} /><meshStandardMaterial color={ink} /></mesh>)}
+        </group>;
+      })()}
+      {/* speed streaks of spray thrown ahead of the lip */}
+      {Array.from({ length: 16 }, (_, i) => {
+        const zf = MASS.z0 - MASS.speed * u, q = (u * 5 + i * 0.173) % 1;
+        return <mesh key={i} position={[-4 + ((i * 2.37) % 8.5), 1.5 + ((i * 1.31) % 4.2), zf - 2.4 - 4 * q]}>
+          <boxGeometry args={[0.04, 0.04, 1.6 + (i % 3) * 0.6]} /><meshStandardMaterial color={i % 2 ? "#c8742f" : "#f1e2c4"} transparent opacity={0.65 * (1 - q)} />
+        </mesh>;
       })}
     </>}
     {beat === "rupture" && <Surge u={u} height={0.55 + 2.4 * u} start={2.5} />}
@@ -767,10 +950,7 @@ function Set({ beat, u, frame }: { beat: BostonBeat; u: number; frame: number })
       </>}
       {beat === "trapped" && <Person role="lady" at={[-0.9, -0.5, 0.8]} alarm item="none" wave={1.3} />}
     </>}
-    {beat === "wash" && <>
-      <Blob p={[0.44, 0.02, -0.78]} size={[0.63, 0.03, 0.72]} color="#777773" />
-      <Person role="worker" at={[-0.18, 0, 0.2]} hose stride={0.10 * Math.sin(frame * 0.18)} />
-    </>}
+    {beat === "wash" && <Wash u={u} t={t} />}
     {beat === "cleanup" && <Person role="worker" at={[0, 0, 0.2]} shovel stride={0.25 * Math.sin(frame * 0.14)} />}
     {court && <>
       {/* panelled courtroom: raised bench with the judge, the company's table, the press */}
@@ -781,7 +961,8 @@ function Set({ beat, u, frame }: { beat: BostonBeat; u: number; frame: number })
       <Person role="judge" at={[0, 0.9, 2.5]} wave={beat === "verdict" ? 0.8 + 0.6 * Math.max(0, Math.sin(u * 12)) : 0} item="gavel" />
       <Block p={[0, 0.56, 0.9]} size={[2.75, 1.12, 0.65]} color="#6a4434" />
       <Sign p={[1.0, 0.87, 0.565]} width={0.98} height={0.3} text="HEARING" />
-      <Person role="boss" at={[-0.55, 0, 0.36]} item={beat === "blame" ? "paper" : "none"} wave={beat === "blame" ? 1.0 : 0} />
+      <Person role="boss" at={[-0.55, 0, 0.36]} item={beat === "blame" ? "paper" : "none"} wave={beat === "blame" ? 1.0 : 0}
+        turn={beat === "verdict" ? 0.55 : 0} alarm={beat === "verdict" && u > 0.5} />
       {beat === "blame" && <group position={[-1.15, 0, 0.15]}>
         {/* the company's story, pinned up on an easel for the press */}
         <Block p={[0, 0.6, 0.06]} size={[0.06, 1.2, 0.06]} color={ink} />
@@ -795,6 +976,7 @@ function Set({ beat, u, frame }: { beat: BostonBeat; u: number; frame: number })
 }
 
 const WAVE_BEATS = new globalThis.Set<BostonBeat>(["wave", "crest", "rush", "street", "mass"]);
+const LATE = new globalThis.Set<BostonBeat>(["cleanup", "wash", "harbor", "park", "heat"]);
 
 export function Boston({ plans }: { plans: Planned[] }) {
   const frame = useCurrentFrame();
@@ -802,22 +984,38 @@ export function Boston({ plans }: { plans: Planned[] }) {
   const { k, p, u } = at(plans, frame);
   const beat = k.boston ?? "tank";
   // "mass" keeps the lens a few metres ahead of the moving front
-  const fp: V3 = beat === "mass" ? [0, 0.6, MASS.z0 - MASS.speed * u - 4.8] : focus[beat];
-  const c = camFor(k, fp, u, frame / 30);
+  const c = camFor(k, focus[beat], u, frame / 30);
+  if (beat === "mass") {
+    // a fixed lens on the left pavement, panning to keep the front in frame as it races toward us
+    const zf = MASS.z0 - MASS.speed * u;
+    c.pos = [-4.4, 1.25 + 0.05 * Math.sin(frame * 1.7) * u, -6.5];
+    c.look = [0.4, 2.3, Math.max(-2, zf - 1)];
+    c.fov = 64;
+    c.roll = 0.03 * Math.sin(frame * 1.3) * u;
+  }
   const cam = camera as THREE.PerspectiveCamera;
+  if (beat === "verdict") {
+    // company man waist-up in the foreground, the judge and the verdict board above him, all in one frame
+    c.pos = [-2.3 + 0.12 * u, 1.35, -2.6 + 0.3 * u];
+    c.look = [0.05, 1.85, 1.5];
+    c.fov = 52;
+  }
   cam.position.set(...c.pos);
   cam.up.set(0, 1, 0);
   cam.lookAt(...c.look);
   cam.rotateZ(c.roll ?? 0);
   cam.fov = c.fov;
   cam.updateProjectionMatrix();
-  const golden = (k.light ?? p.shot.light) === "golden";
+  // three light moods: clear winter noon; amber dusk only for the rescue; a clear, blue late afternoon for the clean-up,
+  // harbour and park, so the second half isn't one orange haze
+  const late = LATE.has(beat);
+  const golden = !late && (k.light ?? p.shot.light) === "golden";
+  const sky = late ? "#9ec8de" : golden ? "#e2a77a" : "#a3bec8";
   return <>
-    {/* two light moods: clear winter noon, and a low amber late-afternoon for the aftermath */}
-    <color attach="background" args={[golden ? "#e2a77a" : "#a3bec8"]} />
-    <fog attach="fog" args={[golden ? "#e2a77a" : "#a3bec8", golden ? 11 : WAVE_BEATS.has(beat) ? 30 : 15, golden ? 32 : WAVE_BEATS.has(beat) ? 90 : 40]} />
-    <hemisphereLight args={golden ? ["#ffd9a8", "#5a3d3a", 1.5] : ["#fff2db", "#686071", 2.1]} />
-    <directionalLight position={golden ? [-8, 3.5, -6] : [-4, 9, -6]} color={golden ? "#ff9a4a" : "#fff1d3"} intensity={golden ? 3.4 : 2.8}
+    <color attach="background" args={[sky]} />
+    <fog attach="fog" args={[sky, golden ? 20 : late ? 26 : WAVE_BEATS.has(beat) ? 30 : 15, golden ? 55 : late ? 80 : WAVE_BEATS.has(beat) ? 90 : 40]} />
+    <hemisphereLight args={late ? ["#fff3df", "#5b6a74", 1.9] : golden ? ["#ffd9a8", "#5a3d3a", 1.5] : ["#fff2db", "#686071", 2.1]} />
+    <directionalLight position={late ? [-7, 5, -7] : golden ? [-8, 3.5, -6] : [-4, 9, -6]} color={late ? "#ffe1b5" : golden ? "#ff9a4a" : "#fff1d3"} intensity={late ? 3.0 : golden ? 3.4 : 2.8}
       castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-9} shadow-camera-right={9}
       shadow-camera-top={11} shadow-camera-bottom={-10} shadow-normalBias={0.04} />
     <Set beat={beat} u={u} frame={frame} />

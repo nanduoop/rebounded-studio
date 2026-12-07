@@ -13,7 +13,7 @@ import { InkPass, noInkFallback } from "../bridge/ink";
 import { LensBlur } from "../bridge/lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "../bridge/grade";
 import { Kit } from "../bridge/build";
-import { Captions, BigCaption } from "../Episode";
+import { MidCaptions, BigCaption } from "../Episode";
 import type { Timeline } from "../types";
 import { plan, at, camFor, Planned } from "./shots";
 import { crowdStage } from "./crowd";
@@ -125,7 +125,7 @@ export const TownEpisode: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
           <BigCaption text={p.scene.caption} t={f - p.scene.from} />
         </Sequence>
       )}
-      <Captions timeline={timeline} />
+      <MidCaptions timeline={timeline} />
       {timeline.audio && <Audio src={staticFile(timeline.audio)} />}
       {timeline.music && <Audio src={staticFile(timeline.music)} volume={0.12} loop />}
     </AbsoluteFill>
