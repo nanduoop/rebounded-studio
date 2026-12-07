@@ -147,7 +147,17 @@ const Ship: React.FC<{ x: number; y: number; s: number; t: number; fire?: boolea
     {Array.from({ length: 9 }).map((_, i) => <rect key={i} x={-190 + i * 44} y={38} width={18} height={14} fill={INK} />)}
     {[-120, 0, 120].map((mx, i) => <g key={mx}>
       <rect x={mx - 5} y={-360 + i * 30} width={10} height={360 - i * 30} fill="#5a3a1e" />
-      {[0, 1, 2].map((r) => <path key={r} d={`M ${mx - 70 + r * 8} ${-330 + i * 30 + r * 100} h ${140 - r * 16} q 10 45 0 88 h ${-140 + r * 16} q -10 -45 0 -88 z`} fill="#f4ecd8" stroke={INK} strokeWidth={4} />)}
+      {[0, 1, 2].map((r) => { const x0 = mx - 70 + r * 8, w = 140 - r * 16, y0 = -330 + i * 30 + r * 100;
+        return <g key={r}>
+          <path d={`M ${x0} ${y0} h ${w} q 10 45 0 88 h ${-w} q -10 -45 0 -88 z`} fill="#f4ecd8" />
+          {/* belly shade on the lee side, a soft core shadow, seams and the yard on top */}
+          <path d={`M ${x0 + w * 0.62} ${y0} h ${w * 0.38} q 10 45 0 88 h ${-w * 0.38} q 12 -44 0 -88 z`} fill="#c9b48e" />
+          <path d={`M ${x0 + w * 0.5} ${y0 + 4} q 10 40 0 80`} stroke="#ddcba8" strokeWidth={10} fill="none" />
+          <path d={`M ${x0 - 6} ${y0 + 88} q ${w / 2 + 6} -12 ${w + 12} 0`} stroke="#b8a27a" strokeWidth={6} fill="none" opacity={0.8} />
+          {[1, 2, 3].map((q) => <path key={q} d={`M ${x0 + (w * q) / 4} ${y0 + 2} q ${q === 3 ? 6 : 3} 42 0 84`} stroke="#a8936c" strokeWidth={2} fill="none" opacity={0.7} />)}
+          <path d={`M ${x0} ${y0} h ${w} q 10 45 0 88 h ${-w} q -10 -45 0 -88 z`} fill="none" stroke={INK} strokeWidth={4} />
+          <rect x={x0 - 10} y={y0 - 6} width={w + 20} height={8} rx={4} fill="#5a3a1e" />
+        </g>; })}
     </g>)}
     <g transform={`translate(120 ${-360 + 60})`}><rect x={0} y={-40} width={24} height={30} fill="#1f3a6e" /><rect x={24} y={-40} width={24} height={30} fill="#fbf8f0" /><rect x={48} y={-40} width={24} height={30} fill="#d8283a" /></g>
     {flash && Array.from({ length: 4 }).map((_, i) => <g key={i}><circle cx={-240} cy={45} r={50 - i * 8} fill={i % 2 ? "#ffd25a" : "#fff4c8"} transform={`translate(${-i * 4} 0)`} /></g>)}

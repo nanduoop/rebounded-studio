@@ -197,6 +197,84 @@ export const PEOPLE_MX: Record<string, CFig> = {
     ${[120, 390].map((x) => `<circle cx="${x}" cy="430" r="66" fill="#6a4426" ${st}/><circle cx="${x}" cy="430" r="14" fill="#2a1e14"/>${[0, 1, 2, 3].map((i) => `<line x1="${x}" y1="430" x2="${x + 62 * Math.cos(i * Math.PI / 4)}" y2="${430 + 62 * Math.sin(i * Math.PI / 4)}" stroke="#2a1e14" stroke-width="7"/><line x1="${x}" y1="430" x2="${x - 62 * Math.cos(i * Math.PI / 4)}" y2="${430 - 62 * Math.sin(i * Math.PI / 4)}" stroke="#2a1e14" stroke-width="7"/>`).join("")}`).join("")}
   </g>`,
   // a big tiered French cake for the hook
+  // Mexican foreign minister: dark green tailcoat, tricolour sash (green/white/red), gold collar, grey hair, spectacles
+  "fig-minister": (L, R, pose) => {
+    const skin = "#c98f66", coat = "#1f4a36", gold = "#e0b44a";
+    return `<g>
+      ${leg(R, 270, 326, 32, 500, "#2a2a30", "#141416")}
+      ${leg(L, 240, 326, 32, 500, "#33333a", "#141416")}
+      ${armSeg(-R * 0.8, 232, 190, 140, coat, skin, 28, gold)}
+      <path d="M196 180 Q256 154 316 180 L332 322 L348 396 L292 370 L256 350 L220 370 L164 396 L180 322 Z" fill="${coat}" ${st}/>
+      <path d="M236 184 L276 184 L274 330 L238 330 Z" fill="#f4efe4" ${st}/><path d="M246 188 l20 0 l-10 20 z" fill="#1a1a1e"/>
+      <path d="M190 196 L322 312" stroke="#2e7d4a" stroke-width="30"/><path d="M190 196 L322 312" stroke="#fbf8f0" stroke-width="12"/><path d="M196 186 L330 302" stroke="#b8282e" stroke-width="9"/>
+      <circle cx="292" cy="236" r="16" fill="${gold}" ${st}/><path d="M286 236 l6 -8 l6 8 l-6 8 z" fill="#b8282e"/>
+      <rect x="236" y="140" width="42" height="44" rx="8" fill="${skin}" ${st}/><path d="M228 170 L286 170 L280 192 L234 192 Z" fill="${coat}" ${st}/>
+      <path d="M232 174 h50" stroke="${gold}" stroke-width="6"/>
+      ${face(258, 110, 40, skin, pose === "angry" ? "angry" : "")}${tash(270, 126, "#8a8a8a")}
+      <circle cx="276" cy="104" r="11" fill="none" stroke="${INK}" stroke-width="4"/><path d="M265 104 h-18" stroke="${INK}" stroke-width="3"/>
+      <path d="M220 108 Q220 66 260 64 Q296 66 300 92 Q280 76 248 84 L238 146 L222 138 Z" fill="#9a9a9a" ${st}/>
+      ${pose === "refuse" ? armSeg(-100, 282, 190, 140, coat, skin, 28, gold) : armSeg(-L * 0.8 - 8, 282, 190, 140, coat, skin, 28, gold)}
+    </g>`;
+  },
+  // Paris ministry clerk: brown frock coat, high white collar, spectacles, bald crown, quill behind the ear, ledger
+  "fig-clerk": (L, R, pose, k = 0) => {
+    const skin = pick(["#f1c9a2", "#f4d2b2", "#e2ad84"], k), coat = pick(["#6a4a2a", "#4a3a5a", "#5a4a3a"], k);
+    return `<g>
+      ${leg(R, 268, 330, 28, 500, "#8a8070", "#1a1a1e")}
+      ${leg(L, 244, 330, 28, 500, "#968a78", "#1a1a1e")}
+      ${armSeg(-R * 0.7, 234, 196, 130, coat, skin, 24)}
+      <path d="M206 186 Q256 166 306 186 L316 340 L196 340 Z" fill="${coat}" ${st}/>
+      <path d="M240 190 L272 190 L268 300 L244 300 Z" fill="#e8d8b8" ${st}/>
+      <rect x="240" y="146" width="34" height="44" rx="8" fill="${skin}" ${st}/><path d="M236 176 L278 176 L274 196 L240 196 Z" fill="#fbf8f0" ${st}/>
+      ${face(258, 118, 36, skin)}
+      <circle cx="274" cy="112" r="10" fill="#dfe8ee" opacity="0.6" stroke="${INK}" stroke-width="4"/>
+      <path d="M224 104 q-6 26 6 40 l8 -4 q-6 -16 -2 -34 z M286 92 q12 6 10 22 l-8 2 z" fill="#6a5a4a" ${st}/>
+      <path d="M236 118 L206 70 Q200 52 214 60 Q226 74 240 112 Z" fill="#fbf8f0" stroke="${INK}" stroke-width="3"/>
+      <g transform="translate(270 230) rotate(-8)"><rect x="0" y="0" width="76" height="96" rx="4" fill="#7a2a24" ${st}/><rect x="8" y="6" width="6" height="84" fill="#e0b44a"/></g>
+      ${armSeg(-30, 282, 196, 110, coat, skin, 24)}
+    </g>`;
+  },
+  // Paris banker: portly, glossy top hat, plum waistcoat with gold watch chain, grey frock coat, money bag
+  "fig-banker": (L, R, pose) => {
+    const skin = "#f1c9a2", coat = "#4a4a52", vest = "#6a2a4a", gold = "#e0b44a";
+    return `<g>
+      ${leg(R, 272, 340, 36, 500, "#2a2a30", "#141416")}
+      ${leg(L, 238, 340, 36, 500, "#33333a", "#141416")}
+      ${armSeg(-R * 0.6, 226, 192, 140, coat, skin, 30)}
+      <path d="M190 182 Q256 156 322 182 Q360 270 334 352 L178 352 Q152 270 190 182 Z" fill="${coat}" ${st}/>
+      <path d="M226 186 Q256 176 286 186 Q318 260 300 344 L212 344 Q194 260 226 186 Z" fill="${vest}" ${st}/>
+      <path d="M220 290 Q256 318 292 288" stroke="${gold}" stroke-width="5" fill="none"/><circle cx="292" cy="288" r="9" fill="${gold}" ${st}/>
+      ${[230, 262, 300].map((y) => `<circle cx="256" cy="${y}" r="4" fill="${gold}"/>`).join("")}
+      <path d="M240 178 L272 178 L268 206 L244 206 Z" fill="#fbf8f0" ${st}/>
+      <rect x="236" y="140" width="42" height="42" rx="10" fill="${skin}" ${st}/>
+      ${face(258, 112, 42, skin)}<path d="M226 130 q-8 26 10 40 q20 6 34 -4" fill="#b88a6a" ${st}/>
+      <rect x="220" y="14" width="76" height="70" rx="5" fill="#101014" ${st}/><path d="M228 22 v54" stroke="#4a4a58" stroke-width="6"/>
+      <rect x="220" y="62" width="76" height="12" fill="${gold}" opacity="0.7"/><rect x="198" y="78" width="120" height="14" rx="7" fill="#101014" ${st}/>
+      ${armSeg(-30, 286, 192, 120, coat, skin, 30)}
+      <g transform="translate(300 300)"><path d="M10 0 Q-20 30 -8 70 Q30 92 68 70 Q80 30 50 0 Z" fill="#c8a870" ${st}/><path d="M14 0 q16 -12 32 0" stroke="#7a5230" stroke-width="6" fill="none"/><text x="30" y="58" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="34" fill="#3a2414">F</text></g>
+    </g>`;
+  },
+  // British envoy (Richard Pakenham, 1839): navy diplomatic coat with gold oak-leaf embroidery, white breeches,
+  // fore-and-aft bicorne with white plume trim, sword, treaty roll
+  "fig-envoy": (L, R, pose) => {
+    const skin = "#f4d2b2", coat = "#18264a", gold = "#e8c46a";
+    return `<g>
+      ${leg(R, 270, 326, 30, 500, "#fbf8f0", "#141416")}
+      ${leg(L, 240, 326, 30, 500, "#f4efe4", "#141416")}
+      <rect x="186" y="300" width="8" height="150" fill="#c8c8d0" ${st} transform="rotate(24 190 300)"/>
+      ${armSeg(-R * 0.8, 232, 190, 140, coat, skin, 28, gold)}
+      <path d="M198 180 Q256 154 314 180 L328 316 L344 392 L292 368 L256 350 L220 368 L168 392 L184 316 Z" fill="${coat}" ${st}/>
+      ${[200, 236, 272].map((y) => `<path d="M206 ${y} q14 -10 24 4 q-12 8 -24 -4 z M306 ${y} q-14 -10 -24 4 q12 8 24 -4 z" fill="${gold}"/>`).join("")}
+      <path d="M236 184 L276 184 L274 330 L238 330 Z" fill="#f4efe4" ${st}/>
+      ${[214, 244, 274, 304].map((y) => `<circle cx="256" cy="${y}" r="5" fill="${gold}"/>`).join("")}
+      <rect x="236" y="140" width="42" height="44" rx="8" fill="${coat}" ${st}/><path d="M238 152 h38 M238 166 h38" stroke="${gold}" stroke-width="5"/>
+      ${face(258, 108, 40, skin)}
+      <path d="M222 104 Q222 68 260 66 Q294 68 298 92 Q278 80 246 86 L240 140 L224 134 Z" fill="#c8a070" ${st}/>
+      <path d="M200 86 Q258 0 316 86 Q258 74 200 86 Z" fill="#16161a" ${st}/><path d="M206 82 Q258 8 310 82" stroke="#fbf8f0" stroke-width="8" fill="none"/>
+      <path d="M252 30 l12 0 l0 44 l-12 0 z" fill="${gold}"/>
+      ${pose === "treaty" ? armSeg(-80, 282, 190, 130, coat, skin, 28, gold) + `<g transform="translate(380 250) rotate(-8)"><rect x="0" y="0" width="90" height="70" fill="#f4ecd8" ${st}/><rect x="-8" y="-6" width="106" height="14" rx="7" fill="#c9a86a" ${st}/><circle cx="70" cy="56" r="10" fill="#b8282e"/></g>` : armSeg(-L * 0.8 - 8, 282, 190, 140, coat, skin, 28, gold)}
+    </g>`;
+  },
   "fig-cake": () => `<g>
     <ellipse cx="256" cy="486" rx="200" ry="22" fill="#d8d8e0" ${st}/>
     <path d="M86 480 V380 H426 V480 Z" fill="#f2b8c6" ${st}/><path d="M86 380 q42 30 85 0 q42 30 85 0 q42 30 85 0 q42 30 85 0" stroke="#fbf8f0" stroke-width="12" fill="none"/>

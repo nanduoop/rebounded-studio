@@ -197,7 +197,7 @@
    },
    "actors": [
     {
-     "icon": "fig-mp",
+     "icon": "fig-minister",
      "x": 0.7,
      "y": 0.78,
      "size": 1.0,
@@ -247,7 +247,7 @@
    },
    "actors": [
     {
-     "icon": "fig-mp",
+     "icon": "fig-clerk",
      "x": 0.5,
      "y": 0.95,
      "size": 1.04,
@@ -294,11 +294,12 @@
      "motion": "drop"
     },
     {
-     "icon": "fig-mp",
+     "icon": "fig-minister",
      "x": 0.72,
      "y": 0.8,
      "size": 0.94,
-     "flip": true
+     "flip": true,
+     "pose": "refuse"
     },
     {
      "icon": "fig-mexsoldier",
@@ -486,7 +487,7 @@
    },
    "actors": [
     {
-     "icon": "fig-mp",
+     "icon": "fig-banker",
      "x": 0.5,
      "y": 0.78,
      "size": 1.0
@@ -525,7 +526,7 @@
    },
    "actors": [
     {
-     "icon": "fig-gent",
+     "icon": "fig-envoy",
      "x": 0.3,
      "y": 0.8,
      "size": 0.94,
@@ -538,10 +539,11 @@
        0.3,
        0.8
       ]
-     ]
+     ],
+     "pose": "treaty"
     },
     {
-     "icon": "fig-mp",
+     "icon": "fig-minister",
      "x": 0.72,
      "y": 0.8,
      "size": 0.94,
