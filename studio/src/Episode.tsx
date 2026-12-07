@@ -135,8 +135,10 @@ export const Captions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
   const { fps } = useVideoConfig();
   // chunk per scene so a caption never runs across a scene cut
   const hi = React.useMemo(() => new Set(timeline.scenes.flatMap((s) => (s.highlight ?? []).flatMap((h) => h.split(" ").map(norm)))), [timeline]);
-  const chunks = React.useMemo(() => timeline.scenes.flatMap((s) => chunkWords(s.words, new Set((s.highlight ?? []).flatMap((h) => h.split(" ").map(norm))))), [timeline]);
-  const idx = chunks.findIndex((c, i) => frame >= c[0].start && frame < (chunks[i + 1]?.[0].start ?? c[c.length - 1].end + 10));
+  const chunks = React.useMemo(() => timeline.scenes.flatMap((s) => chunkWords(s.words, new Set((s.highlight ?? []).flatMap((h) => h.split(" ").map(norm))))
+    .map((c) => Object.assign(c, { cut: s.from + s.duration }))), [timeline]);
+  // a caption leaves at the next caption or at its scene's cut, whichever is first
+  const idx = chunks.findIndex((c, i) => frame >= c[0].start && frame < Math.min(chunks[i + 1]?.[0].start ?? c[c.length - 1].end + 10, c.cut));
   if (idx < 0) return null;
   const chunk = chunks[idx];
   const pop = spring({ frame: frame - chunk[0].start, fps, config: { damping: 12, stiffness: 220 } });
@@ -158,6 +160,40 @@ export const Captions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
         })}
       </div>
     </AbsoluteFill>
+  );
+};
+
+// Shorts look rule (owner, Dec 5-6): captions sit mid-frame, smaller, each word springs in, key words get a gold underline.
+// Same feel as InkShort's SoftCaptions; used by the 3D town engine.
+export const MidCaptions: React.FC<{ timeline: Timeline; top?: number; fs?: number }> = ({ timeline, top = 700, fs = 76 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const chunks = React.useMemo(() => timeline.scenes.flatMap((s) => {
+    const hi = new Set((s.highlight ?? []).flatMap((h) => h.split(" ").map(norm)));
+    const out: Word[][] = []; let cur: Word[] = [];
+    for (const w of s.words) { cur.push(w); if (cur.length >= 4 || /[.,!?;:]$/.test(w.text)) { out.push(cur); cur = []; } }
+    if (cur.length) out.push(cur);
+    return out.map((c) => Object.assign(c, { cut: s.from + s.duration, hi }));
+  }), [timeline]);
+  const idx = chunks.findIndex((c, i) => frame >= c[0].start - 1 && frame < Math.min(chunks[i + 1]?.[0].start ?? c[c.length - 1].end + 10, c.cut));
+  if (idx < 0) return null;
+  const chunk = chunks[idx];
+  const end = Math.min(chunks[idx + 1]?.[0].start ?? chunk[chunk.length - 1].end + 10, chunk.cut);
+  const out = interpolate(frame, [end - 3, end], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <div style={{ position: "absolute", top, left: 100, right: 100, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 18px", opacity: out }}>
+      {chunk.map((w, k) => {
+        const lt = frame - w.start, on = lt >= 0, key = chunk.hi.has(norm(w.text));
+        const sp = on ? spring({ frame: lt, fps, config: { damping: 12, stiffness: 180, mass: 0.6 } }) : 0;
+        const ul = key && on ? interpolate(lt, [2, 9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+        return <span key={k} style={{ position: "relative", fontFamily, fontSize: fs, textTransform: "uppercase", lineHeight: 1.12, display: "inline-block",
+          color: key ? "#ffd23f" : "#fffaf0", opacity: on ? Math.min(1, sp * 1.4) : 0, transform: `translateY(${(1 - sp) * 26}px) scale(${0.82 + 0.18 * sp})`, transformOrigin: "50% 80%",
+          WebkitTextStroke: "7px #1b1b1f", paintOrder: "stroke fill", textShadow: "0 5px 14px rgba(20,14,8,0.4)" }}>
+          {w.text.replace(/[,;:.]$/, "")}
+          {key && <span style={{ position: "absolute", left: 0, bottom: 2, height: 9, width: `${ul * 100}%`, background: "#ffd23f", borderRadius: 5, boxShadow: "0 0 0 4px #1b1b1f" }} />}
+        </span>;
+      })}
+    </div>
   );
 };
 
