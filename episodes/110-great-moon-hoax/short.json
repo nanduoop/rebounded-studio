@@ -1,0 +1,613 @@
+{
+  "title": "The Newspaper That Found Bat-People on the Moon",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1835, a New York newspaper told its readers that astronomers had found bat-people living on the Moon.",
+      "actors": [
+        {
+          "icon": "moon",
+          "x": 0.72,
+          "y": 0.05,
+          "size": 0.8,
+          "motion": "grow",
+          "at": "Moon"
+        },
+        {
+          "icon": "moon-bats",
+          "x": 0.4,
+          "y": 0.1,
+          "size": 0.55,
+          "motion": "float",
+          "at": "bat"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.85,
+          "path": [
+            [
+              -0.05,
+              0.85
+            ],
+            [
+              0.35,
+              0.85
+            ]
+          ],
+          "count": 3,
+          "spread": 0.3,
+          "size": 0.9
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.7,
+          "y": 0.88,
+          "path": [
+            [
+              1.05,
+              0.88
+            ],
+            [
+              0.7,
+              0.88
+            ]
+          ],
+          "count": 2,
+          "spread": 0.2,
+          "size": 0.9,
+          "flip": true
+        }
+      ],
+      "highlight": [
+        "bat-people",
+        "Moon"
+      ],
+      "stamp": "NEW YORK, 1835",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "night",
+        "fx": [
+          "glow"
+        ],
+        "pan": "up",
+        "seed": 3
+      }
+    },
+    {
+      "line": "[measured] The paper was The Sun. For six days in August, it ran the story as serious science news.",
+      "actors": [
+        {
+          "icon": "newspaper",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.7,
+          "motion": "drop",
+          "at": "Sun"
+        },
+        {
+          "icon": "walk",
+          "x": 0.5,
+          "y": 0.85,
+          "path": [
+            [
+              -0.05,
+              0.85
+            ],
+            [
+              0.6,
+              0.85
+            ]
+          ],
+          "count": 5,
+          "spread": 0.5,
+          "size": 0.8
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.8,
+          "y": 0.75,
+          "count": 3,
+          "spread": 0.25,
+          "size": 0.85,
+          "motion": "walk"
+        }
+      ],
+      "highlight": [
+        "Sun",
+        "six",
+        "science"
+      ],
+      "stamp": "THE SUN, AUG. 25",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "smoke"
+        ],
+        "pan": "right",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[measured] It said the famous astronomer Sir John Herschel had built a giant telescope in South Africa.",
+      "actors": [
+        {
+          "icon": "telescope",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 1.05,
+          "motion": "grow",
+          "at": "telescope"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.88,
+          "path": [
+            [
+              0.1,
+              0.9
+            ],
+            [
+              0.32,
+              0.88
+            ]
+          ],
+          "size": 1.0
+        },
+        {
+          "icon": "wood-cabin",
+          "x": 0.8,
+          "y": 0.25,
+          "size": 0.7
+        },
+        {
+          "icon": "campfire",
+          "x": 0.75,
+          "y": 0.8,
+          "size": 0.4,
+          "motion": "float"
+        }
+      ],
+      "highlight": [
+        "Herschel",
+        "giant",
+        "telescope"
+      ],
+      "stamp": "CAPE OF GOOD HOPE",
+      "stampAt": 0.5,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "night",
+        "fx": [
+          "glow"
+        ],
+        "pan": "in",
+        "seed": 7,
+        "shot": "medium"
+      }
+    },
+    {
+      "line": "[measured] Through its lens he saw herds of bison, blue unicorns, and beavers walking on two legs.",
+      "actors": [
+        {
+          "icon": "bison",
+          "x": 0.3,
+          "y": 0.4,
+          "path": [
+            [
+              0.1,
+              0.4
+            ],
+            [
+              0.4,
+              0.42
+            ]
+          ],
+          "count": 4,
+          "spread": 0.35,
+          "size": 0.6,
+          "at": "bison"
+        },
+        {
+          "icon": "unicorn",
+          "x": 0.7,
+          "y": 0.6,
+          "path": [
+            [
+              0.9,
+              0.6
+            ],
+            [
+              0.65,
+              0.62
+            ]
+          ],
+          "count": 2,
+          "spread": 0.2,
+          "size": 0.7,
+          "color": "#6f8fd8",
+          "at": "unicorns"
+        },
+        {
+          "icon": "beaver",
+          "x": 0.45,
+          "y": 0.9,
+          "path": [
+            [
+              0.2,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "count": 2,
+          "spread": 0.15,
+          "size": 0.6,
+          "motion": "walk",
+          "at": "beavers"
+        }
+      ],
+      "highlight": [
+        "bison",
+        "unicorns",
+        "beavers"
+      ],
+      "stamp": "VIEW OF THE MOON",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "glow"
+        ],
+        "pan": "right",
+        "seed": 9
+      }
+    },
+    {
+      "line": "[warm] The beavers, it explained, lived in little huts. And they had learned to use fire.",
+      "actors": [
+        {
+          "icon": "hut",
+          "x": 0.3,
+          "y": 0.5,
+          "count": 3,
+          "spread": 0.4,
+          "size": 0.6
+        },
+        {
+          "icon": "campfire",
+          "x": 0.55,
+          "y": 0.82,
+          "size": 0.6,
+          "motion": "grow",
+          "at": "fire"
+        },
+        {
+          "icon": "beaver",
+          "x": 0.7,
+          "y": 0.88,
+          "size": 0.75,
+          "motion": "walk"
+        },
+        {
+          "icon": "beaver",
+          "x": 0.4,
+          "y": 0.9,
+          "path": [
+            [
+              0.15,
+              0.9
+            ],
+            [
+              0.42,
+              0.9
+            ]
+          ],
+          "size": 0.65
+        }
+      ],
+      "highlight": [
+        "huts",
+        "fire"
+      ],
+      "stamp": "THE SUN, AUG. 27",
+      "stampAt": 0.5,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "glow",
+          "smoke"
+        ],
+        "pan": "in",
+        "seed": 11,
+        "shot": "medium"
+      }
+    },
+    {
+      "line": "[ominous] Then came the wildest part. Winged people, four feet tall, flying around a lunar lake.",
+      "actors": [
+        {
+          "icon": "moon-bats",
+          "x": 0.5,
+          "y": 0.08,
+          "path": [
+            [
+              0.1,
+              0.1
+            ],
+            [
+              0.7,
+              0.06
+            ]
+          ],
+          "count": 4,
+          "spread": 0.6,
+          "size": 0.55,
+          "motion": "float",
+          "at": "Winged"
+        },
+        {
+          "icon": "bat-wing",
+          "x": 0.3,
+          "y": 0.3,
+          "size": 0.5,
+          "motion": "float"
+        },
+        {
+          "icon": "unicorn",
+          "x": 0.8,
+          "y": 0.85,
+          "size": 0.6,
+          "color": "#6f8fd8"
+        }
+      ],
+      "highlight": [
+        "Winged",
+        "four",
+        "flying"
+      ],
+      "stamp": "VESPERTILIO-HOMO",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "glow"
+        ],
+        "pan": "left",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[measured] Crowds lined up outside the office, and The Sun became one of the best-selling papers in the world.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.85,
+          "path": [
+            [
+              -0.1,
+              0.85
+            ],
+            [
+              0.6,
+              0.85
+            ]
+          ],
+          "count": 6,
+          "spread": 0.6,
+          "size": 0.85
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.3,
+          "y": 0.75,
+          "count": 3,
+          "spread": 0.3,
+          "size": 0.8,
+          "motion": "walk"
+        },
+        {
+          "icon": "newspaper",
+          "x": 0.7,
+          "y": 0.3,
+          "count": 3,
+          "spread": 0.3,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "best"
+        },
+        {
+          "icon": "coins-pile",
+          "x": 0.82,
+          "y": 0.88,
+          "size": 0.45,
+          "motion": "grow",
+          "at": "world"
+        }
+      ],
+      "highlight": [
+        "Crowds",
+        "best-selling"
+      ],
+      "stamp": "SALES SOAR",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "dust"
+        ],
+        "pan": "right",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[softly] But here's the part. Herschel never saw any of it. He was in South Africa with no idea his name was used.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.4,
+          "y": 0.88,
+          "size": 1.05,
+          "motion": "shake",
+          "at": "never"
+        },
+        {
+          "icon": "telescope",
+          "x": 0.7,
+          "y": 0.6,
+          "size": 0.8
+        },
+        {
+          "icon": "moon",
+          "x": 0.75,
+          "y": 0.05,
+          "size": 0.6,
+          "motion": "float"
+        }
+      ],
+      "highlight": [
+        "never",
+        "no",
+        "idea"
+      ],
+      "stamp": "SIR JOHN HERSCHEL",
+      "stampAt": 0.4,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "night",
+        "fx": [
+          "glow"
+        ],
+        "pan": "in",
+        "seed": 19,
+        "shot": "medium"
+      }
+    },
+    {
+      "line": "[measured] A reporter named Richard Adams Locke had invented the whole thing at his desk.",
+      "actors": [
+        {
+          "icon": "desk",
+          "x": 0.5,
+          "y": 0.85,
+          "size": 0.9
+        },
+        {
+          "icon": "quill-ink",
+          "x": 0.55,
+          "y": 0.55,
+          "size": 0.4,
+          "motion": "tilt",
+          "at": "invented"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.85,
+          "size": 1.0,
+          "motion": "walk"
+        },
+        {
+          "icon": "candles",
+          "x": 0.75,
+          "y": 0.6,
+          "size": 0.35,
+          "motion": "float"
+        }
+      ],
+      "highlight": [
+        "Locke",
+        "invented"
+      ],
+      "stamp": "RICHARD ADAMS LOCKE",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "room",
+        "curtains": "#5a2a2a",
+        "time": "night",
+        "fx": [
+          "glow"
+        ],
+        "pan": "in",
+        "seed": 23,
+        "shot": "medium"
+      }
+    },
+    {
+      "line": "[warm] And The Sun never really took it back. Some readers kept believing in the bat-people on the Moon.",
+      "actors": [
+        {
+          "icon": "moon",
+          "x": 0.7,
+          "y": 0.05,
+          "size": 0.85,
+          "motion": "grow"
+        },
+        {
+          "icon": "moon-bats",
+          "x": 0.45,
+          "y": 0.1,
+          "count": 3,
+          "spread": 0.4,
+          "size": 0.5,
+          "motion": "float",
+          "at": "bat"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.85,
+          "count": 5,
+          "spread": 0.7,
+          "size": 0.8,
+          "motion": "walk"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.3,
+          "y": 0.9,
+          "count": 2,
+          "spread": 0.2,
+          "size": 0.85
+        }
+      ],
+      "highlight": [
+        "never",
+        "bat-people",
+        "Moon"
+      ],
+      "stamp": "NO RETRACTION",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "night",
+        "fx": [
+          "glow"
+        ],
+        "pan": "up",
+        "seed": 29
+      }
+    }
+  ]
+}
