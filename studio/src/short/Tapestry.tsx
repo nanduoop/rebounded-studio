@@ -132,8 +132,10 @@ export const TapCaptions: React.FC<{ words: IWord[]; t: number; hl: string[]; to
   const out = next ? interpolate(t, [end - 3, end], [1, 0], clamp) : 1;
   const hls = hl.map(clean);
   return (
-    <div style={{ position: "absolute", top, left: 90, right: 90, display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "flex-end", gap: "2px 20px", opacity: out }}>
-      {gr.map((w, k) => {
+    <div style={{ position: "absolute", top: top - 18, left: 70, right: 70, display: "flex", justifyContent: "center", opacity: out }}>
+    {gr.some((w) => t >= w.f0) && <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "flex-end", gap: "2px 20px",
+      padding: "18px 26px 22px", background: "rgba(38,22,10,0.62)", borderRadius: 14, border: `3px solid ${T.weld}` }}>
+      {gr.filter((w) => t >= w.f0).map((w, k) => {
         const lt = t - w.f0; const on = lt >= 0; const key = hls.includes(clean(w.text));
         const sp = on ? spring({ frame: lt, fps: 30, config: { damping: 14, stiffness: 160, mass: 0.7 } }) : 0;
         const ul = key && on ? interpolate(lt, [2, 10], [0, 1], { ...clamp, easing: OUT }) : 0;
@@ -149,6 +151,7 @@ export const TapCaptions: React.FC<{ words: IWord[]; t: number; hl: string[]; to
           {key && <span style={{ position: "absolute", left: 0, bottom: -4, height: 8, width: `${ul * 100}%`, background: T.madder, boxShadow: `0 0 0 3px ${T.walnut}` }} />}
         </span>;
       })}
+    </div>}
     </div>
   );
 };

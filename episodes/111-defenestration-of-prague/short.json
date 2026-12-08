@@ -369,7 +369,7 @@
           "x": 0.5,
           "y": 0.85,
           "size": 1.0,
-          "color": "#6b4a2a"
+          "color": "sepia"
         },
         {
           "icon": "person",
@@ -434,7 +434,7 @@
           "x": 0.7,
           "y": 0.8,
           "size": 1.0,
-          "color": "#6b4a2a",
+          "color": "sepia",
           "motion": "grow",
           "at": "dung"
         },
