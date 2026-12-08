@@ -295,14 +295,14 @@ const SetShort: React.FC<{ timeline: ITimeline }> = ({ timeline }) => {
   return (
     <AbsoluteFill style={{ background: "#1c2233", overflow: "hidden" }}>
       {tap && <TapestryDefs />}
-      <AbsoluteFill style={{ filter: tap ? "url(#tapestry)" : undefined }}>
+      <AbsoluteFill>
       <AbsoluteFill style={{ transform: `scale(${push * stampHit}) translate(${-camX}px, 0px)`, transformOrigin: "540px 1200px" }}>
         {scenes.map((sc, i) => {
           if (Math.abs(i - idx) > 1) return null;
           const lt = Math.max(0, f - sc.from);
           const set = sc.set ?? { kind: "field" };
           return (
-            <div key={i} style={{ position: "absolute", left: i * 1080, top: 0, width: 1080, height: 1920, overflow: "hidden" }}>
+            <div key={i} style={{ position: "absolute", left: i * 1080, top: 0, width: 1080, height: 1920, overflow: "hidden", filter: tap ? "url(#tapestry)" : undefined }}>
               {SPECIAL[set.kind] ? <>{SPECIAL[set.kind](sc, lt)}{(sc.actors ?? []).map((a, k) => <SetActor key={k} a={a} t={f - sc.from} dur={sc.duration} fps={fps} />)}</> : <div style={shotStyle(sc, lt)}>
                 <div style={{ position: "absolute", inset: 0, filter: set.shot === "close" ? "blur(5px)" : set.shot === "medium" ? "blur(2px)" : undefined }}>
                   <SetBackdrop set={{ seed: i * 13 + 5, ...set }} t={lt} dur={sc.duration} layer="back" />

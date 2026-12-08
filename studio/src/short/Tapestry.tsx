@@ -5,7 +5,7 @@
 // like a manuscript (blackletter title, Fell serif captions, red rubric key words, illuminated initial).
 // Fonts: UnifrakturMaguntia and IM Fell English, both OFL-1.1 (via @fontsource).
 import React from "react";
-import { AbsoluteFill, interpolate, spring, staticFile, Easing } from "remotion";
+import { AbsoluteFill, Img, interpolate, spring, staticFile, Easing } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import type { IWord } from "./InkShort";
 
@@ -19,11 +19,11 @@ const clamp = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as 
 const OUT = Easing.bezier(0.16, 1, 0.3, 1);
 
 // SVG filter applied to the world layer: soften, posterize into flat dyed areas, warm/desaturate toward wool,
-// then wobble the edges a little so outlines read as stitches rather than vector lines.
+// (no turbulence/displacement: too heavy per frame for the renderer).
 export const TapestryDefs: React.FC = () => (
   <svg width={0} height={0} style={{ position: "absolute" }}>
     <filter id="tapestry" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-      <feGaussianBlur stdDeviation="1.2" result="soft" />
+      <feGaussianBlur stdDeviation="0.8" result="soft" />
       <feColorMatrix in="soft" type="matrix" values="1.12 -0.06 -0.02 0 0.01  -0.04 1.04 -0.04 0 0.0  -0.04 -0.02 0.96 0 0.0  0 0 0 1 0" result="warm0" />
       <feColorMatrix in="warm0" type="saturate" values="1.35" result="warm" />
       <feComponentTransfer in="warm" result="post">
@@ -31,24 +31,16 @@ export const TapestryDefs: React.FC = () => (
         <feFuncG type="discrete" tableValues="0.1 0.22 0.35 0.48 0.6 0.72 0.82 0.9" />
         <feFuncB type="discrete" tableValues="0.08 0.18 0.3 0.42 0.54 0.66 0.76 0.84" />
       </feComponentTransfer>
-      <feTurbulence type="fractalNoise" baseFrequency="0.09 0.35" numOctaves={1} seed={7} result="n" />
-      <feDisplacementMap in="post" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G" />
     </filter>
   </svg>
 );
 
-// woven linen over the whole frame: warp + weft threads and slub noise
+// woven linen over the whole frame: one pre-baked texture (warp, weft, slub), multiplied. Kept static and cheap:
+// per-frame turbulence filters here made Chrome drop raster tiles mid-render (tiled glitch frames).
 export const Weave: React.FC = () => (
-  <>
-    <AbsoluteFill style={{ pointerEvents: "none", mixBlendMode: "multiply", opacity: 0.55,
-      backgroundImage: "repeating-linear-gradient(0deg, rgba(60,40,20,0.22) 0 1px, rgba(0,0,0,0) 1px 4px), repeating-linear-gradient(90deg, rgba(60,40,20,0.16) 0 1px, rgba(0,0,0,0) 1px 5px)" }} />
-    <AbsoluteFill style={{ pointerEvents: "none", mixBlendMode: "screen", opacity: 0.14,
-      backgroundImage: "repeating-linear-gradient(45deg, rgba(255,240,210,0.6) 0 2px, rgba(0,0,0,0) 2px 7px)" }} />
-    <AbsoluteFill style={{ pointerEvents: "none", mixBlendMode: "multiply", opacity: 0.4 }}>
-      <svg width={1080} height={1920}><filter id="slub"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.12" numOctaves={2} seed={11} />
-        <feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.42  0 0 0 0 0.26  0 0 0 0.7 0" /></filter><rect width="100%" height="100%" filter="url(#slub)" /></svg>
-    </AbsoluteFill>
-  </>
+  <AbsoluteFill style={{ pointerEvents: "none" }}>
+    <Img src={staticFile("textures/linen-weave.png")} style={{ width: 1080, height: 1920, mixBlendMode: "multiply", opacity: 0.85 }} />
+  </AbsoluteFill>
 );
 
 // one small stitched beast/bird for the frieze panels (Bayeux margins are full of them)
@@ -67,7 +59,8 @@ const Frieze: React.FC<{ y: number; h: number; shift: number; flip?: boolean }> 
   const off = ((shift % P) + P) % P;
   const cols = [T.madder, T.woad, T.sage, T.weld];
   return (
-    <svg width={1080} height={h} style={{ position: "absolute", left: 0, top: y }}>
+    <div style={{ position: "absolute", left: 0, top: y, width: 1080, height: h, overflow: "hidden", contain: "strict" }}>
+    <svg width={1080} height={h} style={{ display: "block" }}>
       <rect width={1080} height={h} fill={T.linen} />
       <rect width={1080} height={h} fill={T.linen2} opacity={0.35} />
       <g transform={`translate(${-off} 0)`}>
@@ -90,6 +83,7 @@ const Frieze: React.FC<{ y: number; h: number; shift: number; flip?: boolean }> 
       <line x1={0} x2={1080} y1={flip ? 14 : h - 16} y2={flip ? 14 : h - 16} stroke={T.madder} strokeWidth={4} strokeDasharray="14 8" />
       <line x1={0} x2={1080} y1={flip ? h - 6 : 6} y2={flip ? h - 6 : 6} stroke={T.walnut} strokeWidth={3} strokeDasharray="6 6" opacity={0.7} />
     </svg>
+    </div>
   );
 };
 
