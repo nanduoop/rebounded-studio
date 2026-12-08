@@ -278,7 +278,7 @@ def finish(spec, voice_track, scenes, t):
                     os.path.join(OUT, "audio.wav")], check=True)
     os.remove(raw)
     total = int(round(t * FPS))
-    timeline = {"style": spec.get("style", "emoji"), "title": spec["title"], "series": spec.get("series", "ABSURD BUT TRUE"), "fps": FPS,
+    timeline = {"style": spec.get("style", "emoji"), "look": spec.get("look"), "title": spec["title"], "series": spec.get("series", "ABSURD BUT TRUE"), "fps": FPS,
                 "totalFrames": total, "audio": "short/audio.wav", "scenes": scenes, "sfx": cues}
     json.dump(timeline, open(os.path.join(OUT, "timeline.json"), "w"), ensure_ascii=False, indent=1)
     print(f"built {len(scenes)} scenes, {t:.1f}s, {len(cues)} sfx cues -> {OUT}")

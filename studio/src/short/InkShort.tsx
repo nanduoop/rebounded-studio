@@ -14,6 +14,7 @@ import { peopleSvg } from "./People";
 import { JourneyScene } from "./Journey";
 import { WestminsterScene, CommonsScene, PortraitScene, SewerMapScene } from "./Specials";
 import { THAMES_TOP } from "./Thames";
+import { TapestryDefs, Weave, TapestryFrame, TapCard, TapCaptions } from "./Tapestry";
 
 loadFont({ family: "Anton", url: staticFile("fonts/anton.woff2"), weight: "400" });
 loadFont({ family: "Fraunces", url: staticFile("fonts/fraunces-latin-900-normal.woff2"), weight: "900" });
@@ -32,7 +33,7 @@ export interface IScene {
   line: string; set?: ISet; actors?: IIcon[]; stamp?: string; stampFrame?: number; stampStyle?: string; highlight?: string[];
   from: number; duration: number; words: IWord[]; mood?: string;
 }
-export interface ITimeline { title: string; series: string; fps: number; totalFrames: number; audio: string | null; scenes: IScene[] }
+export interface ITimeline { look?: string | null; title: string; series: string; fps: number; totalFrames: number; audio: string | null; scenes: IScene[] }
 
 const EMPTY: ITimeline = { title: "", series: "", fps: 30, totalFrames: 60, audio: null, scenes: [] };
 const clamp = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
@@ -290,15 +291,18 @@ const SetShort: React.FC<{ timeline: ITimeline }> = ({ timeline }) => {
   const camX = (idx - 1 + p) * 1080;
   const push = s.set?.pan === "in" ? interpolate(t, [0, s.duration], [1, 1.14]) : interpolate(t, [0, s.duration], [1.02, 1.07]);
   const stampHit = 1;
+  const tap = timeline.look === "tapestry";
   return (
     <AbsoluteFill style={{ background: "#1c2233", overflow: "hidden" }}>
+      {tap && <TapestryDefs />}
+      <AbsoluteFill>
       <AbsoluteFill style={{ transform: `scale(${push * stampHit}) translate(${-camX}px, 0px)`, transformOrigin: "540px 1200px" }}>
         {scenes.map((sc, i) => {
           if (Math.abs(i - idx) > 1) return null;
           const lt = Math.max(0, f - sc.from);
           const set = sc.set ?? { kind: "field" };
           return (
-            <div key={i} style={{ position: "absolute", left: i * 1080, top: 0, width: 1080, height: 1920, overflow: "hidden" }}>
+            <div key={i} style={{ position: "absolute", left: i * 1080, top: 0, width: 1080, height: 1920, overflow: "hidden", filter: tap ? "url(#tapestry)" : undefined }}>
               {SPECIAL[set.kind] ? <>{SPECIAL[set.kind](sc, lt)}{(sc.actors ?? []).map((a, k) => <SetActor key={k} a={a} t={f - sc.from} dur={sc.duration} fps={fps} />)}</> : <div style={shotStyle(sc, lt)}>
                 <div style={{ position: "absolute", inset: 0, filter: set.shot === "close" ? "blur(5px)" : set.shot === "medium" ? "blur(2px)" : undefined }}>
                   <SetBackdrop set={{ seed: i * 13 + 5, ...set }} t={lt} dur={sc.duration} layer="back" />
@@ -310,6 +314,15 @@ const SetShort: React.FC<{ timeline: ITimeline }> = ({ timeline }) => {
           );
         })}
       </AbsoluteFill>
+      </AbsoluteFill>
+      {tap ? <>
+        <Weave />
+        <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at 50% 52%, rgba(0,0,0,0) 60%, rgba(40,24,10,0.45) 100%)" }} />
+        <TapestryFrame camX={camX} series={timeline.series} progress={f / Math.max(1, timeline.totalFrames)} />
+        {s.stamp && <TapCard text={s.stamp} t={t - (s.stampFrame ?? 15)} />}
+        <TapCaptions words={s.words} t={t} hl={s.highlight ?? []} />
+        {timeline.audio && <Audio src={staticFile(timeline.audio)} />}
+      </> : <>
       {/* paper grain + warm grade keep the ink-and-parchment identity */}
       <AbsoluteFill style={{ mixBlendMode: "multiply", opacity: 0.32 }}>
         <svg width={1080} height={1920}><filter id="g3"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={1} seed={3} />
@@ -322,6 +335,7 @@ const SetShort: React.FC<{ timeline: ITimeline }> = ({ timeline }) => {
       <div style={{ position: "absolute", top: 120, left: 0, right: 0, textAlign: "center", fontFamily: "DM Sans", fontWeight: 800, fontSize: 36,
         letterSpacing: 8, color: "#fff6e2", opacity: 0.8, textShadow: "0 2px 8px rgba(0,0,0,0.5)" }}>{timeline.series}</div>
       {timeline.audio && <Audio src={staticFile(timeline.audio)} />}
+      </>}
     </AbsoluteFill>
   );
 };

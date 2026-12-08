@@ -2,6 +2,7 @@
   "title": "Thrown Out a Castle Window, Saved by a Dung Heap",
   "series": "ABSURD BUT TRUE",
   "style": "ink",
+  "look": "tapestry",
   "scenes": [
     {
       "line": "[calm] In 1618, three men were thrown out of a castle window in Prague. They fell seventy feet. All three survived.",
@@ -368,7 +369,7 @@
           "x": 0.5,
           "y": 0.85,
           "size": 1.0,
-          "color": "#6b4a2a"
+          "color": "sepia"
         },
         {
           "icon": "person",
@@ -433,7 +434,7 @@
           "x": 0.7,
           "y": 0.8,
           "size": 1.0,
-          "color": "#6b4a2a",
+          "color": "sepia",
           "motion": "grow",
           "at": "dung"
         },
