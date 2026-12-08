@@ -1,0 +1,577 @@
+{
+  "title": "Thrown Out a Castle Window, Saved by a Dung Heap",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1618, three men were thrown out of a castle window in Prague. They fell seventy feet. All three survived.",
+      "actors": [
+        {
+          "icon": "falling",
+          "x": 0.62,
+          "y": 0.12,
+          "count": 3,
+          "spread": 0.15,
+          "size": 0.5,
+          "motion": "drop",
+          "at": "window"
+        },
+        {
+          "icon": "walk",
+          "x": 0.3,
+          "y": 0.8,
+          "path": [
+            [
+              -0.05,
+              0.82
+            ],
+            [
+              0.4,
+              0.8
+            ]
+          ],
+          "count": 4,
+          "spread": 0.3,
+          "size": 0.8
+        },
+        {
+          "icon": "old-wagon",
+          "x": 0.8,
+          "y": 0.9,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.75,
+              0.9
+            ]
+          ],
+          "size": 0.8
+        }
+      ],
+      "highlight": [
+        "window",
+        "seventy",
+        "survived"
+      ],
+      "stamp": "PRAGUE, 1618",
+      "stampAt": 0.25,
+      "set": {
+        "kind": "palace",
+        "landmark": false,
+        "time": "day",
+        "pan": "up",
+        "seed": 4
+      }
+    },
+    {
+      "line": "[measured] Now remember, Bohemia was a powder keg. Its Protestant nobles felt their Catholic king was taking their freedoms.",
+      "actors": [
+        {
+          "icon": "church",
+          "x": 0.75,
+          "y": 0.25,
+          "size": 0.8
+        },
+        {
+          "icon": "swordman",
+          "x": 0.35,
+          "y": 0.75,
+          "count": 5,
+          "spread": 0.4,
+          "size": 0.8,
+          "motion": "shake",
+          "at": "nobles"
+        },
+        {
+          "icon": "imperial-crown",
+          "x": 0.7,
+          "y": 0.55,
+          "size": 0.55,
+          "motion": "grow",
+          "at": "king"
+        },
+        {
+          "icon": "walk",
+          "x": 0.5,
+          "y": 0.92,
+          "path": [
+            [
+              0.9,
+              0.92
+            ],
+            [
+              0.2,
+              0.92
+            ]
+          ],
+          "count": 3,
+          "spread": 0.3,
+          "size": 0.75
+        }
+      ],
+      "highlight": [
+        "powder",
+        "keg",
+        "freedoms"
+      ],
+      "stamp": "BOHEMIA",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "smoke"
+        ],
+        "pan": "right",
+        "seed": 6
+      }
+    },
+    {
+      "line": "[measured] So on the twenty-third of May, furious nobles marched up to Prague Castle.",
+      "actors": [
+        {
+          "icon": "swordman",
+          "x": 0.5,
+          "y": 0.8,
+          "path": [
+            [
+              0.05,
+              0.92
+            ],
+            [
+              0.55,
+              0.55
+            ]
+          ],
+          "count": 8,
+          "spread": 0.35,
+          "size": 0.75
+        },
+        {
+          "icon": "cloaked-figure-on-horseback",
+          "x": 0.3,
+          "y": 0.7,
+          "path": [
+            [
+              -0.1,
+              0.85
+            ],
+            [
+              0.4,
+              0.6
+            ]
+          ],
+          "size": 0.85,
+          "at": "marched"
+        },
+        {
+          "icon": "pikeman",
+          "x": 0.85,
+          "y": 0.5,
+          "size": 0.6
+        }
+      ],
+      "highlight": [
+        "twenty-third",
+        "furious",
+        "Castle"
+      ],
+      "stamp": "MAY 23, 1618",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "palace",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "dust"
+        ],
+        "pan": "in",
+        "seed": 8
+      }
+    },
+    {
+      "line": "[ominous] They stormed the royal offices and cornered two of the king's governors, Martinic and Slavata.",
+      "actors": [
+        {
+          "icon": "swordman",
+          "x": 0.25,
+          "y": 0.85,
+          "path": [
+            [
+              -0.1,
+              0.88
+            ],
+            [
+              0.3,
+              0.85
+            ]
+          ],
+          "count": 5,
+          "spread": 0.3,
+          "size": 0.85,
+          "at": "stormed"
+        },
+        {
+          "icon": "person",
+          "x": 0.75,
+          "y": 0.7,
+          "count": 2,
+          "spread": 0.12,
+          "size": 0.8,
+          "motion": "shake",
+          "at": "Martinic"
+        },
+        {
+          "icon": "table",
+          "x": 0.55,
+          "y": 0.8,
+          "size": 0.6
+        },
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.55,
+          "y": 0.65,
+          "size": 0.35
+        }
+      ],
+      "highlight": [
+        "stormed",
+        "Martinic",
+        "Slavata"
+      ],
+      "stamp": "THE CHANCELLERY",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "room",
+        "time": "day",
+        "curtains": "#7a2a2a",
+        "pan": "in",
+        "seed": 10
+      }
+    },
+    {
+      "line": "[ominous] After a heated argument, the nobles pushed them both out of the window.",
+      "actors": [
+        {
+          "icon": "swordman",
+          "x": 0.3,
+          "y": 0.85,
+          "path": [
+            [
+              0.15,
+              0.88
+            ],
+            [
+              0.45,
+              0.8
+            ]
+          ],
+          "count": 4,
+          "spread": 0.25,
+          "size": 0.85
+        },
+        {
+          "icon": "person",
+          "x": 0.6,
+          "y": 0.75,
+          "path": [
+            [
+              0.6,
+              0.78
+            ],
+            [
+              0.52,
+              0.6
+            ]
+          ],
+          "count": 2,
+          "spread": 0.1,
+          "size": 0.7,
+          "motion": "tilt",
+          "at": "pushed"
+        },
+        {
+          "icon": "window",
+          "x": 0.5,
+          "y": 0.45,
+          "size": 0.5,
+          "motion": "shake",
+          "at": "window"
+        }
+      ],
+      "highlight": [
+        "heated",
+        "window"
+      ],
+      "set": {
+        "kind": "room",
+        "time": "day",
+        "curtains": "#7a2a2a",
+        "pan": "right",
+        "seed": 12
+      }
+    },
+    {
+      "line": "[measured] Then, to be thorough, they threw out the secretary, Fabricius, too.",
+      "actors": [
+        {
+          "icon": "falling",
+          "x": 0.6,
+          "y": 0.2,
+          "size": 0.6,
+          "motion": "drop",
+          "at": "threw"
+        },
+        {
+          "icon": "tied-scroll",
+          "x": 0.5,
+          "y": 0.3,
+          "count": 3,
+          "spread": 0.3,
+          "size": 0.3,
+          "motion": "float",
+          "at": "secretary"
+        },
+        {
+          "icon": "pikeman",
+          "x": 0.2,
+          "y": 0.8,
+          "count": 2,
+          "spread": 0.15,
+          "size": 0.7,
+          "motion": "tilt"
+        }
+      ],
+      "highlight": [
+        "thorough",
+        "Fabricius"
+      ],
+      "stamp": "SECRETARY OVERBOARD",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "palace",
+        "landmark": false,
+        "time": "day",
+        "pan": "up",
+        "seed": 14
+      }
+    },
+    {
+      "line": "[softly] Everyone rushed to the window. Down below, all three men were getting up.",
+      "actors": [
+        {
+          "icon": "stone-pile",
+          "x": 0.5,
+          "y": 0.85,
+          "size": 1.0,
+          "color": "#6b4a2a"
+        },
+        {
+          "icon": "person",
+          "x": 0.5,
+          "y": 0.8,
+          "count": 3,
+          "spread": 0.2,
+          "size": 0.7,
+          "motion": "grow",
+          "at": "getting"
+        },
+        {
+          "icon": "swordman",
+          "x": 0.7,
+          "y": 0.15,
+          "count": 4,
+          "spread": 0.2,
+          "size": 0.45,
+          "motion": "tilt",
+          "at": "window"
+        }
+      ],
+      "highlight": [
+        "window",
+        "getting",
+        "up"
+      ],
+      "stamp": "70 FEET DOWN",
+      "stampAt": 0.4,
+      "set": {
+        "kind": "palace",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 16,
+        "shot": "medium"
+      }
+    },
+    {
+      "line": "[measured] Catholics said angels caught them. Protestants said they landed in a big pile of dung.",
+      "actors": [
+        {
+          "icon": "angel-wings",
+          "x": 0.3,
+          "y": 0.15,
+          "count": 3,
+          "spread": 0.3,
+          "size": 0.55,
+          "motion": "float",
+          "at": "angels"
+        },
+        {
+          "icon": "prayer",
+          "x": 0.2,
+          "y": 0.85,
+          "count": 3,
+          "spread": 0.2,
+          "size": 0.7
+        },
+        {
+          "icon": "stone-pile",
+          "x": 0.7,
+          "y": 0.8,
+          "size": 1.0,
+          "color": "#6b4a2a",
+          "motion": "grow",
+          "at": "dung"
+        },
+        {
+          "icon": "pitchfork",
+          "x": 0.85,
+          "y": 0.85,
+          "size": 0.6,
+          "motion": "tilt",
+          "at": "dung"
+        }
+      ],
+      "highlight": [
+        "angels",
+        "dung"
+      ],
+      "stamp": "ANGELS OR DUNG?",
+      "stampAt": 0.5,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "stink",
+          "glow"
+        ],
+        "pan": "right",
+        "seed": 18
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. Fabricius was later made a noble, titled von Hohenfall. Of the high fall.",
+      "actors": [
+        {
+          "icon": "imperial-crown",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.6,
+          "motion": "drop",
+          "at": "later"
+        },
+        {
+          "icon": "person",
+          "x": 0.5,
+          "y": 0.85,
+          "size": 0.95,
+          "motion": "grow",
+          "at": "noble"
+        },
+        {
+          "icon": "scroll-quill",
+          "x": 0.72,
+          "y": 0.7,
+          "size": 0.45,
+          "motion": "float",
+          "at": "titled"
+        },
+        {
+          "icon": "swordman",
+          "x": 0.2,
+          "y": 0.75,
+          "count": 4,
+          "spread": 0.25,
+          "size": 0.7
+        }
+      ],
+      "highlight": [
+        "noble",
+        "Hohenfall",
+        "high",
+        "fall"
+      ],
+      "stamp": "VON HOHENFALL",
+      "stampAt": 0.75,
+      "set": {
+        "kind": "hall",
+        "time": "day",
+        "pan": "in",
+        "seed": 20
+      }
+    },
+    {
+      "line": "[calm] That window helped start the Thirty Years' War. All because three men fell seventy feet, and lived.",
+      "actors": [
+        {
+          "icon": "pikeman",
+          "x": 0.5,
+          "y": 0.85,
+          "path": [
+            [
+              -0.05,
+              0.88
+            ],
+            [
+              0.6,
+              0.85
+            ]
+          ],
+          "count": 7,
+          "spread": 0.4,
+          "size": 0.75,
+          "at": "Thirty"
+        },
+        {
+          "icon": "knight-banner",
+          "x": 0.3,
+          "y": 0.75,
+          "size": 0.6,
+          "motion": "float"
+        },
+        {
+          "icon": "falling",
+          "x": 0.62,
+          "y": 0.12,
+          "count": 3,
+          "spread": 0.15,
+          "size": 0.45,
+          "motion": "drop",
+          "at": "three"
+        }
+      ],
+      "highlight": [
+        "Thirty",
+        "Years'",
+        "lived"
+      ],
+      "stamp": "1618 TO 1648",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "palace",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "smoke"
+        ],
+        "pan": "up",
+        "seed": 22
+      }
+    }
+  ]
+}
