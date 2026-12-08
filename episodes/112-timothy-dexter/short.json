@@ -1,0 +1,690 @@
+{
+  "title": "The Fool Who Got Rich Following Terrible Advice",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1790s Massachusetts, merchants were sure Timothy Dexter was a fool. So they gave him terrible advice. He got rich anyway.",
+      "actors": [
+        {
+          "icon": "walk",
+          "x": 0.3,
+          "y": 0.85,
+          "size": 0.8,
+          "path": [
+            [
+              -0.05,
+              0.88
+            ],
+            [
+              0.45,
+              0.85
+            ]
+          ],
+          "count": 4,
+          "spread": 0.3
+        },
+        {
+          "icon": "top-hat",
+          "x": 0.7,
+          "y": 0.75,
+          "size": 0.5,
+          "count": 3,
+          "spread": 0.15,
+          "motion": "shake",
+          "at": "fool"
+        },
+        {
+          "icon": "person",
+          "x": 0.55,
+          "y": 0.8,
+          "size": 0.95,
+          "motion": "grow",
+          "at": "Dexter"
+        },
+        {
+          "icon": "coins",
+          "x": 0.55,
+          "y": 0.55,
+          "size": 0.4,
+          "count": 5,
+          "spread": 0.25,
+          "motion": "drop",
+          "at": "rich"
+        }
+      ],
+      "highlight": [
+        "fool",
+        "terrible",
+        "rich"
+      ],
+      "stamp": "NEWBURYPORT, 1790s",
+      "stampAt": 0.15,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 3
+      }
+    },
+    {
+      "line": "[measured] Now remember, he'd already gotten rich buying nearly worthless war money that the government later paid back.",
+      "actors": [
+        {
+          "icon": "person",
+          "x": 0.4,
+          "y": 0.8,
+          "size": 0.9
+        },
+        {
+          "icon": "money-stack",
+          "x": 0.6,
+          "y": 0.75,
+          "size": 0.6,
+          "motion": "grow",
+          "at": "worthless"
+        },
+        {
+          "icon": "cash",
+          "x": 0.6,
+          "y": 0.45,
+          "size": 0.45,
+          "count": 6,
+          "spread": 0.35,
+          "motion": "float",
+          "at": "paid"
+        },
+        {
+          "icon": "walk",
+          "x": 0.5,
+          "y": 0.92,
+          "size": 0.75,
+          "path": [
+            [
+              0.95,
+              0.92
+            ],
+            [
+              0.15,
+              0.92
+            ]
+          ],
+          "count": 3,
+          "spread": 0.3
+        }
+      ],
+      "highlight": [
+        "worthless",
+        "paid",
+        "back"
+      ],
+      "stamp": "CONTINENTAL DOLLARS",
+      "stampAt": 0.35,
+      "set": {
+        "kind": "hall",
+        "time": "day",
+        "pan": "in",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[measured] So, the story goes, they told him to ship bed warmers to the Caribbean. Where it never gets cold.",
+      "actors": [
+        {
+          "icon": "wooden-crate",
+          "x": 0.35,
+          "y": 0.85,
+          "size": 0.6,
+          "count": 4,
+          "spread": 0.25,
+          "motion": "drop",
+          "at": "warmers"
+        },
+        {
+          "icon": "sailboat",
+          "x": 0.7,
+          "y": 0.55,
+          "size": 0.9,
+          "path": [
+            [
+              0.5,
+              0.55
+            ],
+            [
+              1.05,
+              0.5
+            ]
+          ],
+          "at": "ship"
+        },
+        {
+          "icon": "walk",
+          "x": 0.25,
+          "y": 0.9,
+          "size": 0.75,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.4,
+              0.88
+            ]
+          ],
+          "count": 3,
+          "spread": 0.2
+        },
+        {
+          "icon": "top-hat",
+          "x": 0.15,
+          "y": 0.8,
+          "size": 0.45,
+          "count": 2,
+          "spread": 0.1,
+          "motion": "shake",
+          "at": "cold"
+        }
+      ],
+      "highlight": [
+        "bed",
+        "warmers",
+        "Caribbean",
+        "cold"
+      ],
+      "stamp": "BAD IDEA NO. 1",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 7
+      }
+    },
+    {
+      "line": "[warm] The warmers sold out. Sugar makers used the pans as ladles for molasses.",
+      "actors": [
+        {
+          "icon": "palm-tree",
+          "x": 0.15,
+          "y": 0.5,
+          "size": 0.9,
+          "count": 3,
+          "spread": 0.2
+        },
+        {
+          "icon": "sugar-cane",
+          "x": 0.8,
+          "y": 0.6,
+          "size": 0.7,
+          "count": 4,
+          "spread": 0.2
+        },
+        {
+          "icon": "farmer",
+          "x": 0.45,
+          "y": 0.82,
+          "size": 0.8,
+          "count": 4,
+          "spread": 0.3,
+          "path": [
+            [
+              0.3,
+              0.85
+            ],
+            [
+              0.6,
+              0.8
+            ]
+          ]
+        },
+        {
+          "icon": "ladle",
+          "x": 0.55,
+          "y": 0.6,
+          "size": 0.45,
+          "motion": "tilt",
+          "at": "ladles"
+        },
+        {
+          "icon": "cauldron",
+          "x": 0.55,
+          "y": 0.82,
+          "size": 0.7,
+          "at": "molasses"
+        }
+      ],
+      "highlight": [
+        "sold",
+        "out",
+        "molasses"
+      ],
+      "stamp": "WEST INDIES",
+      "stampAt": 0.25,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "heat",
+        "fx": [
+          "heat",
+          "smoke"
+        ],
+        "pan": "left",
+        "seed": 9
+      }
+    },
+    {
+      "line": "[measured] Next, they dared him to send coal to Newcastle, England's coal capital.",
+      "actors": [
+        {
+          "icon": "cargo-ship",
+          "x": 0.6,
+          "y": 0.55,
+          "size": 0.9,
+          "path": [
+            [
+              1.05,
+              0.55
+            ],
+            [
+              0.55,
+              0.55
+            ]
+          ],
+          "at": "send"
+        },
+        {
+          "icon": "coal-pile",
+          "x": 0.3,
+          "y": 0.85,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.2,
+          "motion": "grow",
+          "at": "coal"
+        },
+        {
+          "icon": "coal-wagon",
+          "x": 0.75,
+          "y": 0.88,
+          "size": 0.7,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.7,
+              0.88
+            ]
+          ]
+        },
+        {
+          "icon": "miner",
+          "x": 0.2,
+          "y": 0.8,
+          "size": 0.75,
+          "count": 3,
+          "spread": 0.2
+        }
+      ],
+      "highlight": [
+        "coal",
+        "Newcastle",
+        "capital"
+      ],
+      "stamp": "BAD IDEA NO. 2",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "smog",
+        "fx": [
+          "smoke"
+        ],
+        "pan": "left",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[ominous] It arrived just as the miners went on strike. His coal sold at a premium.",
+      "actors": [
+        {
+          "icon": "miner",
+          "x": 0.35,
+          "y": 0.82,
+          "size": 0.8,
+          "count": 6,
+          "spread": 0.35,
+          "motion": "shake",
+          "at": "strike"
+        },
+        {
+          "icon": "fist",
+          "x": 0.35,
+          "y": 0.55,
+          "size": 0.4,
+          "count": 3,
+          "spread": 0.25,
+          "motion": "grow",
+          "at": "strike"
+        },
+        {
+          "icon": "coal-pile",
+          "x": 0.75,
+          "y": 0.85,
+          "size": 0.8,
+          "motion": "grow",
+          "at": "coal"
+        },
+        {
+          "icon": "coins",
+          "x": 0.75,
+          "y": 0.5,
+          "size": 0.4,
+          "count": 5,
+          "spread": 0.2,
+          "motion": "drop",
+          "at": "premium"
+        }
+      ],
+      "highlight": [
+        "strike",
+        "premium"
+      ],
+      "stamp": "NEWCASTLE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "smog",
+        "fx": [
+          "smoke",
+          "dust"
+        ],
+        "pan": "right",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[measured] When the town wanted its stray cats gone, he shipped them to Caribbean warehouses full of rats. Sold again.",
+      "actors": [
+        {
+          "icon": "cat",
+          "x": 0.3,
+          "y": 0.85,
+          "size": 0.5,
+          "count": 7,
+          "spread": 0.35,
+          "path": [
+            [
+              0.0,
+              0.88
+            ],
+            [
+              0.5,
+              0.85
+            ]
+          ],
+          "at": "cats"
+        },
+        {
+          "icon": "wooden-crate",
+          "x": 0.65,
+          "y": 0.82,
+          "size": 0.6,
+          "count": 3,
+          "spread": 0.15
+        },
+        {
+          "icon": "rat",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.35,
+          "count": 6,
+          "spread": 0.3,
+          "path": [
+            [
+              0.9,
+              0.9
+            ],
+            [
+              1.1,
+              0.9
+            ]
+          ],
+          "at": "rats"
+        },
+        {
+          "icon": "sailboat",
+          "x": 0.6,
+          "y": 0.5,
+          "size": 0.8,
+          "path": [
+            [
+              0.4,
+              0.5
+            ],
+            [
+              0.9,
+              0.5
+            ]
+          ],
+          "at": "shipped"
+        },
+        {
+          "icon": "coins",
+          "x": 0.5,
+          "y": 0.45,
+          "size": 0.35,
+          "count": 4,
+          "spread": 0.2,
+          "motion": "drop",
+          "at": "Sold"
+        }
+      ],
+      "highlight": [
+        "cats",
+        "rats",
+        "Sold",
+        "again"
+      ],
+      "stamp": "BAD IDEA NO. 3",
+      "stampAt": 0.15,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 15
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. His book had no punctuation, so he added a page of just commas and dots, to pepper and salt as readers pleased.",
+      "actors": [
+        {
+          "icon": "open-book",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.7,
+          "motion": "grow",
+          "at": "book"
+        },
+        {
+          "icon": "quill-ink",
+          "x": 0.75,
+          "y": 0.75,
+          "size": 0.45,
+          "motion": "tilt",
+          "at": "punctuation"
+        },
+        {
+          "icon": "ink-swirl",
+          "x": 0.5,
+          "y": 0.45,
+          "size": 0.3,
+          "count": 8,
+          "spread": 0.35,
+          "motion": "float",
+          "at": "commas"
+        },
+        {
+          "icon": "person",
+          "x": 0.25,
+          "y": 0.85,
+          "size": 0.9
+        },
+        {
+          "icon": "candles",
+          "x": 0.85,
+          "y": 0.6,
+          "size": 0.4
+        }
+      ],
+      "highlight": [
+        "punctuation",
+        "commas",
+        "pepper",
+        "salt"
+      ],
+      "stamp": "A PICKLE FOR THE KNOWING ONES, 1802",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "room",
+        "time": "night",
+        "curtains": "#2e4a3a",
+        "fx": [
+          "glow"
+        ],
+        "pan": "in",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[softly] He even faked his own funeral, just to see who would come.",
+      "actors": [
+        {
+          "icon": "coffin",
+          "x": 0.5,
+          "y": 0.82,
+          "size": 0.8,
+          "motion": "tilt",
+          "at": "funeral"
+        },
+        {
+          "icon": "walk",
+          "x": 0.3,
+          "y": 0.85,
+          "size": 0.75,
+          "path": [
+            [
+              -0.05,
+              0.88
+            ],
+            [
+              0.4,
+              0.85
+            ]
+          ],
+          "count": 6,
+          "spread": 0.35
+        },
+        {
+          "icon": "church",
+          "x": 0.75,
+          "y": 0.3,
+          "size": 0.8
+        },
+        {
+          "icon": "person",
+          "x": 0.85,
+          "y": 0.75,
+          "size": 0.6,
+          "motion": "shake",
+          "at": "come"
+        }
+      ],
+      "highlight": [
+        "faked",
+        "funeral"
+      ],
+      "stamp": "A FUNERAL. SORT OF.",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "left",
+        "seed": 19
+      }
+    },
+    {
+      "line": "[calm] He called himself Lord Dexter. The fool who took every bad idea, and got rich anyway.",
+      "actors": [
+        {
+          "icon": "person",
+          "x": 0.5,
+          "y": 0.82,
+          "size": 1.0,
+          "motion": "grow",
+          "at": "Lord"
+        },
+        {
+          "icon": "imperial-crown",
+          "x": 0.5,
+          "y": 0.45,
+          "size": 0.5,
+          "motion": "drop",
+          "at": "Lord"
+        },
+        {
+          "icon": "coins",
+          "x": 0.5,
+          "y": 0.4,
+          "size": 0.4,
+          "count": 6,
+          "spread": 0.35,
+          "motion": "drop",
+          "at": "rich"
+        },
+        {
+          "icon": "walk",
+          "x": 0.5,
+          "y": 0.92,
+          "size": 0.75,
+          "path": [
+            [
+              0.95,
+              0.92
+            ],
+            [
+              0.1,
+              0.92
+            ]
+          ],
+          "count": 4,
+          "spread": 0.3
+        }
+      ],
+      "highlight": [
+        "Lord",
+        "fool",
+        "rich"
+      ],
+      "stamp": "1747 TO 1806",
+      "stampAt": 0.25,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "glow"
+        ],
+        "pan": "up",
+        "seed": 21
+      }
+    }
+  ]
+}
