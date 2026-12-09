@@ -1,10 +1,10 @@
 {
-  "title": "Two States Went to War Over Toledo",
+  "title": "Ohio and Michigan Went to War Over Toledo",
   "series": "ABSURD BUT TRUE",
   "style": "ink",
   "scenes": [
     {
-      "line": "[calm] In 1835, two American states marched armies to war against each other. Over a town called Toledo.",
+      "line": "[calm] In 1835, the state of Ohio and the Michigan Territory sent militias against each other. Over a town called Toledo.",
       "actors": [
         {
           "icon": "fig-soldier",
@@ -41,8 +41,7 @@
           ],
           "count": 6,
           "spread": 0.3,
-          "flip": true,
-          "at": "war"
+          "at": "militias"
         },
         {
           "icon": "flying-flag",
@@ -50,7 +49,7 @@
           "y": 0.6,
           "size": 0.5,
           "motion": "shake",
-          "at": "armies"
+          "at": "Ohio"
         },
         {
           "icon": "flying-flag",
@@ -58,7 +57,7 @@
           "y": 0.6,
           "size": 0.5,
           "motion": "shake",
-          "at": "against"
+          "at": "Michigan"
         },
         {
           "icon": "village",
@@ -70,7 +69,7 @@
         }
       ],
       "highlight": [
-        "war",
+        "militias",
         "Toledo"
       ],
       "stamp": "OHIO AND MICHIGAN, 1835",
@@ -87,7 +86,7 @@
       }
     },
     {
-      "line": "[measured] Now remember, the border came from an old map that put Lake Michigan several miles too far north.",
+      "line": "[measured] Now remember, the border came from an old map that put the southern tip of Lake Michigan miles too far north.",
       "actors": [
         {
           "icon": "treasure-map",
@@ -150,7 +149,7 @@
       ],
       "highlight": [
         "border",
-        "map",
+        "tip",
         "north"
       ],
       "stamp": "THE MAP OF 1787",
@@ -586,7 +585,7 @@
       }
     },
     {
-      "line": "[softly] Then came a deal. Michigan gave up Toledo, and got the frozen Upper Peninsula instead.",
+      "line": "[softly] Then came a deal. Michigan gave up Toledo, and got most of the frozen Upper Peninsula, plus statehood.",
       "actors": [
         {
           "icon": "pine-tree",
@@ -622,8 +621,7 @@
             ]
           ],
           "count": 3,
-          "spread": 0.2,
-          "flip": true
+          "spread": 0.2
         },
         {
           "icon": "mountains",
@@ -643,9 +641,9 @@
         }
       ],
       "highlight": [
-        "deal",
         "frozen",
-        "Peninsula"
+        "Peninsula",
+        "statehood"
       ],
       "stamp": "DECEMBER 1836",
       "stampAt": 0.2,
@@ -658,7 +656,7 @@
       }
     },
     {
-      "line": "[calm] That frozen land was full of copper and iron, worth far more than Toledo. The state that lost the war, won.",
+      "line": "[calm] That frozen land was full of copper and iron, worth far more than Toledo. The side that lost the war, won.",
       "actors": [
         {
           "icon": "fig-navvy",
