@@ -1,0 +1,826 @@
+{
+  "title": "The Baboon Who Worked the Railway Signals",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In the 1880s, a South African railway had a signalman who never made a mistake. He was a baboon.",
+      "actors": [
+        {
+          "icon": "steam-locomotive",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.8,
+          "path": [
+            [
+              -0.3,
+              0.6
+            ],
+            [
+              1.3,
+              0.6
+            ]
+          ]
+        },
+        {
+          "icon": "railway",
+          "x": 0.5,
+          "y": 0.7,
+          "size": 0.9
+        },
+        {
+          "icon": "lever",
+          "x": 0.62,
+          "y": 0.84,
+          "size": 0.5,
+          "motion": "shake",
+          "at": "signalman"
+        },
+        {
+          "icon": "monkey",
+          "x": 0.45,
+          "y": 0.86,
+          "size": 0.75,
+          "motion": "grow",
+          "at": "baboon"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.2,
+          "y": 0.88,
+          "size": 0.85,
+          "path": [
+            [
+              -0.05,
+              0.9
+            ],
+            [
+              0.3,
+              0.88
+            ]
+          ],
+          "count": 3,
+          "spread": 0.2
+        },
+        {
+          "icon": "south-africa-flag",
+          "x": 0.85,
+          "y": 0.45,
+          "size": 0.4,
+          "motion": "shake"
+        }
+      ],
+      "highlight": [
+        "railway",
+        "mistake",
+        "baboon"
+      ],
+      "stamp": "CAPE COLONY, 1880s",
+      "stampAt": 0.15,
+      "set": {
+        "kind": "outback",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "dust"
+        ],
+        "pan": "right",
+        "seed": 3
+      }
+    },
+    {
+      "line": "[measured] Now remember, it began with James Wide, a guard nicknamed Jumper, for leaping on and off moving trains.",
+      "actors": [
+        {
+          "icon": "steam-locomotive",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 0.8,
+          "path": [
+            [
+              -0.3,
+              0.62
+            ],
+            [
+              1.3,
+              0.62
+            ]
+          ]
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.5,
+          "y": 0.8,
+          "size": 0.9,
+          "motion": "drop",
+          "at": "Jumper"
+        },
+        {
+          "icon": "coal-wagon",
+          "x": 0.3,
+          "y": 0.64,
+          "size": 0.65,
+          "path": [
+            [
+              -0.6,
+              0.64
+            ],
+            [
+              1.0,
+              0.64
+            ]
+          ]
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.15,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.25
+        },
+        {
+          "icon": "whistle",
+          "x": 0.7,
+          "y": 0.4,
+          "size": 0.35,
+          "motion": "float",
+          "at": "moving"
+        }
+      ],
+      "highlight": [
+        "Jumper",
+        "leaping",
+        "moving"
+      ],
+      "stamp": "JAMES EDWIN WIDE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "outback",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "smoke"
+        ],
+        "pan": "right",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[ominous] One day he missed his jump, fell under the train, and lost both legs.",
+      "actors": [
+        {
+          "icon": "steam-locomotive",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 0.8,
+          "path": [
+            [
+              -0.3,
+              0.62
+            ],
+            [
+              1.3,
+              0.62
+            ]
+          ],
+          "at": "missed"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.45,
+          "y": 0.82,
+          "size": 0.9,
+          "motion": "tilt",
+          "at": "fell"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.8,
+          "y": 0.88,
+          "size": 0.85,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.75,
+              0.88
+            ]
+          ],
+          "count": 3,
+          "spread": 0.2,
+          "at": "legs"
+        },
+        {
+          "icon": "old-lantern",
+          "x": 0.15,
+          "y": 0.5,
+          "size": 0.35,
+          "motion": "shake"
+        }
+      ],
+      "highlight": [
+        "missed",
+        "fell",
+        "legs"
+      ],
+      "stamp": "A HARD FALL",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "outback",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "dust",
+          "smoke"
+        ],
+        "pan": "in",
+        "seed": 7
+      }
+    },
+    {
+      "line": "[measured] So he carved two wooden legs, and was made a signalman at Uitenhage station.",
+      "actors": [
+        {
+          "icon": "wood-pile",
+          "x": 0.25,
+          "y": 0.8,
+          "size": 0.55
+        },
+        {
+          "icon": "hand-saw",
+          "x": 0.45,
+          "y": 0.6,
+          "size": 0.4,
+          "motion": "shake",
+          "at": "carved"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.6,
+          "y": 0.86,
+          "size": 0.95,
+          "motion": "grow",
+          "at": "wooden"
+        },
+        {
+          "icon": "lever",
+          "x": 0.8,
+          "y": 0.8,
+          "size": 0.5,
+          "count": 3,
+          "spread": 0.12,
+          "motion": "grow",
+          "at": "signalman"
+        },
+        {
+          "icon": "old-lantern",
+          "x": 0.15,
+          "y": 0.4,
+          "size": 0.35
+        }
+      ],
+      "highlight": [
+        "wooden",
+        "signalman",
+        "Uitenhage"
+      ],
+      "stamp": "UITENHAGE STATION",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "room",
+        "time": "night",
+        "fx": [
+          "glow"
+        ],
+        "pan": "in",
+        "seed": 9,
+        "curtains": "#5a3a22"
+      }
+    },
+    {
+      "line": "[warm] At a market, he saw a baboon leading an ox wagon. He bought him, and named him Jack.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 5,
+          "spread": 0.35,
+          "path": [
+            [
+              0.1,
+              0.9
+            ],
+            [
+              0.4,
+              0.88
+            ]
+          ]
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.7,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.2
+        },
+        {
+          "icon": "monkey",
+          "x": 0.55,
+          "y": 0.8,
+          "size": 0.6,
+          "path": [
+            [
+              1.1,
+              0.8
+            ],
+            [
+              0.5,
+              0.8
+            ]
+          ],
+          "at": "baboon"
+        },
+        {
+          "icon": "cow",
+          "x": 0.75,
+          "y": 0.78,
+          "size": 0.7,
+          "path": [
+            [
+              1.3,
+              0.78
+            ],
+            [
+              0.7,
+              0.78
+            ]
+          ],
+          "at": "ox"
+        },
+        {
+          "icon": "old-wagon",
+          "x": 0.95,
+          "y": 0.76,
+          "size": 0.75,
+          "path": [
+            [
+              1.55,
+              0.76
+            ],
+            [
+              0.92,
+              0.76
+            ]
+          ],
+          "at": "wagon"
+        },
+        {
+          "icon": "two-coins",
+          "x": 0.4,
+          "y": 0.5,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "bought"
+        },
+        {
+          "icon": "basket",
+          "x": 0.15,
+          "y": 0.8,
+          "size": 0.4,
+          "count": 3,
+          "spread": 0.1
+        }
+      ],
+      "highlight": [
+        "baboon",
+        "bought",
+        "Jack"
+      ],
+      "stamp": "THE MARKET",
+      "stampAt": 0.15,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "left",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[measured] Jack pushed Wide to work on a trolley, then watched him pull the signal levers.",
+      "actors": [
+        {
+          "icon": "monkey",
+          "x": 0.4,
+          "y": 0.86,
+          "size": 0.65,
+          "path": [
+            [
+              -0.25,
+              0.88
+            ],
+            [
+              0.35,
+              0.86
+            ]
+          ],
+          "at": "Jack"
+        },
+        {
+          "icon": "wheelbarrow",
+          "x": 0.55,
+          "y": 0.86,
+          "size": 0.6,
+          "path": [
+            [
+              -0.1,
+              0.88
+            ],
+            [
+              0.5,
+              0.86
+            ]
+          ],
+          "at": "trolley"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.55,
+          "y": 0.82,
+          "size": 0.75,
+          "path": [
+            [
+              -0.1,
+              0.84
+            ],
+            [
+              0.5,
+              0.82
+            ]
+          ],
+          "at": "pushed"
+        },
+        {
+          "icon": "railway",
+          "x": 0.5,
+          "y": 0.7,
+          "size": 0.9
+        },
+        {
+          "icon": "lever",
+          "x": 0.8,
+          "y": 0.8,
+          "size": 0.5,
+          "count": 3,
+          "spread": 0.12,
+          "motion": "shake",
+          "at": "levers"
+        },
+        {
+          "icon": "old-lantern",
+          "x": 0.9,
+          "y": 0.45,
+          "size": 0.35
+        }
+      ],
+      "highlight": [
+        "pushed",
+        "trolley",
+        "levers"
+      ],
+      "stamp": "EVERY DAY",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "dust"
+        ],
+        "pan": "right",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[measured] Each train whistled a code for its track. Jack learned them all, and began pulling the levers himself.",
+      "actors": [
+        {
+          "icon": "steam-locomotive",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.8,
+          "path": [
+            [
+              1.3,
+              0.6
+            ],
+            [
+              -0.3,
+              0.6
+            ]
+          ],
+          "at": "train"
+        },
+        {
+          "icon": "whistle",
+          "x": 0.55,
+          "y": 0.38,
+          "size": 0.4,
+          "motion": "float",
+          "at": "whistled"
+        },
+        {
+          "icon": "railway",
+          "x": 0.5,
+          "y": 0.72,
+          "size": 0.9
+        },
+        {
+          "icon": "monkey",
+          "x": 0.4,
+          "y": 0.86,
+          "size": 0.75,
+          "motion": "grow",
+          "at": "Jack"
+        },
+        {
+          "icon": "lever",
+          "x": 0.6,
+          "y": 0.84,
+          "size": 0.55,
+          "count": 3,
+          "spread": 0.12,
+          "motion": "shake",
+          "at": "pulling"
+        },
+        {
+          "icon": "traffic-lights-green",
+          "x": 0.85,
+          "y": 0.6,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "himself"
+        }
+      ],
+      "highlight": [
+        "whistled",
+        "code",
+        "himself"
+      ],
+      "stamp": "SIGNAL BOX",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "smoke"
+        ],
+        "pan": "left",
+        "seed": 15
+      }
+    },
+    {
+      "line": "[ominous] A passenger looked out of her window, saw a baboon working the signals, and complained.",
+      "actors": [
+        {
+          "icon": "steam-locomotive",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.8,
+          "path": [
+            [
+              -0.3,
+              0.6
+            ],
+            [
+              1.3,
+              0.6
+            ]
+          ]
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.3,
+          "y": 0.86,
+          "size": 0.9,
+          "motion": "grow",
+          "at": "passenger"
+        },
+        {
+          "icon": "monkey",
+          "x": 0.6,
+          "y": 0.86,
+          "size": 0.7,
+          "motion": "shake",
+          "at": "baboon"
+        },
+        {
+          "icon": "lever",
+          "x": 0.72,
+          "y": 0.84,
+          "size": 0.5,
+          "count": 2,
+          "spread": 0.1
+        },
+        {
+          "icon": "envelope",
+          "x": 0.35,
+          "y": 0.45,
+          "size": 0.35,
+          "motion": "float",
+          "at": "complained"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.85,
+          "y": 0.88,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.15
+        }
+      ],
+      "highlight": [
+        "passenger",
+        "baboon",
+        "complained"
+      ],
+      "stamp": "A COMPLAINT",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "outback",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "dust"
+        ],
+        "pan": "right",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. The railway tested Jack, he passed, and they hired him. Pay: twenty cents a day, and half a bottle of beer a week.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.25,
+          "y": 0.86,
+          "size": 0.9,
+          "count": 3,
+          "spread": 0.2
+        },
+        {
+          "icon": "stopwatch",
+          "x": 0.3,
+          "y": 0.5,
+          "size": 0.35,
+          "motion": "tilt",
+          "at": "tested"
+        },
+        {
+          "icon": "monkey",
+          "x": 0.6,
+          "y": 0.86,
+          "size": 0.75,
+          "motion": "grow",
+          "at": "Jack"
+        },
+        {
+          "icon": "id-card",
+          "x": 0.6,
+          "y": 0.55,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "hired"
+        },
+        {
+          "icon": "coins",
+          "x": 0.45,
+          "y": 0.75,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "twenty"
+        },
+        {
+          "icon": "beer-bottle",
+          "x": 0.75,
+          "y": 0.72,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "beer"
+        },
+        {
+          "icon": "desk",
+          "x": 0.45,
+          "y": 0.82,
+          "size": 0.6
+        }
+      ],
+      "highlight": [
+        "passed",
+        "hired",
+        "beer"
+      ],
+      "stamp": "CAPE GOVERNMENT RAILWAYS",
+      "stampAt": 0.25,
+      "set": {
+        "kind": "room",
+        "time": "day",
+        "pan": "in",
+        "seed": 19,
+        "curtains": "#2e4a3a"
+      }
+    },
+    {
+      "line": "[calm] For nine years he worked the signals, and never made a mistake. The best signalman on the line was a baboon.",
+      "actors": [
+        {
+          "icon": "steam-locomotive",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.8,
+          "path": [
+            [
+              1.3,
+              0.6
+            ],
+            [
+              -0.3,
+              0.6
+            ]
+          ]
+        },
+        {
+          "icon": "railway",
+          "x": 0.5,
+          "y": 0.72,
+          "size": 0.9
+        },
+        {
+          "icon": "monkey",
+          "x": 0.5,
+          "y": 0.86,
+          "size": 0.8,
+          "motion": "grow",
+          "at": "signals"
+        },
+        {
+          "icon": "lever",
+          "x": 0.65,
+          "y": 0.84,
+          "size": 0.5,
+          "count": 3,
+          "spread": 0.12,
+          "motion": "shake"
+        },
+        {
+          "icon": "laurel-crown",
+          "x": 0.5,
+          "y": 0.4,
+          "size": 0.45,
+          "motion": "grow",
+          "at": "best"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.2,
+          "y": 0.88,
+          "size": 0.85,
+          "path": [
+            [
+              -0.1,
+              0.9
+            ],
+            [
+              0.25,
+              0.88
+            ]
+          ]
+        }
+      ],
+      "highlight": [
+        "nine",
+        "mistake",
+        "baboon"
+      ],
+      "stamp": "UITENHAGE, 1881 TO 1890",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "outback",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "glow"
+        ],
+        "pan": "up",
+        "seed": 21
+      }
+    }
+  ]
+}
