@@ -1,0 +1,746 @@
+{
+  "title": "Two States Went to War Over Toledo",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1835, two American states marched armies to war against each other. Over a town called Toledo.",
+      "actors": [
+        {
+          "icon": "fig-soldier",
+          "x": 0.3,
+          "y": 0.85,
+          "size": 0.9,
+          "path": [
+            [
+              -0.05,
+              0.88
+            ],
+            [
+              0.4,
+              0.85
+            ]
+          ],
+          "count": 6,
+          "spread": 0.3
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.7,
+          "y": 0.85,
+          "size": 0.9,
+          "path": [
+            [
+              1.05,
+              0.88
+            ],
+            [
+              0.6,
+              0.85
+            ]
+          ],
+          "count": 6,
+          "spread": 0.3,
+          "flip": true,
+          "at": "war"
+        },
+        {
+          "icon": "flying-flag",
+          "x": 0.2,
+          "y": 0.6,
+          "size": 0.5,
+          "motion": "shake",
+          "at": "armies"
+        },
+        {
+          "icon": "flying-flag",
+          "x": 0.8,
+          "y": 0.6,
+          "size": 0.5,
+          "motion": "shake",
+          "at": "against"
+        },
+        {
+          "icon": "village",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.7,
+          "motion": "grow",
+          "at": "Toledo"
+        }
+      ],
+      "highlight": [
+        "war",
+        "Toledo"
+      ],
+      "stamp": "OHIO AND MICHIGAN, 1835",
+      "stampAt": 0.15,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "dust"
+        ],
+        "pan": "right",
+        "seed": 3
+      }
+    },
+    {
+      "line": "[measured] Now remember, the border came from an old map that put Lake Michigan several miles too far north.",
+      "actors": [
+        {
+          "icon": "treasure-map",
+          "x": 0.5,
+          "y": 0.45,
+          "size": 0.6,
+          "motion": "grow",
+          "at": "map"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.3,
+          "y": 0.88,
+          "size": 0.85,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.5,
+              0.87
+            ]
+          ],
+          "count": 3,
+          "spread": 0.2
+        },
+        {
+          "icon": "measure-tape",
+          "x": 0.55,
+          "y": 0.8,
+          "size": 0.4,
+          "motion": "tilt",
+          "at": "border"
+        },
+        {
+          "icon": "sailboat",
+          "x": 0.7,
+          "y": 0.55,
+          "size": 0.7,
+          "path": [
+            [
+              0.55,
+              0.55
+            ],
+            [
+              0.95,
+              0.53
+            ]
+          ]
+        },
+        {
+          "icon": "compass",
+          "x": 0.8,
+          "y": 0.4,
+          "size": 0.35,
+          "motion": "float",
+          "at": "north"
+        }
+      ],
+      "highlight": [
+        "border",
+        "map",
+        "north"
+      ],
+      "stamp": "THE MAP OF 1787",
+      "stampAt": 0.25,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "day",
+        "pan": "left",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[measured] Ohio said Toledo was theirs. So did Michigan. Both sent militias to the Maumee River.",
+      "actors": [
+        {
+          "icon": "musket",
+          "x": 0.25,
+          "y": 0.85,
+          "size": 0.7,
+          "count": 5,
+          "spread": 0.25,
+          "motion": "grow",
+          "at": "Ohio"
+        },
+        {
+          "icon": "musket",
+          "x": 0.75,
+          "y": 0.85,
+          "size": 0.7,
+          "count": 5,
+          "spread": 0.25,
+          "motion": "grow",
+          "at": "Michigan"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.85,
+          "path": [
+            [
+              0.0,
+              0.92
+            ],
+            [
+              0.45,
+              0.9
+            ]
+          ],
+          "count": 4,
+          "spread": 0.3,
+          "at": "militias"
+        },
+        {
+          "icon": "camping-tent",
+          "x": 0.15,
+          "y": 0.7,
+          "size": 0.5,
+          "count": 3,
+          "spread": 0.15
+        },
+        {
+          "icon": "camping-tent",
+          "x": 0.85,
+          "y": 0.7,
+          "size": 0.5,
+          "count": 3,
+          "spread": 0.15
+        }
+      ],
+      "highlight": [
+        "Ohio",
+        "Michigan",
+        "Maumee"
+      ],
+      "stamp": "MAUMEE RIVER",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "smoke"
+        ],
+        "pan": "right",
+        "seed": 7
+      }
+    },
+    {
+      "line": "[ominous] Michigan's leader was Stevens Mason, the Boy Governor. He was twenty three.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.82,
+          "size": 1.05,
+          "motion": "grow",
+          "at": "Mason"
+        },
+        {
+          "icon": "top-hat",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "Governor"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.3,
+          "y": 0.85,
+          "size": 0.85,
+          "path": [
+            [
+              0.0,
+              0.88
+            ],
+            [
+              0.35,
+              0.85
+            ]
+          ],
+          "count": 5,
+          "spread": 0.3
+        },
+        {
+          "icon": "drum",
+          "x": 0.8,
+          "y": 0.85,
+          "size": 0.5,
+          "motion": "shake"
+        },
+        {
+          "icon": "flying-flag",
+          "x": 0.75,
+          "y": 0.55,
+          "size": 0.5,
+          "motion": "shake"
+        }
+      ],
+      "highlight": [
+        "Boy",
+        "Governor",
+        "twenty"
+      ],
+      "stamp": "STEVENS T. MASON",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "palace",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 9
+      }
+    },
+    {
+      "line": "[measured] The first battle: Michigan troops fired over the heads of Ohio surveyors. Nobody was hurt.",
+      "actors": [
+        {
+          "icon": "musket",
+          "x": 0.25,
+          "y": 0.82,
+          "size": 0.75,
+          "count": 4,
+          "spread": 0.2,
+          "motion": "shake",
+          "at": "fired"
+        },
+        {
+          "icon": "gunshot",
+          "x": 0.45,
+          "y": 0.5,
+          "size": 0.4,
+          "count": 3,
+          "spread": 0.2,
+          "motion": "float",
+          "at": "fired"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.7,
+          "y": 0.88,
+          "size": 0.85,
+          "path": [
+            [
+              0.6,
+              0.88
+            ],
+            [
+              1.1,
+              0.9
+            ]
+          ],
+          "count": 4,
+          "spread": 0.25,
+          "at": "surveyors"
+        },
+        {
+          "icon": "measure-tape",
+          "x": 0.8,
+          "y": 0.8,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "heads"
+        },
+        {
+          "icon": "cavalry",
+          "x": 0.15,
+          "y": 0.75,
+          "size": 0.6
+        }
+      ],
+      "highlight": [
+        "battle",
+        "fired",
+        "Nobody"
+      ],
+      "stamp": "PHILLIPS CORNERS",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "battle",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "smoke"
+        ],
+        "pan": "right",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[ominous] The only blood of the war was spilled in a tavern, when a Michigan sheriff came to arrest an Ohio man.",
+      "actors": [
+        {
+          "icon": "tavern-sign",
+          "x": 0.8,
+          "y": 0.45,
+          "size": 0.5,
+          "motion": "tilt",
+          "at": "tavern"
+        },
+        {
+          "icon": "beer-stein",
+          "x": 0.6,
+          "y": 0.7,
+          "size": 0.35,
+          "count": 3,
+          "spread": 0.2
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.82,
+          "size": 0.95
+        },
+        {
+          "icon": "arrest",
+          "x": 0.6,
+          "y": 0.82,
+          "size": 0.85,
+          "motion": "grow",
+          "at": "arrest"
+        },
+        {
+          "icon": "lantern-flame",
+          "x": 0.15,
+          "y": 0.4,
+          "size": 0.35
+        }
+      ],
+      "highlight": [
+        "blood",
+        "tavern",
+        "arrest"
+      ],
+      "stamp": "TOLEDO, JULY 1835",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "night",
+        "curtains": "#5a2e1e",
+        "fx": [
+          "glow"
+        ],
+        "pan": "in",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. He stabbed the sheriff with a penknife. His name was Two Stickney. His brother was named One.",
+      "actors": [
+        {
+          "icon": "switchblade",
+          "x": 0.5,
+          "y": 0.55,
+          "size": 0.4,
+          "motion": "shake",
+          "at": "penknife"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.82,
+          "size": 0.95,
+          "motion": "grow",
+          "at": "Two"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.7,
+          "y": 0.82,
+          "size": 0.9,
+          "motion": "grow",
+          "at": "One",
+          "flip": true
+        },
+        {
+          "icon": "bandage-roll",
+          "x": 0.55,
+          "y": 0.75,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "sheriff"
+        },
+        {
+          "icon": "beer-stein",
+          "x": 0.85,
+          "y": 0.7,
+          "size": 0.35,
+          "count": 2,
+          "spread": 0.1
+        }
+      ],
+      "highlight": [
+        "penknife",
+        "Two",
+        "One"
+      ],
+      "stamp": "A MINOR WOUND",
+      "stampAt": 0.25,
+      "set": {
+        "kind": "room",
+        "time": "night",
+        "curtains": "#5a2e1e",
+        "fx": [
+          "glow"
+        ],
+        "pan": "left",
+        "seed": 15
+      }
+    },
+    {
+      "line": "[measured] Ohio judges held a secret midnight court, and fled before Michigan's troops arrived.",
+      "actors": [
+        {
+          "icon": "candles",
+          "x": 0.25,
+          "y": 0.6,
+          "size": 0.4
+        },
+        {
+          "icon": "gavel",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.45,
+          "motion": "tilt",
+          "at": "court"
+        },
+        {
+          "icon": "scroll-quill",
+          "x": 0.65,
+          "y": 0.65,
+          "size": 0.35,
+          "motion": "grow",
+          "at": "secret"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.4,
+          "y": 0.88,
+          "size": 0.9,
+          "path": [
+            [
+              0.4,
+              0.88
+            ],
+            [
+              1.1,
+              0.9
+            ]
+          ],
+          "count": 3,
+          "spread": 0.2,
+          "at": "fled"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.1,
+          "y": 0.85,
+          "size": 0.85,
+          "path": [
+            [
+              -0.2,
+              0.88
+            ],
+            [
+              0.25,
+              0.86
+            ]
+          ],
+          "count": 5,
+          "spread": 0.25,
+          "at": "troops"
+        }
+      ],
+      "highlight": [
+        "secret",
+        "midnight",
+        "fled"
+      ],
+      "stamp": "SEPTEMBER 1835",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "night",
+        "fx": [
+          "glow"
+        ],
+        "pan": "right",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[softly] Then came a deal. Michigan gave up Toledo, and got the frozen Upper Peninsula instead.",
+      "actors": [
+        {
+          "icon": "pine-tree",
+          "x": 0.2,
+          "y": 0.55,
+          "size": 0.8,
+          "count": 5,
+          "spread": 0.3
+        },
+        {
+          "icon": "snowflake-2",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.3,
+          "count": 8,
+          "spread": 0.4,
+          "motion": "float",
+          "at": "frozen"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.6,
+          "y": 0.88,
+          "size": 0.85,
+          "path": [
+            [
+              0.9,
+              0.9
+            ],
+            [
+              0.4,
+              0.87
+            ]
+          ],
+          "count": 3,
+          "spread": 0.2,
+          "flip": true
+        },
+        {
+          "icon": "mountains",
+          "x": 0.75,
+          "y": 0.4,
+          "size": 0.8,
+          "motion": "grow",
+          "at": "Peninsula"
+        },
+        {
+          "icon": "flying-flag",
+          "x": 0.4,
+          "y": 0.6,
+          "size": 0.45,
+          "motion": "shake",
+          "at": "deal"
+        }
+      ],
+      "highlight": [
+        "deal",
+        "frozen",
+        "Peninsula"
+      ],
+      "stamp": "DECEMBER 1836",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "left",
+        "seed": 19
+      }
+    },
+    {
+      "line": "[calm] That frozen land was full of copper and iron, worth far more than Toledo. The state that lost the war, won.",
+      "actors": [
+        {
+          "icon": "fig-navvy",
+          "x": 0.3,
+          "y": 0.85,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.3,
+          "path": [
+            [
+              0.1,
+              0.87
+            ],
+            [
+              0.45,
+              0.85
+            ]
+          ]
+        },
+        {
+          "icon": "ore",
+          "x": 0.6,
+          "y": 0.8,
+          "size": 0.55,
+          "count": 4,
+          "spread": 0.2,
+          "motion": "grow",
+          "at": "copper"
+        },
+        {
+          "icon": "mine-wagon",
+          "x": 0.8,
+          "y": 0.88,
+          "size": 0.6,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.65,
+              0.88
+            ]
+          ],
+          "at": "iron"
+        },
+        {
+          "icon": "metal-bar",
+          "x": 0.55,
+          "y": 0.5,
+          "size": 0.4,
+          "count": 4,
+          "spread": 0.25,
+          "motion": "drop",
+          "at": "worth"
+        },
+        {
+          "icon": "laurel-crown",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.45,
+          "motion": "grow",
+          "at": "won"
+        }
+      ],
+      "highlight": [
+        "copper",
+        "iron",
+        "won"
+      ],
+      "stamp": "UPPER PENINSULA",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "glow"
+        ],
+        "pan": "up",
+        "seed": 21
+      }
+    }
+  ]
+}
