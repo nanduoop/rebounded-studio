@@ -1,0 +1,819 @@
+{
+  "title": "The Night the Sky Powered the Telegraphs",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1859, telegraph operators unplugged their batteries, and kept sending messages anyway. The power came from the sky.",
+      "actors": [
+        {
+          "icon": "house",
+          "x": 0.2,
+          "y": 0.62,
+          "size": 0.7
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.2,
+          "path": [
+            [
+              -0.1,
+              0.9
+            ],
+            [
+              0.3,
+              0.88
+            ]
+          ]
+        },
+        {
+          "icon": "battery-pack",
+          "x": 0.55,
+          "y": 0.8,
+          "size": 0.45,
+          "motion": "drop",
+          "at": "unplugged"
+        },
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.6,
+          "y": 0.5,
+          "size": 0.35,
+          "path": [
+            [
+              0.3,
+              0.52
+            ],
+            [
+              0.9,
+              0.48
+            ]
+          ],
+          "at": "messages"
+        },
+        {
+          "icon": "electric",
+          "x": 0.7,
+          "y": 0.3,
+          "size": 0.45,
+          "motion": "float",
+          "at": "sky"
+        },
+        {
+          "icon": "star-swirl",
+          "x": 0.4,
+          "y": 0.22,
+          "size": 0.4,
+          "count": 3,
+          "spread": 0.25,
+          "motion": "float",
+          "at": "power"
+        }
+      ],
+      "highlight": [
+        "unplugged",
+        "batteries",
+        "sky"
+      ],
+      "stamp": "NORTH AMERICA, 1859",
+      "stampAt": 0.15,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "night",
+        "fx": [
+          "glow"
+        ],
+        "pan": "right",
+        "seed": 3
+      }
+    },
+    {
+      "line": "[measured] Now remember, on September first, Richard Carrington was sketching sunspots near London.",
+      "actors": [
+        {
+          "icon": "observatory",
+          "x": 0.7,
+          "y": 0.6,
+          "size": 0.8
+        },
+        {
+          "icon": "telescope",
+          "x": 0.55,
+          "y": 0.74,
+          "size": 0.5,
+          "motion": "tilt"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 0.9,
+          "path": [
+            [
+              0.1,
+              0.9
+            ],
+            [
+              0.42,
+              0.9
+            ]
+          ],
+          "at": "Carrington"
+        },
+        {
+          "icon": "quill-ink",
+          "x": 0.3,
+          "y": 0.55,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "sketching"
+        },
+        {
+          "icon": "sun-radiations",
+          "x": 0.5,
+          "y": 0.25,
+          "size": 0.45,
+          "motion": "grow",
+          "at": "sunspots"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.85,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 2,
+          "spread": 0.1
+        }
+      ],
+      "highlight": [
+        "Carrington",
+        "sketching",
+        "sunspots"
+      ],
+      "stamp": "REDHILL, NEAR LONDON, 1 SEPT 1859",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[ominous] Suddenly, two patches of blinding white light burst from the Sun. Within a minute, they faded.",
+      "actors": [
+        {
+          "icon": "sun-radiations",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.7,
+          "motion": "grow",
+          "at": "burst"
+        },
+        {
+          "icon": "sparkles",
+          "x": 0.45,
+          "y": 0.28,
+          "size": 0.4,
+          "count": 2,
+          "spread": 0.1,
+          "motion": "grow",
+          "at": "patches"
+        },
+        {
+          "icon": "observatory",
+          "x": 0.75,
+          "y": 0.62,
+          "size": 0.7
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 0.9,
+          "motion": "shake",
+          "at": "blinding"
+        },
+        {
+          "icon": "telescope",
+          "x": 0.55,
+          "y": 0.76,
+          "size": 0.5,
+          "motion": "tilt"
+        },
+        {
+          "icon": "pocket-watch",
+          "x": 0.25,
+          "y": 0.55,
+          "size": 0.35,
+          "motion": "float",
+          "at": "minute"
+        }
+      ],
+      "highlight": [
+        "blinding",
+        "light",
+        "minute"
+      ],
+      "stamp": "THE FIRST SOLAR FLARE EVER SEEN",
+      "stampAt": 0.15,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "heat",
+        "fx": [
+          "glow"
+        ],
+        "pan": "up",
+        "seed": 7
+      }
+    },
+    {
+      "line": "[measured] Less than a day later, the storm hit Earth. Compass needles swung wildly.",
+      "actors": [
+        {
+          "icon": "electric",
+          "x": 0.5,
+          "y": 0.25,
+          "size": 0.55,
+          "motion": "drop",
+          "at": "storm"
+        },
+        {
+          "icon": "compass",
+          "x": 0.55,
+          "y": 0.6,
+          "size": 0.5,
+          "motion": "shake",
+          "at": "Compass"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.3,
+          "path": [
+            [
+              -0.1,
+              0.9
+            ],
+            [
+              0.35,
+              0.88
+            ]
+          ]
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 2,
+          "spread": 0.12,
+          "motion": "tilt",
+          "at": "swung"
+        },
+        {
+          "icon": "house",
+          "x": 0.15,
+          "y": 0.62,
+          "size": 0.6,
+          "count": 2,
+          "spread": 0.15
+        }
+      ],
+      "highlight": [
+        "storm",
+        "Compass",
+        "wildly"
+      ],
+      "stamp": "LESS THAN 18 HOURS LATER",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "glow"
+        ],
+        "pan": "left",
+        "seed": 9
+      }
+    },
+    {
+      "line": "[softly] And the night sky caught fire with auroras, seen as far south as the Caribbean.",
+      "actors": [
+        {
+          "icon": "star-swirl",
+          "x": 0.5,
+          "y": 0.2,
+          "size": 0.6,
+          "count": 4,
+          "spread": 0.35,
+          "motion": "float",
+          "at": "auroras"
+        },
+        {
+          "icon": "night-sky",
+          "x": 0.3,
+          "y": 0.25,
+          "size": 0.45,
+          "motion": "grow",
+          "at": "sky"
+        },
+        {
+          "icon": "sailboat",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.6,
+          "path": [
+            [
+              0.1,
+              0.6
+            ],
+            [
+              0.7,
+              0.6
+            ]
+          ],
+          "at": "Caribbean"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.25,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.2,
+          "motion": "tilt",
+          "at": "seen"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.15
+        }
+      ],
+      "highlight": [
+        "sky",
+        "auroras",
+        "Caribbean"
+      ],
+      "stamp": "AURORAS SEEN IN CUBA AND JAMAICA",
+      "stampAt": 0.3,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "night",
+        "fx": [
+          "glow"
+        ],
+        "pan": "right",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[warm] In Boston, people read newspapers outside, in the middle of the night.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.25,
+          "path": [
+            [
+              0.05,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ],
+          "at": "people"
+        },
+        {
+          "icon": "newspaper",
+          "x": 0.45,
+          "y": 0.6,
+          "size": 0.4,
+          "count": 3,
+          "spread": 0.15,
+          "motion": "float",
+          "at": "newspapers"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.12
+        },
+        {
+          "icon": "old-lantern",
+          "x": 0.85,
+          "y": 0.55,
+          "size": 0.35,
+          "motion": "shake"
+        },
+        {
+          "icon": "star-swirl",
+          "x": 0.5,
+          "y": 0.2,
+          "size": 0.5,
+          "count": 3,
+          "spread": 0.3,
+          "motion": "float",
+          "at": "night"
+        },
+        {
+          "icon": "house",
+          "x": 0.15,
+          "y": 0.6,
+          "size": 0.6,
+          "count": 3,
+          "spread": 0.2
+        }
+      ],
+      "highlight": [
+        "Boston",
+        "newspapers",
+        "middle"
+      ],
+      "stamp": "BOSTON, SEPT 1859",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "night",
+        "fx": [
+          "glow"
+        ],
+        "pan": "right",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. Rocky Mountain gold miners woke at one in the morning, and started cooking breakfast, sure it was dawn.",
+      "actors": [
+        {
+          "icon": "mountains",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.9
+        },
+        {
+          "icon": "camping-tent",
+          "x": 0.2,
+          "y": 0.66,
+          "size": 0.55,
+          "count": 3,
+          "spread": 0.15
+        },
+        {
+          "icon": "miner",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.25,
+          "path": [
+            [
+              0.1,
+              0.9
+            ],
+            [
+              0.45,
+              0.88
+            ]
+          ],
+          "at": "miners"
+        },
+        {
+          "icon": "campfire",
+          "x": 0.6,
+          "y": 0.82,
+          "size": 0.5,
+          "motion": "grow",
+          "at": "cooking"
+        },
+        {
+          "icon": "bacon",
+          "x": 0.62,
+          "y": 0.6,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "breakfast"
+        },
+        {
+          "icon": "coffee-mug",
+          "x": 0.75,
+          "y": 0.62,
+          "size": 0.3,
+          "motion": "drop",
+          "at": "started"
+        },
+        {
+          "icon": "star-swirl",
+          "x": 0.5,
+          "y": 0.18,
+          "size": 0.5,
+          "count": 3,
+          "spread": 0.3,
+          "motion": "float",
+          "at": "morning"
+        }
+      ],
+      "highlight": [
+        "miners",
+        "one",
+        "breakfast"
+      ],
+      "stamp": "ROCKY MOUNTAINS, 1 AM",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "outback",
+        "landmark": false,
+        "time": "night",
+        "fx": [
+          "glow"
+        ],
+        "pan": "in",
+        "seed": 15
+      }
+    },
+    {
+      "line": "[ominous] Telegraph lines went wild. Sparks leapt from machines, shocking operators and setting paper alight.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 2,
+          "spread": 0.2,
+          "motion": "shake",
+          "at": "shocking"
+        },
+        {
+          "icon": "lightning-arc",
+          "x": 0.55,
+          "y": 0.5,
+          "size": 0.5,
+          "motion": "shake",
+          "at": "Sparks"
+        },
+        {
+          "icon": "electric",
+          "x": 0.4,
+          "y": 0.4,
+          "size": 0.4,
+          "count": 2,
+          "spread": 0.2,
+          "motion": "grow",
+          "at": "wild"
+        },
+        {
+          "icon": "desk",
+          "x": 0.6,
+          "y": 0.82,
+          "size": 0.7
+        },
+        {
+          "icon": "paper",
+          "x": 0.65,
+          "y": 0.66,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "paper"
+        },
+        {
+          "icon": "fire",
+          "x": 0.65,
+          "y": 0.62,
+          "size": 0.35,
+          "motion": "grow",
+          "at": "alight"
+        },
+        {
+          "icon": "old-lantern",
+          "x": 0.85,
+          "y": 0.45,
+          "size": 0.3,
+          "motion": "shake"
+        }
+      ],
+      "highlight": [
+        "Sparks",
+        "shocking",
+        "alight"
+      ],
+      "stamp": "TELEGRAPH OFFICES",
+      "stampAt": 0.15,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "night",
+        "fx": [
+          "glow",
+          "smoke"
+        ],
+        "pan": "in",
+        "seed": 17,
+        "curtains": "#4a2a2a"
+      }
+    },
+    {
+      "line": "[measured] So operators in Boston and Portland, Maine, disconnected their batteries, and ran the line on the aurora alone.",
+      "actors": [
+        {
+          "icon": "house",
+          "x": 0.12,
+          "y": 0.62,
+          "size": 0.6
+        },
+        {
+          "icon": "house",
+          "x": 0.88,
+          "y": 0.62,
+          "size": 0.6
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.2,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 2,
+          "spread": 0.1
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.82,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 2,
+          "spread": 0.1
+        },
+        {
+          "icon": "battery-pack-alt",
+          "x": 0.3,
+          "y": 0.8,
+          "size": 0.4,
+          "motion": "tilt",
+          "at": "disconnected"
+        },
+        {
+          "icon": "electric",
+          "x": 0.5,
+          "y": 0.45,
+          "size": 0.4,
+          "path": [
+            [
+              0.15,
+              0.46
+            ],
+            [
+              0.85,
+              0.46
+            ]
+          ],
+          "at": "line"
+        },
+        {
+          "icon": "star-swirl",
+          "x": 0.5,
+          "y": 0.2,
+          "size": 0.5,
+          "count": 3,
+          "spread": 0.3,
+          "motion": "float",
+          "at": "aurora"
+        }
+      ],
+      "highlight": [
+        "disconnected",
+        "batteries",
+        "aurora"
+      ],
+      "stamp": "BOSTON TO PORTLAND, MAINE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "night",
+        "fx": [
+          "glow"
+        ],
+        "pan": "right",
+        "seed": 19
+      }
+    },
+    {
+      "line": "[calm] And it worked. Messages flew with no batteries at all. The power came from the sky.",
+      "actors": [
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.5,
+          "y": 0.48,
+          "size": 0.4,
+          "count": 3,
+          "spread": 0.1,
+          "path": [
+            [
+              0.1,
+              0.5
+            ],
+            [
+              0.9,
+              0.46
+            ]
+          ],
+          "at": "Messages"
+        },
+        {
+          "icon": "house",
+          "x": 0.15,
+          "y": 0.6,
+          "size": 0.6,
+          "count": 2,
+          "spread": 0.12
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.2,
+          "path": [
+            [
+              0.05,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ]
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.78,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.12
+        },
+        {
+          "icon": "battery-pack",
+          "x": 0.65,
+          "y": 0.8,
+          "size": 0.4,
+          "motion": "tilt",
+          "at": "batteries"
+        },
+        {
+          "icon": "star-swirl",
+          "x": 0.5,
+          "y": 0.2,
+          "size": 0.6,
+          "count": 4,
+          "spread": 0.35,
+          "motion": "float",
+          "at": "sky"
+        }
+      ],
+      "highlight": [
+        "worked",
+        "batteries",
+        "sky"
+      ],
+      "stamp": "SEPTEMBER 2, 1859",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "night",
+        "fx": [
+          "glow"
+        ],
+        "pan": "up",
+        "seed": 21
+      }
+    }
+  ]
+}
