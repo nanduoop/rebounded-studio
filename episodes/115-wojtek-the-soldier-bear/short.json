@@ -1,0 +1,814 @@
+{
+  "title": "The Bear Who Enlisted in the Polish Army",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1944, in one of the war's hardest battles, a soldier carried crates of artillery shells to the guns. He was a bear.",
+      "actors": [
+        {
+          "icon": "cannon",
+          "x": 0.78,
+          "y": 0.66,
+          "size": 0.7,
+          "motion": "shake"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.25,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.25,
+          "path": [
+            [
+              -0.1,
+              0.9
+            ],
+            [
+              0.35,
+              0.88
+            ]
+          ]
+        },
+        {
+          "icon": "ammo-box",
+          "x": 0.5,
+          "y": 0.84,
+          "size": 0.45,
+          "count": 3,
+          "spread": 0.1,
+          "motion": "drop",
+          "at": "crates"
+        },
+        {
+          "icon": "artillery-shell",
+          "x": 0.62,
+          "y": 0.55,
+          "size": 0.35,
+          "motion": "float",
+          "at": "shells"
+        },
+        {
+          "icon": "fig-bear",
+          "x": 0.45,
+          "y": 0.9,
+          "size": 0.9,
+          "path": [
+            [
+              -0.2,
+              0.92
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "bear"
+        }
+      ],
+      "highlight": [
+        "battles",
+        "shells",
+        "bear"
+      ],
+      "stamp": "ITALY, 1944",
+      "stampAt": 0.15,
+      "set": {
+        "kind": "battle",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "smoke",
+          "dust"
+        ],
+        "pan": "right",
+        "seed": 3
+      }
+    },
+    {
+      "line": "[measured] Now remember, two years earlier, in the mountains of Persia, Polish soldiers were offered an orphaned bear cub.",
+      "actors": [
+        {
+          "icon": "truck",
+          "x": 0.5,
+          "y": 0.64,
+          "size": 0.75,
+          "path": [
+            [
+              -0.4,
+              0.64
+            ],
+            [
+              0.45,
+              0.64
+            ]
+          ]
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.3,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 5,
+          "spread": 0.3,
+          "path": [
+            [
+              -0.05,
+              0.9
+            ],
+            [
+              0.3,
+              0.88
+            ]
+          ],
+          "at": "soldiers"
+        },
+        {
+          "icon": "walk",
+          "x": 0.72,
+          "y": 0.86,
+          "size": 0.6,
+          "motion": "grow",
+          "at": "offered"
+        },
+        {
+          "icon": "fig-bear",
+          "x": 0.82,
+          "y": 0.9,
+          "size": 0.45,
+          "motion": "grow",
+          "at": "cub"
+        },
+        {
+          "icon": "mountains",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.9
+        },
+        {
+          "icon": "camping-tent",
+          "x": 0.12,
+          "y": 0.66,
+          "size": 0.5,
+          "count": 3,
+          "spread": 0.12
+        }
+      ],
+      "highlight": [
+        "Persia",
+        "Polish",
+        "cub"
+      ],
+      "stamp": "PERSIA, 1942",
+      "stampAt": 0.25,
+      "set": {
+        "kind": "outback",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "dust"
+        ],
+        "pan": "right",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[warm] They traded a few tins of corned beef for him, and named him Wojtek.",
+      "actors": [
+        {
+          "icon": "fig-soldier",
+          "x": 0.3,
+          "y": 0.88,
+          "size": 0.9,
+          "count": 3,
+          "spread": 0.18
+        },
+        {
+          "icon": "canned-fish",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.35,
+          "count": 3,
+          "spread": 0.08,
+          "motion": "drop",
+          "at": "tins"
+        },
+        {
+          "icon": "walk",
+          "x": 0.72,
+          "y": 0.86,
+          "size": 0.6,
+          "path": [
+            [
+              0.72,
+              0.86
+            ],
+            [
+              1.2,
+              0.86
+            ]
+          ],
+          "at": "named"
+        },
+        {
+          "icon": "fig-bear",
+          "x": 0.55,
+          "y": 0.9,
+          "size": 0.45,
+          "path": [
+            [
+              0.75,
+              0.9
+            ],
+            [
+              0.45,
+              0.9
+            ]
+          ],
+          "at": "traded"
+        },
+        {
+          "icon": "camping-tent",
+          "x": 0.15,
+          "y": 0.66,
+          "size": 0.5,
+          "count": 2,
+          "spread": 0.15
+        }
+      ],
+      "highlight": [
+        "corned",
+        "beef",
+        "Wojtek"
+      ],
+      "stamp": "MEET WOJTEK",
+      "stampAt": 0.6,
+      "set": {
+        "kind": "outback",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "dust"
+        ],
+        "pan": "in",
+        "seed": 7
+      }
+    },
+    {
+      "line": "[softly] He was fed condensed milk from an old vodka bottle, and slept in the men's tents.",
+      "actors": [
+        {
+          "icon": "barracks-tent",
+          "x": 0.5,
+          "y": 0.7,
+          "size": 0.9
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.35,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.2
+        },
+        {
+          "icon": "fig-bear",
+          "x": 0.55,
+          "y": 0.9,
+          "size": 0.5,
+          "motion": "tilt",
+          "at": "slept"
+        },
+        {
+          "icon": "brandy-bottle",
+          "x": 0.4,
+          "y": 0.55,
+          "size": 0.35,
+          "motion": "tilt",
+          "at": "vodka"
+        },
+        {
+          "icon": "old-lantern",
+          "x": 0.8,
+          "y": 0.5,
+          "size": 0.35,
+          "motion": "shake"
+        }
+      ],
+      "highlight": [
+        "milk",
+        "vodka",
+        "tents"
+      ],
+      "stamp": "THE CAMP",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "outback",
+        "landmark": false,
+        "time": "night",
+        "fx": [
+          "glow"
+        ],
+        "pan": "in",
+        "seed": 9
+      }
+    },
+    {
+      "line": "[warm] He grew huge, wrestled the soldiers for fun, drank beer, and ate their cigarettes.",
+      "actors": [
+        {
+          "icon": "fig-bear",
+          "x": 0.45,
+          "y": 0.88,
+          "size": 1.05,
+          "motion": "grow",
+          "at": "huge"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.65,
+          "y": 0.88,
+          "size": 0.85,
+          "motion": "shake",
+          "at": "wrestled"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.2,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 4,
+          "spread": 0.2,
+          "path": [
+            [
+              0.05,
+              0.9
+            ],
+            [
+              0.25,
+              0.9
+            ]
+          ]
+        },
+        {
+          "icon": "beer-bottle",
+          "x": 0.35,
+          "y": 0.55,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "beer"
+        },
+        {
+          "icon": "cigarette",
+          "x": 0.6,
+          "y": 0.5,
+          "size": 0.3,
+          "motion": "float",
+          "at": "cigarettes"
+        },
+        {
+          "icon": "barracks-tent",
+          "x": 0.85,
+          "y": 0.66,
+          "size": 0.6
+        }
+      ],
+      "highlight": [
+        "wrestled",
+        "beer",
+        "cigarettes"
+      ],
+      "stamp": "GROWING UP",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "dust"
+        ],
+        "pan": "left",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[measured] Soon his company sailed for Italy. To get him on the ship, they made him official: a private, with a serial number and a paybook.",
+      "actors": [
+        {
+          "icon": "cargo-ship",
+          "x": 0.5,
+          "y": 0.58,
+          "size": 0.9,
+          "path": [
+            [
+              0.3,
+              0.58
+            ],
+            [
+              0.75,
+              0.58
+            ]
+          ],
+          "at": "sailed"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.3,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 5,
+          "spread": 0.3,
+          "path": [
+            [
+              -0.1,
+              0.9
+            ],
+            [
+              0.35,
+              0.88
+            ]
+          ]
+        },
+        {
+          "icon": "fig-bear",
+          "x": 0.55,
+          "y": 0.9,
+          "size": 0.75,
+          "path": [
+            [
+              0.1,
+              0.92
+            ],
+            [
+              0.55,
+              0.9
+            ]
+          ],
+          "at": "ship"
+        },
+        {
+          "icon": "id-card",
+          "x": 0.6,
+          "y": 0.45,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "private"
+        },
+        {
+          "icon": "notebook",
+          "x": 0.72,
+          "y": 0.5,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "paybook"
+        },
+        {
+          "icon": "wooden-crate",
+          "x": 0.85,
+          "y": 0.84,
+          "size": 0.45,
+          "count": 3,
+          "spread": 0.08
+        }
+      ],
+      "highlight": [
+        "official",
+        "private",
+        "paybook"
+      ],
+      "stamp": "SAILING FOR ITALY, 1944",
+      "stampAt": 0.15,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[ominous] Then came Monte Cassino. Under heavy fire, the men hauled ammunition to the guns.",
+      "actors": [
+        {
+          "icon": "castle-ruins",
+          "x": 0.75,
+          "y": 0.32,
+          "size": 0.6
+        },
+        {
+          "icon": "cannon",
+          "x": 0.8,
+          "y": 0.68,
+          "size": 0.7,
+          "motion": "shake",
+          "at": "fire"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.3,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 6,
+          "spread": 0.35,
+          "path": [
+            [
+              -0.1,
+              0.9
+            ],
+            [
+              0.45,
+              0.86
+            ]
+          ],
+          "at": "men"
+        },
+        {
+          "icon": "ammo-box",
+          "x": 0.35,
+          "y": 0.84,
+          "size": 0.45,
+          "count": 3,
+          "spread": 0.15,
+          "path": [
+            [
+              -0.05,
+              0.86
+            ],
+            [
+              0.4,
+              0.84
+            ]
+          ],
+          "at": "ammunition"
+        },
+        {
+          "icon": "cannon-shot",
+          "x": 0.6,
+          "y": 0.4,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "heavy"
+        }
+      ],
+      "highlight": [
+        "Monte",
+        "Cassino",
+        "ammunition"
+      ],
+      "stamp": "MONTE CASSINO, MAY 1944",
+      "stampAt": 0.15,
+      "set": {
+        "kind": "battle",
+        "landmark": false,
+        "time": "smog",
+        "fx": [
+          "smoke",
+          "dust"
+        ],
+        "pan": "up",
+        "seed": 15
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. Wojtek joined in, carrying the crates of shells himself.",
+      "actors": [
+        {
+          "icon": "fig-bear",
+          "x": 0.5,
+          "y": 0.88,
+          "size": 0.95,
+          "path": [
+            [
+              -0.15,
+              0.9
+            ],
+            [
+              0.55,
+              0.88
+            ]
+          ],
+          "at": "Wojtek"
+        },
+        {
+          "icon": "ammo-box",
+          "x": 0.5,
+          "y": 0.72,
+          "size": 0.45,
+          "path": [
+            [
+              -0.15,
+              0.74
+            ],
+            [
+              0.55,
+              0.72
+            ]
+          ],
+          "at": "crates"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.75,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.18,
+          "motion": "tilt",
+          "at": "joined"
+        },
+        {
+          "icon": "artillery-shell",
+          "x": 0.3,
+          "y": 0.5,
+          "size": 0.35,
+          "count": 3,
+          "spread": 0.1,
+          "motion": "float",
+          "at": "shells"
+        },
+        {
+          "icon": "cannon",
+          "x": 0.88,
+          "y": 0.66,
+          "size": 0.6,
+          "motion": "shake"
+        }
+      ],
+      "highlight": [
+        "Wojtek",
+        "shells",
+        "himself"
+      ],
+      "stamp": "THE SOLDIER BEAR",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "battle",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "smoke"
+        ],
+        "pan": "right",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[measured] He was promoted to corporal, and his unit's badge became a bear carrying a shell.",
+      "actors": [
+        {
+          "icon": "fig-soldier",
+          "x": 0.25,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 5,
+          "spread": 0.3
+        },
+        {
+          "icon": "fig-bear",
+          "x": 0.55,
+          "y": 0.9,
+          "size": 0.8,
+          "motion": "grow",
+          "at": "corporal"
+        },
+        {
+          "icon": "ribbon-medal",
+          "x": 0.55,
+          "y": 0.5,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "promoted"
+        },
+        {
+          "icon": "truck",
+          "x": 0.8,
+          "y": 0.66,
+          "size": 0.7,
+          "path": [
+            [
+              1.3,
+              0.66
+            ],
+            [
+              0.8,
+              0.66
+            ]
+          ],
+          "at": "badge"
+        },
+        {
+          "icon": "bear-head",
+          "x": 0.8,
+          "y": 0.42,
+          "size": 0.35,
+          "motion": "grow",
+          "at": "bear"
+        },
+        {
+          "icon": "flying-flag",
+          "x": 0.15,
+          "y": 0.45,
+          "size": 0.4,
+          "motion": "shake"
+        }
+      ],
+      "highlight": [
+        "corporal",
+        "badge",
+        "shell"
+      ],
+      "stamp": "22ND ARTILLERY SUPPLY COMPANY",
+      "stampAt": 0.25,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "dust"
+        ],
+        "pan": "in",
+        "seed": 19
+      }
+    },
+    {
+      "line": "[calm] He retired to Edinburgh Zoo, perking up at the sound of Polish. The soldier who carried the shells was a bear.",
+      "actors": [
+        {
+          "icon": "cage",
+          "x": 0.55,
+          "y": 0.74,
+          "size": 0.9
+        },
+        {
+          "icon": "fig-bear",
+          "x": 0.55,
+          "y": 0.88,
+          "size": 0.8,
+          "path": [
+            [
+              0.4,
+              0.88
+            ],
+            [
+              0.65,
+              0.88
+            ]
+          ],
+          "at": "Zoo"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.2,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.2,
+          "path": [
+            [
+              -0.1,
+              0.9
+            ],
+            [
+              0.25,
+              0.9
+            ]
+          ]
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.85,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.12
+        },
+        {
+          "icon": "artillery-shell",
+          "x": 0.55,
+          "y": 0.4,
+          "size": 0.35,
+          "motion": "float",
+          "at": "shells"
+        }
+      ],
+      "highlight": [
+        "Edinburgh",
+        "Polish",
+        "bear"
+      ],
+      "stamp": "EDINBURGH ZOO, 1947 TO 1963",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "glow"
+        ],
+        "pan": "up",
+        "seed": 21
+      }
+    }
+  ]
+}
