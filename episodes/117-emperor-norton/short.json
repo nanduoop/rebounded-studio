@@ -1,0 +1,740 @@
+{
+  "title": "The Bankrupt Who Declared Himself Emperor",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1859, a bankrupt San Francisco man declared himself Emperor of the United States. And the city played along.",
+      "actors": [
+        {
+          "icon": "house",
+          "x": 0.15,
+          "y": 0.6,
+          "size": 0.6,
+          "count": 3,
+          "spread": 0.2
+        },
+        {
+          "icon": "fig-napoleon",
+          "x": 0.45,
+          "y": 0.9,
+          "size": 0.95,
+          "path": [
+            [
+              0.1,
+              0.9
+            ],
+            [
+              0.45,
+              0.9
+            ]
+          ],
+          "at": "Emperor"
+        },
+        {
+          "icon": "imperial-crown",
+          "x": 0.47,
+          "y": 0.45,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "declared"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.15,
+          "motion": "tilt",
+          "at": "played"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.9,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 2,
+          "spread": 0.08
+        }
+      ],
+      "highlight": [
+        "bankrupt",
+        "Emperor",
+        "played"
+      ],
+      "stamp": "SAN FRANCISCO, 1859",
+      "stampAt": 0.15,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 3
+      }
+    },
+    {
+      "line": "[measured] Now remember, Joshua Norton came for the Gold Rush with forty thousand dollars, a fortune then.",
+      "actors": [
+        {
+          "icon": "shooner-sailboat",
+          "x": 0.6,
+          "y": 0.58,
+          "size": 0.7,
+          "path": [
+            [
+              0.95,
+              0.58
+            ],
+            [
+              0.55,
+              0.6
+            ]
+          ]
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 0.95,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ],
+          "at": "Norton"
+        },
+        {
+          "icon": "money-stack",
+          "x": 0.38,
+          "y": 0.62,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "dollars"
+        },
+        {
+          "icon": "miner",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.15,
+          "path": [
+            [
+              0.95,
+              0.9
+            ],
+            [
+              0.75,
+              0.9
+            ]
+          ],
+          "at": "Gold"
+        },
+        {
+          "icon": "gold-nuggets",
+          "x": 0.8,
+          "y": 0.7,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "Gold"
+        }
+      ],
+      "highlight": [
+        "Norton",
+        "fortune",
+        "Gold"
+      ],
+      "stamp": "ARRIVES 1849",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "day",
+        "pan": "left",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[ominous] In 1852, he tried to corner the rice market. More rice ships arrived, prices crashed, and he lost everything.",
+      "actors": [
+        {
+          "icon": "cargo-ship",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.7,
+          "count": 3,
+          "spread": 0.3,
+          "path": [
+            [
+              1.0,
+              0.6
+            ],
+            [
+              0.55,
+              0.6
+            ]
+          ],
+          "at": "ships"
+        },
+        {
+          "icon": "bowl-of-rice",
+          "x": 0.3,
+          "y": 0.5,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "rice"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.95,
+          "motion": "shake",
+          "at": "lost"
+        },
+        {
+          "icon": "price-tag",
+          "x": 0.6,
+          "y": 0.4,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "crashed"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.12
+        }
+      ],
+      "highlight": [
+        "rice",
+        "crashed",
+        "everything"
+      ],
+      "stamp": "THE RICE DEAL, 1852",
+      "stampAt": 0.15,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "smoke"
+        ],
+        "pan": "right",
+        "seed": 7
+      }
+    },
+    {
+      "line": "[measured] So in September 1859, he handed a newspaper a letter naming himself Emperor of these United States. They printed it.",
+      "actors": [
+        {
+          "icon": "fig-napoleon",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 0.95,
+          "path": [
+            [
+              0.05,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ]
+        },
+        {
+          "icon": "envelope",
+          "x": 0.45,
+          "y": 0.6,
+          "size": 0.35,
+          "motion": "float",
+          "at": "letter"
+        },
+        {
+          "icon": "desk",
+          "x": 0.65,
+          "y": 0.82,
+          "size": 0.7
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.85,
+          "motion": "tilt",
+          "at": "printed"
+        },
+        {
+          "icon": "newspaper",
+          "x": 0.62,
+          "y": 0.5,
+          "size": 0.45,
+          "motion": "grow",
+          "at": "printed"
+        },
+        {
+          "icon": "quill-ink",
+          "x": 0.7,
+          "y": 0.66,
+          "size": 0.3
+        }
+      ],
+      "highlight": [
+        "letter",
+        "Emperor",
+        "printed"
+      ],
+      "stamp": "SAN FRANCISCO BULLETIN, 17 SEPT 1859",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 9,
+        "curtains": "#5a3a22"
+      }
+    },
+    {
+      "line": "[measured] A month later, he abolished Congress. Congress kept meeting anyway.",
+      "actors": [
+        {
+          "icon": "capitol",
+          "x": 0.5,
+          "y": 0.45,
+          "size": 0.9
+        },
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.3,
+          "y": 0.4,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "abolished"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 5,
+          "spread": 0.35,
+          "path": [
+            [
+              0.1,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "meeting"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.85,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 2,
+          "spread": 0.08
+        }
+      ],
+      "highlight": [
+        "abolished",
+        "Congress",
+        "anyway"
+      ],
+      "stamp": "DECREE, 12 OCT 1859",
+      "stampAt": 0.15,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. He printed his own money, and shops actually took it.",
+      "actors": [
+        {
+          "icon": "shop",
+          "x": 0.7,
+          "y": 0.6,
+          "size": 0.7
+        },
+        {
+          "icon": "shop",
+          "x": 0.2,
+          "y": 0.6,
+          "size": 0.6
+        },
+        {
+          "icon": "fig-napoleon",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 0.95,
+          "path": [
+            [
+              0.1,
+              0.9
+            ],
+            [
+              0.55,
+              0.9
+            ]
+          ]
+        },
+        {
+          "icon": "banknote",
+          "x": 0.5,
+          "y": 0.55,
+          "size": 0.4,
+          "motion": "float",
+          "at": "money"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.78,
+          "y": 0.9,
+          "size": 0.85,
+          "motion": "tilt",
+          "at": "took"
+        },
+        {
+          "icon": "coins",
+          "x": 0.7,
+          "y": 0.75,
+          "size": 0.3,
+          "motion": "drop",
+          "at": "shops"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.9,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 2,
+          "spread": 0.08
+        }
+      ],
+      "highlight": [
+        "own",
+        "money",
+        "took"
+      ],
+      "stamp": "IMPERIAL NOTES",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[softly] When a policeman arrested him for insanity, the city was furious. He was freed with an apology, and police began saluting him.",
+      "actors": [
+        {
+          "icon": "fig-napoleon",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 0.95,
+          "motion": "tilt",
+          "at": "freed"
+        },
+        {
+          "icon": "police-officer-head",
+          "x": 0.6,
+          "y": 0.55,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "policeman"
+        },
+        {
+          "icon": "handcuffs",
+          "x": 0.45,
+          "y": 0.65,
+          "size": 0.3,
+          "motion": "drop",
+          "at": "arrested"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.2,
+          "motion": "shake",
+          "at": "furious"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.15,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 2,
+          "spread": 0.08,
+          "motion": "shake",
+          "at": "city"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.6,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.1,
+          "motion": "tilt",
+          "at": "saluting"
+        }
+      ],
+      "highlight": [
+        "insanity",
+        "apology",
+        "saluting"
+      ],
+      "stamp": "SAN FRANCISCO POLICE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "left",
+        "seed": 15
+      }
+    },
+    {
+      "line": "[warm] He ordered a bridge to Oakland. In 1936, the Bay Bridge opened, close to where he said.",
+      "actors": [
+        {
+          "icon": "suspension-bridge",
+          "x": 0.5,
+          "y": 0.45,
+          "size": 1.0,
+          "motion": "grow",
+          "at": "1936"
+        },
+        {
+          "icon": "fig-napoleon",
+          "x": 0.25,
+          "y": 0.9,
+          "size": 0.95,
+          "motion": "tilt",
+          "at": "ordered"
+        },
+        {
+          "icon": "scroll-quill",
+          "x": 0.3,
+          "y": 0.6,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "bridge"
+        },
+        {
+          "icon": "sailboat",
+          "x": 0.6,
+          "y": 0.62,
+          "size": 0.5,
+          "path": [
+            [
+              0.2,
+              0.62
+            ],
+            [
+              0.8,
+              0.62
+            ]
+          ]
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.12,
+          "path": [
+            [
+              1.0,
+              0.9
+            ],
+            [
+              0.8,
+              0.9
+            ]
+          ]
+        }
+      ],
+      "highlight": [
+        "bridge",
+        "Oakland",
+        "1936"
+      ],
+      "stamp": "SAN FRANCISCO BAY",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[softly] When he died in 1880, about ten thousand people came to his funeral.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 8,
+          "spread": 0.45,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.45,
+              0.9
+            ]
+          ],
+          "at": "people"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.7,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 5,
+          "spread": 0.3,
+          "path": [
+            [
+              1.0,
+              0.9
+            ],
+            [
+              0.7,
+              0.9
+            ]
+          ]
+        },
+        {
+          "icon": "grave-flowers",
+          "x": 0.5,
+          "y": 0.7,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "funeral"
+        },
+        {
+          "icon": "candle-light",
+          "x": 0.3,
+          "y": 0.6,
+          "size": 0.3,
+          "count": 3,
+          "spread": 0.25,
+          "motion": "float"
+        }
+      ],
+      "highlight": [
+        "1880",
+        "ten",
+        "thousand"
+      ],
+      "stamp": "JANUARY 1880",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "smog",
+        "pan": "up",
+        "seed": 19
+      }
+    },
+    {
+      "line": "[calm] No crown, no army, no country. Yet for twenty years, San Francisco called him Emperor.",
+      "actors": [
+        {
+          "icon": "fig-napoleon",
+          "x": 0.45,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.15,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ]
+        },
+        {
+          "icon": "imperial-crown",
+          "x": 0.47,
+          "y": 0.42,
+          "size": 0.4,
+          "motion": "float",
+          "at": "Emperor"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.2,
+          "motion": "tilt",
+          "at": "called"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.15,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.12
+        },
+        {
+          "icon": "house",
+          "x": 0.2,
+          "y": 0.6,
+          "size": 0.6,
+          "count": 3,
+          "spread": 0.2
+        }
+      ],
+      "highlight": [
+        "crown",
+        "twenty",
+        "Emperor"
+      ],
+      "stamp": "EMPEROR NORTON I, 1859-1880",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "up",
+        "seed": 21
+      }
+    }
+  ]
+}
