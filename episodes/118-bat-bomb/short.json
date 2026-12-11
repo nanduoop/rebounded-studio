@@ -1,0 +1,735 @@
+{
+  "title": "The Bat Bomb That Burned Down Its Own Air Base",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1943, America strapped tiny firebombs to bats. In the first big test, they burned down an American air base.",
+      "actors": [
+        {
+          "icon": "bat",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.35,
+          "count": 7,
+          "spread": 0.4,
+          "motion": "float",
+          "at": "bats"
+        },
+        {
+          "icon": "fire-bomb",
+          "x": 0.45,
+          "y": 0.45,
+          "size": 0.3,
+          "motion": "drop",
+          "at": "firebombs"
+        },
+        {
+          "icon": "control-tower",
+          "x": 0.25,
+          "y": 0.55,
+          "size": 0.75
+        },
+        {
+          "icon": "barracks",
+          "x": 0.7,
+          "y": 0.6,
+          "size": 0.7,
+          "count": 2,
+          "spread": 0.2
+        },
+        {
+          "icon": "fire",
+          "x": 0.7,
+          "y": 0.62,
+          "size": 0.5,
+          "count": 3,
+          "spread": 0.25,
+          "motion": "grow",
+          "at": "burned"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.3,
+          "path": [
+            [
+              0.1,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "base"
+        }
+      ],
+      "highlight": [
+        "firebombs",
+        "bats",
+        "burned"
+      ],
+      "stamp": "NEW MEXICO, 1943",
+      "stampAt": 0.15,
+      "set": {
+        "kind": "outback",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "smoke",
+          "glow"
+        ],
+        "pan": "right",
+        "seed": 3
+      }
+    },
+    {
+      "line": "[measured] Now remember, this was real. After Pearl Harbor, a dentist named Lytle Adams wrote to the White House.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 0.95,
+          "path": [
+            [
+              0.05,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ],
+          "at": "dentist"
+        },
+        {
+          "icon": "tooth",
+          "x": 0.3,
+          "y": 0.55,
+          "size": 0.35,
+          "motion": "grow",
+          "at": "dentist"
+        },
+        {
+          "icon": "desk",
+          "x": 0.6,
+          "y": 0.82,
+          "size": 0.7
+        },
+        {
+          "icon": "quill-ink",
+          "x": 0.62,
+          "y": 0.66,
+          "size": 0.3
+        },
+        {
+          "icon": "envelope",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.35,
+          "motion": "float",
+          "at": "wrote"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.85,
+          "y": 0.9,
+          "size": 0.8,
+          "motion": "tilt",
+          "at": "House"
+        }
+      ],
+      "highlight": [
+        "real",
+        "dentist",
+        "White"
+      ],
+      "stamp": "IRWIN, PENNSYLVANIA, 1942",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 5,
+        "curtains": "#4a3424"
+      }
+    },
+    {
+      "line": "[measured] His idea: drop millions of bats over Japan, each with a tiny timed bomb, to hide in wooden roofs.",
+      "actors": [
+        {
+          "icon": "biplane",
+          "x": 0.5,
+          "y": 0.2,
+          "size": 0.55,
+          "path": [
+            [
+              0.0,
+              0.2
+            ],
+            [
+              0.7,
+              0.22
+            ]
+          ],
+          "at": "drop"
+        },
+        {
+          "icon": "bat",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.3,
+          "count": 9,
+          "spread": 0.45,
+          "motion": "drop",
+          "at": "millions"
+        },
+        {
+          "icon": "pagoda",
+          "x": 0.3,
+          "y": 0.55,
+          "size": 0.7
+        },
+        {
+          "icon": "house",
+          "x": 0.7,
+          "y": 0.6,
+          "size": 0.6,
+          "count": 4,
+          "spread": 0.3,
+          "at": "roofs"
+        },
+        {
+          "icon": "heavy-timer",
+          "x": 0.55,
+          "y": 0.45,
+          "size": 0.3,
+          "motion": "grow",
+          "at": "timed"
+        }
+      ],
+      "highlight": [
+        "millions",
+        "timed",
+        "wooden"
+      ],
+      "stamp": "THE PLAN",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "night",
+        "pan": "right",
+        "seed": 7
+      }
+    },
+    {
+      "line": "[warm] Roosevelt read it and wrote: \"This man is not a nut.\" The project was on.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 0.95,
+          "motion": "tilt",
+          "at": "Roosevelt"
+        },
+        {
+          "icon": "desk",
+          "x": 0.55,
+          "y": 0.82,
+          "size": 0.75
+        },
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.55,
+          "y": 0.5,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "wrote"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.1,
+          "path": [
+            [
+              1.0,
+              0.9
+            ],
+            [
+              0.8,
+              0.9
+            ]
+          ],
+          "at": "project"
+        }
+      ],
+      "highlight": [
+        "Roosevelt",
+        "nut",
+        "on"
+      ],
+      "stamp": "THE WHITE HOUSE, 1942",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 9,
+        "curtains": "#6a2a2a"
+      }
+    },
+    {
+      "line": "[measured] Scientists netted free-tailed bats in a Texas cave. A bat weighs about nine grams. Its bomb, seventeen.",
+      "actors": [
+        {
+          "icon": "cave-entrance",
+          "x": 0.3,
+          "y": 0.55,
+          "size": 0.9
+        },
+        {
+          "icon": "bat",
+          "x": 0.35,
+          "y": 0.3,
+          "size": 0.3,
+          "count": 10,
+          "spread": 0.4,
+          "motion": "float",
+          "at": "bats"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.6,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 3,
+          "spread": 0.15,
+          "path": [
+            [
+              0.95,
+              0.9
+            ],
+            [
+              0.6,
+              0.9
+            ]
+          ],
+          "at": "Scientists"
+        },
+        {
+          "icon": "wooden-crate",
+          "x": 0.75,
+          "y": 0.85,
+          "size": 0.4,
+          "count": 2,
+          "spread": 0.06
+        },
+        {
+          "icon": "fire-bomb",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "seventeen"
+        }
+      ],
+      "highlight": [
+        "Texas",
+        "nine",
+        "seventeen"
+      ],
+      "stamp": "BANDERA, TEXAS",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "outback",
+        "landmark": false,
+        "time": "day",
+        "fx": [
+          "heat"
+        ],
+        "pan": "left",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[measured] On May 15, 1943, at Carlsbad Army Air Field, armed bats were set out for photos. The desert heat woke them early.",
+      "actors": [
+        {
+          "icon": "control-tower",
+          "x": 0.2,
+          "y": 0.55,
+          "size": 0.75
+        },
+        {
+          "icon": "wooden-crate",
+          "x": 0.5,
+          "y": 0.8,
+          "size": 0.5,
+          "count": 3,
+          "spread": 0.12
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 3,
+          "spread": 0.15,
+          "motion": "tilt",
+          "at": "photos"
+        },
+        {
+          "icon": "sun",
+          "x": 0.8,
+          "y": 0.15,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "heat"
+        },
+        {
+          "icon": "bat",
+          "x": 0.5,
+          "y": 0.55,
+          "size": 0.3,
+          "count": 6,
+          "spread": 0.15,
+          "motion": "shake",
+          "at": "woke"
+        }
+      ],
+      "highlight": [
+        "armed",
+        "heat",
+        "early"
+      ],
+      "stamp": "CARLSBAD, MAY 15 1943",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "outback",
+        "landmark": false,
+        "time": "heat",
+        "fx": [
+          "heat",
+          "dust"
+        ],
+        "pan": "right",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[ominous] They flew off and hid in the control tower, the barracks and new buildings. Then the timers ran out.",
+      "actors": [
+        {
+          "icon": "bat",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.3,
+          "count": 8,
+          "spread": 0.45,
+          "path": [
+            [
+              0.4,
+              0.6
+            ],
+            [
+              0.6,
+              0.25
+            ]
+          ],
+          "at": "flew"
+        },
+        {
+          "icon": "control-tower",
+          "x": 0.2,
+          "y": 0.55,
+          "size": 0.75,
+          "motion": "shake",
+          "at": "tower"
+        },
+        {
+          "icon": "barracks",
+          "x": 0.55,
+          "y": 0.6,
+          "size": 0.7,
+          "count": 2,
+          "spread": 0.2,
+          "at": "barracks"
+        },
+        {
+          "icon": "heavy-timer",
+          "x": 0.5,
+          "y": 0.4,
+          "size": 0.3,
+          "motion": "grow",
+          "at": "timers"
+        },
+        {
+          "icon": "fire",
+          "x": 0.45,
+          "y": 0.6,
+          "size": 0.5,
+          "count": 4,
+          "spread": 0.35,
+          "motion": "grow",
+          "at": "out"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.12,
+          "path": [
+            [
+              0.6,
+              0.9
+            ],
+            [
+              0.95,
+              0.9
+            ]
+          ]
+        }
+      ],
+      "highlight": [
+        "control",
+        "barracks",
+        "timers"
+      ],
+      "stamp": "CARLSBAD ARMY AIR FIELD",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "outback",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "smoke",
+          "glow"
+        ],
+        "pan": "left",
+        "seed": 15
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. The fire also got a hangar, and a general's car.",
+      "actors": [
+        {
+          "icon": "fire",
+          "x": 0.3,
+          "y": 0.6,
+          "size": 0.6,
+          "count": 3,
+          "spread": 0.2,
+          "motion": "grow",
+          "at": "hangar"
+        },
+        {
+          "icon": "barracks",
+          "x": 0.3,
+          "y": 0.58,
+          "size": 0.8,
+          "at": "hangar"
+        },
+        {
+          "icon": "jeep",
+          "x": 0.65,
+          "y": 0.82,
+          "size": 0.6,
+          "motion": "shake",
+          "at": "car"
+        },
+        {
+          "icon": "fire",
+          "x": 0.65,
+          "y": 0.72,
+          "size": 0.35,
+          "motion": "grow",
+          "at": "car"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.85,
+          "y": 0.9,
+          "size": 0.95,
+          "motion": "tilt",
+          "at": "general's"
+        }
+      ],
+      "highlight": [
+        "hangar",
+        "general's",
+        "car"
+      ],
+      "stamp": "ONE GENERAL, ONE CAR",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "outback",
+        "landmark": false,
+        "time": "dusk",
+        "fx": [
+          "smoke",
+          "glow"
+        ],
+        "pan": "right",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[measured] The Navy and the Marines took over. In 1944, after about two million dollars, it was cancelled.",
+      "actors": [
+        {
+          "icon": "fig-soldier",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 4,
+          "spread": 0.25,
+          "path": [
+            [
+              0.05,
+              0.9
+            ],
+            [
+              0.4,
+              0.9
+            ]
+          ],
+          "at": "Marines"
+        },
+        {
+          "icon": "cave-entrance",
+          "x": 0.75,
+          "y": 0.55,
+          "size": 0.8
+        },
+        {
+          "icon": "money-stack",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "dollars"
+        },
+        {
+          "icon": "stamper",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "cancelled"
+        },
+        {
+          "icon": "bat",
+          "x": 0.75,
+          "y": 0.3,
+          "size": 0.3,
+          "count": 5,
+          "spread": 0.2,
+          "motion": "float"
+        }
+      ],
+      "highlight": [
+        "Navy",
+        "million",
+        "cancelled"
+      ],
+      "stamp": "PROJECT X-RAY, 1944",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "outback",
+        "landmark": false,
+        "time": "day",
+        "pan": "left",
+        "seed": 19
+      }
+    },
+    {
+      "line": "[calm] So the bat bomb worked exactly as designed. Just on an American air base.",
+      "actors": [
+        {
+          "icon": "bat",
+          "x": 0.5,
+          "y": 0.25,
+          "size": 0.35,
+          "count": 6,
+          "spread": 0.4,
+          "motion": "float",
+          "at": "bat"
+        },
+        {
+          "icon": "control-tower",
+          "x": 0.25,
+          "y": 0.55,
+          "size": 0.75
+        },
+        {
+          "icon": "barracks",
+          "x": 0.65,
+          "y": 0.6,
+          "size": 0.7,
+          "count": 2,
+          "spread": 0.2
+        },
+        {
+          "icon": "fire",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 0.5,
+          "count": 3,
+          "spread": 0.3,
+          "motion": "grow",
+          "at": "American"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.55,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.2,
+          "path": [
+            [
+              0.95,
+              0.9
+            ],
+            [
+              0.55,
+              0.9
+            ]
+          ]
+        }
+      ],
+      "highlight": [
+        "exactly",
+        "American",
+        "base"
+      ],
+      "stamp": "CARLSBAD, 1943",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "outback",
+        "landmark": false,
+        "time": "night",
+        "fx": [
+          "smoke",
+          "glow"
+        ],
+        "pan": "up",
+        "seed": 21
+      }
+    }
+  ]
+}
