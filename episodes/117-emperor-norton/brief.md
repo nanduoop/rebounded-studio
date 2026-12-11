@@ -18,7 +18,7 @@ In 1859, a bankrupt San Francisco man declared himself Emperor of the United Sta
 ## Accuracy notes for review
 - Scene 5 "A month later" = 25 days (17 Sept to 12 Oct 1859).
 - Scene 7 compresses the arrest (1867, per other accounts; our sources give no year), so the script gives no date.
-- Scene 10 "twenty one years" = Sept 1859 to Jan 1880 (20 years 4 months as Emperor; rounds to the 21 calendar years 1859-1880). Change to "twenty years" if the reviewer prefers strict.
+- Scene 10 "twenty years" = Sept 1859 to Jan 1880.
 - Laugh beat: scene 5 "Congress kept meeting anyway."
 
 ## Visual notes / engine gaps
