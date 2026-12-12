@@ -1,0 +1,747 @@
+{
+  "title": "The War Where the Only Shot Hit a Soup Kettle",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1784, an emperor sent his warships to open a river. The Dutch fired one shot. It hit a soup kettle, and his flagship gave up.",
+      "actors": [
+        {
+          "icon": "galleon",
+          "x": 0.5,
+          "y": 0.15,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.5,
+          "path": [
+            [
+              1.1,
+              0.15
+            ],
+            [
+              0.6,
+              0.15
+            ]
+          ],
+          "at": "warships"
+        },
+        {
+          "icon": "galleon",
+          "x": 0.15,
+          "y": 0.2,
+          "size": 0.6,
+          "at": "Dutch"
+        },
+        {
+          "icon": "cannon-shot",
+          "x": 0.35,
+          "y": 0.3,
+          "size": 0.35,
+          "motion": "grow",
+          "at": "shot"
+        },
+        {
+          "icon": "cooking-pot",
+          "x": 0.55,
+          "y": 0.35,
+          "size": 0.4,
+          "motion": "shake",
+          "at": "kettle"
+        },
+        {
+          "icon": "flying-flag",
+          "x": 0.62,
+          "y": 0.12,
+          "size": 0.3,
+          "motion": "drop",
+          "color": "#f2ead8",
+          "at": "gave"
+        },
+        {
+          "icon": "pikeman",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.3,
+          "path": [
+            [
+              1.0,
+              0.9
+            ],
+            [
+              0.75,
+              0.9
+            ]
+          ]
+        }
+      ],
+      "highlight": [
+        "shot",
+        "kettle",
+        "flagship"
+      ],
+      "stamp": "THE SCHELDT, 1784",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "left",
+        "seed": 3,
+        "fx": [
+          "smoke"
+        ]
+      }
+    },
+    {
+      "line": "[measured] Now remember, the river was the Scheldt. The Dutch had kept it closed since 1585, and Antwerp starved for trade.",
+      "actors": [
+        {
+          "icon": "castle",
+          "x": 0.25,
+          "y": 0.5,
+          "size": 0.8
+        },
+        {
+          "icon": "cargo-ship",
+          "x": 0.6,
+          "y": 0.2,
+          "size": 0.6,
+          "count": 3,
+          "spread": 0.3,
+          "motion": "tilt",
+          "at": "closed"
+        },
+        {
+          "icon": "crossed-chains",
+          "x": 0.5,
+          "y": 0.25,
+          "size": 0.5,
+          "motion": "drop",
+          "at": "closed"
+        },
+        {
+          "icon": "wooden-crate",
+          "x": 0.7,
+          "y": 0.85,
+          "size": 0.4,
+          "count": 3,
+          "spread": 0.1,
+          "at": "trade"
+        },
+        {
+          "icon": "person",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 4,
+          "spread": 0.3,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.3,
+              0.9
+            ]
+          ],
+          "at": "Antwerp"
+        },
+        {
+          "icon": "windmill",
+          "x": 0.85,
+          "y": 0.45,
+          "size": 0.6,
+          "at": "Dutch"
+        }
+      ],
+      "highlight": [
+        "Scheldt",
+        "closed",
+        "Antwerp"
+      ],
+      "stamp": "ANTWERP",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[measured] Antwerp belonged to Joseph the Second, the Holy Roman Emperor. He wanted his river back.",
+      "actors": [
+        {
+          "icon": "fig-napoleon",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.15,
+              0.9
+            ],
+            [
+              0.4,
+              0.9
+            ]
+          ],
+          "at": "Joseph"
+        },
+        {
+          "icon": "imperial-crown",
+          "x": 0.4,
+          "y": 0.45,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "Emperor"
+        },
+        {
+          "icon": "swordman",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.15
+        },
+        {
+          "icon": "castle",
+          "x": 0.65,
+          "y": 0.5,
+          "size": 0.9
+        },
+        {
+          "icon": "flying-flag",
+          "x": 0.7,
+          "y": 0.35,
+          "size": 0.35,
+          "motion": "float"
+        }
+      ],
+      "highlight": [
+        "Joseph",
+        "Emperor",
+        "river"
+      ],
+      "stamp": "VIENNA, 1784",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "palace",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 7
+      }
+    },
+    {
+      "line": "[measured] So in October 1784, he sent three ships down the Scheldt, led by his flagship, Le Louis.",
+      "actors": [
+        {
+          "icon": "galleon",
+          "x": 0.5,
+          "y": 0.15,
+          "size": 0.85,
+          "path": [
+            [
+              0.0,
+              0.15
+            ],
+            [
+              0.55,
+              0.15
+            ]
+          ],
+          "at": "flagship"
+        },
+        {
+          "icon": "sailboat",
+          "x": 0.3,
+          "y": 0.2,
+          "size": 0.55,
+          "count": 2,
+          "spread": 0.2,
+          "path": [
+            [
+              -0.2,
+              0.2
+            ],
+            [
+              0.3,
+              0.2
+            ]
+          ],
+          "at": "three"
+        },
+        {
+          "icon": "castle",
+          "x": 0.15,
+          "y": 0.5,
+          "size": 0.6
+        },
+        {
+          "icon": "person",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 5,
+          "spread": 0.3,
+          "motion": "tilt",
+          "at": "ships"
+        }
+      ],
+      "highlight": [
+        "three",
+        "flagship",
+        "Louis"
+      ],
+      "stamp": "OCTOBER 1784",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 9
+      }
+    },
+    {
+      "line": "[ominous] The Dutch sent one ship to stop them. It was called the Dolphin.",
+      "actors": [
+        {
+          "icon": "galleon",
+          "x": 0.5,
+          "y": 0.15,
+          "size": 0.75,
+          "path": [
+            [
+              1.1,
+              0.15
+            ],
+            [
+              0.65,
+              0.15
+            ]
+          ],
+          "at": "ship"
+        },
+        {
+          "icon": "dolphin",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.4,
+          "motion": "float",
+          "at": "Dolphin"
+        },
+        {
+          "icon": "windmill",
+          "x": 0.2,
+          "y": 0.45,
+          "size": 0.6,
+          "count": 2,
+          "spread": 0.15
+        },
+        {
+          "icon": "musket",
+          "x": 0.8,
+          "y": 0.4,
+          "size": 0.3,
+          "motion": "grow",
+          "at": "stop"
+        },
+        {
+          "icon": "pikeman",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.2
+        }
+      ],
+      "highlight": [
+        "one",
+        "stop",
+        "Dolphin"
+      ],
+      "stamp": "SAEFTINGHE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "left",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[ominous] The story goes, the Dolphin fired a single cannonball.",
+      "actors": [
+        {
+          "icon": "galleon",
+          "x": 0.65,
+          "y": 0.15,
+          "size": 0.75,
+          "motion": "shake",
+          "at": "fired"
+        },
+        {
+          "icon": "cannon",
+          "x": 0.65,
+          "y": 0.25,
+          "size": 0.4,
+          "motion": "tilt"
+        },
+        {
+          "icon": "cannon-ball",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.3,
+          "path": [
+            [
+              0.6,
+              0.25
+            ],
+            [
+              0.2,
+              0.2
+            ]
+          ],
+          "at": "cannonball"
+        },
+        {
+          "icon": "galleon",
+          "x": 0.2,
+          "y": 0.15,
+          "size": 0.8
+        },
+        {
+          "icon": "person",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 4,
+          "spread": 0.35,
+          "motion": "tilt",
+          "at": "single"
+        }
+      ],
+      "highlight": [
+        "single",
+        "cannonball"
+      ],
+      "stamp": "OCTOBER 9, 1784",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "left",
+        "seed": 13,
+        "fx": [
+          "smoke"
+        ]
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. The shot hit a soup kettle on the deck, and Le Louis surrendered on the spot.",
+      "actors": [
+        {
+          "icon": "galleon",
+          "x": 0.4,
+          "y": 0.15,
+          "size": 0.9
+        },
+        {
+          "icon": "cooking-pot",
+          "x": 0.42,
+          "y": 0.3,
+          "size": 0.45,
+          "motion": "shake",
+          "at": "kettle"
+        },
+        {
+          "icon": "water-splash",
+          "x": 0.42,
+          "y": 0.28,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "soup"
+        },
+        {
+          "icon": "ladle",
+          "x": 0.55,
+          "y": 0.35,
+          "size": 0.25,
+          "motion": "drop",
+          "at": "deck"
+        },
+        {
+          "icon": "flying-flag",
+          "x": 0.4,
+          "y": 0.08,
+          "size": 0.35,
+          "motion": "drop",
+          "color": "#f2ead8",
+          "at": "surrendered"
+        },
+        {
+          "icon": "person",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.2,
+          "motion": "tilt",
+          "at": "spot"
+        }
+      ],
+      "highlight": [
+        "soup",
+        "kettle",
+        "surrendered"
+      ],
+      "stamp": "CASUALTIES: ONE KETTLE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 15,
+        "fx": [
+          "smoke"
+        ]
+      }
+    },
+    {
+      "line": "[measured] The Emperor declared war anyway. His soldiers marched in and took an old fort on the river called Lillo.",
+      "actors": [
+        {
+          "icon": "military-fort",
+          "x": 0.7,
+          "y": 0.5,
+          "size": 0.85,
+          "at": "fort"
+        },
+        {
+          "icon": "swordman",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 5,
+          "spread": 0.3,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.45,
+              0.9
+            ]
+          ],
+          "at": "marched"
+        },
+        {
+          "icon": "pikeman",
+          "x": 0.3,
+          "y": 0.85,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.2,
+          "path": [
+            [
+              -0.1,
+              0.85
+            ],
+            [
+              0.3,
+              0.85
+            ]
+          ],
+          "at": "soldiers"
+        },
+        {
+          "icon": "flying-flag",
+          "x": 0.7,
+          "y": 0.3,
+          "size": 0.35,
+          "motion": "grow",
+          "at": "Lillo"
+        },
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.5,
+          "y": 0.4,
+          "size": 0.35,
+          "motion": "grow",
+          "at": "war"
+        }
+      ],
+      "highlight": [
+        "war",
+        "anyway",
+        "Lillo"
+      ],
+      "stamp": "FORT LILLO",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "battle",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 17,
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "line": "[measured] In 1785 the two sides signed a peace in Fontainebleau. The river stayed closed, but the Dutch paid him millions of guilders.",
+      "actors": [
+        {
+          "icon": "desk",
+          "x": 0.5,
+          "y": 0.82,
+          "size": 0.75
+        },
+        {
+          "icon": "scroll-quill",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.35,
+          "motion": "grow",
+          "at": "signed"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.25,
+          "y": 0.9,
+          "size": 0.95,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.25,
+              0.9
+            ]
+          ],
+          "at": "sides"
+        },
+        {
+          "icon": "fig-napoleon",
+          "x": 0.78,
+          "y": 0.9,
+          "size": 0.95,
+          "motion": "tilt",
+          "at": "peace"
+        },
+        {
+          "icon": "coins-pile",
+          "x": 0.6,
+          "y": 0.75,
+          "size": 0.45,
+          "count": 3,
+          "spread": 0.1,
+          "motion": "grow",
+          "at": "millions"
+        }
+      ],
+      "highlight": [
+        "peace",
+        "closed",
+        "millions"
+      ],
+      "stamp": "FONTAINEBLEAU, 1785",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 19,
+        "curtains": "#2f3e6a"
+      }
+    },
+    {
+      "line": "[calm] So the emperor never got his river. Just the money, and one famous soup kettle.",
+      "actors": [
+        {
+          "icon": "galleon",
+          "x": 0.5,
+          "y": 0.15,
+          "size": 0.8,
+          "path": [
+            [
+              0.65,
+              0.15
+            ],
+            [
+              0.35,
+              0.15
+            ]
+          ]
+        },
+        {
+          "icon": "cooking-pot",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.5,
+          "motion": "float",
+          "at": "kettle"
+        },
+        {
+          "icon": "coins-pile",
+          "x": 0.25,
+          "y": 0.8,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "money"
+        },
+        {
+          "icon": "windmill",
+          "x": 0.85,
+          "y": 0.45,
+          "size": 0.6
+        },
+        {
+          "icon": "person",
+          "x": 0.6,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 4,
+          "spread": 0.3,
+          "path": [
+            [
+              1.0,
+              0.9
+            ],
+            [
+              0.6,
+              0.9
+            ]
+          ]
+        }
+      ],
+      "highlight": [
+        "never",
+        "money",
+        "kettle"
+      ],
+      "stamp": "THE SCHELDT, 1784",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "night",
+        "pan": "up",
+        "seed": 21
+      }
+    }
+  ]
+}
