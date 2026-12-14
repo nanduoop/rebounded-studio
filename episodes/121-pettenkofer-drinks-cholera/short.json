@@ -1,0 +1,669 @@
+{
+  "title": "The Professor Who Drank Cholera to Win an Argument",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1892, a professor aged seventy three drank a glass of live cholera. On purpose. To win an argument.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ],
+          "at": "professor"
+        },
+        {
+          "icon": "desk",
+          "x": 0.62,
+          "y": 0.82,
+          "size": 0.75
+        },
+        {
+          "icon": "bubbling-flask",
+          "x": 0.6,
+          "y": 0.6,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "cholera"
+        },
+        {
+          "icon": "drinking",
+          "x": 0.75,
+          "y": 0.45,
+          "size": 0.35,
+          "motion": "tilt",
+          "at": "drank"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.85,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.12,
+          "motion": "tilt",
+          "at": "argument"
+        }
+      ],
+      "highlight": [
+        "professor",
+        "cholera",
+        "argument"
+      ],
+      "stamp": "MUNICH, 1892",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "night",
+        "pan": "in",
+        "seed": 3,
+        "curtains": "#5a2f2f",
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] Now remember, he was Max von Pettenkofer, the father of hygiene, who helped give Munich clean water.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              1.0,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "Pettenkofer"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.3,
+          "y": 0.75,
+          "size": 0.75,
+          "count": 4,
+          "spread": 0.2,
+          "path": [
+            [
+              -0.1,
+              0.75
+            ],
+            [
+              0.35,
+              0.75
+            ]
+          ]
+        },
+        {
+          "icon": "water-fountain",
+          "x": 0.75,
+          "y": 0.6,
+          "size": 0.55,
+          "motion": "grow",
+          "at": "water"
+        },
+        {
+          "icon": "laurel-crown",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "father"
+        }
+      ],
+      "highlight": [
+        "Pettenkofer",
+        "hygiene",
+        "water"
+      ],
+      "stamp": "MAX VON PETTENKOFER",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[measured] His rival, Robert Koch, had found the cholera germ. Pettenkofer said soil and groundwater mattered more.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.2,
+          "y": 0.9,
+          "size": 0.95,
+          "at": "Koch"
+        },
+        {
+          "icon": "microscope",
+          "x": 0.3,
+          "y": 0.6,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "germ"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 1.0,
+          "motion": "shake",
+          "at": "said"
+        },
+        {
+          "icon": "well",
+          "x": 0.65,
+          "y": 0.65,
+          "size": 0.5,
+          "motion": "grow",
+          "at": "groundwater"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.5,
+          "y": 0.7,
+          "size": 0.7,
+          "count": 5,
+          "spread": 0.25,
+          "motion": "tilt",
+          "at": "rival"
+        }
+      ],
+      "highlight": [
+        "Koch",
+        "germ",
+        "groundwater"
+      ],
+      "stamp": "KOCH VS PETTENKOFER",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "college",
+        "landmark": false,
+        "time": "day",
+        "pan": "left",
+        "seed": 7
+      }
+    },
+    {
+      "line": "[measured] So he ordered a fresh culture of the germ, straight from the Hamburg outbreak.",
+      "actors": [
+        {
+          "icon": "steam-locomotive",
+          "x": 0.5,
+          "y": 0.55,
+          "size": 0.8,
+          "path": [
+            [
+              -0.3,
+              0.55
+            ],
+            [
+              0.6,
+              0.55
+            ]
+          ],
+          "at": "Hamburg"
+        },
+        {
+          "icon": "wooden-crate",
+          "x": 0.7,
+          "y": 0.8,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "culture"
+        },
+        {
+          "icon": "corked-tube",
+          "x": 0.7,
+          "y": 0.62,
+          "size": 0.3,
+          "motion": "grow",
+          "at": "fresh"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.25,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.15,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.3,
+              0.9
+            ]
+          ]
+        }
+      ],
+      "highlight": [
+        "fresh",
+        "culture",
+        "Hamburg"
+      ],
+      "stamp": "FROM HAMBURG",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 9,
+        "fx": [
+          "smoke"
+        ]
+      }
+    },
+    {
+      "line": "[measured] On October 7th, he drank baking soda in water, to calm the stomach acid that kills the germ.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.1,
+              0.9
+            ],
+            [
+              0.3,
+              0.9
+            ]
+          ],
+          "at": "October"
+        },
+        {
+          "icon": "desk",
+          "x": 0.62,
+          "y": 0.82,
+          "size": 0.75
+        },
+        {
+          "icon": "powder-bag",
+          "x": 0.55,
+          "y": 0.6,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "soda"
+        },
+        {
+          "icon": "spoon",
+          "x": 0.7,
+          "y": 0.55,
+          "size": 0.3,
+          "motion": "tilt",
+          "at": "drank"
+        },
+        {
+          "icon": "stomach",
+          "x": 0.3,
+          "y": 0.45,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "stomach"
+        }
+      ],
+      "highlight": [
+        "baking",
+        "soda",
+        "acid"
+      ],
+      "stamp": "OCTOBER 7, 1892",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 11,
+        "curtains": "#2f5a4a"
+      }
+    },
+    {
+      "line": "[ominous] Then he swallowed the cholera, rinsed the glass so none went to waste, and drank that too.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 1.05,
+          "motion": "tilt",
+          "at": "swallowed"
+        },
+        {
+          "icon": "drinking",
+          "x": 0.45,
+          "y": 0.5,
+          "size": 0.4,
+          "motion": "tilt",
+          "at": "cholera"
+        },
+        {
+          "icon": "virus",
+          "x": 0.6,
+          "y": 0.4,
+          "size": 0.3,
+          "count": 4,
+          "spread": 0.15,
+          "motion": "float",
+          "at": "cholera"
+        },
+        {
+          "icon": "water-drop",
+          "x": 0.7,
+          "y": 0.6,
+          "size": 0.3,
+          "motion": "drop",
+          "at": "rinsed"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.1,
+          "motion": "shake",
+          "at": "too"
+        }
+      ],
+      "highlight": [
+        "cholera",
+        "rinsed",
+        "too"
+      ],
+      "stamp": "ONE GULP",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "night",
+        "pan": "in",
+        "seed": 13,
+        "curtains": "#3a2f5a",
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] Two days later came cramps, then a week of diarrhoea. His gut was swarming with the germ.",
+      "actors": [
+        {
+          "icon": "person-in-bed",
+          "x": 0.5,
+          "y": 0.75,
+          "size": 0.8,
+          "motion": "shake",
+          "at": "cramps"
+        },
+        {
+          "icon": "calendar",
+          "x": 0.75,
+          "y": 0.35,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "week"
+        },
+        {
+          "icon": "virus",
+          "x": 0.45,
+          "y": 0.45,
+          "size": 0.35,
+          "count": 6,
+          "spread": 0.2,
+          "motion": "float",
+          "at": "swarming"
+        },
+        {
+          "icon": "candle-holder",
+          "x": 0.2,
+          "y": 0.7,
+          "size": 0.35
+        }
+      ],
+      "highlight": [
+        "cramps",
+        "week",
+        "swarming"
+      ],
+      "stamp": "OCTOBER 9",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "night",
+        "pan": "left",
+        "seed": 15,
+        "curtains": "#5a4a2f"
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. He never got real cholera, so he declared victory.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.45,
+          "y": 0.9,
+          "size": 1.05,
+          "motion": "grow",
+          "at": "victory"
+        },
+        {
+          "icon": "laurels-trophy",
+          "x": 0.45,
+          "y": 0.4,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "declared"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.85,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 2,
+          "spread": 0.1,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.8,
+              0.9
+            ]
+          ],
+          "at": "real"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.2,
+          "y": 0.75,
+          "size": 0.75,
+          "count": 5,
+          "spread": 0.2,
+          "motion": "tilt",
+          "at": "love"
+        }
+      ],
+      "highlight": [
+        "real",
+        "declared",
+        "victory"
+      ],
+      "stamp": "VICTORY?",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "college",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[softly] He was wrong. Koch was right: the germ causes cholera. Pettenkofer was likely protected by an old infection.",
+      "actors": [
+        {
+          "icon": "microscope",
+          "x": 0.3,
+          "y": 0.6,
+          "size": 0.45,
+          "motion": "grow",
+          "at": "Koch"
+        },
+        {
+          "icon": "virus",
+          "x": 0.6,
+          "y": 0.45,
+          "size": 0.35,
+          "count": 3,
+          "spread": 0.12,
+          "motion": "float",
+          "at": "germ"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.9,
+              0.9
+            ],
+            [
+              0.7,
+              0.9
+            ]
+          ],
+          "at": "wrong"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.2,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.15,
+          "motion": "tilt",
+          "at": "right"
+        }
+      ],
+      "highlight": [
+        "wrong",
+        "Koch",
+        "germ"
+      ],
+      "stamp": "THE VERDICT",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "college",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "left",
+        "seed": 19
+      }
+    },
+    {
+      "line": "[calm] So the professor who drank cholera to win an argument lost the argument. But he lived, and still said he won.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.45,
+          "y": 0.9,
+          "size": 1.05,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.45,
+              0.9
+            ]
+          ],
+          "at": "professor"
+        },
+        {
+          "icon": "drinking",
+          "x": 0.6,
+          "y": 0.5,
+          "size": 0.35,
+          "motion": "tilt",
+          "at": "cholera"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.75,
+          "y": 0.8,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.15,
+          "path": [
+            [
+              1.1,
+              0.8
+            ],
+            [
+              0.75,
+              0.8
+            ]
+          ]
+        },
+        {
+          "icon": "laurel-crown",
+          "x": 0.45,
+          "y": 0.35,
+          "size": 0.3,
+          "motion": "drop",
+          "at": "won"
+        }
+      ],
+      "highlight": [
+        "cholera",
+        "argument",
+        "won"
+      ],
+      "stamp": "MUNICH, 1892",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "night",
+        "pan": "up",
+        "seed": 21,
+        "fx": [
+          "glow"
+        ]
+      }
+    }
+  ]
+}
