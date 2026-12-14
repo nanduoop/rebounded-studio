@@ -1,0 +1,679 @@
+{
+  "title": "Apollo 11 Had to Clear Customs Coming Back From the Moon",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1969, three men flew home from the Moon. Before they could go free, they had to fill in a customs form.",
+      "actors": [
+        {
+          "icon": "moon",
+          "x": 0.75,
+          "y": 0.1,
+          "size": 0.5,
+          "motion": "float",
+          "at": "Moon"
+        },
+        {
+          "icon": "parachute",
+          "x": 0.4,
+          "y": 0.1,
+          "size": 0.55,
+          "path": [
+            [
+              0.4,
+              -0.1
+            ],
+            [
+              0.4,
+              0.2
+            ]
+          ],
+          "at": "home"
+        },
+        {
+          "icon": "space-suit",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 3,
+          "spread": 0.25,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.4,
+              0.9
+            ]
+          ],
+          "at": "three"
+        },
+        {
+          "icon": "scroll-quill",
+          "x": 0.7,
+          "y": 0.5,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "customs"
+        }
+      ],
+      "highlight": [
+        "Moon",
+        "customs",
+        "form"
+      ],
+      "stamp": "HONOLULU, 1969",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "night",
+        "pan": "right",
+        "seed": 3,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] Now remember, Apollo 11 splashed down in the Pacific on July 24th, nine hundred miles from Hawaii.",
+      "actors": [
+        {
+          "icon": "parachute",
+          "x": 0.5,
+          "y": 0.1,
+          "size": 0.6,
+          "count": 3,
+          "spread": 0.12,
+          "path": [
+            [
+              0.5,
+              -0.15
+            ],
+            [
+              0.5,
+              0.15
+            ]
+          ],
+          "at": "splashed"
+        },
+        {
+          "icon": "water-splash",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.5,
+          "motion": "grow",
+          "at": "Pacific"
+        },
+        {
+          "icon": "big-wave",
+          "x": 0.2,
+          "y": 0.3,
+          "size": 0.5,
+          "motion": "tilt"
+        },
+        {
+          "icon": "helicopter",
+          "x": 0.85,
+          "y": 0.1,
+          "size": 0.45,
+          "path": [
+            [
+              1.1,
+              0.08
+            ],
+            [
+              0.8,
+              0.1
+            ]
+          ],
+          "at": "Hawaii"
+        }
+      ],
+      "highlight": [
+        "Apollo",
+        "Pacific",
+        "Hawaii"
+      ],
+      "stamp": "PACIFIC OCEAN",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "day",
+        "pan": "left",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[measured] The USS Hornet picked them up. The crew wore sealed suits, in case they carried moon germs.",
+      "actors": [
+        {
+          "icon": "battleship",
+          "x": 0.55,
+          "y": 0.15,
+          "size": 0.9,
+          "path": [
+            [
+              1.1,
+              0.15
+            ],
+            [
+              0.6,
+              0.15
+            ]
+          ],
+          "at": "Hornet"
+        },
+        {
+          "icon": "helicopter",
+          "x": 0.3,
+          "y": 0.1,
+          "size": 0.45,
+          "path": [
+            [
+              0.1,
+              0.05
+            ],
+            [
+              0.45,
+              0.1
+            ]
+          ]
+        },
+        {
+          "icon": "space-suit",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 3,
+          "spread": 0.2,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ],
+          "at": "crew"
+        },
+        {
+          "icon": "virus",
+          "x": 0.75,
+          "y": 0.5,
+          "size": 0.35,
+          "count": 3,
+          "spread": 0.1,
+          "motion": "float",
+          "at": "germs"
+        }
+      ],
+      "highlight": [
+        "Hornet",
+        "sealed",
+        "germs"
+      ],
+      "stamp": "USS HORNET",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 7
+      }
+    },
+    {
+      "line": "[measured] Then the paperwork: a declaration filed in Honolulu, signed by all three astronauts.",
+      "actors": [
+        {
+          "icon": "desk",
+          "x": 0.5,
+          "y": 0.82,
+          "size": 0.75
+        },
+        {
+          "icon": "paper",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "paperwork"
+        },
+        {
+          "icon": "quill",
+          "x": 0.6,
+          "y": 0.55,
+          "size": 0.3,
+          "motion": "tilt",
+          "at": "signed"
+        },
+        {
+          "icon": "astronaut-helmet",
+          "x": 0.5,
+          "y": 0.4,
+          "size": 0.35,
+          "count": 3,
+          "spread": 0.25,
+          "motion": "grow",
+          "at": "three"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.15,
+          "y": 0.9,
+          "size": 0.95,
+          "path": [
+            [
+              -0.05,
+              0.9
+            ],
+            [
+              0.15,
+              0.9
+            ]
+          ],
+          "at": "declaration"
+        }
+      ],
+      "highlight": [
+        "paperwork",
+        "Honolulu",
+        "signed"
+      ],
+      "stamp": "HONOLULU",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 9,
+        "curtains": "#2f5a6a"
+      }
+    },
+    {
+      "line": "[measured] Flight: Apollo 11. Departure: the Moon. Route: Cape Kennedy to Honolulu, with a stop at the Moon.",
+      "actors": [
+        {
+          "icon": "rocket",
+          "x": 0.2,
+          "y": 0.5,
+          "size": 0.6,
+          "path": [
+            [
+              0.2,
+              0.6
+            ],
+            [
+              0.35,
+              0.2
+            ]
+          ],
+          "at": "Kennedy"
+        },
+        {
+          "icon": "moon",
+          "x": 0.7,
+          "y": 0.1,
+          "size": 0.55,
+          "motion": "grow",
+          "at": "Departure"
+        },
+        {
+          "icon": "palm-tree",
+          "x": 0.85,
+          "y": 0.6,
+          "size": 0.6,
+          "count": 3,
+          "spread": 0.1,
+          "at": "Honolulu"
+        },
+        {
+          "icon": "airplane",
+          "x": 0.5,
+          "y": 0.1,
+          "size": 0.35,
+          "path": [
+            [
+              0.0,
+              0.15
+            ],
+            [
+              0.9,
+              0.05
+            ]
+          ],
+          "at": "Route"
+        }
+      ],
+      "highlight": [
+        "Moon",
+        "Route",
+        "Honolulu"
+      ],
+      "stamp": "FLIGHT: APOLLO 11",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[measured] Cargo: moon rock and moon dust samples. A customs officer's dream.",
+      "actors": [
+        {
+          "icon": "stone-pile",
+          "x": 0.5,
+          "y": 0.75,
+          "size": 0.5,
+          "motion": "grow",
+          "at": "rock"
+        },
+        {
+          "icon": "rock",
+          "x": 0.35,
+          "y": 0.8,
+          "size": 0.35,
+          "count": 3,
+          "spread": 0.1,
+          "at": "samples"
+        },
+        {
+          "icon": "magnifying-glass",
+          "x": 0.6,
+          "y": 0.5,
+          "size": 0.4,
+          "motion": "tilt",
+          "at": "dream"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.95,
+          "path": [
+            [
+              1.0,
+              0.9
+            ],
+            [
+              0.75,
+              0.9
+            ]
+          ],
+          "at": "customs"
+        }
+      ],
+      "highlight": [
+        "Cargo",
+        "rock",
+        "dust"
+      ],
+      "stamp": "CARGO DECLARED",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 13,
+        "curtains": "#6a4a2f"
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. One box asked about anything that might spread disease. Their answer: to be determined.",
+      "actors": [
+        {
+          "icon": "virus",
+          "x": 0.5,
+          "y": 0.4,
+          "size": 0.45,
+          "count": 3,
+          "spread": 0.15,
+          "motion": "shake",
+          "at": "disease"
+        },
+        {
+          "icon": "hourglass",
+          "x": 0.7,
+          "y": 0.55,
+          "size": 0.4,
+          "motion": "tilt",
+          "at": "determined"
+        },
+        {
+          "icon": "paper",
+          "x": 0.3,
+          "y": 0.55,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "box"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.95,
+          "motion": "shake",
+          "at": "answer"
+        }
+      ],
+      "highlight": [
+        "disease",
+        "determined"
+      ],
+      "stamp": "“TO BE DETERMINED”",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 15,
+        "curtains": "#2f3e6a"
+      }
+    },
+    {
+      "line": "[measured] They meant it. The crew spent three weeks sealed in a silver trailer, then a lab in Houston.",
+      "actors": [
+        {
+          "icon": "caravan",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.85,
+          "path": [
+            [
+              0.0,
+              0.6
+            ],
+            [
+              0.5,
+              0.6
+            ]
+          ],
+          "at": "trailer"
+        },
+        {
+          "icon": "truck",
+          "x": 0.2,
+          "y": 0.6,
+          "size": 0.6,
+          "path": [
+            [
+              -0.3,
+              0.6
+            ],
+            [
+              0.2,
+              0.6
+            ]
+          ]
+        },
+        {
+          "icon": "calendar",
+          "x": 0.75,
+          "y": 0.3,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "weeks"
+        },
+        {
+          "icon": "test-tubes",
+          "x": 0.8,
+          "y": 0.55,
+          "size": 0.35,
+          "motion": "grow",
+          "at": "Houston"
+        }
+      ],
+      "highlight": [
+        "three",
+        "weeks",
+        "Houston"
+      ],
+      "stamp": "HOUSTON, AUGUST 1969",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "heat",
+        "pan": "right",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[softly] President Nixon greeted them through the trailer window. NASA later said the form was a little joke at the time.",
+      "actors": [
+        {
+          "icon": "caravan",
+          "x": 0.55,
+          "y": 0.6,
+          "size": 0.85
+        },
+        {
+          "icon": "window",
+          "x": 0.55,
+          "y": 0.45,
+          "size": 0.3,
+          "motion": "grow",
+          "at": "window"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.25,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.25,
+              0.9
+            ]
+          ],
+          "at": "Nixon"
+        },
+        {
+          "icon": "person",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 4,
+          "spread": 0.2,
+          "motion": "tilt",
+          "at": "joke"
+        }
+      ],
+      "highlight": [
+        "Nixon",
+        "window",
+        "joke"
+      ],
+      "stamp": "USS HORNET",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "left",
+        "seed": 19
+      }
+    },
+    {
+      "line": "[calm] So the first men to walk on the Moon came home, and still had to fill in a customs form.",
+      "actors": [
+        {
+          "icon": "moon",
+          "x": 0.5,
+          "y": 0.1,
+          "size": 0.6,
+          "motion": "float",
+          "at": "Moon"
+        },
+        {
+          "icon": "space-suit",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 3,
+          "spread": 0.25,
+          "path": [
+            [
+              1.0,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "walk"
+        },
+        {
+          "icon": "scroll-quill",
+          "x": 0.5,
+          "y": 0.45,
+          "size": 0.4,
+          "motion": "grow",
+          "at": "customs"
+        },
+        {
+          "icon": "palm-tree",
+          "x": 0.15,
+          "y": 0.55,
+          "size": 0.6,
+          "count": 2,
+          "spread": 0.1
+        }
+      ],
+      "highlight": [
+        "Moon",
+        "customs",
+        "form"
+      ],
+      "stamp": "APOLLO 11, 1969",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "night",
+        "pan": "up",
+        "seed": 21,
+        "fx": [
+          "glow"
+        ]
+      }
+    }
+  ]
+}
