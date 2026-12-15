@@ -1,0 +1,737 @@
+{
+  "title": "The Man Paid to Be a Garden Hermit",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In the 1700s, rich Englishmen paid a real man to live in their garden, as a decoration. A hermit.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.25,
+          "y": 0.9,
+          "size": 0.95,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.28,
+              0.9
+            ]
+          ],
+          "at": "rich"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.4,
+          "y": 0.78,
+          "size": 0.75,
+          "count": 3,
+          "spread": 0.15,
+          "path": [
+            [
+              -0.1,
+              0.78
+            ],
+            [
+              0.35,
+              0.78
+            ]
+          ]
+        },
+        {
+          "icon": "hut",
+          "x": 0.72,
+          "y": 0.62,
+          "size": 0.6,
+          "motion": "grow",
+          "at": "garden"
+        },
+        {
+          "icon": "hooded-figure",
+          "x": 0.72,
+          "y": 0.82,
+          "size": 0.75,
+          "motion": "grow",
+          "at": "hermit"
+        },
+        {
+          "icon": "oak",
+          "x": 0.9,
+          "y": 0.55,
+          "size": 0.7
+        }
+      ],
+      "highlight": [
+        "paid",
+        "garden",
+        "hermit"
+      ],
+      "stamp": "ENGLAND, 1700s",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "palace",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 3
+      }
+    },
+    {
+      "line": "[measured] Now remember, gardens then were built to look like paintings, with lakes, ruins and stone huts.",
+      "actors": [
+        {
+          "icon": "swan",
+          "x": 0.4,
+          "y": 0.72,
+          "size": 0.4,
+          "count": 3,
+          "spread": 0.15,
+          "path": [
+            [
+              0.2,
+              0.72
+            ],
+            [
+              0.5,
+              0.72
+            ]
+          ],
+          "at": "lakes"
+        },
+        {
+          "icon": "stone-tower",
+          "x": 0.78,
+          "y": 0.55,
+          "size": 0.6,
+          "motion": "grow",
+          "at": "ruins"
+        },
+        {
+          "icon": "hut",
+          "x": 0.2,
+          "y": 0.6,
+          "size": 0.5,
+          "motion": "grow",
+          "at": "huts"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.6,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.1,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.65,
+              0.9
+            ]
+          ]
+        },
+        {
+          "icon": "pine-tree",
+          "x": 0.08,
+          "y": 0.55,
+          "size": 0.7
+        }
+      ],
+      "highlight": [
+        "paintings",
+        "lakes",
+        "ruins"
+      ],
+      "stamp": "THE LANDSCAPE GARDEN",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[measured] And every painting needs a wise old hermit. So Charles Hamilton put out an advert for one at Painshill.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.1,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ],
+          "at": "Hamilton"
+        },
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.6,
+          "y": 0.45,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "advert"
+        },
+        {
+          "icon": "quill-ink",
+          "x": 0.7,
+          "y": 0.62,
+          "size": 0.3,
+          "motion": "tilt",
+          "at": "advert"
+        },
+        {
+          "icon": "desk",
+          "x": 0.65,
+          "y": 0.82,
+          "size": 0.7
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.88,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 2,
+          "spread": 0.1,
+          "motion": "tilt",
+          "at": "Painshill"
+        }
+      ],
+      "highlight": [
+        "hermit",
+        "Hamilton",
+        "Painshill"
+      ],
+      "stamp": "PAINSHILL, SURREY",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 7,
+        "curtains": "#2f5a3a"
+      }
+    },
+    {
+      "line": "[measured] The rules: live seven years in the hut, wear a goat's hair robe, and never cut your hair, beard or nails.",
+      "actors": [
+        {
+          "icon": "hooded-figure",
+          "x": 0.45,
+          "y": 0.88,
+          "size": 0.95,
+          "path": [
+            [
+              0.2,
+              0.88
+            ],
+            [
+              0.45,
+              0.88
+            ]
+          ],
+          "at": "live"
+        },
+        {
+          "icon": "hut",
+          "x": 0.75,
+          "y": 0.65,
+          "size": 0.6
+        },
+        {
+          "icon": "goat",
+          "x": 0.2,
+          "y": 0.8,
+          "size": 0.55,
+          "path": [
+            [
+              0.0,
+              0.8
+            ],
+            [
+              0.25,
+              0.8
+            ]
+          ],
+          "at": "goat"
+        },
+        {
+          "icon": "robe",
+          "x": 0.45,
+          "y": 0.45,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "robe"
+        },
+        {
+          "icon": "scissors",
+          "x": 0.62,
+          "y": 0.4,
+          "size": 0.3,
+          "motion": "shake",
+          "at": "never"
+        },
+        {
+          "icon": "calendar",
+          "x": 0.85,
+          "y": 0.35,
+          "size": 0.3,
+          "motion": "drop",
+          "at": "seven"
+        }
+      ],
+      "highlight": [
+        "seven",
+        "robe",
+        "never"
+      ],
+      "stamp": "THE CONTRACT",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "pan": "left",
+        "seed": 9
+      }
+    },
+    {
+      "line": "[measured] No talking to the servants who bring your food. No leaving the estate. Ever.",
+      "actors": [
+        {
+          "icon": "fig-navvy",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.85,
+          "path": [
+            [
+              -0.1,
+              0.9
+            ],
+            [
+              0.4,
+              0.9
+            ]
+          ],
+          "at": "servants"
+        },
+        {
+          "icon": "hooded-figure",
+          "x": 0.7,
+          "y": 0.85,
+          "size": 0.9,
+          "motion": "tilt",
+          "at": "talking"
+        },
+        {
+          "icon": "hut",
+          "x": 0.75,
+          "y": 0.6,
+          "size": 0.55
+        },
+        {
+          "icon": "gate",
+          "x": 0.5,
+          "y": 0.55,
+          "size": 0.5,
+          "motion": "grow",
+          "at": "leaving"
+        },
+        {
+          "icon": "deer",
+          "x": 0.15,
+          "y": 0.6,
+          "size": 0.4,
+          "count": 3,
+          "spread": 0.12,
+          "path": [
+            [
+              0.0,
+              0.6
+            ],
+            [
+              0.3,
+              0.6
+            ]
+          ]
+        }
+      ],
+      "highlight": [
+        "talking",
+        "leaving",
+        "Ever"
+      ],
+      "stamp": "SILENCE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "palace",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[ominous] The prize: seven hundred pounds. But only if you lasted all seven years.",
+      "actors": [
+        {
+          "icon": "money-stack",
+          "x": 0.5,
+          "y": 0.55,
+          "size": 0.5,
+          "motion": "grow",
+          "at": "hundred"
+        },
+        {
+          "icon": "two-coins",
+          "x": 0.35,
+          "y": 0.4,
+          "size": 0.3,
+          "count": 4,
+          "spread": 0.15,
+          "motion": "drop",
+          "at": "pounds"
+        },
+        {
+          "icon": "hourglass",
+          "x": 0.72,
+          "y": 0.45,
+          "size": 0.4,
+          "motion": "tilt",
+          "at": "lasted"
+        },
+        {
+          "icon": "hooded-figure",
+          "x": 0.5,
+          "y": 0.88,
+          "size": 0.95,
+          "motion": "shake",
+          "at": "only"
+        },
+        {
+          "icon": "hut",
+          "x": 0.2,
+          "y": 0.62,
+          "size": 0.5
+        }
+      ],
+      "highlight": [
+        "seven",
+        "hundred",
+        "pounds"
+      ],
+      "stamp": "700 POUNDS",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "night",
+        "pan": "in",
+        "seed": 13,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. The man he hired lasted three weeks. The story goes, he was found in the local pub.",
+      "actors": [
+        {
+          "icon": "hooded-figure",
+          "x": 0.45,
+          "y": 0.88,
+          "size": 1.0,
+          "path": [
+            [
+              0.1,
+              0.88
+            ],
+            [
+              0.45,
+              0.88
+            ]
+          ],
+          "at": "hired"
+        },
+        {
+          "icon": "beer-stein",
+          "x": 0.6,
+          "y": 0.55,
+          "size": 0.35,
+          "motion": "tilt",
+          "at": "pub"
+        },
+        {
+          "icon": "table",
+          "x": 0.62,
+          "y": 0.8,
+          "size": 0.6
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.8,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.12,
+          "motion": "tilt",
+          "at": "local"
+        },
+        {
+          "icon": "hanging-sign",
+          "x": 0.2,
+          "y": 0.35,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "pub"
+        }
+      ],
+      "highlight": [
+        "three",
+        "weeks",
+        "pub"
+      ],
+      "stamp": "THREE WEEKS LATER",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "night",
+        "pan": "in",
+        "seed": 15,
+        "curtains": "#5a3a2a",
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] Other estates got creative. At Hawkstone, when their hermit fell ill, a mechanical one took his seat.",
+      "actors": [
+        {
+          "icon": "hooded-figure",
+          "x": 0.3,
+          "y": 0.88,
+          "size": 0.9,
+          "path": [
+            [
+              0.3,
+              0.88
+            ],
+            [
+              0.0,
+              0.88
+            ]
+          ],
+          "at": "ill"
+        },
+        {
+          "icon": "robot-golem",
+          "x": 0.62,
+          "y": 0.85,
+          "size": 0.85,
+          "motion": "grow",
+          "at": "mechanical"
+        },
+        {
+          "icon": "gears",
+          "x": 0.62,
+          "y": 0.45,
+          "size": 0.3,
+          "motion": "float",
+          "at": "mechanical"
+        },
+        {
+          "icon": "hourglass",
+          "x": 0.8,
+          "y": 0.6,
+          "size": 0.3
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.88,
+          "y": 0.9,
+          "size": 0.75,
+          "count": 3,
+          "spread": 0.12,
+          "motion": "tilt",
+          "at": "seat"
+        }
+      ],
+      "highlight": [
+        "Hawkstone",
+        "ill",
+        "mechanical"
+      ],
+      "stamp": "HAWKSTONE, SHROPSHIRE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "palace",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "left",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[softly] By the 1830s the fashion faded, and the hermit huts stood empty in the grass.",
+      "actors": [
+        {
+          "icon": "hut",
+          "x": 0.55,
+          "y": 0.65,
+          "size": 0.65,
+          "motion": "grow",
+          "at": "huts"
+        },
+        {
+          "icon": "sheep",
+          "x": 0.3,
+          "y": 0.8,
+          "size": 0.5,
+          "count": 4,
+          "spread": 0.15,
+          "path": [
+            [
+              0.1,
+              0.8
+            ],
+            [
+              0.4,
+              0.8
+            ]
+          ]
+        },
+        {
+          "icon": "oak",
+          "x": 0.85,
+          "y": 0.55,
+          "size": 0.75
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.85,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.75,
+              0.9
+            ]
+          ],
+          "at": "faded"
+        }
+      ],
+      "highlight": [
+        "faded",
+        "empty",
+        "grass"
+      ],
+      "stamp": "1830s",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 19
+      }
+    },
+    {
+      "line": "[calm] So that was the garden hermit: paid to sit alone for seven years. He lasted three weeks, and chose a pint.",
+      "actors": [
+        {
+          "icon": "hooded-figure",
+          "x": 0.4,
+          "y": 0.88,
+          "size": 1.0,
+          "path": [
+            [
+              0.0,
+              0.88
+            ],
+            [
+              0.4,
+              0.88
+            ]
+          ],
+          "at": "hermit"
+        },
+        {
+          "icon": "hut",
+          "x": 0.75,
+          "y": 0.62,
+          "size": 0.55
+        },
+        {
+          "icon": "beer-stein",
+          "x": 0.55,
+          "y": 0.5,
+          "size": 0.35,
+          "motion": "tilt",
+          "at": "pint"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.85,
+          "y": 0.9,
+          "size": 0.8,
+          "count": 2,
+          "spread": 0.1,
+          "motion": "tilt",
+          "at": "weeks"
+        },
+        {
+          "icon": "swan",
+          "x": 0.2,
+          "y": 0.72,
+          "size": 0.35,
+          "count": 2,
+          "spread": 0.1,
+          "path": [
+            [
+              0.1,
+              0.72
+            ],
+            [
+              0.3,
+              0.72
+            ]
+          ]
+        }
+      ],
+      "highlight": [
+        "hermit",
+        "seven",
+        "pint"
+      ],
+      "stamp": "PAINSHILL, 1700s",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "palace",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "up",
+        "seed": 21
+      }
+    }
+  ]
+}
