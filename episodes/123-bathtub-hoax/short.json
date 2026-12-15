@@ -1,0 +1,746 @@
+{
+  "title": "The Fake History of the Bathtub That Fooled America",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1917, a newspaperman made up the whole history of the bathtub. As a joke. And America believed it for decades.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.95,
+          "path": [
+            [
+              0.05,
+              0.9
+            ],
+            [
+              0.3,
+              0.9
+            ]
+          ],
+          "at": "newspaperman"
+        },
+        {
+          "icon": "bathtub",
+          "x": 0.62,
+          "y": 0.62,
+          "size": 0.55,
+          "motion": "grow",
+          "at": "bathtub"
+        },
+        {
+          "icon": "newspaper",
+          "x": 0.62,
+          "y": 0.35,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "joke"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.85,
+          "y": 0.88,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.12,
+          "path": [
+            [
+              1.1,
+              0.88
+            ],
+            [
+              0.82,
+              0.88
+            ]
+          ],
+          "at": "America"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.12,
+          "y": 0.8,
+          "size": 0.7,
+          "count": 2,
+          "spread": 0.1,
+          "motion": "tilt",
+          "at": "believed"
+        }
+      ],
+      "highlight": [
+        "history",
+        "bathtub",
+        "joke"
+      ],
+      "stamp": "NEW YORK, 1917",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 3
+      }
+    },
+    {
+      "line": "[measured] His name was Mencken. With the First World War raging, he wanted some harmless fun in the Evening Mail.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 1.0,
+          "motion": "tilt",
+          "at": "Mencken"
+        },
+        {
+          "icon": "desk",
+          "x": 0.62,
+          "y": 0.82,
+          "size": 0.7
+        },
+        {
+          "icon": "quill-ink",
+          "x": 0.66,
+          "y": 0.6,
+          "size": 0.3,
+          "motion": "tilt",
+          "at": "fun"
+        },
+        {
+          "icon": "newspaper",
+          "x": 0.62,
+          "y": 0.4,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "Mail"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.15,
+          "y": 0.85,
+          "size": 0.75,
+          "count": 3,
+          "spread": 0.1,
+          "path": [
+            [
+              -0.1,
+              0.85
+            ],
+            [
+              0.25,
+              0.85
+            ]
+          ],
+          "at": "War"
+        }
+      ],
+      "highlight": [
+        "Mencken",
+        "War",
+        "fun"
+      ],
+      "stamp": "THE EVENING MAIL",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 5,
+        "curtains": "#3a4a5a"
+      }
+    },
+    {
+      "line": "[measured] He wrote that America's first bathtub arrived in Cincinnati in 1842. Mahogany, lined with lead.",
+      "actors": [
+        {
+          "icon": "bathtub",
+          "x": 0.55,
+          "y": 0.8,
+          "size": 0.7,
+          "motion": "grow",
+          "at": "bathtub"
+        },
+        {
+          "icon": "paddle-steamer",
+          "x": 0.3,
+          "y": 0.66,
+          "size": 0.6,
+          "path": [
+            [
+              0.0,
+              0.66
+            ],
+            [
+              0.4,
+              0.66
+            ]
+          ],
+          "at": "Cincinnati"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.1,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.75,
+              0.9
+            ]
+          ],
+          "at": "arrived"
+        },
+        {
+          "icon": "full-wood-bucket",
+          "x": 0.68,
+          "y": 0.86,
+          "size": 0.3,
+          "count": 2,
+          "spread": 0.06,
+          "motion": "drop",
+          "at": "Mahogany"
+        },
+        {
+          "icon": "house",
+          "x": 0.88,
+          "y": 0.55,
+          "size": 0.55
+        }
+      ],
+      "highlight": [
+        "Cincinnati",
+        "1842",
+        "Mahogany"
+      ],
+      "stamp": "CINCINNATI, 1842 (CLAIMED)",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "day",
+        "water": "clean",
+        "pan": "right",
+        "seed": 7
+      }
+    },
+    {
+      "line": "[ominous] Doctors, he wrote, called it a danger to health. Philadelphia nearly banned bathing in winter.",
+      "actors": [
+        {
+          "icon": "doctor-face",
+          "x": 0.3,
+          "y": 0.4,
+          "size": 0.35,
+          "motion": "grow",
+          "at": "Doctors"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 3,
+          "spread": 0.1,
+          "motion": "shake",
+          "at": "danger"
+        },
+        {
+          "icon": "bathtub",
+          "x": 0.6,
+          "y": 0.82,
+          "size": 0.6
+        },
+        {
+          "icon": "gavel",
+          "x": 0.75,
+          "y": 0.4,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "banned"
+        },
+        {
+          "icon": "fig-mp",
+          "x": 0.85,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.1,
+          "path": [
+            [
+              1.1,
+              0.88
+            ],
+            [
+              0.82,
+              0.88
+            ]
+          ],
+          "at": "Philadelphia"
+        }
+      ],
+      "highlight": [
+        "Doctors",
+        "danger",
+        "banned"
+      ],
+      "stamp": "PHILADELPHIA, 1843",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "smog",
+        "pan": "left",
+        "seed": 9,
+        "fx": [
+          "rain"
+        ]
+      }
+    },
+    {
+      "line": "[measured] And Boston, he claimed, made bathing illegal unless a doctor said so.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 0.95,
+          "path": [
+            [
+              0.05,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ],
+          "at": "Boston"
+        },
+        {
+          "icon": "stethoscope",
+          "x": 0.55,
+          "y": 0.42,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "doctor"
+        },
+        {
+          "icon": "bathtub",
+          "x": 0.65,
+          "y": 0.82,
+          "size": 0.6,
+          "motion": "shake",
+          "at": "illegal"
+        },
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.8,
+          "y": 0.4,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "illegal"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.88,
+          "y": 0.88,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.12,
+          "motion": "tilt",
+          "at": "said"
+        }
+      ],
+      "highlight": [
+        "Boston",
+        "illegal",
+        "doctor"
+      ],
+      "stamp": "BOSTON, 1845",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[measured] Then President Millard Fillmore put the first tub in the White House. None of it was true.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.05,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ],
+          "at": "Fillmore"
+        },
+        {
+          "icon": "bathtub",
+          "x": 0.6,
+          "y": 0.82,
+          "size": 0.65,
+          "motion": "grow",
+          "at": "tub"
+        },
+        {
+          "icon": "usa-flag",
+          "x": 0.75,
+          "y": 0.35,
+          "size": 0.35,
+          "motion": "float",
+          "at": "White"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.88,
+          "y": 0.88,
+          "size": 0.75,
+          "count": 2,
+          "spread": 0.1
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.15,
+          "y": 0.82,
+          "size": 0.7,
+          "count": 2,
+          "spread": 0.08,
+          "motion": "tilt",
+          "at": "None"
+        }
+      ],
+      "highlight": [
+        "Fillmore",
+        "White",
+        "true"
+      ],
+      "stamp": "THE WHITE HOUSE (NOT REALLY)",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "palace",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[measured] In 1926 he confessed in the Chicago Tribune. His words: pure buncombe.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 1.0,
+          "motion": "tilt",
+          "at": "confessed"
+        },
+        {
+          "icon": "newspaper",
+          "x": 0.6,
+          "y": 0.4,
+          "size": 0.45,
+          "motion": "grow",
+          "at": "Tribune"
+        },
+        {
+          "icon": "desk",
+          "x": 0.62,
+          "y": 0.82,
+          "size": 0.7
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.15,
+          "y": 0.88,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.1,
+          "path": [
+            [
+              -0.1,
+              0.88
+            ],
+            [
+              0.25,
+              0.88
+            ]
+          ],
+          "at": "Chicago"
+        },
+        {
+          "icon": "quill-ink",
+          "x": 0.7,
+          "y": 0.62,
+          "size": 0.3,
+          "motion": "shake",
+          "at": "buncombe"
+        }
+      ],
+      "highlight": [
+        "confessed",
+        "Tribune",
+        "buncombe"
+      ],
+      "stamp": "CHICAGO TRIBUNE, 1926",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "night",
+        "pan": "in",
+        "seed": 15,
+        "curtains": "#5a3a2a",
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. Three weeks later, the Boston Herald printed his fake history again. As news.",
+      "actors": [
+        {
+          "icon": "newspaper",
+          "x": 0.55,
+          "y": 0.4,
+          "size": 0.5,
+          "motion": "drop",
+          "at": "printed"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 3,
+          "spread": 0.1,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.3,
+              0.9
+            ]
+          ],
+          "at": "Herald"
+        },
+        {
+          "icon": "bathtub",
+          "x": 0.65,
+          "y": 0.82,
+          "size": 0.6,
+          "motion": "grow",
+          "at": "fake"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.85,
+          "y": 0.88,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.12,
+          "motion": "tilt",
+          "at": "news"
+        },
+        {
+          "icon": "papers",
+          "x": 0.8,
+          "y": 0.55,
+          "size": 0.3,
+          "motion": "float",
+          "at": "again"
+        }
+      ],
+      "highlight": [
+        "Herald",
+        "fake",
+        "news"
+      ],
+      "stamp": "BOSTON, JUNE 1926",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[measured] President Truman told it on White House tours. The Washington Post printed it in 2004.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.6,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ],
+          "at": "Truman"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.7,
+          "y": 0.88,
+          "size": 0.8,
+          "count": 4,
+          "spread": 0.15,
+          "path": [
+            [
+              1.1,
+              0.88
+            ],
+            [
+              0.7,
+              0.88
+            ]
+          ],
+          "at": "tours"
+        },
+        {
+          "icon": "bathtub",
+          "x": 0.5,
+          "y": 0.8,
+          "size": 0.55,
+          "motion": "grow",
+          "at": "told"
+        },
+        {
+          "icon": "newspaper",
+          "x": 0.75,
+          "y": 0.4,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "Post"
+        },
+        {
+          "icon": "usa-flag",
+          "x": 0.2,
+          "y": 0.35,
+          "size": 0.3,
+          "motion": "float"
+        }
+      ],
+      "highlight": [
+        "Truman",
+        "tours",
+        "2004"
+      ],
+      "stamp": "WASHINGTON, 1952 TO 2004",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "palace",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "left",
+        "seed": 19
+      }
+    },
+    {
+      "line": "[calm] So that was the bathtub: one joke in 1917, and America kept printing it as fact for decades.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.05,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ],
+          "at": "joke"
+        },
+        {
+          "icon": "bathtub",
+          "x": 0.6,
+          "y": 0.8,
+          "size": 0.65,
+          "motion": "grow",
+          "at": "bathtub"
+        },
+        {
+          "icon": "newspaper",
+          "x": 0.6,
+          "y": 0.4,
+          "size": 0.4,
+          "count": 3,
+          "spread": 0.15,
+          "motion": "drop",
+          "at": "printing"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.85,
+          "y": 0.88,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.12,
+          "motion": "tilt",
+          "at": "America"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.15,
+          "y": 0.82,
+          "size": 0.7,
+          "count": 2,
+          "spread": 0.08,
+          "motion": "tilt",
+          "at": "fact"
+        }
+      ],
+      "highlight": [
+        "bathtub",
+        "joke",
+        "fact"
+      ],
+      "stamp": "NEW YORK, 1917",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "up",
+        "seed": 21
+      }
+    }
+  ]
+}
