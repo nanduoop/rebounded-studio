@@ -20,8 +20,8 @@ Idea issue: #60 (auto-picked by Claude Showrunner; owner delegated topic choice)
 
 ## Notes for the Shorts thread
 - Sale price to the syndicate differs by source ($23,000 vs $30,000 for 75%), so the script leaves it out. Barnum's $50,000 offer is consistent; the script says "for it" because sources differ on whether it was to buy a share or lease it.
-- Scene 9's judge line is a paraphrase of a "reportedly" quote; keep the wording soft.
+- Scene 9's judge line keeps "reportedly": the quote comes from a later account, and the Library of Congress found no reported case transcript (https://blogs.loc.gov/law/2011/08/the-hoax-is-on-you-a-short-question-about-a-tall-tale/).
 - Giant = game-icons `giant` with `color: "sepia"` (stone). It is a standing figure; the real one lay on its back in the pit. Barnum = `fig-gent` + `top-hat`; judge = `fig-mp`; well diggers = `fig-navvy` + `spade`.
 - Laugh beat: scene 8 (the fake of the fake drew the bigger crowd). Last line loops to the hook.
 - Engine gaps: no lying/rotated pose for actors, no pit/excavation prop, no tent/sideshow set (used `room` for Barnum's workshop and the court), no train set (locomotive drives along a `road`).
-- 971 characters of narration, 10 scenes.
+- 982 characters of narration, 10 scenes.
