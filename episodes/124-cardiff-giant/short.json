@@ -1,0 +1,778 @@
+{
+  "title": "The Stone Giant That Was Faked Twice",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1869, two men digging a well in New York hit stone. A stone man, ten feet tall. And America paid to see him.",
+      "actors": [
+        {
+          "icon": "fig-navvy",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 2,
+          "spread": 0.1,
+          "motion": "tilt",
+          "at": "digging"
+        },
+        {
+          "icon": "spade",
+          "x": 0.42,
+          "y": 0.7,
+          "size": 0.3,
+          "motion": "shake",
+          "at": "digging"
+        },
+        {
+          "icon": "well",
+          "x": 0.55,
+          "y": 0.78,
+          "size": 0.45
+        },
+        {
+          "icon": "giant",
+          "x": 0.62,
+          "y": 0.6,
+          "size": 0.7,
+          "motion": "grow",
+          "color": "sepia",
+          "at": "stone"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.88,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.12,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.85,
+              0.9
+            ]
+          ],
+          "at": "America"
+        }
+      ],
+      "highlight": [
+        "well",
+        "stone",
+        "paid"
+      ],
+      "stamp": "CARDIFF, NEW YORK, 1869",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 3
+      }
+    },
+    {
+      "line": "[measured] On Stub Newell's farm near Cardiff, crowds soon paid fifty cents to stare into the pit.",
+      "actors": [
+        {
+          "icon": "barn",
+          "x": 0.78,
+          "y": 0.55,
+          "size": 0.55
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.2,
+          "y": 0.88,
+          "size": 0.9,
+          "at": "farm"
+        },
+        {
+          "icon": "giant",
+          "x": 0.5,
+          "y": 0.75,
+          "size": 0.55,
+          "color": "sepia"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.82,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.14,
+          "path": [
+            [
+              1.15,
+              0.9
+            ],
+            [
+              0.78,
+              0.9
+            ]
+          ],
+          "at": "crowds"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.1,
+          "y": 0.86,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.1,
+          "path": [
+            [
+              -0.15,
+              0.86
+            ],
+            [
+              0.2,
+              0.86
+            ]
+          ],
+          "at": "stare"
+        },
+        {
+          "icon": "ticket",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.3,
+          "motion": "drop",
+          "at": "cents"
+        }
+      ],
+      "highlight": [
+        "Cardiff",
+        "fifty",
+        "pit"
+      ],
+      "stamp": "STUB NEWELL'S FARM",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[ominous] Now remember, it was planted. A tobacco seller, George Hull, had argued about giants in the Bible. So he made one.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.05,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ],
+          "at": "Hull"
+        },
+        {
+          "icon": "book-cover",
+          "x": 0.6,
+          "y": 0.4,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "Bible"
+        },
+        {
+          "icon": "giant",
+          "x": 0.7,
+          "y": 0.75,
+          "size": 0.6,
+          "motion": "grow",
+          "color": "sepia",
+          "at": "made"
+        },
+        {
+          "icon": "fig-mp",
+          "x": 0.85,
+          "y": 0.88,
+          "size": 0.85,
+          "motion": "shake",
+          "at": "argued"
+        },
+        {
+          "icon": "desk",
+          "x": 0.15,
+          "y": 0.82,
+          "size": 0.6
+        }
+      ],
+      "highlight": [
+        "planted",
+        "Hull",
+        "Bible"
+      ],
+      "stamp": "THE IDEA",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "night",
+        "pan": "in",
+        "seed": 7,
+        "curtains": "#4a3a2a",
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] He had a block of Iowa gypsum carved in Chicago. Hull posed as the model.",
+      "actors": [
+        {
+          "icon": "stone-block",
+          "x": 0.3,
+          "y": 0.8,
+          "size": 0.55,
+          "motion": "drop",
+          "color": "#d8d2c4",
+          "at": "gypsum"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.15,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.08,
+          "motion": "tilt",
+          "at": "Iowa"
+        },
+        {
+          "icon": "steam-locomotive",
+          "x": 0.6,
+          "y": 0.66,
+          "size": 0.6,
+          "path": [
+            [
+              0.35,
+              0.66
+            ],
+            [
+              1.0,
+              0.66
+            ]
+          ],
+          "at": "Chicago"
+        },
+        {
+          "icon": "chisel",
+          "x": 0.7,
+          "y": 0.4,
+          "size": 0.3,
+          "motion": "shake",
+          "at": "carved"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.85,
+          "y": 0.9,
+          "size": 0.9,
+          "motion": "tilt",
+          "at": "posed"
+        }
+      ],
+      "highlight": [
+        "gypsum",
+        "Chicago",
+        "posed"
+      ],
+      "stamp": "FORT DODGE, IOWA, 1868",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 9,
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "line": "[measured] He buried it on his cousin's farm for a year. Cost: about twenty six hundred dollars.",
+      "actors": [
+        {
+          "icon": "fig-navvy",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 2,
+          "spread": 0.1,
+          "motion": "tilt",
+          "at": "buried"
+        },
+        {
+          "icon": "spade",
+          "x": 0.45,
+          "y": 0.72,
+          "size": 0.3,
+          "motion": "shake",
+          "at": "buried"
+        },
+        {
+          "icon": "giant",
+          "x": 0.55,
+          "y": 0.86,
+          "size": 0.55,
+          "color": "sepia"
+        },
+        {
+          "icon": "barn",
+          "x": 0.82,
+          "y": 0.55,
+          "size": 0.5
+        },
+        {
+          "icon": "money-stack",
+          "x": 0.7,
+          "y": 0.4,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "dollars"
+        },
+        {
+          "icon": "old-wagon",
+          "x": 0.1,
+          "y": 0.8,
+          "size": 0.6,
+          "path": [
+            [
+              -0.2,
+              0.8
+            ],
+            [
+              0.12,
+              0.8
+            ]
+          ],
+          "at": "farm"
+        }
+      ],
+      "highlight": [
+        "buried",
+        "year",
+        "dollars"
+      ],
+      "stamp": "CARDIFF, 1868",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "night",
+        "pan": "left",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[measured] Businessmen bought it and took it on tour. P. T. Barnum offered fifty thousand dollars for it. They said no.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.25,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 3,
+          "spread": 0.1,
+          "path": [
+            [
+              -0.1,
+              0.9
+            ],
+            [
+              0.25,
+              0.9
+            ]
+          ],
+          "at": "Businessmen"
+        },
+        {
+          "icon": "giant",
+          "x": 0.5,
+          "y": 0.7,
+          "size": 0.6,
+          "color": "sepia",
+          "at": "tour"
+        },
+        {
+          "icon": "top-hat",
+          "x": 0.78,
+          "y": 0.4,
+          "size": 0.3,
+          "motion": "drop",
+          "at": "Barnum"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.8,
+              0.9
+            ]
+          ],
+          "at": "Barnum"
+        },
+        {
+          "icon": "money-stack",
+          "x": 0.65,
+          "y": 0.45,
+          "size": 0.35,
+          "motion": "grow",
+          "at": "thousand"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.1,
+          "y": 0.84,
+          "size": 0.75,
+          "count": 2,
+          "spread": 0.08,
+          "motion": "shake",
+          "at": "no"
+        }
+      ],
+      "highlight": [
+        "Barnum",
+        "fifty",
+        "no"
+      ],
+      "stamp": "SYRACUSE, 1869",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. Barnum had a copy carved, and said the original was the fake.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 1.0,
+          "motion": "tilt",
+          "at": "Barnum"
+        },
+        {
+          "icon": "top-hat",
+          "x": 0.3,
+          "y": 0.42,
+          "size": 0.25,
+          "motion": "float",
+          "at": "Barnum"
+        },
+        {
+          "icon": "chisel",
+          "x": 0.55,
+          "y": 0.4,
+          "size": 0.3,
+          "motion": "shake",
+          "at": "carved"
+        },
+        {
+          "icon": "giant",
+          "x": 0.6,
+          "y": 0.72,
+          "size": 0.6,
+          "motion": "grow",
+          "color": "sepia",
+          "at": "copy"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.85,
+          "y": 0.88,
+          "size": 0.8,
+          "count": 2,
+          "spread": 0.08,
+          "motion": "tilt",
+          "at": "carved"
+        },
+        {
+          "icon": "newspaper",
+          "x": 0.8,
+          "y": 0.4,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "fake"
+        }
+      ],
+      "highlight": [
+        "copy",
+        "original",
+        "fake"
+      ],
+      "stamp": "BARNUM'S WORKSHOP",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 15,
+        "curtains": "#6a2a2a"
+      }
+    },
+    {
+      "line": "[softly] In New York, both giants went on show a few blocks apart. And the fake of the fake drew the bigger crowd.",
+      "actors": [
+        {
+          "icon": "giant",
+          "x": 0.25,
+          "y": 0.7,
+          "size": 0.5,
+          "color": "sepia",
+          "at": "both"
+        },
+        {
+          "icon": "giant",
+          "x": 0.72,
+          "y": 0.7,
+          "size": 0.6,
+          "motion": "grow",
+          "color": "sepia",
+          "at": "fake"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.85,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 5,
+          "spread": 0.16,
+          "path": [
+            [
+              0.4,
+              0.9
+            ],
+            [
+              0.82,
+              0.9
+            ]
+          ],
+          "at": "crowd"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.7,
+          "y": 0.86,
+          "size": 0.8,
+          "count": 4,
+          "spread": 0.14,
+          "path": [
+            [
+              1.15,
+              0.86
+            ],
+            [
+              0.7,
+              0.86
+            ]
+          ],
+          "at": "bigger"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.15,
+          "y": 0.88,
+          "size": 0.75,
+          "motion": "tilt",
+          "at": "apart"
+        }
+      ],
+      "highlight": [
+        "blocks",
+        "fake",
+        "crowd"
+      ],
+      "stamp": "NEW YORK CITY",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "left",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[measured] The owners sued. The judge reportedly said the giant would have to swear it was real. Soon, Hull confessed.",
+      "actors": [
+        {
+          "icon": "gavel",
+          "x": 0.55,
+          "y": 0.4,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "judge"
+        },
+        {
+          "icon": "fig-mp",
+          "x": 0.5,
+          "y": 0.88,
+          "size": 1.0,
+          "motion": "tilt",
+          "at": "judge"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.2,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 2,
+          "spread": 0.08,
+          "path": [
+            [
+              -0.1,
+              0.9
+            ],
+            [
+              0.2,
+              0.9
+            ]
+          ],
+          "at": "owners"
+        },
+        {
+          "icon": "giant",
+          "x": 0.82,
+          "y": 0.72,
+          "size": 0.55,
+          "motion": "shake",
+          "color": "sepia",
+          "at": "swear"
+        },
+        {
+          "icon": "newspaper",
+          "x": 0.3,
+          "y": 0.42,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "confessed"
+        }
+      ],
+      "highlight": [
+        "sued",
+        "swear",
+        "confessed"
+      ],
+      "stamp": "THE COURT, DECEMBER 1869",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 19,
+        "curtains": "#2a3a4a"
+      }
+    },
+    {
+      "line": "[calm] So that was the Cardiff Giant: a stone man from a well, a fake of a fake, and America paid to see both.",
+      "actors": [
+        {
+          "icon": "well",
+          "x": 0.3,
+          "y": 0.8,
+          "size": 0.4
+        },
+        {
+          "icon": "giant",
+          "x": 0.4,
+          "y": 0.65,
+          "size": 0.6,
+          "motion": "grow",
+          "color": "sepia",
+          "at": "stone"
+        },
+        {
+          "icon": "giant",
+          "x": 0.7,
+          "y": 0.65,
+          "size": 0.6,
+          "motion": "grow",
+          "color": "sepia",
+          "at": "fake"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.88,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.14,
+          "path": [
+            [
+              1.15,
+              0.9
+            ],
+            [
+              0.85,
+              0.9
+            ]
+          ],
+          "at": "America"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.1,
+          "y": 0.86,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.1,
+          "path": [
+            [
+              -0.15,
+              0.86
+            ],
+            [
+              0.15,
+              0.86
+            ]
+          ],
+          "at": "both"
+        }
+      ],
+      "highlight": [
+        "Giant",
+        "stone",
+        "both"
+      ],
+      "stamp": "CARDIFF, NEW YORK, 1869",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "up",
+        "seed": 21
+      }
+    }
+  ]
+}
