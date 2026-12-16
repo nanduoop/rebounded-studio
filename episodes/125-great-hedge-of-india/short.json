@@ -1,0 +1,792 @@
+{
+  "title": "Britain Grew a Thorn Hedge Across India to Guard Salt",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In the 1800s, Britain grew a wall of thorns across India. Over a thousand miles of it. To guard salt.",
+      "actors": [
+        {
+          "icon": "berry-bush",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.55,
+          "count": 7,
+          "spread": 0.45,
+          "at": "thorns",
+          "motion": "grow"
+        },
+        {
+          "icon": "cactus",
+          "x": 0.3,
+          "y": 0.66,
+          "size": 0.5,
+          "count": 4,
+          "spread": 0.3,
+          "motion": "grow",
+          "at": "wall"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 3,
+          "spread": 0.12,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.75,
+              0.9
+            ]
+          ],
+          "at": "Britain"
+        },
+        {
+          "icon": "salt-shaker",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "salt"
+        },
+        {
+          "icon": "farmer",
+          "x": 0.15,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.08,
+          "path": [
+            [
+              -0.15,
+              0.88
+            ],
+            [
+              0.2,
+              0.88
+            ]
+          ],
+          "at": "India"
+        }
+      ],
+      "highlight": [
+        "thorns",
+        "thousand",
+        "salt"
+      ],
+      "stamp": "INDIA, 1870s",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 3,
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "line": "[measured] Now remember, salt was taxed hard. A farmer's salt could cost about two months of income.",
+      "actors": [
+        {
+          "icon": "huts-village",
+          "x": 0.75,
+          "y": 0.58,
+          "size": 0.6
+        },
+        {
+          "icon": "farmer",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 1.0,
+          "motion": "tilt",
+          "at": "cost"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.55,
+          "y": 0.88,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.12,
+          "path": [
+            [
+              0.85,
+              0.88
+            ],
+            [
+              0.55,
+              0.88
+            ]
+          ],
+          "at": "taxed"
+        },
+        {
+          "icon": "salt-shaker",
+          "x": 0.45,
+          "y": 0.4,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "salt"
+        },
+        {
+          "icon": "coins",
+          "x": 0.62,
+          "y": 0.38,
+          "size": 0.35,
+          "motion": "shake",
+          "at": "income"
+        },
+        {
+          "icon": "cow",
+          "x": 0.12,
+          "y": 0.78,
+          "size": 0.55,
+          "path": [
+            [
+              0.05,
+              0.78
+            ],
+            [
+              0.2,
+              0.78
+            ]
+          ]
+        }
+      ],
+      "highlight": [
+        "salt",
+        "taxed",
+        "months"
+      ],
+      "stamp": "THE SALT TAX",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "heat",
+        "pan": "in",
+        "seed": 5,
+        "fx": [
+          "heat",
+          "dust"
+        ]
+      }
+    },
+    {
+      "line": "[measured] To stop smugglers, a customs line ran twenty five hundred miles, from Punjab to the Tapti River.",
+      "actors": [
+        {
+          "icon": "guarded-tower",
+          "x": 0.2,
+          "y": 0.6,
+          "size": 0.5,
+          "count": 3,
+          "spread": 0.35,
+          "at": "customs"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.45,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.2,
+          "path": [
+            [
+              0.1,
+              0.88
+            ],
+            [
+              0.8,
+              0.88
+            ]
+          ],
+          "at": "line"
+        },
+        {
+          "icon": "old-wagon",
+          "x": 0.75,
+          "y": 0.78,
+          "size": 0.6,
+          "path": [
+            [
+              1.1,
+              0.78
+            ],
+            [
+              0.7,
+              0.78
+            ]
+          ],
+          "at": "Punjab"
+        },
+        {
+          "icon": "camel",
+          "x": 0.85,
+          "y": 0.7,
+          "size": 0.55,
+          "path": [
+            [
+              1.2,
+              0.7
+            ],
+            [
+              0.9,
+              0.7
+            ]
+          ],
+          "at": "smugglers"
+        },
+        {
+          "icon": "sailboat",
+          "x": 0.6,
+          "y": 0.55,
+          "size": 0.45,
+          "path": [
+            [
+              0.4,
+              0.55
+            ],
+            [
+              0.7,
+              0.55
+            ]
+          ],
+          "at": "River"
+        }
+      ],
+      "highlight": [
+        "smugglers",
+        "customs",
+        "miles"
+      ],
+      "stamp": "PUNJAB TO BURHANPUR",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 7,
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "line": "[measured] Officers planted Indian plum, babool and prickly pear. In places it stood twelve feet tall.",
+      "actors": [
+        {
+          "icon": "berry-bush",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 0.6,
+          "count": 8,
+          "spread": 0.45,
+          "at": "plum",
+          "motion": "grow"
+        },
+        {
+          "icon": "cactus",
+          "x": 0.35,
+          "y": 0.66,
+          "size": 0.5,
+          "count": 4,
+          "spread": 0.3,
+          "motion": "grow",
+          "at": "prickly"
+        },
+        {
+          "icon": "thorny-vine",
+          "x": 0.65,
+          "y": 0.45,
+          "size": 0.45,
+          "motion": "grow",
+          "at": "tall"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.25,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 3,
+          "spread": 0.1,
+          "motion": "tilt",
+          "at": "planted"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.85,
+          "y": 0.9,
+          "size": 0.95,
+          "motion": "tilt",
+          "at": "Officers"
+        }
+      ],
+      "highlight": [
+        "plum",
+        "prickly",
+        "twelve"
+      ],
+      "stamp": "THE GREAT HEDGE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "pan": "up",
+        "seed": 9
+      }
+    },
+    {
+      "line": "[ominous] About fourteen thousand men patrolled it, with a customs post roughly every mile.",
+      "actors": [
+        {
+          "icon": "berry-bush",
+          "x": 0.5,
+          "y": 0.58,
+          "size": 0.5,
+          "count": 9,
+          "spread": 0.48
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.5,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 7,
+          "spread": 0.42,
+          "path": [
+            [
+              0.0,
+              0.88
+            ],
+            [
+              1.0,
+              0.88
+            ]
+          ],
+          "at": "patrolled"
+        },
+        {
+          "icon": "guarded-tower",
+          "x": 0.3,
+          "y": 0.6,
+          "size": 0.45,
+          "count": 3,
+          "spread": 0.3,
+          "motion": "grow",
+          "at": "post"
+        },
+        {
+          "icon": "camping-tent",
+          "x": 0.82,
+          "y": 0.68,
+          "size": 0.45,
+          "at": "mile"
+        }
+      ],
+      "highlight": [
+        "fourteen",
+        "patrolled",
+        "mile"
+      ],
+      "stamp": "14,000 GUARDS",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "left",
+        "seed": 11,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. Plenty of smugglers simply threw their salt bags over the top.",
+      "actors": [
+        {
+          "icon": "berry-bush",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 0.55,
+          "count": 8,
+          "spread": 0.45
+        },
+        {
+          "icon": "farmer",
+          "x": 0.2,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 2,
+          "spread": 0.08,
+          "motion": "tilt",
+          "at": "smugglers"
+        },
+        {
+          "icon": "powder-bag",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "threw"
+        },
+        {
+          "icon": "powder-bag",
+          "x": 0.62,
+          "y": 0.35,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "bags"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.85,
+          "y": 0.9,
+          "size": 0.9,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.85,
+              0.9
+            ]
+          ],
+          "at": "top"
+        }
+      ],
+      "highlight": [
+        "smugglers",
+        "threw",
+        "over"
+      ],
+      "stamp": "THE WORKAROUND",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "night",
+        "pan": "right",
+        "seed": 13,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] Its biggest champion, commissioner Allan Octavian Hume, later helped found the Indian National Congress.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.1,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ],
+          "at": "commissioner"
+        },
+        {
+          "icon": "desk",
+          "x": 0.65,
+          "y": 0.82,
+          "size": 0.6
+        },
+        {
+          "icon": "scroll-quill",
+          "x": 0.65,
+          "y": 0.42,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "champion"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.85,
+          "y": 0.88,
+          "size": 0.8,
+          "count": 4,
+          "spread": 0.12,
+          "path": [
+            [
+              1.15,
+              0.88
+            ],
+            [
+              0.82,
+              0.88
+            ]
+          ],
+          "at": "Congress"
+        },
+        {
+          "icon": "flying-flag",
+          "x": 0.82,
+          "y": 0.35,
+          "size": 0.35,
+          "motion": "grow",
+          "at": "found"
+        }
+      ],
+      "highlight": [
+        "champion",
+        "Hume",
+        "Congress"
+      ],
+      "stamp": "A. O. HUME",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 15,
+        "curtains": "#5a3a2a"
+      }
+    },
+    {
+      "line": "[softly] In 1879, the customs line was abolished. The hedge was left to white ants, fires and storms.",
+      "actors": [
+        {
+          "icon": "berry-bush",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 0.55,
+          "count": 8,
+          "spread": 0.45,
+          "motion": "shake"
+        },
+        {
+          "icon": "ants",
+          "x": 0.3,
+          "y": 0.85,
+          "size": 0.4,
+          "count": 4,
+          "spread": 0.2,
+          "path": [
+            [
+              0.1,
+              0.85
+            ],
+            [
+              0.4,
+              0.85
+            ]
+          ],
+          "at": "ants"
+        },
+        {
+          "icon": "fire",
+          "x": 0.7,
+          "y": 0.62,
+          "size": 0.45,
+          "count": 3,
+          "spread": 0.15,
+          "motion": "grow",
+          "at": "fires"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.15,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.1,
+          "path": [
+            [
+              0.3,
+              0.9
+            ],
+            [
+              -0.2,
+              0.9
+            ]
+          ],
+          "at": "abolished"
+        }
+      ],
+      "highlight": [
+        "1879",
+        "abolished",
+        "fires"
+      ],
+      "stamp": "APRIL 1, 1879",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "smog",
+        "pan": "left",
+        "seed": 17,
+        "fx": [
+          "smoke"
+        ]
+      }
+    },
+    {
+      "line": "[measured] A century later, writer Roy Moxham went hunting for it. After two years, he found one embankment in Etawah.",
+      "actors": [
+        {
+          "icon": "walking-scout",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.95,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.45,
+              0.9
+            ]
+          ],
+          "at": "Moxham"
+        },
+        {
+          "icon": "treasure-map",
+          "x": 0.6,
+          "y": 0.38,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "hunting"
+        },
+        {
+          "icon": "pine-tree",
+          "x": 0.75,
+          "y": 0.6,
+          "size": 0.55,
+          "count": 3,
+          "spread": 0.15,
+          "motion": "grow",
+          "at": "embankment"
+        },
+        {
+          "icon": "farmer",
+          "x": 0.85,
+          "y": 0.9,
+          "size": 0.85,
+          "motion": "tilt",
+          "at": "found"
+        },
+        {
+          "icon": "cow",
+          "x": 0.12,
+          "y": 0.75,
+          "size": 0.5,
+          "path": [
+            [
+              0.25,
+              0.75
+            ],
+            [
+              0.05,
+              0.75
+            ]
+          ]
+        }
+      ],
+      "highlight": [
+        "Moxham",
+        "two",
+        "Etawah"
+      ],
+      "stamp": "ETAWAH, 1998",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "heat",
+        "pan": "right",
+        "seed": 19,
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "line": "[calm] So that was the Great Hedge of India. A thousand miles of thorns, and the salt went over the top.",
+      "actors": [
+        {
+          "icon": "berry-bush",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.55,
+          "count": 9,
+          "spread": 0.48,
+          "at": "thorns",
+          "motion": "grow"
+        },
+        {
+          "icon": "powder-bag",
+          "x": 0.55,
+          "y": 0.32,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "salt"
+        },
+        {
+          "icon": "fig-soldier",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.12,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.8,
+              0.9
+            ]
+          ],
+          "at": "Hedge"
+        },
+        {
+          "icon": "farmer",
+          "x": 0.2,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.08,
+          "motion": "tilt",
+          "at": "over"
+        }
+      ],
+      "highlight": [
+        "Hedge",
+        "thorns",
+        "salt"
+      ],
+      "stamp": "INDIA, 1840s TO 1879",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "up",
+        "seed": 21
+      }
+    }
+  ]
+}
