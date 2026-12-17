@@ -1,0 +1,770 @@
+{
+  "title": "When One Tulip Bulb Cost More Than a House",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1637, one tulip bulb in Holland sold for more than a house. Then, almost overnight, nobody would buy one.",
+      "actors": [
+        {
+          "icon": "windmill",
+          "x": 0.2,
+          "y": 0.62,
+          "size": 0.6,
+          "count": 2,
+          "spread": 0.5
+        },
+        {
+          "icon": "flower-twirl",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.4,
+          "color": "red",
+          "at": "tulip",
+          "motion": "grow"
+        },
+        {
+          "icon": "family-house",
+          "x": 0.78,
+          "y": 0.6,
+          "size": 0.5,
+          "at": "house",
+          "motion": "drop"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 4,
+          "spread": 0.14,
+          "path": [
+            [
+              -0.15,
+              0.9
+            ],
+            [
+              0.3,
+              0.9
+            ]
+          ],
+          "at": "Holland"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 2,
+          "spread": 0.08,
+          "path": [
+            [
+              1.15,
+              0.9
+            ],
+            [
+              0.8,
+              0.9
+            ]
+          ],
+          "at": "nobody",
+          "motion": "tilt"
+        }
+      ],
+      "highlight": [
+        "tulip",
+        "house",
+        "nobody"
+      ],
+      "stamp": "HOLLAND, 1637",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 3,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] The prized tulips had flames of colour streaked through the petals.",
+      "actors": [
+        {
+          "icon": "flower-twirl",
+          "x": 0.5,
+          "y": 0.82,
+          "size": 0.5,
+          "count": 7,
+          "spread": 0.42,
+          "color": "red",
+          "at": "prized",
+          "motion": "grow"
+        },
+        {
+          "icon": "flowers",
+          "x": 0.25,
+          "y": 0.88,
+          "size": 0.45,
+          "count": 4,
+          "spread": 0.3,
+          "color": "gold"
+        },
+        {
+          "icon": "flower-twirl",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.42,
+          "color": "gold",
+          "at": "flames",
+          "motion": "float"
+        },
+        {
+          "icon": "windmill",
+          "x": 0.85,
+          "y": 0.6,
+          "size": 0.55
+        },
+        {
+          "icon": "farmer",
+          "x": 0.15,
+          "y": 0.9,
+          "size": 0.9,
+          "path": [
+            [
+              -0.15,
+              0.9
+            ],
+            [
+              0.15,
+              0.9
+            ]
+          ],
+          "at": "petals"
+        }
+      ],
+      "highlight": [
+        "flames",
+        "colour",
+        "petals"
+      ],
+      "stamp": "THE DUTCH REPUBLIC",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[measured] The rarest was the Semper Augustus. In 1624, one collector owned all twelve bulbs.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 1.05,
+          "path": [
+            [
+              0.05,
+              0.9
+            ],
+            [
+              0.3,
+              0.9
+            ]
+          ],
+          "at": "collector"
+        },
+        {
+          "icon": "flower-pot",
+          "x": 0.65,
+          "y": 0.72,
+          "size": 0.45,
+          "color": "red",
+          "at": "Semper",
+          "motion": "grow"
+        },
+        {
+          "icon": "locked-chest",
+          "x": 0.75,
+          "y": 0.86,
+          "size": 0.45,
+          "at": "owned"
+        },
+        {
+          "icon": "bulb",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.32,
+          "count": 3,
+          "spread": 0.25,
+          "color": "sepia",
+          "at": "twelve",
+          "motion": "drop"
+        },
+        {
+          "icon": "candles",
+          "x": 0.15,
+          "y": 0.6,
+          "size": 0.35
+        }
+      ],
+      "highlight": [
+        "Semper",
+        "Augustus",
+        "twelve"
+      ],
+      "stamp": "1624",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 7,
+        "curtains": "#5a2a2a"
+      }
+    },
+    {
+      "line": "[warm] Soon bulbs were sold while still in the ground. Buyers got a paper promise.",
+      "actors": [
+        {
+          "icon": "farmer",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 1.0,
+          "at": "ground",
+          "motion": "tilt"
+        },
+        {
+          "icon": "dig-hole",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.4,
+          "count": 3,
+          "spread": 0.3,
+          "at": "still"
+        },
+        {
+          "icon": "sprout",
+          "x": 0.5,
+          "y": 0.84,
+          "size": 0.3,
+          "count": 4,
+          "spread": 0.35,
+          "at": "bulbs",
+          "motion": "grow"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 2,
+          "spread": 0.08,
+          "path": [
+            [
+              1.15,
+              0.9
+            ],
+            [
+              0.8,
+              0.9
+            ]
+          ],
+          "at": "Buyers"
+        },
+        {
+          "icon": "contract",
+          "x": 0.62,
+          "y": 0.35,
+          "size": 0.35,
+          "at": "paper",
+          "motion": "drop"
+        }
+      ],
+      "highlight": [
+        "ground",
+        "paper",
+        "promise"
+      ],
+      "stamp": "BULBS IN THE GROUND",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "left",
+        "seed": 9
+      }
+    },
+    {
+      "line": "[measured] The Dutch called it the wind trade. Deals were struck in taverns, and prices climbed all winter.",
+      "actors": [
+        {
+          "icon": "tavern-sign",
+          "x": 0.2,
+          "y": 0.4,
+          "size": 0.4,
+          "at": "taverns",
+          "motion": "drop"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 5,
+          "spread": 0.35,
+          "path": [
+            [
+              -0.1,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "Deals"
+        },
+        {
+          "icon": "beer-stein",
+          "x": 0.35,
+          "y": 0.62,
+          "size": 0.3,
+          "count": 3,
+          "spread": 0.3,
+          "at": "struck",
+          "motion": "shake"
+        },
+        {
+          "icon": "contract",
+          "x": 0.7,
+          "y": 0.4,
+          "size": 0.32,
+          "at": "wind",
+          "motion": "float"
+        },
+        {
+          "icon": "coins-pile",
+          "x": 0.8,
+          "y": 0.7,
+          "size": 0.35,
+          "at": "climbed",
+          "motion": "grow"
+        },
+        {
+          "icon": "candles",
+          "x": 0.88,
+          "y": 0.55,
+          "size": 0.3
+        }
+      ],
+      "highlight": [
+        "wind",
+        "taverns",
+        "climbed"
+      ],
+      "stamp": "THE WIND TRADE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "night",
+        "pan": "right",
+        "seed": 11,
+        "curtains": "#3a2a1a",
+        "fx": [
+          "glow",
+          "smoke"
+        ]
+      }
+    },
+    {
+      "line": "[measured] Now remember, a thousand guilders bought a small house in Haarlem. One Viceroy bulb sold for over four thousand.",
+      "actors": [
+        {
+          "icon": "family-house",
+          "x": 0.25,
+          "y": 0.6,
+          "size": 0.5,
+          "count": 4,
+          "spread": 0.35,
+          "at": "house"
+        },
+        {
+          "icon": "coins-pile",
+          "x": 0.3,
+          "y": 0.4,
+          "size": 0.35,
+          "at": "thousand",
+          "motion": "drop"
+        },
+        {
+          "icon": "flower-twirl",
+          "x": 0.7,
+          "y": 0.38,
+          "size": 0.42,
+          "color": "red",
+          "at": "Viceroy",
+          "motion": "grow"
+        },
+        {
+          "icon": "coins-pile",
+          "x": 0.75,
+          "y": 0.75,
+          "size": 0.45,
+          "count": 4,
+          "spread": 0.18,
+          "at": "four",
+          "motion": "drop"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 3,
+          "spread": 0.2,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "Haarlem"
+        }
+      ],
+      "highlight": [
+        "thousand",
+        "house",
+        "four"
+      ],
+      "stamp": "HAARLEM",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "left",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[ominous] Then, in February 1637, a Haarlem sale reportedly drew no buyers. The market collapsed.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.85,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 2,
+          "spread": 0.08,
+          "path": [
+            [
+              0.6,
+              0.9
+            ],
+            [
+              1.2,
+              0.9
+            ]
+          ],
+          "at": "no"
+        },
+        {
+          "icon": "flower-twirl",
+          "x": 0.4,
+          "y": 0.78,
+          "size": 0.4,
+          "count": 5,
+          "spread": 0.3,
+          "color": "red",
+          "at": "sale",
+          "motion": "tilt"
+        },
+        {
+          "icon": "wooden-chair",
+          "x": 0.3,
+          "y": 0.86,
+          "size": 0.4,
+          "count": 3,
+          "spread": 0.3,
+          "at": "buyers"
+        },
+        {
+          "icon": "broken-pottery",
+          "x": 0.55,
+          "y": 0.35,
+          "size": 0.35,
+          "at": "collapsed",
+          "motion": "drop"
+        },
+        {
+          "icon": "street-light",
+          "x": 0.12,
+          "y": 0.62,
+          "size": 0.5,
+          "count": 2,
+          "spread": 0.75
+        }
+      ],
+      "highlight": [
+        "no",
+        "buyers",
+        "collapsed"
+      ],
+      "stamp": "HAARLEM, FEBRUARY 1637",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "in",
+        "seed": 15,
+        "fx": [
+          "rain"
+        ]
+      }
+    },
+    {
+      "line": "[softly] Legend says Holland was ruined. A sailor even ate a priceless bulb, thinking it was an onion.",
+      "actors": [
+        {
+          "icon": "cargo-ship",
+          "x": 0.2,
+          "y": 0.62,
+          "size": 0.6,
+          "at": "sailor"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.55,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.2,
+              0.9
+            ],
+            [
+              0.55,
+              0.9
+            ]
+          ],
+          "at": "ate",
+          "motion": "tilt"
+        },
+        {
+          "icon": "bulb",
+          "x": 0.6,
+          "y": 0.4,
+          "size": 0.35,
+          "color": "sepia",
+          "at": "priceless",
+          "motion": "drop"
+        },
+        {
+          "icon": "fish-cooked",
+          "x": 0.8,
+          "y": 0.7,
+          "size": 0.35,
+          "at": "onion",
+          "motion": "grow"
+        },
+        {
+          "icon": "windmill",
+          "x": 0.85,
+          "y": 0.55,
+          "size": 0.5
+        }
+      ],
+      "highlight": [
+        "ruined",
+        "sailor",
+        "onion"
+      ],
+      "stamp": "THE LEGEND",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. Historian Anne Goldgar found nobody who went bankrupt. The onion sailor came from pamphlets.",
+      "actors": [
+        {
+          "icon": "fig-lady",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 1.05,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ],
+          "at": "Goldgar"
+        },
+        {
+          "icon": "book-pile",
+          "x": 0.7,
+          "y": 0.8,
+          "size": 0.45,
+          "at": "Historian"
+        },
+        {
+          "icon": "open-book",
+          "x": 0.55,
+          "y": 0.38,
+          "size": 0.32,
+          "at": "nobody",
+          "motion": "float"
+        },
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.78,
+          "y": 0.38,
+          "size": 0.32,
+          "at": "pamphlets",
+          "motion": "drop"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.88,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.08,
+          "path": [
+            [
+              1.15,
+              0.9
+            ],
+            [
+              0.88,
+              0.9
+            ]
+          ],
+          "at": "bankrupt"
+        }
+      ],
+      "highlight": [
+        "nobody",
+        "bankrupt",
+        "pamphlets"
+      ],
+      "stamp": "ANNE GOLDGAR, 2007",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "college",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 19
+      }
+    },
+    {
+      "line": "[calm] So yes, a tulip once cost more than a house. The bubble was real. The ruin was mostly a story.",
+      "actors": [
+        {
+          "icon": "windmill",
+          "x": 0.2,
+          "y": 0.62,
+          "size": 0.6,
+          "count": 2,
+          "spread": 0.5
+        },
+        {
+          "icon": "flower-twirl",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.42,
+          "color": "red",
+          "at": "tulip",
+          "motion": "grow"
+        },
+        {
+          "icon": "family-house",
+          "x": 0.78,
+          "y": 0.6,
+          "size": 0.5,
+          "at": "house"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 3,
+          "spread": 0.12,
+          "path": [
+            [
+              -0.15,
+              0.9
+            ],
+            [
+              0.3,
+              0.9
+            ]
+          ],
+          "at": "bubble"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.82,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.08,
+          "path": [
+            [
+              1.15,
+              0.9
+            ],
+            [
+              0.82,
+              0.9
+            ]
+          ],
+          "at": "story"
+        }
+      ],
+      "highlight": [
+        "tulip",
+        "real",
+        "story"
+      ],
+      "stamp": "HOLLAND, 1637",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "up",
+        "seed": 21,
+        "fx": [
+          "glow"
+        ]
+      }
+    }
+  ]
+}
