@@ -17,7 +17,7 @@ Title: "Britain Grew a 1,000-Mile Thorn Hedge for Salt" (46 chars).
 ## Sources
 1. Atlas Obscura, "The British Once Built a 1,100-Mile Hedge Through the Middle of India": https://www.atlasobscura.com/articles/colonial-india-british-hedge-salt-tax
 2. Live History India, "The Great Hedge of India": https://www.livehistoryindia.com/story/snapshort-histories/the-great-hedge-of-india/
-3. The Avery Review, "Empire of Salt Tax": https://averyreview.com/issues/57/empire-salt-tax
+3. The Avery Review, issue 57, essay on the empire and the salt tax: https://averyreview.com/issues/57/empire-salt-tax
 4. Roy Moxham, *The Great Hedge of India* (Constable, 2001): https://www.hachette.co.uk/titles/roy-moxham/the-great-hedge-of-india/9781841194677
 
 ## Notes for voice/render
