@@ -1,0 +1,744 @@
+{
+  "title": "The Horse That Did Math (Sort Of)",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1904, a horse in Berlin could do math. And experts could not find the trick.",
+      "actors": [
+        {
+          "icon": "horse-head",
+          "x": 0.5,
+          "y": 0.82,
+          "size": 0.95,
+          "color": "sepia",
+          "at": "horse",
+          "motion": "grow"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.25,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 3,
+          "spread": 0.12,
+          "path": [
+            [
+              -0.15,
+              0.9
+            ],
+            [
+              0.25,
+              0.9
+            ]
+          ],
+          "at": "experts"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 2,
+          "spread": 0.08,
+          "path": [
+            [
+              1.15,
+              0.9
+            ],
+            [
+              0.8,
+              0.9
+            ]
+          ],
+          "at": "Berlin"
+        },
+        {
+          "icon": "calculator",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "math"
+        },
+        {
+          "icon": "magnifying-glass",
+          "x": 0.3,
+          "y": 0.4,
+          "size": 0.3,
+          "motion": "float",
+          "at": "trick"
+        }
+      ],
+      "highlight": [
+        "horse",
+        "math",
+        "trick"
+      ],
+      "stamp": "BERLIN, 1904",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 3,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] His owner, Wilhelm von Osten, was a retired math teacher. The horse was called Clever Hans.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 1.05,
+          "path": [
+            [
+              0.05,
+              0.9
+            ],
+            [
+              0.32,
+              0.9
+            ]
+          ],
+          "at": "Wilhelm"
+        },
+        {
+          "icon": "horse-head",
+          "x": 0.68,
+          "y": 0.84,
+          "size": 0.9,
+          "color": "sepia",
+          "at": "Clever",
+          "motion": "grow"
+        },
+        {
+          "icon": "teacher",
+          "x": 0.75,
+          "y": 0.4,
+          "size": 0.4,
+          "motion": "drop",
+          "at": "teacher"
+        },
+        {
+          "icon": "family-house",
+          "x": 0.15,
+          "y": 0.55,
+          "size": 0.5,
+          "count": 3,
+          "spread": 0.3
+        },
+        {
+          "icon": "sitting-dog",
+          "x": 0.88,
+          "y": 0.88,
+          "size": 0.45
+        }
+      ],
+      "highlight": [
+        "Osten",
+        "teacher",
+        "Hans"
+      ],
+      "stamp": "WILHELM VON OSTEN",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[measured] Ask Hans for three plus two, and he tapped his hoof five times. He even spelled words.",
+      "actors": [
+        {
+          "icon": "horse-head",
+          "x": 0.55,
+          "y": 0.84,
+          "size": 1.0,
+          "color": "sepia",
+          "at": "Hans"
+        },
+        {
+          "icon": "hoof",
+          "x": 0.55,
+          "y": 0.62,
+          "size": 0.35,
+          "motion": "shake",
+          "at": "tapped"
+        },
+        {
+          "icon": "abacus",
+          "x": 0.25,
+          "y": 0.4,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "three"
+        },
+        {
+          "icon": "pocket-watch",
+          "x": 0.75,
+          "y": 0.38,
+          "size": 0.32,
+          "motion": "drop",
+          "at": "even"
+        },
+        {
+          "icon": "open-book",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.3,
+          "motion": "float",
+          "at": "spelled"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.2,
+          "y": 0.9,
+          "size": 0.95,
+          "motion": "tilt",
+          "at": "Ask"
+        }
+      ],
+      "highlight": [
+        "three",
+        "five",
+        "spelled"
+      ],
+      "stamp": "THE ACT",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 7
+      }
+    },
+    {
+      "line": "[warm] Crowds packed a courtyard in north Berlin to watch. Von Osten never charged a fee.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 7,
+          "spread": 0.42,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "Crowds"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.6,
+          "y": 0.82,
+          "size": 0.75,
+          "count": 4,
+          "spread": 0.3,
+          "path": [
+            [
+              1.1,
+              0.82
+            ],
+            [
+              0.6,
+              0.82
+            ]
+          ],
+          "at": "packed"
+        },
+        {
+          "icon": "horse-head",
+          "x": 0.45,
+          "y": 0.72,
+          "size": 0.75,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "courtyard"
+        },
+        {
+          "icon": "street-light",
+          "x": 0.12,
+          "y": 0.62,
+          "size": 0.5,
+          "count": 2,
+          "spread": 0.75
+        },
+        {
+          "icon": "top-hat",
+          "x": 0.75,
+          "y": 0.35,
+          "size": 0.3,
+          "motion": "float",
+          "at": "fee"
+        }
+      ],
+      "highlight": [
+        "Crowds",
+        "courtyard",
+        "fee"
+      ],
+      "stamp": "NORTH BERLIN",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "left",
+        "seed": 9,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] In September 1904, a commission of thirteen men tested him. They found no tricks at all.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 6,
+          "spread": 0.38,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "commission"
+        },
+        {
+          "icon": "horse-head",
+          "x": 0.3,
+          "y": 0.8,
+          "size": 0.85,
+          "color": "sepia",
+          "motion": "tilt",
+          "at": "tested"
+        },
+        {
+          "icon": "desk",
+          "x": 0.72,
+          "y": 0.8,
+          "size": 0.55
+        },
+        {
+          "icon": "scroll-quill",
+          "x": 0.72,
+          "y": 0.4,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "found"
+        },
+        {
+          "icon": "spectacles",
+          "x": 0.4,
+          "y": 0.35,
+          "size": 0.3,
+          "motion": "float",
+          "at": "thirteen"
+        }
+      ],
+      "highlight": [
+        "thirteen",
+        "no",
+        "tricks"
+      ],
+      "stamp": "SEPTEMBER 1904",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 11,
+        "curtains": "#3e4a5a"
+      }
+    },
+    {
+      "line": "[measured] Then psychologist Oskar Pfungst tried one change. The person asking would not know the answer.",
+      "actors": [
+        {
+          "icon": "fig-student",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.0,
+              0.9
+            ],
+            [
+              0.3,
+              0.9
+            ]
+          ],
+          "at": "Oskar"
+        },
+        {
+          "icon": "horse-head",
+          "x": 0.7,
+          "y": 0.84,
+          "size": 0.95,
+          "color": "sepia"
+        },
+        {
+          "icon": "notebook",
+          "x": 0.45,
+          "y": 0.38,
+          "size": 0.32,
+          "motion": "drop",
+          "at": "change"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.88,
+          "y": 0.9,
+          "size": 0.9,
+          "motion": "tilt",
+          "at": "asking"
+        },
+        {
+          "icon": "microscope",
+          "x": 0.15,
+          "y": 0.55,
+          "size": 0.35,
+          "at": "psychologist"
+        }
+      ],
+      "highlight": [
+        "Pfungst",
+        "change",
+        "know"
+      ],
+      "stamp": "OSKAR PFUNGST, 1907",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "college",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[ominous] Hans fell apart. If the asker knew, he got twenty nine of thirty one. If not, just three.",
+      "actors": [
+        {
+          "icon": "horse-head",
+          "x": 0.5,
+          "y": 0.84,
+          "size": 1.0,
+          "color": "sepia",
+          "motion": "shake",
+          "at": "fell"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.2,
+          "y": 0.9,
+          "size": 0.95,
+          "motion": "tilt",
+          "at": "asker"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.82,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.1,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.82,
+              0.9
+            ]
+          ],
+          "at": "knew"
+        },
+        {
+          "icon": "abacus",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "twenty"
+        },
+        {
+          "icon": "hoof",
+          "x": 0.35,
+          "y": 0.6,
+          "size": 0.3,
+          "motion": "shake",
+          "at": "three"
+        }
+      ],
+      "highlight": [
+        "twenty",
+        "nine",
+        "three"
+      ],
+      "stamp": "3 OUT OF 31",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "college",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "in",
+        "seed": 15,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. Hans was reading faces. A tiny lean meant start tapping. A tiny lift of the head meant stop.",
+      "actors": [
+        {
+          "icon": "horse-head",
+          "x": 0.62,
+          "y": 0.84,
+          "size": 1.05,
+          "color": "sepia",
+          "at": "reading"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 1.05,
+          "motion": "tilt",
+          "at": "lean"
+        },
+        {
+          "icon": "hoof",
+          "x": 0.62,
+          "y": 0.62,
+          "size": 0.32,
+          "motion": "shake",
+          "at": "tapping"
+        },
+        {
+          "icon": "spectacles",
+          "x": 0.45,
+          "y": 0.35,
+          "size": 0.3,
+          "motion": "float",
+          "at": "faces"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.88,
+          "y": 0.88,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.1,
+          "path": [
+            [
+              1.15,
+              0.88
+            ],
+            [
+              0.88,
+              0.88
+            ]
+          ],
+          "at": "stop"
+        }
+      ],
+      "highlight": [
+        "faces",
+        "lean",
+        "stop"
+      ],
+      "stamp": "THE SECRET",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[measured] Nobody was cheating. Even Pfungst, who knew the secret, could not stop sending those signals.",
+      "actors": [
+        {
+          "icon": "fig-student",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 1.0,
+          "motion": "tilt",
+          "at": "Pfungst"
+        },
+        {
+          "icon": "horse-head",
+          "x": 0.7,
+          "y": 0.84,
+          "size": 0.95,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "signals"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.12,
+          "y": 0.9,
+          "size": 0.85,
+          "path": [
+            [
+              -0.15,
+              0.9
+            ],
+            [
+              0.12,
+              0.9
+            ]
+          ],
+          "at": "Nobody"
+        },
+        {
+          "icon": "notebook",
+          "x": 0.5,
+          "y": 0.38,
+          "size": 0.3,
+          "motion": "drop",
+          "at": "secret"
+        },
+        {
+          "icon": "desk",
+          "x": 0.5,
+          "y": 0.8,
+          "size": 0.5
+        }
+      ],
+      "highlight": [
+        "cheating",
+        "secret",
+        "signals"
+      ],
+      "stamp": "THE LAB",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "day",
+        "pan": "left",
+        "seed": 19,
+        "curtains": "#5a3a2a"
+      }
+    },
+    {
+      "line": "[calm] Scientists call it the Clever Hans effect. The horse in Berlin never did math. He did something harder. He read people.",
+      "actors": [
+        {
+          "icon": "horse-head",
+          "x": 0.5,
+          "y": 0.82,
+          "size": 1.0,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "Hans"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.2,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 3,
+          "spread": 0.12,
+          "path": [
+            [
+              -0.15,
+              0.9
+            ],
+            [
+              0.2,
+              0.9
+            ]
+          ],
+          "at": "Scientists"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.82,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.08,
+          "path": [
+            [
+              1.15,
+              0.9
+            ],
+            [
+              0.82,
+              0.9
+            ]
+          ],
+          "at": "people"
+        },
+        {
+          "icon": "brain",
+          "x": 0.5,
+          "y": 0.33,
+          "size": 0.33,
+          "motion": "float",
+          "at": "harder"
+        },
+        {
+          "icon": "street-light",
+          "x": 0.1,
+          "y": 0.6,
+          "size": 0.5,
+          "count": 2,
+          "spread": 0.8
+        }
+      ],
+      "highlight": [
+        "effect",
+        "harder",
+        "people"
+      ],
+      "stamp": "BERLIN, 1904 TO 1907",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "up",
+        "seed": 21,
+        "fx": [
+          "glow"
+        ]
+      }
+    }
+  ]
+}
