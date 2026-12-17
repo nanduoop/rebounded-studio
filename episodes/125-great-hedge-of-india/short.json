@@ -1,5 +1,5 @@
 {
-  "title": "Britain Grew a Thorn Hedge Across India to Guard Salt",
+  "title": "Britain Grew a 1,000-Mile Thorn Hedge for Salt",
   "series": "ABSURD BUT TRUE",
   "style": "ink",
   "scenes": [
@@ -180,7 +180,7 @@
       }
     },
     {
-      "line": "[measured] To stop smugglers, a customs line ran twenty five hundred miles, from Punjab to the Tapti River.",
+      "line": "[measured] To stop smugglers, a customs line ran some twenty five hundred miles across India, starting in Punjab.",
       "actors": [
         {
           "icon": "guarded-tower",
@@ -259,7 +259,7 @@
               0.55
             ]
           ],
-          "at": "River"
+          "at": "across"
         }
       ],
       "highlight": [
@@ -267,7 +267,7 @@
         "customs",
         "miles"
       ],
-      "stamp": "PUNJAB TO BURHANPUR",
+      "stamp": "THE CUSTOMS LINE",
       "stampAt": 0.2,
       "set": {
         "kind": "road",
@@ -346,7 +346,7 @@
       }
     },
     {
-      "line": "[ominous] About fourteen thousand men patrolled it, with a customs post roughly every mile.",
+      "line": "[ominous] Nearly fourteen thousand people worked the line, with a customs post roughly every mile.",
       "actors": [
         {
           "icon": "berry-bush",
@@ -373,7 +373,7 @@
               0.88
             ]
           ],
-          "at": "patrolled"
+          "at": "worked"
         },
         {
           "icon": "guarded-tower",
@@ -395,10 +395,10 @@
       ],
       "highlight": [
         "fourteen",
-        "patrolled",
+        "worked",
         "mile"
       ],
-      "stamp": "14,000 GUARDS",
+      "stamp": "14,000 STAFF",
       "stampAt": 0.2,
       "set": {
         "kind": "field",
