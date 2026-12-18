@@ -1,0 +1,809 @@
+{
+  "title": "The Morning All of Sweden Switched Sides of the Road",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] At ten to five one Sunday morning in 1967, every car in Sweden stopped, crossed to the other side of the road, and drove on.",
+      "actors": [
+        {
+          "icon": "jeep",
+          "x": 0.3,
+          "y": 0.72,
+          "size": 0.55,
+          "count": 3,
+          "spread": 0.3,
+          "path": [
+            [
+              -0.2,
+              0.72
+            ],
+            [
+              0.3,
+              0.72
+            ]
+          ],
+          "at": "car"
+        },
+        {
+          "icon": "bus",
+          "x": 0.75,
+          "y": 0.68,
+          "size": 0.6,
+          "path": [
+            [
+              1.2,
+              0.68
+            ],
+            [
+              0.75,
+              0.68
+            ]
+          ],
+          "at": "Sweden"
+        },
+        {
+          "icon": "traffic-lights-red",
+          "x": 0.12,
+          "y": 0.55,
+          "size": 0.45,
+          "at": "stopped",
+          "motion": "drop"
+        },
+        {
+          "icon": "walk",
+          "x": 0.5,
+          "y": 0.92,
+          "size": 0.85,
+          "count": 5,
+          "spread": 0.4,
+          "path": [
+            [
+              1.1,
+              0.92
+            ],
+            [
+              0.5,
+              0.92
+            ]
+          ],
+          "at": "crossed"
+        },
+        {
+          "icon": "alarm-clock",
+          "x": 0.55,
+          "y": 0.35,
+          "size": 0.3,
+          "at": "five",
+          "motion": "float"
+        }
+      ],
+      "highlight": [
+        "five",
+        "stopped",
+        "crossed"
+      ],
+      "stamp": "SWEDEN, 1967",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 3,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] Sweden drove on the left. But its neighbours, Norway and Finland, drove on the right, and most Swedish cars were built for it.",
+      "actors": [
+        {
+          "icon": "jeep",
+          "x": 0.35,
+          "y": 0.7,
+          "size": 0.55,
+          "count": 2,
+          "spread": 0.35,
+          "path": [
+            [
+              1.2,
+              0.7
+            ],
+            [
+              0.35,
+              0.7
+            ]
+          ],
+          "at": "left"
+        },
+        {
+          "icon": "truck",
+          "x": 0.6,
+          "y": 0.86,
+          "size": 0.6,
+          "path": [
+            [
+              -0.2,
+              0.86
+            ],
+            [
+              0.6,
+              0.86
+            ]
+          ],
+          "at": "right"
+        },
+        {
+          "icon": "direction-signs",
+          "x": 0.85,
+          "y": 0.6,
+          "size": 0.45,
+          "at": "neighbours",
+          "motion": "drop"
+        },
+        {
+          "icon": "person",
+          "x": 0.15,
+          "y": 0.92,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.15,
+          "at": "Norway"
+        },
+        {
+          "icon": "car-key",
+          "x": 0.5,
+          "y": 0.38,
+          "size": 0.3,
+          "at": "built",
+          "motion": "float"
+        }
+      ],
+      "highlight": [
+        "left",
+        "neighbours",
+        "right"
+      ],
+      "stamp": "THE WRONG SIDE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "day",
+        "pan": "left",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[measured] In 1955, Sweden held a vote on switching. 83 percent said no.",
+      "actors": [
+        {
+          "icon": "vote",
+          "x": 0.5,
+          "y": 0.4,
+          "size": 0.38,
+          "at": "vote",
+          "motion": "drop"
+        },
+        {
+          "icon": "person",
+          "x": 0.45,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 6,
+          "spread": 0.4,
+          "path": [
+            [
+              -0.15,
+              0.9
+            ],
+            [
+              0.45,
+              0.9
+            ]
+          ],
+          "at": "held"
+        },
+        {
+          "icon": "cross-mark",
+          "x": 0.3,
+          "y": 0.62,
+          "size": 0.3,
+          "count": 5,
+          "spread": 0.3,
+          "color": "red",
+          "at": "no",
+          "motion": "grow"
+        },
+        {
+          "icon": "check-mark",
+          "x": 0.82,
+          "y": 0.62,
+          "size": 0.3,
+          "color": "gold",
+          "at": "percent",
+          "motion": "grow"
+        },
+        {
+          "icon": "wooden-sign",
+          "x": 0.85,
+          "y": 0.82,
+          "size": 0.45
+        }
+      ],
+      "highlight": [
+        "vote",
+        "switching",
+        "no"
+      ],
+      "stamp": "1955 REFERENDUM",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "in",
+        "seed": 7
+      }
+    },
+    {
+      "line": "[ominous] Now remember, the government did it anyway. In 1963, parliament set the date.",
+      "actors": [
+        {
+          "icon": "person",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 5,
+          "spread": 0.3,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "parliament"
+        },
+        {
+          "icon": "calendar",
+          "x": 0.5,
+          "y": 0.38,
+          "size": 0.35,
+          "at": "date",
+          "motion": "drop"
+        },
+        {
+          "icon": "stone-bust",
+          "x": 0.15,
+          "y": 0.66,
+          "size": 0.4,
+          "count": 2,
+          "spread": 0.15
+        },
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.78,
+          "y": 0.62,
+          "size": 0.35,
+          "at": "anyway",
+          "motion": "float"
+        },
+        {
+          "icon": "candles",
+          "x": 0.9,
+          "y": 0.75,
+          "size": 0.3
+        }
+      ],
+      "highlight": [
+        "anyway",
+        "parliament",
+        "date"
+      ],
+      "stamp": "STOCKHOLM, 1963",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "palace",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 9
+      }
+    },
+    {
+      "line": "[measured] New traffic lights went up wrapped in black plastic, and bus stops moved across the street.",
+      "actors": [
+        {
+          "icon": "traffic-lights-ready-to-go",
+          "x": 0.25,
+          "y": 0.55,
+          "size": 0.45,
+          "count": 3,
+          "spread": 0.4,
+          "color": "ink",
+          "at": "lights",
+          "motion": "grow"
+        },
+        {
+          "icon": "bus-stop",
+          "x": 0.3,
+          "y": 0.85,
+          "size": 0.5,
+          "path": [
+            [
+              0.3,
+              0.72
+            ],
+            [
+              0.72,
+              0.86
+            ]
+          ],
+          "at": "stops"
+        },
+        {
+          "icon": "walk",
+          "x": 0.5,
+          "y": 0.92,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.35,
+          "path": [
+            [
+              -0.1,
+              0.92
+            ],
+            [
+              0.5,
+              0.92
+            ]
+          ],
+          "at": "street"
+        },
+        {
+          "icon": "traffic-cone",
+          "x": 0.6,
+          "y": 0.78,
+          "size": 0.3,
+          "count": 4,
+          "spread": 0.3,
+          "at": "plastic",
+          "motion": "drop"
+        },
+        {
+          "icon": "paint-roller",
+          "x": 0.82,
+          "y": 0.4,
+          "size": 0.3,
+          "at": "New",
+          "motion": "float"
+        }
+      ],
+      "highlight": [
+        "traffic",
+        "plastic",
+        "moved"
+      ],
+      "stamp": "GETTING READY",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[warm] One Stockholm department store even sold men's shorts with a big H on the seat.",
+      "actors": [
+        {
+          "icon": "shorts",
+          "x": 0.5,
+          "y": 0.38,
+          "size": 0.4,
+          "color": "gold",
+          "at": "shorts",
+          "motion": "drop"
+        },
+        {
+          "icon": "person",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 4,
+          "spread": 0.3,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.4,
+              0.9
+            ]
+          ],
+          "at": "Stockholm"
+        },
+        {
+          "icon": "hanging-sign",
+          "x": 0.15,
+          "y": 0.5,
+          "size": 0.4,
+          "at": "store",
+          "motion": "shake"
+        },
+        {
+          "icon": "trousers",
+          "x": 0.8,
+          "y": 0.75,
+          "size": 0.4,
+          "count": 3,
+          "spread": 0.15,
+          "at": "sold"
+        },
+        {
+          "icon": "party-flags",
+          "x": 0.6,
+          "y": 0.55,
+          "size": 0.5
+        }
+      ],
+      "highlight": [
+        "shorts",
+        "H",
+        "seat"
+      ],
+      "stamp": "H FOR RIGHT",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "left",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[measured] On the night, private cars were banned. At 4:50, everything on wheels came to a stop.",
+      "actors": [
+        {
+          "icon": "surfer-van",
+          "x": 0.45,
+          "y": 0.74,
+          "size": 0.55,
+          "count": 4,
+          "spread": 0.4,
+          "path": [
+            [
+              -0.2,
+              0.74
+            ],
+            [
+              0.45,
+              0.74
+            ]
+          ],
+          "at": "cars"
+        },
+        {
+          "icon": "police-car",
+          "x": 0.75,
+          "y": 0.86,
+          "size": 0.6,
+          "path": [
+            [
+              1.2,
+              0.86
+            ],
+            [
+              0.75,
+              0.86
+            ]
+          ],
+          "at": "banned"
+        },
+        {
+          "icon": "barrier",
+          "x": 0.2,
+          "y": 0.82,
+          "size": 0.45,
+          "at": "night",
+          "motion": "drop"
+        },
+        {
+          "icon": "alarm-clock",
+          "x": 0.55,
+          "y": 0.36,
+          "size": 0.32,
+          "at": "wheels",
+          "motion": "shake"
+        },
+        {
+          "icon": "street-light",
+          "x": 0.12,
+          "y": 0.62,
+          "size": 0.5,
+          "count": 2,
+          "spread": 0.75
+        }
+      ],
+      "highlight": [
+        "banned",
+        "wheels",
+        "stop"
+      ],
+      "stamp": "3 SEPTEMBER, 4:50 AM",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "night",
+        "pan": "in",
+        "seed": 15,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[calm] Then every car crept across, and at five o'clock Sweden drove on the right. Crowds cheered from the pavement.",
+      "actors": [
+        {
+          "icon": "jeep",
+          "x": 0.6,
+          "y": 0.86,
+          "size": 0.6,
+          "count": 3,
+          "spread": 0.35,
+          "path": [
+            [
+              0.3,
+              0.7
+            ],
+            [
+              0.6,
+              0.86
+            ]
+          ],
+          "at": "crept"
+        },
+        {
+          "icon": "bus",
+          "x": 0.2,
+          "y": 0.86,
+          "size": 0.6,
+          "path": [
+            [
+              0.05,
+              0.7
+            ],
+            [
+              0.2,
+              0.86
+            ]
+          ],
+          "at": "across"
+        },
+        {
+          "icon": "person",
+          "x": 0.5,
+          "y": 0.95,
+          "size": 0.9,
+          "count": 8,
+          "spread": 0.45,
+          "at": "Crowds",
+          "motion": "walk"
+        },
+        {
+          "icon": "firework-rocket",
+          "x": 0.75,
+          "y": 0.32,
+          "size": 0.3,
+          "count": 3,
+          "spread": 0.3,
+          "color": "gold",
+          "at": "cheered",
+          "motion": "float"
+        },
+        {
+          "icon": "traffic-lights-green",
+          "x": 0.88,
+          "y": 0.55,
+          "size": 0.45,
+          "at": "right",
+          "motion": "grow"
+        }
+      ],
+      "highlight": [
+        "crept",
+        "right",
+        "cheered"
+      ],
+      "stamp": "5:00 AM",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 17,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[warm] But here's the part I love. The next day, Sweden had fewer crashes than on a normal Monday.",
+      "actors": [
+        {
+          "icon": "jeep",
+          "x": 0.4,
+          "y": 0.86,
+          "size": 0.55,
+          "count": 3,
+          "spread": 0.4,
+          "path": [
+            [
+              -0.2,
+              0.86
+            ],
+            [
+              0.4,
+              0.86
+            ]
+          ],
+          "at": "next"
+        },
+        {
+          "icon": "ambulance",
+          "x": 0.8,
+          "y": 0.68,
+          "size": 0.55,
+          "at": "crashes",
+          "motion": "tilt"
+        },
+        {
+          "icon": "check-mark",
+          "x": 0.5,
+          "y": 0.36,
+          "size": 0.32,
+          "color": "gold",
+          "at": "fewer",
+          "motion": "grow"
+        },
+        {
+          "icon": "walk",
+          "x": 0.6,
+          "y": 0.94,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.35,
+          "path": [
+            [
+              1.1,
+              0.94
+            ],
+            [
+              0.6,
+              0.94
+            ]
+          ],
+          "at": "normal"
+        },
+        {
+          "icon": "traffic-lights-green",
+          "x": 0.12,
+          "y": 0.55,
+          "size": 0.45,
+          "count": 2,
+          "spread": 0.7
+        }
+      ],
+      "highlight": [
+        "fewer",
+        "crashes",
+        "normal"
+      ],
+      "stamp": "MONDAY, 4 SEPTEMBER",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "day",
+        "pan": "left",
+        "seed": 19
+      }
+    },
+    {
+      "line": "[calm] So yes, a whole country switched sides at ten to five one morning, and for a while the roads were safer.",
+      "actors": [
+        {
+          "icon": "jeep",
+          "x": 0.6,
+          "y": 0.86,
+          "size": 0.55,
+          "count": 3,
+          "spread": 0.35,
+          "path": [
+            [
+              -0.2,
+              0.86
+            ],
+            [
+              0.6,
+              0.86
+            ]
+          ],
+          "at": "country"
+        },
+        {
+          "icon": "bus",
+          "x": 0.25,
+          "y": 0.86,
+          "size": 0.6,
+          "path": [
+            [
+              0.0,
+              0.7
+            ],
+            [
+              0.25,
+              0.86
+            ]
+          ],
+          "at": "switched"
+        },
+        {
+          "icon": "alarm-clock",
+          "x": 0.5,
+          "y": 0.36,
+          "size": 0.3,
+          "at": "five",
+          "motion": "float"
+        },
+        {
+          "icon": "person",
+          "x": 0.75,
+          "y": 0.95,
+          "size": 0.85,
+          "count": 5,
+          "spread": 0.3,
+          "at": "safer",
+          "motion": "walk"
+        },
+        {
+          "icon": "street-light",
+          "x": 0.1,
+          "y": 0.62,
+          "size": 0.5,
+          "count": 2,
+          "spread": 0.8
+        }
+      ],
+      "highlight": [
+        "switched",
+        "five",
+        "safer"
+      ],
+      "stamp": "SWEDEN, 1967",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "up",
+        "seed": 21,
+        "fx": [
+          "glow"
+        ]
+      }
+    }
+  ]
+}
