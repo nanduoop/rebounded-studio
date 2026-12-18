@@ -1,0 +1,859 @@
+{
+  "title": "London Queued to Question a Ghost",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[ominous] In 1762, Londoners queued to question a ghost until the street was blocked. Even Samuel Johnson, of the dictionary, came to check.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 7,
+          "spread": 0.45,
+          "path": [
+            [
+              -0.2,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "queued"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.35,
+          "y": 0.82,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.3,
+          "path": [
+            [
+              1.2,
+              0.82
+            ],
+            [
+              0.35,
+              0.82
+            ]
+          ],
+          "at": "Londoners"
+        },
+        {
+          "icon": "house",
+          "x": 0.78,
+          "y": 0.62,
+          "size": 0.6,
+          "at": "street"
+        },
+        {
+          "icon": "floating-ghost",
+          "x": 0.78,
+          "y": 0.38,
+          "size": 0.32,
+          "motion": "float",
+          "at": "ghost"
+        },
+        {
+          "icon": "old-lantern",
+          "x": 0.12,
+          "y": 0.6,
+          "size": 0.4,
+          "count": 2,
+          "spread": 0.75
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.15,
+          "y": 0.94,
+          "size": 1.05,
+          "path": [
+            [
+              -0.1,
+              0.94
+            ],
+            [
+              0.15,
+              0.94
+            ]
+          ],
+          "at": "Johnson"
+        }
+      ],
+      "highlight": [
+        "ghost",
+        "blocked",
+        "Johnson"
+      ],
+      "stamp": "LONDON, 1762",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "in",
+        "seed": 3,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[calm] The street was Cock Lane. Landlord Richard Parsons said a spirit knocked in his house at night.",
+      "actors": [
+        {
+          "icon": "house",
+          "x": 0.6,
+          "y": 0.6,
+          "size": 0.65,
+          "count": 3,
+          "spread": 0.4
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 1.0,
+          "path": [
+            [
+              0.05,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ],
+          "at": "Landlord"
+        },
+        {
+          "icon": "door",
+          "x": 0.62,
+          "y": 0.72,
+          "size": 0.35,
+          "motion": "shake",
+          "at": "knocked"
+        },
+        {
+          "icon": "candle-light",
+          "x": 0.75,
+          "y": 0.5,
+          "size": 0.3,
+          "motion": "float",
+          "at": "night"
+        },
+        {
+          "icon": "old-wagon",
+          "x": 0.2,
+          "y": 0.72,
+          "size": 0.55,
+          "path": [
+            [
+              1.2,
+              0.72
+            ],
+            [
+              -0.2,
+              0.72
+            ]
+          ],
+          "at": "street"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.85,
+          "y": 0.88,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.1,
+          "at": "spirit"
+        }
+      ],
+      "highlight": [
+        "Cock",
+        "knocked",
+        "night"
+      ],
+      "stamp": "COCK LANE, SMITHFIELD",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "night",
+        "pan": "right",
+        "seed": 5,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] One knock for yes, two for no. London called her Scratching Fanny.",
+      "actors": [
+        {
+          "icon": "table",
+          "x": 0.5,
+          "y": 0.8,
+          "size": 0.55
+        },
+        {
+          "icon": "candles",
+          "x": 0.42,
+          "y": 0.62,
+          "size": 0.3
+        },
+        {
+          "icon": "check-mark",
+          "x": 0.3,
+          "y": 0.4,
+          "size": 0.3,
+          "color": "gold",
+          "motion": "grow",
+          "at": "yes"
+        },
+        {
+          "icon": "cross-mark",
+          "x": 0.7,
+          "y": 0.4,
+          "size": 0.3,
+          "count": 2,
+          "spread": 0.08,
+          "color": "red",
+          "motion": "grow",
+          "at": "two"
+        },
+        {
+          "icon": "floating-ghost",
+          "x": 0.55,
+          "y": 0.32,
+          "size": 0.32,
+          "motion": "float",
+          "at": "Fanny"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.93,
+          "size": 0.95,
+          "count": 5,
+          "spread": 0.45,
+          "path": [
+            [
+              -0.15,
+              0.93
+            ],
+            [
+              0.5,
+              0.93
+            ]
+          ],
+          "at": "London"
+        }
+      ],
+      "highlight": [
+        "yes",
+        "no",
+        "Fanny"
+      ],
+      "stamp": "ONE KNOCK FOR YES",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "night",
+        "pan": "in",
+        "seed": 7,
+        "curtains": "#4a2a2a",
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[ominous] And Fanny knocked that William Kent, the man she had lived with, poisoned her with arsenic.",
+      "actors": [
+        {
+          "icon": "floating-ghost",
+          "x": 0.4,
+          "y": 0.35,
+          "size": 0.35,
+          "motion": "float",
+          "at": "Fanny"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.7,
+          "y": 0.9,
+          "size": 1.0,
+          "motion": "shake",
+          "at": "Kent"
+        },
+        {
+          "icon": "poison-bottle",
+          "x": 0.45,
+          "y": 0.66,
+          "size": 0.32,
+          "color": "red",
+          "motion": "drop",
+          "at": "poisoned"
+        },
+        {
+          "icon": "candle-light",
+          "x": 0.15,
+          "y": 0.6,
+          "size": 0.3
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.25,
+          "y": 0.93,
+          "size": 0.9,
+          "count": 4,
+          "spread": 0.25,
+          "path": [
+            [
+              -0.15,
+              0.93
+            ],
+            [
+              0.25,
+              0.93
+            ]
+          ],
+          "at": "knocked"
+        }
+      ],
+      "highlight": [
+        "Kent",
+        "poisoned",
+        "arsenic"
+      ],
+      "stamp": "THE ACCUSATION",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "night",
+        "pan": "left",
+        "seed": 9,
+        "curtains": "#2a2a3a",
+        "fx": [
+          "smoke"
+        ]
+      }
+    },
+    {
+      "line": "[warm] Now remember, Parsons owed Kent money. And he charged visitors. Even a royal duke came.",
+      "actors": [
+        {
+          "icon": "coins-pile",
+          "x": 0.3,
+          "y": 0.42,
+          "size": 0.32,
+          "motion": "drop",
+          "at": "money"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.55,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 8,
+          "spread": 0.45,
+          "path": [
+            [
+              1.2,
+              0.9
+            ],
+            [
+              0.55,
+              0.9
+            ]
+          ],
+          "at": "visitors"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.4,
+          "y": 0.82,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.3,
+          "path": [
+            [
+              -0.2,
+              0.82
+            ],
+            [
+              0.4,
+              0.82
+            ]
+          ],
+          "at": "charged"
+        },
+        {
+          "icon": "crown",
+          "x": 0.7,
+          "y": 0.4,
+          "size": 0.3,
+          "color": "gold",
+          "motion": "grow",
+          "at": "duke"
+        },
+        {
+          "icon": "old-wagon",
+          "x": 0.85,
+          "y": 0.7,
+          "size": 0.6,
+          "path": [
+            [
+              1.3,
+              0.7
+            ],
+            [
+              0.85,
+              0.7
+            ]
+          ],
+          "at": "royal"
+        },
+        {
+          "icon": "house",
+          "x": 0.15,
+          "y": 0.62,
+          "size": 0.6
+        }
+      ],
+      "highlight": [
+        "owed",
+        "charged",
+        "duke"
+      ],
+      "stamp": "ADMISSION, PAID",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "left",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[measured] So Johnson joined a committee. The ghost promised to knock on her own coffin in the vault.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.45,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 5,
+          "spread": 0.35,
+          "path": [
+            [
+              -0.15,
+              0.9
+            ],
+            [
+              0.45,
+              0.9
+            ]
+          ],
+          "at": "committee"
+        },
+        {
+          "icon": "quill-ink",
+          "x": 0.2,
+          "y": 0.45,
+          "size": 0.3,
+          "motion": "float",
+          "at": "Johnson"
+        },
+        {
+          "icon": "floating-ghost",
+          "x": 0.7,
+          "y": 0.33,
+          "size": 0.32,
+          "motion": "float",
+          "at": "promised"
+        },
+        {
+          "icon": "coffin",
+          "x": 0.72,
+          "y": 0.75,
+          "size": 0.45,
+          "motion": "drop",
+          "at": "coffin"
+        },
+        {
+          "icon": "church",
+          "x": 0.85,
+          "y": 0.5,
+          "size": 0.45,
+          "at": "vault"
+        },
+        {
+          "icon": "candles",
+          "x": 0.12,
+          "y": 0.62,
+          "size": 0.3
+        }
+      ],
+      "highlight": [
+        "committee",
+        "coffin",
+        "vault"
+      ],
+      "stamp": "THE COMMITTEE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "right",
+        "seed": 13,
+        "curtains": "#3a2a1a",
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[softly] They went down to the vault and politely asked. In Johnson's words, nothing more than silence ensued.",
+      "actors": [
+        {
+          "icon": "coffin",
+          "x": 0.55,
+          "y": 0.8,
+          "size": 0.55
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 2,
+          "spread": 0.12,
+          "path": [
+            [
+              -0.1,
+              0.9
+            ],
+            [
+              0.3,
+              0.9
+            ]
+          ],
+          "at": "vault"
+        },
+        {
+          "icon": "candle-light",
+          "x": 0.3,
+          "y": 0.58,
+          "size": 0.3,
+          "path": [
+            [
+              0.0,
+              0.58
+            ],
+            [
+              0.3,
+              0.58
+            ]
+          ],
+          "at": "down"
+        },
+        {
+          "icon": "silence",
+          "x": 0.55,
+          "y": 0.38,
+          "size": 0.32,
+          "motion": "grow",
+          "at": "silence"
+        },
+        {
+          "icon": "tombstone",
+          "x": 0.85,
+          "y": 0.7,
+          "size": 0.4,
+          "count": 2,
+          "spread": 0.1
+        }
+      ],
+      "highlight": [
+        "politely",
+        "nothing",
+        "silence"
+      ],
+      "stamp": "ST JOHN'S VAULT, CLERKENWELL",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "night",
+        "pan": "in",
+        "seed": 15,
+        "curtains": "#141414",
+        "fx": [
+          "glow",
+          "dust"
+        ]
+      }
+    },
+    {
+      "line": "[measured] Then maids saw Parsons' daughter hide a piece of wood. The knocks were hers all along.",
+      "actors": [
+        {
+          "icon": "bed",
+          "x": 0.4,
+          "y": 0.8,
+          "size": 0.55
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.78,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 2,
+          "spread": 0.08,
+          "path": [
+            [
+              1.2,
+              0.9
+            ],
+            [
+              0.78,
+              0.9
+            ]
+          ],
+          "at": "maids"
+        },
+        {
+          "icon": "planks",
+          "x": 0.45,
+          "y": 0.4,
+          "size": 0.3,
+          "color": "sepia",
+          "motion": "drop",
+          "at": "wood"
+        },
+        {
+          "icon": "magnifying-glass",
+          "x": 0.7,
+          "y": 0.45,
+          "size": 0.3,
+          "motion": "tilt",
+          "at": "saw"
+        },
+        {
+          "icon": "candle-light",
+          "x": 0.15,
+          "y": 0.6,
+          "size": 0.3
+        }
+      ],
+      "highlight": [
+        "maids",
+        "wood",
+        "all"
+      ],
+      "stamp": "THE TRICK",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "left",
+        "seed": 17,
+        "curtains": "#5a3a2a"
+      }
+    },
+    {
+      "line": "[calm] Parsons got prison and the pillory. But here's the part: the crowd didn't pelt him. They took a collection.",
+      "actors": [
+        {
+          "icon": "wood-beam",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.5,
+          "color": "sepia",
+          "at": "pillory"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.78,
+          "size": 0.9,
+          "at": "Parsons"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.93,
+          "size": 0.95,
+          "count": 8,
+          "spread": 0.45,
+          "path": [
+            [
+              -0.2,
+              0.93
+            ],
+            [
+              0.5,
+              0.93
+            ]
+          ],
+          "at": "crowd"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.3,
+          "y": 0.86,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.3,
+          "path": [
+            [
+              1.2,
+              0.86
+            ],
+            [
+              0.3,
+              0.86
+            ]
+          ],
+          "at": "pelt"
+        },
+        {
+          "icon": "coins",
+          "x": 0.65,
+          "y": 0.42,
+          "size": 0.3,
+          "count": 4,
+          "spread": 0.25,
+          "color": "gold",
+          "motion": "drop",
+          "at": "collection"
+        },
+        {
+          "icon": "imprisoned",
+          "x": 0.85,
+          "y": 0.4,
+          "size": 0.3,
+          "motion": "drop",
+          "at": "prison"
+        }
+      ],
+      "highlight": [
+        "prison",
+        "pillory",
+        "collection"
+      ],
+      "stamp": "THE PILLORY, 1763",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "up",
+        "seed": 19
+      }
+    },
+    {
+      "line": "[calm] So remember that blocked street? London came to hear a ghost. It heard a little piece of wood.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 7,
+          "spread": 0.45,
+          "path": [
+            [
+              -0.2,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "blocked"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.35,
+          "y": 0.82,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.3,
+          "path": [
+            [
+              1.2,
+              0.82
+            ],
+            [
+              0.35,
+              0.82
+            ]
+          ],
+          "at": "London"
+        },
+        {
+          "icon": "house",
+          "x": 0.78,
+          "y": 0.62,
+          "size": 0.6
+        },
+        {
+          "icon": "floating-ghost",
+          "x": 0.78,
+          "y": 0.38,
+          "size": 0.32,
+          "motion": "float",
+          "at": "ghost"
+        },
+        {
+          "icon": "planks",
+          "x": 0.5,
+          "y": 0.4,
+          "size": 0.32,
+          "color": "sepia",
+          "motion": "drop",
+          "at": "wood"
+        },
+        {
+          "icon": "old-lantern",
+          "x": 0.12,
+          "y": 0.6,
+          "size": 0.4,
+          "count": 2,
+          "spread": 0.75
+        }
+      ],
+      "highlight": [
+        "blocked",
+        "ghost",
+        "wood"
+      ],
+      "stamp": "COCK LANE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "in",
+        "seed": 21,
+        "fx": [
+          "glow"
+        ]
+      }
+    }
+  ]
+}
