@@ -514,7 +514,7 @@
           "x": 0.2,
           "y": 0.82,
           "size": 0.45,
-          "at": "night",
+          "at": "overnight",
           "motion": "drop"
         },
         {
@@ -553,7 +553,7 @@
       }
     },
     {
-      "line": "[calm] Then those vehicles crept across, and at five o'clock Sweden drove on the right. Crowds cheered from the pavement.",
+      "line": "[calm] Then those vehicles crept across, and at five o'clock Sweden drove on the right. Crowds cheered.",
       "actors": [
         {
           "icon": "jeep",
