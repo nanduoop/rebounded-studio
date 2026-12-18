@@ -1,4 +1,4 @@
-# 128-dagen-h: The Morning All of Sweden Switched Sides of the Road
+# 128-dagen-h: The Morning Sweden Switched Sides
 
 Idea issue: #74 (auto-picked by Claude Showrunner; owner delegated topic choice).
 
@@ -21,3 +21,8 @@ Idea issue: #74 (auto-picked by Claude Showrunner; owner delegated topic choice)
 - People are game-icons `person` / `walk` (the `fig-*` figures are Victorian and wrong for 1967). Parliament scene uses the `palace` set with `person` crowd, not fig-mp.
 - The key move (scene 8 and 10) is a diagonal `path` from the far lane (y 0.7) to the near lane (y 0.86) on the `road` set. A proper two-lane road with a centre line swapping sides would sell it better.
 - Narration 947 characters, 10 scenes. Not voiced or rendered: no vo.request.json (spends ElevenLabs credits).
+
+## Review fixes (Dec 18, Codex review on PR 77)
+- Title shortened to 33 characters.
+- Scene 7 now says nonessential traffic was banned (not all private cars); scenes 1 and 8 talk about vehicles still on the road, since some city restrictions ran into the afternoon.
+- Length (about 180 words vs the STUDIO.md 240-270 target) left as the routine's 800-950 characters until the owner picks a target.

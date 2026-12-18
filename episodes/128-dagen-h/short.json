@@ -1,10 +1,10 @@
 {
-  "title": "The Morning All of Sweden Switched Sides of the Road",
+  "title": "The Morning Sweden Switched Sides",
   "series": "ABSURD BUT TRUE",
   "style": "ink",
   "scenes": [
     {
-      "line": "[calm] At ten to five one Sunday morning in 1967, every car in Sweden stopped, crossed to the other side of the road, and drove on.",
+      "line": "[calm] At ten to five one Sunday morning in 1967, every car still on Sweden's roads stopped, crossed to the other side, and drove on.",
       "actors": [
         {
           "icon": "jeep",
@@ -471,7 +471,7 @@
       }
     },
     {
-      "line": "[measured] On the night, private cars were banned. At 4:50, everything on wheels came to a stop.",
+      "line": "[measured] Nonessential traffic was banned overnight. At 4:50, every vehicle still out came to a stop.",
       "actors": [
         {
           "icon": "surfer-van",
@@ -490,7 +490,7 @@
               0.74
             ]
           ],
-          "at": "cars"
+          "at": "traffic"
         },
         {
           "icon": "police-car",
@@ -522,7 +522,7 @@
           "x": 0.55,
           "y": 0.36,
           "size": 0.32,
-          "at": "wheels",
+          "at": "vehicle",
           "motion": "shake"
         },
         {
@@ -536,7 +536,7 @@
       ],
       "highlight": [
         "banned",
-        "wheels",
+        "vehicle",
         "stop"
       ],
       "stamp": "3 SEPTEMBER, 4:50 AM",
@@ -553,7 +553,7 @@
       }
     },
     {
-      "line": "[calm] Then every car crept across, and at five o'clock Sweden drove on the right. Crowds cheered from the pavement.",
+      "line": "[calm] Then those vehicles crept across, and at five o'clock Sweden drove on the right. Crowds cheered from the pavement.",
       "actors": [
         {
           "icon": "jeep",
