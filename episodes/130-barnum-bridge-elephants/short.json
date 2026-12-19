@@ -1,0 +1,925 @@
+{
+  "title": "The Bridge Safety Test Was 21 Elephants",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[measured] In 1884, New York proved a bridge safe the sensible way. It marched 21 elephants over it.",
+      "actors": [
+        {
+          "icon": "suspension-bridge",
+          "x": 0.5,
+          "y": 0.42,
+          "size": 1.1,
+          "color": "sepia"
+        },
+        {
+          "icon": "elephant",
+          "x": 0.55,
+          "y": 0.6,
+          "size": 0.55,
+          "count": 5,
+          "spread": 0.4,
+          "path": [
+            [
+              -0.4,
+              0.6
+            ],
+            [
+              0.55,
+              0.6
+            ]
+          ],
+          "at": "elephants"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.92,
+          "size": 0.95,
+          "count": 6,
+          "spread": 0.45,
+          "path": [
+            [
+              1.2,
+              0.92
+            ],
+            [
+              0.5,
+              0.92
+            ]
+          ],
+          "at": "New"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.3,
+          "y": 0.86,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.3,
+          "path": [
+            [
+              -0.2,
+              0.86
+            ],
+            [
+              0.3,
+              0.86
+            ]
+          ],
+          "at": "safe"
+        }
+      ],
+      "highlight": [
+        "bridge",
+        "safe",
+        "elephants"
+      ],
+      "stamp": "NEW YORK, 1884",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "dusk",
+        "water": "clean",
+        "pan": "right",
+        "seed": 3,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[calm] The Brooklyn Bridge opened in 1883, the longest suspension bridge on Earth. Crowds poured over.",
+      "actors": [
+        {
+          "icon": "suspension-bridge",
+          "x": 0.5,
+          "y": 0.42,
+          "size": 1.1,
+          "color": "sepia",
+          "at": "Bridge"
+        },
+        {
+          "icon": "sailboat",
+          "x": 0.3,
+          "y": 0.7,
+          "size": 0.45,
+          "path": [
+            [
+              -0.2,
+              0.7
+            ],
+            [
+              0.5,
+              0.7
+            ]
+          ]
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 8,
+          "spread": 0.45,
+          "path": [
+            [
+              -0.2,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "Crowds"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.4,
+          "y": 0.84,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.35,
+          "path": [
+            [
+              1.2,
+              0.84
+            ],
+            [
+              0.4,
+              0.84
+            ]
+          ],
+          "at": "poured"
+        },
+        {
+          "icon": "usa-flag",
+          "x": 0.82,
+          "y": 0.3,
+          "size": 0.25,
+          "motion": "float",
+          "at": "opened"
+        }
+      ],
+      "highlight": [
+        "Brooklyn",
+        "longest",
+        "Crowds"
+      ],
+      "stamp": "BROOKLYN BRIDGE, MAY 1883",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "day",
+        "water": "clean",
+        "pan": "left",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[ominous] Six days later, someone stumbled on a crowded stair. Panic spread, and a rumor faster: the bridge was falling.",
+      "actors": [
+        {
+          "icon": "stairs",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 0.6,
+          "color": "sepia"
+        },
+        {
+          "icon": "falling",
+          "x": 0.48,
+          "y": 0.5,
+          "size": 0.35,
+          "motion": "drop",
+          "at": "stumbled"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 8,
+          "spread": 0.45,
+          "path": [
+            [
+              -0.3,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "Panic"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.35,
+          "y": 0.84,
+          "size": 0.85,
+          "count": 4,
+          "spread": 0.3,
+          "path": [
+            [
+              1.2,
+              0.84
+            ],
+            [
+              0.35,
+              0.84
+            ]
+          ],
+          "at": "crowded"
+        },
+        {
+          "icon": "cracked-glass",
+          "x": 0.78,
+          "y": 0.32,
+          "size": 0.3,
+          "color": "red",
+          "motion": "shake",
+          "at": "falling"
+        }
+      ],
+      "highlight": [
+        "stumbled",
+        "Panic",
+        "rumor"
+      ],
+      "stamp": "MAY 30, 1883",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "dusk",
+        "pan": "in",
+        "seed": 7,
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "line": "[softly] It wasn't. Twelve died in the crush, not from the bridge. But many New Yorkers refused to cross.",
+      "actors": [
+        {
+          "icon": "suspension-bridge",
+          "x": 0.5,
+          "y": 0.42,
+          "size": 1.1,
+          "color": "sepia"
+        },
+        {
+          "icon": "candle-light",
+          "x": 0.2,
+          "y": 0.62,
+          "size": 0.3,
+          "count": 3,
+          "spread": 0.15,
+          "at": "Twelve"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 6,
+          "spread": 0.4,
+          "path": [
+            [
+              0.9,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ],
+          "at": "refused"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.25,
+          "y": 0.84,
+          "size": 0.85,
+          "count": 3,
+          "spread": 0.25,
+          "path": [
+            [
+              0.8,
+              0.84
+            ],
+            [
+              0.25,
+              0.84
+            ]
+          ],
+          "at": "New"
+        },
+        {
+          "icon": "cross-mark",
+          "x": 0.72,
+          "y": 0.3,
+          "size": 0.28,
+          "color": "red",
+          "motion": "grow",
+          "at": "cross"
+        }
+      ],
+      "highlight": [
+        "Twelve",
+        "refused",
+        "cross"
+      ],
+      "stamp": "AFTER THE CRUSH",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "dusk",
+        "water": "clean",
+        "pan": "left",
+        "seed": 9
+      }
+    },
+    {
+      "line": "[warm] Enter circus king P.T. Barnum. He'd offered to walk his elephant Jumbo across for five thousand dollars.",
+      "actors": [
+        {
+          "icon": "ringmaster",
+          "x": 0.35,
+          "y": 0.88,
+          "size": 0.95,
+          "path": [
+            [
+              -0.1,
+              0.88
+            ],
+            [
+              0.35,
+              0.88
+            ]
+          ],
+          "at": "Barnum"
+        },
+        {
+          "icon": "top-hat",
+          "x": 0.35,
+          "y": 0.4,
+          "size": 0.28,
+          "color": "red",
+          "motion": "drop",
+          "at": "king"
+        },
+        {
+          "icon": "elephant",
+          "x": 0.68,
+          "y": 0.78,
+          "size": 1.0,
+          "path": [
+            [
+              1.3,
+              0.78
+            ],
+            [
+              0.68,
+              0.78
+            ]
+          ],
+          "at": "Jumbo"
+        },
+        {
+          "icon": "coins-pile",
+          "x": 0.72,
+          "y": 0.36,
+          "size": 0.3,
+          "color": "gold",
+          "motion": "drop",
+          "at": "dollars"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.94,
+          "size": 0.9,
+          "count": 5,
+          "spread": 0.45,
+          "path": [
+            [
+              1.2,
+              0.94
+            ],
+            [
+              0.5,
+              0.94
+            ]
+          ],
+          "at": "circus"
+        }
+      ],
+      "highlight": [
+        "Barnum",
+        "Jumbo",
+        "dollars"
+      ],
+      "stamp": "P.T. BARNUM",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "landmark": false,
+        "time": "day",
+        "pan": "right",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[calm] The bridge said no. Now remember, Jumbo alone weighed about six tons.",
+      "actors": [
+        {
+          "icon": "suspension-bridge",
+          "x": 0.5,
+          "y": 0.42,
+          "size": 1.1,
+          "color": "sepia"
+        },
+        {
+          "icon": "cross-mark",
+          "x": 0.3,
+          "y": 0.32,
+          "size": 0.28,
+          "color": "red",
+          "motion": "grow",
+          "at": "no"
+        },
+        {
+          "icon": "elephant",
+          "x": 0.55,
+          "y": 0.8,
+          "size": 1.1,
+          "path": [
+            [
+              0.4,
+              0.8
+            ],
+            [
+              0.6,
+              0.8
+            ]
+          ],
+          "at": "Jumbo"
+        },
+        {
+          "icon": "weight",
+          "x": 0.75,
+          "y": 0.36,
+          "size": 0.3,
+          "motion": "drop",
+          "at": "tons"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.25,
+          "y": 0.93,
+          "size": 0.9,
+          "count": 4,
+          "spread": 0.3,
+          "path": [
+            [
+              -0.2,
+              0.93
+            ],
+            [
+              0.25,
+              0.93
+            ]
+          ],
+          "at": "bridge"
+        }
+      ],
+      "highlight": [
+        "no",
+        "Jumbo",
+        "six"
+      ],
+      "stamp": "JUMBO: 6 TONS",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "day",
+        "water": "clean",
+        "pan": "in",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[measured] After the panic, the bridge said yes, for free. One May evening in 1884, the parade began.",
+      "actors": [
+        {
+          "icon": "suspension-bridge",
+          "x": 0.5,
+          "y": 0.42,
+          "size": 1.1,
+          "color": "sepia"
+        },
+        {
+          "icon": "old-lantern",
+          "x": 0.12,
+          "y": 0.6,
+          "size": 0.4,
+          "count": 3,
+          "spread": 0.75
+        },
+        {
+          "icon": "ringmaster",
+          "x": 0.3,
+          "y": 0.88,
+          "size": 0.95,
+          "path": [
+            [
+              -0.1,
+              0.88
+            ],
+            [
+              0.3,
+              0.88
+            ]
+          ],
+          "at": "parade"
+        },
+        {
+          "icon": "elephant",
+          "x": 0.6,
+          "y": 0.66,
+          "size": 0.6,
+          "count": 4,
+          "spread": 0.3,
+          "path": [
+            [
+              1.3,
+              0.66
+            ],
+            [
+              0.6,
+              0.66
+            ]
+          ],
+          "at": "began"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.94,
+          "size": 0.9,
+          "count": 7,
+          "spread": 0.45,
+          "path": [
+            [
+              1.2,
+              0.94
+            ],
+            [
+              0.5,
+              0.94
+            ]
+          ],
+          "at": "evening"
+        },
+        {
+          "icon": "check-mark",
+          "x": 0.75,
+          "y": 0.32,
+          "size": 0.26,
+          "color": "gold",
+          "motion": "grow",
+          "at": "yes"
+        }
+      ],
+      "highlight": [
+        "yes",
+        "evening",
+        "parade"
+      ],
+      "stamp": "MAY 17, 1884",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "night",
+        "water": "clean",
+        "pan": "right",
+        "seed": 15,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[warm] 21 elephants and 17 camels crossed under electric lights. Jumbo came last, like a full stop.",
+      "actors": [
+        {
+          "icon": "suspension-bridge",
+          "x": 0.5,
+          "y": 0.42,
+          "size": 1.1,
+          "color": "sepia"
+        },
+        {
+          "icon": "elephant",
+          "x": 0.55,
+          "y": 0.62,
+          "size": 0.55,
+          "count": 7,
+          "spread": 0.45,
+          "path": [
+            [
+              -0.5,
+              0.62
+            ],
+            [
+              0.55,
+              0.62
+            ]
+          ],
+          "at": "elephants"
+        },
+        {
+          "icon": "camel",
+          "x": 0.4,
+          "y": 0.66,
+          "size": 0.45,
+          "count": 5,
+          "spread": 0.35,
+          "path": [
+            [
+              -0.7,
+              0.66
+            ],
+            [
+              0.4,
+              0.66
+            ]
+          ],
+          "at": "camels"
+        },
+        {
+          "icon": "light-bulb",
+          "x": 0.5,
+          "y": 0.25,
+          "size": 0.22,
+          "count": 5,
+          "spread": 0.4,
+          "color": "gold",
+          "motion": "float",
+          "at": "lights"
+        },
+        {
+          "icon": "elephant",
+          "x": 0.12,
+          "y": 0.82,
+          "size": 1.0,
+          "path": [
+            [
+              -0.4,
+              0.82
+            ],
+            [
+              0.12,
+              0.82
+            ]
+          ],
+          "at": "Jumbo"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.75,
+          "y": 0.94,
+          "size": 0.85,
+          "count": 5,
+          "spread": 0.25,
+          "path": [
+            [
+              1.2,
+              0.94
+            ],
+            [
+              0.75,
+              0.94
+            ]
+          ],
+          "at": "crossed"
+        }
+      ],
+      "highlight": [
+        "elephants",
+        "camels",
+        "Jumbo"
+      ],
+      "stamp": "THE EAST RIVER",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "night",
+        "water": "clean",
+        "pan": "right",
+        "seed": 17,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[calm] The Times likened it to Noah's ark emptying onto Long Island. But here's the part: no photos exist. Too dark.",
+      "actors": [
+        {
+          "icon": "suspension-bridge",
+          "x": 0.5,
+          "y": 0.42,
+          "size": 1.1,
+          "color": "sepia"
+        },
+        {
+          "icon": "newspaper",
+          "x": 0.25,
+          "y": 0.34,
+          "size": 0.3,
+          "motion": "drop",
+          "at": "Times"
+        },
+        {
+          "icon": "elephant",
+          "x": 0.6,
+          "y": 0.64,
+          "size": 0.5,
+          "count": 5,
+          "spread": 0.4,
+          "path": [
+            [
+              -0.3,
+              0.64
+            ],
+            [
+              0.6,
+              0.64
+            ]
+          ],
+          "at": "ark"
+        },
+        {
+          "icon": "photo-camera",
+          "x": 0.72,
+          "y": 0.34,
+          "size": 0.28,
+          "motion": "shake",
+          "at": "photos"
+        },
+        {
+          "icon": "cross-mark",
+          "x": 0.8,
+          "y": 0.3,
+          "size": 0.2,
+          "color": "red",
+          "motion": "grow",
+          "at": "dark"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.93,
+          "size": 0.9,
+          "count": 6,
+          "spread": 0.45,
+          "path": [
+            [
+              1.2,
+              0.93
+            ],
+            [
+              0.5,
+              0.93
+            ]
+          ],
+          "at": "Island"
+        }
+      ],
+      "highlight": [
+        "ark",
+        "photos",
+        "dark"
+      ],
+      "stamp": "NO PHOTOGRAPHS EXIST",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "night",
+        "water": "clean",
+        "pan": "left",
+        "seed": 19,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] So how do you prove a bridge is safe? 21 elephants, a showman, and a free advert for his circus.",
+      "actors": [
+        {
+          "icon": "suspension-bridge",
+          "x": 0.5,
+          "y": 0.42,
+          "size": 1.1,
+          "color": "sepia"
+        },
+        {
+          "icon": "elephant",
+          "x": 0.55,
+          "y": 0.6,
+          "size": 0.55,
+          "count": 5,
+          "spread": 0.4,
+          "path": [
+            [
+              -0.4,
+              0.6
+            ],
+            [
+              0.55,
+              0.6
+            ]
+          ],
+          "at": "elephants"
+        },
+        {
+          "icon": "ringmaster",
+          "x": 0.3,
+          "y": 0.88,
+          "size": 0.95,
+          "path": [
+            [
+              -0.1,
+              0.88
+            ],
+            [
+              0.3,
+              0.88
+            ]
+          ],
+          "at": "showman"
+        },
+        {
+          "icon": "ticket",
+          "x": 0.72,
+          "y": 0.34,
+          "size": 0.28,
+          "color": "gold",
+          "motion": "drop",
+          "at": "advert"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.6,
+          "y": 0.93,
+          "size": 0.9,
+          "count": 6,
+          "spread": 0.35,
+          "path": [
+            [
+              1.2,
+              0.93
+            ],
+            [
+              0.6,
+              0.93
+            ]
+          ],
+          "at": "bridge"
+        }
+      ],
+      "highlight": [
+        "safe",
+        "elephants",
+        "circus"
+      ],
+      "stamp": "BROOKLYN BRIDGE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "landmark": false,
+        "time": "dusk",
+        "water": "clean",
+        "pan": "right",
+        "seed": 21,
+        "fx": [
+          "glow"
+        ]
+      }
+    }
+  ]
+}
