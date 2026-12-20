@@ -1,0 +1,766 @@
+{
+  "title": "The Woman Who Sold London the Time",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] For over a century, one London family made a living selling something you can't hold. The time.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.88,
+          "size": 0.9,
+          "path": [
+            [
+              -0.3,
+              0.88
+            ],
+            [
+              0.35,
+              0.88
+            ]
+          ],
+          "count": 3,
+          "spread": 0.3,
+          "at": "London"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.7,
+          "y": 0.9,
+          "size": 0.9,
+          "path": [
+            [
+              1.3,
+              0.9
+            ],
+            [
+              0.7,
+              0.9
+            ]
+          ],
+          "count": 2,
+          "spread": 0.2,
+          "at": "family"
+        },
+        {
+          "icon": "pocket-watch",
+          "x": 0.5,
+          "y": 0.32,
+          "size": 0.4,
+          "color": "gold",
+          "motion": "grow",
+          "at": "time"
+        },
+        {
+          "icon": "coins",
+          "x": 0.2,
+          "y": 0.3,
+          "size": 0.25,
+          "color": "gold",
+          "motion": "drop",
+          "at": "selling"
+        }
+      ],
+      "highlight": [
+        "century",
+        "selling",
+        "time"
+      ],
+      "stamp": "LONDON, 1836 TO 1940",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "time": "dusk",
+        "pan": "right",
+        "seed": 3,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] In 1836, John Belville of the Royal Observatory in Greenwich had a clever idea.",
+      "actors": [
+        {
+          "icon": "observatory",
+          "x": 0.62,
+          "y": 0.55,
+          "size": 0.55,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "Observatory"
+        },
+        {
+          "icon": "telescope",
+          "x": 0.25,
+          "y": 0.62,
+          "size": 0.35,
+          "motion": "tilt",
+          "at": "John"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.4,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              0.1,
+              0.86
+            ],
+            [
+              0.4,
+              0.86
+            ]
+          ],
+          "at": "Belville"
+        },
+        {
+          "icon": "spark-spirit",
+          "x": 0.8,
+          "y": 0.3,
+          "size": 0.25,
+          "color": "gold",
+          "motion": "float",
+          "at": "idea"
+        }
+      ],
+      "highlight": [
+        "Belville",
+        "Greenwich",
+        "idea"
+      ],
+      "stamp": "ROYAL OBSERVATORY, GREENWICH",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "time": "night",
+        "pan": "up",
+        "seed": 5,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[calm] Each week he set a pocket watch to Greenwich time, then carried it to clockmakers across London.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.75,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              0.05,
+              0.86
+            ],
+            [
+              0.75,
+              0.86
+            ]
+          ],
+          "at": "carried"
+        },
+        {
+          "icon": "pocket-watch",
+          "x": 0.3,
+          "y": 0.32,
+          "size": 0.32,
+          "color": "gold",
+          "motion": "tilt",
+          "at": "watch"
+        },
+        {
+          "icon": "old-wagon",
+          "x": 0.2,
+          "y": 0.7,
+          "size": 0.45,
+          "path": [
+            [
+              1.2,
+              0.7
+            ],
+            [
+              0.2,
+              0.7
+            ]
+          ]
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.3,
+          "y": 0.92,
+          "size": 0.85,
+          "path": [
+            [
+              -0.3,
+              0.92
+            ],
+            [
+              0.3,
+              0.92
+            ]
+          ],
+          "count": 2,
+          "spread": 0.25,
+          "at": "London"
+        },
+        {
+          "icon": "shop",
+          "x": 0.8,
+          "y": 0.55,
+          "size": 0.4,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "clockmakers"
+        }
+      ],
+      "highlight": [
+        "week",
+        "watch",
+        "clockmakers"
+      ],
+      "stamp": "EVERY WEEK",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "time": "day",
+        "pan": "right",
+        "seed": 7,
+        "london": true
+      }
+    },
+    {
+      "line": "[measured] They paid a yearly fee to set their clocks by his watch. A watch he nicknamed Arnold.",
+      "actors": [
+        {
+          "icon": "clockwork",
+          "x": 0.22,
+          "y": 0.32,
+          "size": 0.3,
+          "motion": "shake",
+          "at": "clocks"
+        },
+        {
+          "icon": "pendulum-swing",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.4,
+          "color": "sepia",
+          "motion": "tilt",
+          "at": "set"
+        },
+        {
+          "icon": "coins",
+          "x": 0.78,
+          "y": 0.32,
+          "size": 0.28,
+          "color": "gold",
+          "motion": "drop",
+          "at": "paid"
+        },
+        {
+          "icon": "pocket-watch",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.42,
+          "color": "gold",
+          "motion": "grow",
+          "at": "Arnold"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.35,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              0.25,
+              0.86
+            ],
+            [
+              0.35,
+              0.86
+            ]
+          ],
+          "at": "paid"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.65,
+          "y": 0.88,
+          "size": 0.95,
+          "path": [
+            [
+              1.3,
+              0.88
+            ],
+            [
+              0.65,
+              0.88
+            ]
+          ],
+          "at": "watch"
+        }
+      ],
+      "highlight": [
+        "yearly",
+        "clocks",
+        "Arnold"
+      ],
+      "stamp": "\"ARNOLD\", MADE 1794",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "day",
+        "pan": "in",
+        "seed": 9,
+        "fx": [
+          "dust"
+        ],
+        "curtains": "#3a2a1a"
+      }
+    },
+    {
+      "line": "[warm] After he died, his widow Maria kept the round going. Then, in 1892, their daughter Ruth took over.",
+      "actors": [
+        {
+          "icon": "fig-lady",
+          "x": 0.4,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              -0.2,
+              0.86
+            ],
+            [
+              0.4,
+              0.86
+            ]
+          ],
+          "at": "Maria"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.65,
+          "y": 0.9,
+          "size": 0.95,
+          "path": [
+            [
+              1.3,
+              0.9
+            ],
+            [
+              0.65,
+              0.9
+            ]
+          ],
+          "at": "Ruth"
+        },
+        {
+          "icon": "hourglass",
+          "x": 0.2,
+          "y": 0.3,
+          "size": 0.26,
+          "color": "gold",
+          "motion": "tilt",
+          "at": "Then"
+        },
+        {
+          "icon": "pocket-watch",
+          "x": 0.78,
+          "y": 0.32,
+          "size": 0.3,
+          "color": "gold",
+          "motion": "float",
+          "at": "round"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.2,
+          "y": 0.92,
+          "size": 0.85,
+          "path": [
+            [
+              -0.4,
+              0.92
+            ],
+            [
+              0.2,
+              0.92
+            ]
+          ],
+          "count": 2,
+          "spread": 0.2,
+          "at": "going"
+        }
+      ],
+      "highlight": [
+        "Maria",
+        "1892",
+        "Ruth"
+      ],
+      "stamp": "1856 MARIA, 1892 RUTH",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "time": "day",
+        "pan": "left",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[calm] Every Monday, Ruth checked Arnold at the Observatory, then walked her round, letting each shop read the exact time.",
+      "actors": [
+        {
+          "icon": "fig-lady",
+          "x": 0.7,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              0.05,
+              0.86
+            ],
+            [
+              0.7,
+              0.86
+            ]
+          ],
+          "at": "walked"
+        },
+        {
+          "icon": "observatory",
+          "x": 0.18,
+          "y": 0.5,
+          "size": 0.35,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "Observatory"
+        },
+        {
+          "icon": "pocket-watch",
+          "x": 0.5,
+          "y": 0.32,
+          "size": 0.34,
+          "color": "gold",
+          "motion": "tilt",
+          "at": "Arnold"
+        },
+        {
+          "icon": "shop",
+          "x": 0.82,
+          "y": 0.56,
+          "size": 0.38,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "shop"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.4,
+          "y": 0.92,
+          "size": 0.85,
+          "path": [
+            [
+              1.3,
+              0.92
+            ],
+            [
+              0.4,
+              0.92
+            ]
+          ],
+          "count": 3,
+          "spread": 0.3,
+          "at": "read"
+        }
+      ],
+      "highlight": [
+        "Monday",
+        "shop",
+        "exact"
+      ],
+      "stamp": "EVERY MONDAY",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "time": "day",
+        "pan": "right",
+        "seed": 13,
+        "london": true
+      }
+    },
+    {
+      "line": "[measured] Now remember, rivals sold time by telegraph. In 1908, one of them mocked her in a speech.",
+      "actors": [
+        {
+          "icon": "power-lightning",
+          "x": 0.22,
+          "y": 0.3,
+          "size": 0.28,
+          "color": "gold",
+          "motion": "shake",
+          "at": "telegraph"
+        },
+        {
+          "icon": "podium",
+          "x": 0.55,
+          "y": 0.78,
+          "size": 0.45,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "speech"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.55,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              0.8,
+              0.86
+            ],
+            [
+              0.55,
+              0.86
+            ]
+          ],
+          "at": "mocked"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.92,
+          "size": 0.85,
+          "path": [
+            [
+              -0.3,
+              0.92
+            ],
+            [
+              0.3,
+              0.92
+            ]
+          ],
+          "count": 4,
+          "spread": 0.35,
+          "at": "rivals"
+        },
+        {
+          "icon": "megaphone",
+          "x": 0.78,
+          "y": 0.32,
+          "size": 0.26,
+          "motion": "tilt",
+          "at": "mocked"
+        }
+      ],
+      "highlight": [
+        "rivals",
+        "telegraph",
+        "mocked"
+      ],
+      "stamp": "LONDON, 1908",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "night",
+        "pan": "in",
+        "seed": 15,
+        "fx": [
+          "smoke"
+        ],
+        "curtains": "#5a1f1a"
+      }
+    },
+    {
+      "line": "[softly] He hinted she kept customers by being a woman. The papers swarmed her, and her business went up.",
+      "actors": [
+        {
+          "icon": "newspaper",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.36,
+          "motion": "drop",
+          "at": "papers"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.5,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              0.45,
+              0.86
+            ],
+            [
+              0.5,
+              0.86
+            ]
+          ],
+          "at": "woman"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.25,
+          "y": 0.9,
+          "size": 0.85,
+          "path": [
+            [
+              -0.4,
+              0.9
+            ],
+            [
+              0.25,
+              0.9
+            ]
+          ],
+          "count": 4,
+          "spread": 0.35,
+          "at": "swarmed"
+        },
+        {
+          "icon": "coins",
+          "x": 0.8,
+          "y": 0.34,
+          "size": 0.28,
+          "color": "gold",
+          "motion": "grow",
+          "at": "business"
+        }
+      ],
+      "highlight": [
+        "woman",
+        "papers",
+        "up"
+      ],
+      "stamp": "THE TIMES, 1908",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "time": "day",
+        "pan": "left",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[warm] She called it free advertising. Radio and the speaking clock came, and she kept walking until 1940.",
+      "actors": [
+        {
+          "icon": "fig-lady",
+          "x": 0.75,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              0.1,
+              0.86
+            ],
+            [
+              0.75,
+              0.86
+            ]
+          ],
+          "at": "walking"
+        },
+        {
+          "icon": "radio-tower",
+          "x": 0.22,
+          "y": 0.5,
+          "size": 0.42,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "Radio"
+        },
+        {
+          "icon": "old-microphone",
+          "x": 0.5,
+          "y": 0.32,
+          "size": 0.28,
+          "motion": "tilt",
+          "at": "speaking"
+        },
+        {
+          "icon": "megaphone",
+          "x": 0.8,
+          "y": 0.3,
+          "size": 0.25,
+          "color": "gold",
+          "motion": "shake",
+          "at": "advertising"
+        }
+      ],
+      "highlight": [
+        "free",
+        "advertising",
+        "1940"
+      ],
+      "stamp": "RETIRED 1940, IN HER EIGHTIES",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "time": "night",
+        "pan": "right",
+        "seed": 19,
+        "london": true,
+        "fx": [
+          "rain"
+        ]
+      }
+    },
+    {
+      "line": "[calm] A hundred and four years on one watch. One family, selling something you can't hold. The time.",
+      "actors": [],
+      "highlight": [
+        "hundred",
+        "watch",
+        "time"
+      ],
+      "stamp": "1836 TO 1940",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "thames",
+        "time": "dusk",
+        "water": "clean",
+        "fx": [
+          "glow"
+        ],
+        "seed": 33,
+        "walkers": [
+          {
+            "fig": "fig-lady",
+            "side": 1,
+            "u0": 0.5,
+            "u1": 0.68,
+            "lane": 0.45,
+            "look": 2
+          },
+          {
+            "fig": "fig-gent",
+            "side": 1,
+            "u0": 0.78,
+            "u1": 0.62,
+            "lane": 0.7,
+            "look": 0
+          },
+          {
+            "fig": "fig-gent",
+            "side": -1,
+            "u0": 0.34,
+            "u1": 0.46,
+            "lane": 0.5,
+            "look": 4,
+            "delay": 15
+          }
+        ]
+      }
+    }
+  ]
+}
