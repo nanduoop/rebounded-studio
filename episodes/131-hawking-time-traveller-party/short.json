@@ -1,0 +1,710 @@
+{
+  "title": "Hawking's Party for Time Travellers",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[measured] In 2009, Stephen Hawking threw a champagne party. He sent the invitations after it was over.",
+      "actors": [
+        {
+          "icon": "balloons",
+          "x": 0.25,
+          "y": 0.3,
+          "size": 0.35,
+          "count": 3,
+          "spread": 0.5,
+          "motion": "float",
+          "color": "red",
+          "at": "threw"
+        },
+        {
+          "icon": "glass-celebration",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 0.4,
+          "color": "gold",
+          "motion": "grow",
+          "at": "champagne"
+        },
+        {
+          "icon": "party-flags",
+          "x": 0.5,
+          "y": 0.18,
+          "size": 0.5,
+          "color": "gold",
+          "motion": "drop",
+          "at": "party"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.95,
+          "count": 3,
+          "spread": 0.35,
+          "path": [
+            [
+              1.2,
+              0.9
+            ],
+            [
+              0.55,
+              0.9
+            ]
+          ],
+          "at": "Hawking"
+        },
+        {
+          "icon": "envelope",
+          "x": 0.78,
+          "y": 0.4,
+          "size": 0.3,
+          "motion": "drop",
+          "at": "invitations"
+        }
+      ],
+      "highlight": [
+        "party",
+        "after",
+        "over"
+      ],
+      "stamp": "CAMBRIDGE, 2009",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "night",
+        "pan": "in",
+        "seed": 3,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[calm] The venue: his own college in Cambridge, Gonville and Caius. The date: June 28.",
+      "actors": [
+        {
+          "icon": "fig-student",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 6,
+          "spread": 0.45,
+          "path": [
+            [
+              -0.3,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "college"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.6,
+          "y": 0.82,
+          "size": 0.8,
+          "count": 3,
+          "spread": 0.3,
+          "path": [
+            [
+              1.2,
+              0.82
+            ],
+            [
+              0.65,
+              0.82
+            ]
+          ],
+          "at": "Cambridge"
+        },
+        {
+          "icon": "calendar",
+          "x": 0.78,
+          "y": 0.32,
+          "size": 0.3,
+          "motion": "drop",
+          "at": "June"
+        }
+      ],
+      "highlight": [
+        "college",
+        "Cambridge",
+        "June"
+      ],
+      "stamp": "GONVILLE AND CAIUS, JUNE 28",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "college",
+        "time": "day",
+        "pan": "right",
+        "seed": 5
+      }
+    },
+    {
+      "line": "[warm] He laid on trays of canapés, Krug champagne, and a banner: Welcome, Time Travellers.",
+      "actors": [
+        {
+          "icon": "cake-slice",
+          "x": 0.3,
+          "y": 0.66,
+          "size": 0.3,
+          "count": 3,
+          "spread": 0.2,
+          "color": "sepia",
+          "at": "trays"
+        },
+        {
+          "icon": "wine-glass",
+          "x": 0.62,
+          "y": 0.64,
+          "size": 0.28,
+          "count": 6,
+          "spread": 0.25,
+          "color": "gold",
+          "at": "Krug"
+        },
+        {
+          "icon": "vertical-banner",
+          "x": 0.5,
+          "y": 0.25,
+          "size": 0.5,
+          "color": "red",
+          "motion": "drop",
+          "at": "banner"
+        },
+        {
+          "icon": "balloons",
+          "x": 0.15,
+          "y": 0.3,
+          "size": 0.3,
+          "count": 2,
+          "spread": 0.7,
+          "color": "gold",
+          "motion": "float"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.4,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 2,
+          "spread": 0.3,
+          "path": [
+            [
+              -0.2,
+              0.9
+            ],
+            [
+              0.4,
+              0.9
+            ]
+          ],
+          "at": "laid"
+        }
+      ],
+      "highlight": [
+        "champagne",
+        "Welcome",
+        "Travellers"
+      ],
+      "stamp": "THE RECEPTION",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "night",
+        "pan": "right",
+        "seed": 7,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] Now remember, the guests weren't late. They might not even have been born yet.",
+      "actors": [
+        {
+          "icon": "hourglass",
+          "x": 0.2,
+          "y": 0.34,
+          "size": 0.3,
+          "color": "sepia",
+          "motion": "tilt",
+          "at": "late"
+        },
+        {
+          "icon": "portal",
+          "x": 0.5,
+          "y": 0.45,
+          "size": 0.6,
+          "color": "gold",
+          "motion": "grow",
+          "at": "born"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 5,
+          "spread": 0.45,
+          "path": [
+            [
+              1.3,
+              0.9
+            ],
+            [
+              0.55,
+              0.9
+            ]
+          ],
+          "at": "guests"
+        },
+        {
+          "icon": "star-swirl",
+          "x": 0.78,
+          "y": 0.25,
+          "size": 0.3,
+          "color": "gold",
+          "motion": "float",
+          "at": "born"
+        }
+      ],
+      "highlight": [
+        "guests",
+        "late",
+        "born"
+      ],
+      "stamp": "GUESTS: FROM THE FUTURE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "college",
+        "time": "night",
+        "pan": "in",
+        "seed": 9,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[calm] The invitation gave the date, time and exact coordinates. Any time machine could find it.",
+      "actors": [
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.5,
+          "y": 0.36,
+          "size": 0.45,
+          "color": "sepia",
+          "motion": "drop",
+          "at": "invitation"
+        },
+        {
+          "icon": "alarm-clock",
+          "x": 0.22,
+          "y": 0.3,
+          "size": 0.25,
+          "motion": "shake",
+          "at": "time"
+        },
+        {
+          "icon": "compass",
+          "x": 0.78,
+          "y": 0.3,
+          "size": 0.28,
+          "color": "gold",
+          "motion": "grow",
+          "at": "coordinates"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 5,
+          "spread": 0.45,
+          "path": [
+            [
+              -0.3,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "Any"
+        }
+      ],
+      "highlight": [
+        "date",
+        "coordinates",
+        "machine"
+      ],
+      "stamp": "52°12'N, 0°07'E",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "college",
+        "time": "dusk",
+        "pan": "left",
+        "seed": 11
+      }
+    },
+    {
+      "line": "[softly] At noon, the balloons waited. The champagne waited. Hawking waited.",
+      "actors": [
+        {
+          "icon": "alarm-clock",
+          "x": 0.5,
+          "y": 0.22,
+          "size": 0.3,
+          "motion": "shake",
+          "at": "noon"
+        },
+        {
+          "icon": "balloons",
+          "x": 0.25,
+          "y": 0.32,
+          "size": 0.35,
+          "count": 3,
+          "spread": 0.6,
+          "color": "red",
+          "motion": "float",
+          "at": "balloons"
+        },
+        {
+          "icon": "wine-glass",
+          "x": 0.6,
+          "y": 0.64,
+          "size": 0.28,
+          "count": 6,
+          "spread": 0.25,
+          "color": "gold",
+          "at": "champagne"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.85,
+          "path": [
+            [
+              0.85,
+              0.9
+            ],
+            [
+              0.75,
+              0.9
+            ]
+          ],
+          "at": "Hawking"
+        }
+      ],
+      "highlight": [
+        "noon",
+        "waited"
+      ],
+      "stamp": "12:00 UT, JUNE 28, 2009",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "day",
+        "pan": "in",
+        "seed": 13,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[warm] Nobody came. \"What a shame,\" he said. \"I was hoping a future Miss Universe was going to step through the door.\"",
+      "actors": [
+        {
+          "icon": "entry-door",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.6,
+          "color": "sepia",
+          "at": "door"
+        },
+        {
+          "icon": "crown",
+          "x": 0.5,
+          "y": 0.25,
+          "size": 0.3,
+          "color": "gold",
+          "motion": "drop",
+          "at": "Universe"
+        },
+        {
+          "icon": "balloons",
+          "x": 0.2,
+          "y": 0.34,
+          "size": 0.3,
+          "count": 2,
+          "spread": 0.7,
+          "color": "red",
+          "motion": "float"
+        },
+        {
+          "icon": "cake-slice",
+          "x": 0.75,
+          "y": 0.66,
+          "size": 0.28,
+          "count": 3,
+          "spread": 0.15,
+          "color": "sepia",
+          "at": "shame"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.25,
+          "y": 0.9,
+          "size": 0.85,
+          "path": [
+            [
+              0.15,
+              0.9
+            ],
+            [
+              0.25,
+              0.9
+            ]
+          ],
+          "at": "Nobody"
+        }
+      ],
+      "highlight": [
+        "Nobody",
+        "shame",
+        "Universe"
+      ],
+      "stamp": "GUESTS ARRIVED: 0",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "dusk",
+        "pan": "in",
+        "seed": 15,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] But here's the part: only then did he publish the invite, on TV, hoping copies would survive for thousands of years.",
+      "actors": [
+        {
+          "icon": "tv",
+          "x": 0.5,
+          "y": 0.4,
+          "size": 0.45,
+          "motion": "grow",
+          "at": "TV"
+        },
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.2,
+          "y": 0.32,
+          "size": 0.3,
+          "color": "sepia",
+          "motion": "drop",
+          "at": "invite"
+        },
+        {
+          "icon": "sands-of-time",
+          "x": 0.78,
+          "y": 0.32,
+          "size": 0.3,
+          "color": "gold",
+          "motion": "tilt",
+          "at": "thousands"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 6,
+          "spread": 0.45,
+          "path": [
+            [
+              1.3,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "copies"
+        }
+      ],
+      "highlight": [
+        "publish",
+        "survive",
+        "thousands"
+      ],
+      "stamp": "INTO THE UNIVERSE, 2010",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "time": "night",
+        "pan": "right",
+        "seed": 17,
+        "landmark": false,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[calm] He called the empty room experimental evidence that time travel isn't possible. He liked simple experiments, he said. And champagne.",
+      "actors": [
+        {
+          "icon": "magnifying-glass",
+          "x": 0.3,
+          "y": 0.34,
+          "size": 0.3,
+          "motion": "shake",
+          "at": "evidence"
+        },
+        {
+          "icon": "champagne-cork",
+          "x": 0.7,
+          "y": 0.3,
+          "size": 0.28,
+          "color": "gold",
+          "motion": "drop",
+          "at": "champagne"
+        },
+        {
+          "icon": "balloons",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.3,
+          "count": 3,
+          "spread": 0.6,
+          "color": "red",
+          "motion": "float"
+        },
+        {
+          "icon": "wine-glass",
+          "x": 0.55,
+          "y": 0.64,
+          "size": 0.28,
+          "count": 5,
+          "spread": 0.25,
+          "color": "gold",
+          "at": "empty"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.85,
+          "count": 2,
+          "spread": 0.3,
+          "path": [
+            [
+              1.1,
+              0.9
+            ],
+            [
+              0.6,
+              0.9
+            ]
+          ],
+          "at": "simple"
+        }
+      ],
+      "highlight": [
+        "evidence",
+        "simple",
+        "champagne"
+      ],
+      "stamp": "\"EXPERIMENTAL EVIDENCE\"",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "night",
+        "pan": "left",
+        "seed": 19,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] So if you're watching from the future: noon UTC, June 28, 2009, Cambridge. You're still invited.",
+      "actors": [
+        {
+          "icon": "portal",
+          "x": 0.5,
+          "y": 0.45,
+          "size": 0.55,
+          "color": "gold",
+          "motion": "grow",
+          "at": "future"
+        },
+        {
+          "icon": "balloons",
+          "x": 0.22,
+          "y": 0.3,
+          "size": 0.35,
+          "count": 3,
+          "spread": 0.55,
+          "color": "red",
+          "motion": "float",
+          "at": "Cambridge"
+        },
+        {
+          "icon": "envelope",
+          "x": 0.78,
+          "y": 0.34,
+          "size": 0.28,
+          "motion": "float",
+          "at": "invited"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.9,
+          "count": 6,
+          "spread": 0.45,
+          "path": [
+            [
+              -0.3,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "watching"
+        }
+      ],
+      "highlight": [
+        "future",
+        "still",
+        "invited"
+      ],
+      "stamp": "RSVP: ANY YEAR",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "college",
+        "time": "dusk",
+        "pan": "in",
+        "seed": 21,
+        "fx": [
+          "glow"
+        ]
+      }
+    }
+  ]
+}
