@@ -6,7 +6,7 @@ Idea issue: #86. Auto-picked by Claude Showrunner (owner delegated topic choice)
 Stephen Hawking threw a champagne party and sent the invitations only after it was over.
 
 ## Facts used in the script
-- Date and place: 28 June 2009, Gonville and Caius College, University of Cambridge (coordinates on the invitation: 52° 12' 21" N, 0° 7' 4.7" E).
+- Date and place: 28 June 2009, 12:00 UT (1 p.m. in Cambridge), Gonville and Caius College, University of Cambridge (coordinates on the invitation: 52° 12' 21" N, 0° 7' 4.7" E).
 - Set-up seen on film: balloons, three trays of canapés, flutes of Krug champagne, a banner reading "Welcome, Time Travellers".
 - The invitation ("You are cordially invited to a reception for Time Travellers") gave the date, time and GPS location, and was only sent/published after the party.
 - Nobody came. Hawking: "What a shame. I was hoping a future Ms. Universe was going to step through the door."

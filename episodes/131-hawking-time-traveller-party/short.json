@@ -224,7 +224,7 @@
       }
     },
     {
-      "line": "[measured] Now remember, the guests weren't late. They hadn't been born yet.",
+      "line": "[measured] Now remember, the guests weren't late. They might not even have been born yet.",
       "actors": [
         {
           "icon": "hourglass",
@@ -407,7 +407,7 @@
         "noon",
         "waited"
       ],
-      "stamp": "12:00, JUNE 28, 2009",
+      "stamp": "12:00 UT, JUNE 28, 2009",
       "stampAt": 0.2,
       "set": {
         "kind": "room",
@@ -639,7 +639,7 @@
       }
     },
     {
-      "line": "[measured] So if you're watching from the future: noon, June 28, 2009, Cambridge. You're still invited.",
+      "line": "[measured] So if you're watching from the future: noon UTC, June 28, 2009, Cambridge. You're still invited.",
       "actors": [
         {
           "icon": "portal",
