@@ -1,0 +1,809 @@
+{
+  "title": "The Philosopher Who Still Goes to Meetings",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[measured] This man died in 1832. In 2013, he went to a university meeting.",
+      "actors": [
+        {
+          "icon": "armchair",
+          "x": 0.5,
+          "y": 0.78,
+          "size": 0.55,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "man"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              0.42,
+              0.86
+            ],
+            [
+              0.5,
+              0.86
+            ]
+          ],
+          "at": "died"
+        },
+        {
+          "icon": "calendar",
+          "x": 0.2,
+          "y": 0.3,
+          "size": 0.28,
+          "motion": "drop",
+          "at": "2013"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.3,
+          "y": 0.92,
+          "size": 0.9,
+          "path": [
+            [
+              -0.3,
+              0.92
+            ],
+            [
+              0.3,
+              0.92
+            ]
+          ],
+          "count": 3,
+          "spread": 0.3,
+          "at": "meeting"
+        }
+      ],
+      "highlight": [
+        "1832",
+        "2013",
+        "meeting"
+      ],
+      "stamp": "LONDON, 2013",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "college",
+        "time": "night",
+        "pan": "in",
+        "seed": 3,
+        "landmark": false,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[calm] His name was Jeremy Bentham, and his will had one unusual request.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.45,
+          "y": 0.86,
+          "size": 1.0,
+          "path": [
+            [
+              0.75,
+              0.86
+            ],
+            [
+              0.45,
+              0.86
+            ]
+          ],
+          "at": "Bentham"
+        },
+        {
+          "icon": "quill-ink",
+          "x": 0.22,
+          "y": 0.6,
+          "size": 0.3,
+          "motion": "tilt",
+          "at": "will"
+        },
+        {
+          "icon": "scroll-unfurled",
+          "x": 0.5,
+          "y": 0.32,
+          "size": 0.45,
+          "color": "sepia",
+          "motion": "drop",
+          "at": "will"
+        },
+        {
+          "icon": "wax-seal",
+          "x": 0.78,
+          "y": 0.34,
+          "size": 0.25,
+          "color": "red",
+          "motion": "grow",
+          "at": "unusual"
+        },
+        {
+          "icon": "candle-light",
+          "x": 0.8,
+          "y": 0.66,
+          "size": 0.28,
+          "color": "gold",
+          "motion": "float"
+        }
+      ],
+      "highlight": [
+        "Bentham",
+        "will",
+        "unusual"
+      ],
+      "stamp": "WESTMINSTER, MAY 30, 1832",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "night",
+        "pan": "right",
+        "seed": 5,
+        "fx": [
+          "glow"
+        ],
+        "curtains": "#5a1f1a"
+      }
+    },
+    {
+      "line": "[measured] He left his body to his friend, Dr Southwood Smith, to be preserved on display. He called it his Auto Icon.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.62,
+          "y": 0.88,
+          "size": 0.95,
+          "path": [
+            [
+              1.2,
+              0.88
+            ],
+            [
+              0.62,
+              0.88
+            ]
+          ],
+          "at": "friend"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.32,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              0.28,
+              0.86
+            ],
+            [
+              0.32,
+              0.86
+            ]
+          ],
+          "at": "left"
+        },
+        {
+          "icon": "open-book",
+          "x": 0.5,
+          "y": 0.36,
+          "size": 0.32,
+          "color": "sepia",
+          "motion": "drop",
+          "at": "preserved"
+        },
+        {
+          "icon": "tied-scroll",
+          "x": 0.2,
+          "y": 0.3,
+          "size": 0.26,
+          "motion": "drop",
+          "at": "body"
+        },
+        {
+          "icon": "hourglass",
+          "x": 0.8,
+          "y": 0.3,
+          "size": 0.26,
+          "color": "gold",
+          "motion": "tilt",
+          "at": "display"
+        }
+      ],
+      "highlight": [
+        "body",
+        "display",
+        "Auto"
+      ],
+      "stamp": "THE AUTO ICON",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "day",
+        "pan": "in",
+        "seed": 7,
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "line": "[calm] His skeleton, seated in his usual chair, dressed in one of his black suits, holding his walking staff.",
+      "actors": [
+        {
+          "icon": "armchair",
+          "x": 0.5,
+          "y": 0.8,
+          "size": 0.6,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "chair"
+        },
+        {
+          "icon": "skeleton",
+          "x": 0.2,
+          "y": 0.42,
+          "size": 0.32,
+          "motion": "drop",
+          "at": "skeleton"
+        },
+        {
+          "icon": "top-hat",
+          "x": 0.78,
+          "y": 0.32,
+          "size": 0.26,
+          "motion": "drop",
+          "at": "suits"
+        },
+        {
+          "icon": "wood-stick",
+          "x": 0.7,
+          "y": 0.6,
+          "size": 0.35,
+          "color": "sepia",
+          "motion": "tilt",
+          "at": "staff"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              0.4,
+              0.86
+            ],
+            [
+              0.5,
+              0.86
+            ]
+          ],
+          "at": "dressed"
+        }
+      ],
+      "highlight": [
+        "skeleton",
+        "chair",
+        "staff"
+      ],
+      "stamp": "AS HIS WILL ASKED",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "dusk",
+        "pan": "left",
+        "seed": 9,
+        "fx": [
+          "glow"
+        ],
+        "curtains": "#3a2a1a"
+      }
+    },
+    {
+      "line": "[softly] Preserving his real head went badly wrong. So they gave him a wax one, and kept the real head nearby.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              0.55,
+              0.86
+            ],
+            [
+              0.5,
+              0.86
+            ]
+          ],
+          "at": "wax"
+        },
+        {
+          "icon": "candle-light",
+          "x": 0.22,
+          "y": 0.34,
+          "size": 0.3,
+          "color": "gold",
+          "motion": "grow",
+          "at": "wax"
+        },
+        {
+          "icon": "erlenmeyer",
+          "x": 0.78,
+          "y": 0.36,
+          "size": 0.28,
+          "motion": "shake",
+          "at": "Preserving"
+        },
+        {
+          "icon": "cardboard-box-closed",
+          "x": 0.72,
+          "y": 0.8,
+          "size": 0.3,
+          "color": "sepia",
+          "motion": "drop",
+          "at": "nearby"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.25,
+          "y": 0.92,
+          "size": 0.85,
+          "path": [
+            [
+              -0.3,
+              0.92
+            ],
+            [
+              0.25,
+              0.92
+            ]
+          ],
+          "count": 2,
+          "spread": 0.2,
+          "at": "wrong"
+        }
+      ],
+      "highlight": [
+        "wrong",
+        "wax",
+        "real"
+      ],
+      "stamp": "UCL, FROM 1850",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "college",
+        "time": "day",
+        "pan": "right",
+        "seed": 11,
+        "landmark": false
+      }
+    },
+    {
+      "line": "[measured] In 1975, students, supposedly from rival King's College, stole the head and demanded a hundred pounds for charity.",
+      "actors": [
+        {
+          "icon": "fig-student",
+          "x": 1.3,
+          "y": 0.9,
+          "size": 0.95,
+          "path": [
+            [
+              0.4,
+              0.9
+            ],
+            [
+              1.3,
+              0.9
+            ]
+          ],
+          "count": 3,
+          "spread": 0.3,
+          "at": "stole"
+        },
+        {
+          "icon": "cardboard-box-closed",
+          "x": 0.55,
+          "y": 0.62,
+          "size": 0.3,
+          "color": "sepia",
+          "motion": "shake",
+          "at": "head"
+        },
+        {
+          "icon": "envelope",
+          "x": 0.22,
+          "y": 0.32,
+          "size": 0.28,
+          "motion": "drop",
+          "at": "demanded"
+        },
+        {
+          "icon": "money-stack",
+          "x": 0.78,
+          "y": 0.32,
+          "size": 0.3,
+          "color": "gold",
+          "motion": "grow",
+          "at": "hundred"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.2,
+          "y": 0.84,
+          "size": 0.85,
+          "path": [
+            [
+              0.1,
+              0.84
+            ],
+            [
+              0.2,
+              0.84
+            ]
+          ],
+          "at": "rival"
+        }
+      ],
+      "highlight": [
+        "stole",
+        "hundred",
+        "charity"
+      ],
+      "stamp": "LONDON, 1975",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "time": "night",
+        "pan": "left",
+        "seed": 13,
+        "landmark": false,
+        "fx": [
+          "rain"
+        ]
+      }
+    },
+    {
+      "line": "[warm] UCL agreed to pay just ten. The head came back, and now sits locked in a safe.",
+      "actors": [
+        {
+          "icon": "coins",
+          "x": 0.25,
+          "y": 0.32,
+          "size": 0.28,
+          "color": "gold",
+          "motion": "drop",
+          "at": "ten"
+        },
+        {
+          "icon": "strongbox",
+          "x": 0.6,
+          "y": 0.78,
+          "size": 0.4,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "locked"
+        },
+        {
+          "icon": "padlock",
+          "x": 0.6,
+          "y": 0.4,
+          "size": 0.25,
+          "color": "gold",
+          "motion": "shake",
+          "at": "safe"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.9,
+          "path": [
+            [
+              1.3,
+              0.9
+            ],
+            [
+              0.75,
+              0.9
+            ]
+          ],
+          "count": 2,
+          "spread": 0.2,
+          "at": "back"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.86,
+          "size": 0.9,
+          "path": [
+            [
+              0.2,
+              0.86
+            ],
+            [
+              0.3,
+              0.86
+            ]
+          ],
+          "at": "pay"
+        }
+      ],
+      "highlight": [
+        "ten",
+        "back",
+        "locked"
+      ],
+      "stamp": "RANSOM PAID: £10",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "college",
+        "time": "dusk",
+        "pan": "in",
+        "seed": 15,
+        "landmark": false
+      }
+    },
+    {
+      "line": "[measured] A legend grew that he attends council meetings, recorded as present but not voting. UCL says that's a myth.",
+      "actors": [
+        {
+          "icon": "round-table",
+          "x": 0.5,
+          "y": 0.74,
+          "size": 0.5,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "council"
+        },
+        {
+          "icon": "armchair",
+          "x": 0.25,
+          "y": 0.78,
+          "size": 0.35,
+          "color": "red",
+          "at": "attends"
+        },
+        {
+          "icon": "checklist",
+          "x": 0.78,
+          "y": 0.32,
+          "size": 0.28,
+          "motion": "drop",
+          "at": "recorded"
+        },
+        {
+          "icon": "gavel",
+          "x": 0.22,
+          "y": 0.32,
+          "size": 0.26,
+          "motion": "tilt",
+          "at": "voting"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.6,
+          "y": 0.9,
+          "size": 0.9,
+          "path": [
+            [
+              1.3,
+              0.9
+            ],
+            [
+              0.6,
+              0.9
+            ]
+          ],
+          "count": 4,
+          "spread": 0.35,
+          "at": "legend"
+        }
+      ],
+      "highlight": [
+        "present",
+        "voting",
+        "myth"
+      ],
+      "stamp": "\"PRESENT BUT NOT VOTING\"",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "day",
+        "pan": "right",
+        "seed": 17,
+        "fx": [
+          "dust"
+        ],
+        "curtains": "#1f3a5a"
+      }
+    },
+    {
+      "line": "[calm] But here's the part: in 2013 he really went, a surprise guest at a retiring provost's final council meeting.",
+      "actors": [
+        {
+          "icon": "armchair",
+          "x": 0.45,
+          "y": 0.78,
+          "size": 0.5,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "guest"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.45,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              0.2,
+              0.86
+            ],
+            [
+              0.45,
+              0.86
+            ]
+          ],
+          "at": "really"
+        },
+        {
+          "icon": "round-table",
+          "x": 0.75,
+          "y": 0.74,
+          "size": 0.45,
+          "color": "sepia",
+          "at": "council"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.85,
+          "path": [
+            [
+              1.3,
+              0.9
+            ],
+            [
+              0.8,
+              0.9
+            ]
+          ],
+          "count": 3,
+          "spread": 0.3,
+          "at": "retiring"
+        },
+        {
+          "icon": "glass-celebration",
+          "x": 0.78,
+          "y": 0.3,
+          "size": 0.26,
+          "color": "gold",
+          "motion": "grow",
+          "at": "surprise"
+        }
+      ],
+      "highlight": [
+        "really",
+        "surprise",
+        "final"
+      ],
+      "stamp": "UCL COUNCIL, 2013",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "night",
+        "pan": "in",
+        "seed": 19,
+        "fx": [
+          "glow"
+        ],
+        "curtains": "#5a1f1a"
+      }
+    },
+    {
+      "line": "[measured] Today he sits in a new glass case at UCL. Almost two centuries on, still dressed for the next meeting.",
+      "actors": [
+        {
+          "icon": "armchair",
+          "x": 0.5,
+          "y": 0.78,
+          "size": 0.55,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "sits"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.5,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              0.48,
+              0.86
+            ],
+            [
+              0.5,
+              0.86
+            ]
+          ],
+          "at": "dressed"
+        },
+        {
+          "icon": "fig-student",
+          "x": 0.35,
+          "y": 0.92,
+          "size": 0.85,
+          "path": [
+            [
+              -0.3,
+              0.92
+            ],
+            [
+              0.35,
+              0.92
+            ]
+          ],
+          "count": 4,
+          "spread": 0.35,
+          "at": "Today"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.72,
+          "y": 0.9,
+          "size": 0.85,
+          "path": [
+            [
+              1.3,
+              0.9
+            ],
+            [
+              0.72,
+              0.9
+            ]
+          ],
+          "count": 2,
+          "spread": 0.2,
+          "at": "glass"
+        },
+        {
+          "icon": "hourglass",
+          "x": 0.8,
+          "y": 0.3,
+          "size": 0.26,
+          "color": "gold",
+          "motion": "tilt",
+          "at": "centuries"
+        }
+      ],
+      "highlight": [
+        "glass",
+        "centuries",
+        "meeting"
+      ],
+      "stamp": "UCL STUDENT CENTRE, 2020",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "college",
+        "time": "day",
+        "pan": "in",
+        "seed": 21,
+        "landmark": false,
+        "fx": [
+          "glow"
+        ]
+      }
+    }
+  ]
+}
