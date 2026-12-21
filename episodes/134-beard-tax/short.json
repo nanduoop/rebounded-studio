@@ -1,0 +1,861 @@
+{
+  "title": "Russia Made Men Pay to Keep Their Beards",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In Peter the Great's Russia, keeping your beard meant paying a tax, and carrying a coin to prove it.",
+      "actors": [
+        {
+          "icon": "walk",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.85,
+          "path": [
+            [
+              -0.3,
+              0.9
+            ],
+            [
+              0.3,
+              0.9
+            ]
+          ],
+          "count": 4,
+          "spread": 0.35,
+          "at": "Russia"
+        },
+        {
+          "icon": "person",
+          "x": 0.72,
+          "y": 0.88,
+          "size": 0.9,
+          "path": [
+            [
+              1.3,
+              0.88
+            ],
+            [
+              0.72,
+              0.88
+            ]
+          ],
+          "count": 2,
+          "spread": 0.2,
+          "at": "beard"
+        },
+        {
+          "icon": "beard",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.36,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "beard"
+        },
+        {
+          "icon": "token",
+          "x": 0.8,
+          "y": 0.32,
+          "size": 0.26,
+          "color": "gold",
+          "motion": "drop",
+          "at": "coin"
+        },
+        {
+          "icon": "coins",
+          "x": 0.2,
+          "y": 0.32,
+          "size": 0.24,
+          "color": "gold",
+          "motion": "drop",
+          "at": "tax"
+        }
+      ],
+      "highlight": [
+        "beard",
+        "tax",
+        "coin"
+      ],
+      "stamp": "RUSSIA, 1698",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "time": "dusk",
+        "pan": "right",
+        "seed": 3,
+        "landmark": false,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] In 1698, the young tsar came home from Western Europe, where men went clean shaven.",
+      "actors": [
+        {
+          "icon": "galleon",
+          "x": 0.5,
+          "y": 0.55,
+          "size": 0.6,
+          "path": [
+            [
+              -0.2,
+              0.55
+            ],
+            [
+              0.5,
+              0.55
+            ]
+          ],
+          "color": "sepia",
+          "at": "home"
+        },
+        {
+          "icon": "sailboat",
+          "x": 0.8,
+          "y": 0.62,
+          "size": 0.4,
+          "path": [
+            [
+              1.2,
+              0.62
+            ],
+            [
+              0.8,
+              0.62
+            ]
+          ],
+          "at": "Europe"
+        },
+        {
+          "icon": "fig-napoleon",
+          "x": 0.4,
+          "y": 0.88,
+          "size": 1.0,
+          "path": [
+            [
+              0.05,
+              0.88
+            ],
+            [
+              0.4,
+              0.88
+            ]
+          ],
+          "at": "tsar"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.85,
+          "path": [
+            [
+              1.3,
+              0.9
+            ],
+            [
+              0.75,
+              0.9
+            ]
+          ],
+          "count": 3,
+          "spread": 0.25,
+          "at": "shaven"
+        }
+      ],
+      "highlight": [
+        "1698",
+        "Western",
+        "shaven"
+      ],
+      "stamp": "THE GRAND EMBASSY, 1697 TO 1698",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "river",
+        "time": "day",
+        "pan": "right",
+        "seed": 5,
+        "water": "clean",
+        "landmark": false
+      }
+    },
+    {
+      "line": "[ominous] At his welcome home party, he pulled out a barber's razor and started shaving his nobles himself.",
+      "actors": [
+        {
+          "icon": "fig-napoleon",
+          "x": 0.45,
+          "y": 0.86,
+          "size": 1.0,
+          "path": [
+            [
+              0.3,
+              0.86
+            ],
+            [
+              0.45,
+              0.86
+            ]
+          ],
+          "at": "razor"
+        },
+        {
+          "icon": "razor",
+          "x": 0.5,
+          "y": 0.32,
+          "size": 0.34,
+          "color": "gold",
+          "motion": "shake",
+          "at": "razor"
+        },
+        {
+          "icon": "person",
+          "x": 0.72,
+          "y": 0.9,
+          "size": 0.9,
+          "path": [
+            [
+              1.3,
+              0.9
+            ],
+            [
+              0.72,
+              0.9
+            ]
+          ],
+          "count": 4,
+          "spread": 0.3,
+          "at": "nobles"
+        },
+        {
+          "icon": "wine-glass",
+          "x": 0.18,
+          "y": 0.34,
+          "size": 0.22,
+          "color": "gold",
+          "motion": "tilt",
+          "at": "party"
+        },
+        {
+          "icon": "beard",
+          "x": 0.78,
+          "y": 0.3,
+          "size": 0.24,
+          "color": "sepia",
+          "motion": "drop",
+          "at": "shaving"
+        }
+      ],
+      "highlight": [
+        "party",
+        "razor",
+        "nobles"
+      ],
+      "stamp": "MOSCOW, AUGUST 1698",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "night",
+        "pan": "in",
+        "seed": 7,
+        "fx": [
+          "glow"
+        ],
+        "curtains": "#5a1f1a"
+      }
+    },
+    {
+      "line": "[measured] Now remember, the Orthodox Church saw a beard as holy. Shaving it was a grave sin.",
+      "actors": [
+        {
+          "icon": "church",
+          "x": 0.6,
+          "y": 0.52,
+          "size": 0.55,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "Church"
+        },
+        {
+          "icon": "hooded-figure",
+          "x": 0.35,
+          "y": 0.88,
+          "size": 0.95,
+          "path": [
+            [
+              0.05,
+              0.88
+            ],
+            [
+              0.35,
+              0.88
+            ]
+          ],
+          "at": "holy"
+        },
+        {
+          "icon": "walk",
+          "x": 0.75,
+          "y": 0.9,
+          "size": 0.85,
+          "path": [
+            [
+              1.3,
+              0.9
+            ],
+            [
+              0.75,
+              0.9
+            ]
+          ],
+          "count": 3,
+          "spread": 0.25,
+          "at": "beard"
+        },
+        {
+          "icon": "holy-symbol",
+          "x": 0.22,
+          "y": 0.3,
+          "size": 0.26,
+          "color": "gold",
+          "motion": "float",
+          "at": "holy"
+        },
+        {
+          "icon": "razor",
+          "x": 0.82,
+          "y": 0.32,
+          "size": 0.24,
+          "motion": "shake",
+          "at": "sin"
+        }
+      ],
+      "highlight": [
+        "Church",
+        "holy",
+        "sin"
+      ],
+      "stamp": "THE ORTHODOX VIEW",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "time": "dusk",
+        "pan": "up",
+        "seed": 9,
+        "landmark": false,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[calm] So Peter made a deal. Keep your beard, but pay. Nobles and merchants paid up to a hundred rubles a year.",
+      "actors": [
+        {
+          "icon": "fig-napoleon",
+          "x": 0.3,
+          "y": 0.86,
+          "size": 1.0,
+          "path": [
+            [
+              0.1,
+              0.86
+            ],
+            [
+              0.3,
+              0.86
+            ]
+          ],
+          "at": "deal"
+        },
+        {
+          "icon": "person",
+          "x": 0.65,
+          "y": 0.88,
+          "size": 0.9,
+          "path": [
+            [
+              1.3,
+              0.88
+            ],
+            [
+              0.65,
+              0.88
+            ]
+          ],
+          "count": 3,
+          "spread": 0.25,
+          "at": "merchants"
+        },
+        {
+          "icon": "coins",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.34,
+          "color": "gold",
+          "motion": "drop",
+          "at": "paid"
+        },
+        {
+          "icon": "money-stack",
+          "x": 0.8,
+          "y": 0.34,
+          "size": 0.28,
+          "color": "gold",
+          "motion": "grow",
+          "at": "hundred"
+        },
+        {
+          "icon": "tied-scroll",
+          "x": 0.2,
+          "y": 0.32,
+          "size": 0.22,
+          "color": "sepia",
+          "motion": "tilt",
+          "at": "deal"
+        }
+      ],
+      "highlight": [
+        "deal",
+        "pay",
+        "hundred"
+      ],
+      "stamp": "UP TO 100 RUBLES A YEAR",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "palace",
+        "time": "day",
+        "pan": "left",
+        "seed": 11,
+        "landmark": false
+      }
+    },
+    {
+      "line": "[measured] Peasants paid a few kopecks. Each got a token with a beard on it, and two words. Money taken.",
+      "actors": [
+        {
+          "icon": "farmer",
+          "x": 0.35,
+          "y": 0.88,
+          "size": 0.9,
+          "path": [
+            [
+              -0.3,
+              0.88
+            ],
+            [
+              0.35,
+              0.88
+            ]
+          ],
+          "count": 4,
+          "spread": 0.35,
+          "at": "Peasants"
+        },
+        {
+          "icon": "old-wagon",
+          "x": 0.75,
+          "y": 0.72,
+          "size": 0.45,
+          "path": [
+            [
+              1.2,
+              0.72
+            ],
+            [
+              0.75,
+              0.72
+            ]
+          ]
+        },
+        {
+          "icon": "token",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.4,
+          "color": "gold",
+          "motion": "grow",
+          "at": "token"
+        },
+        {
+          "icon": "two-coins",
+          "x": 0.2,
+          "y": 0.34,
+          "size": 0.22,
+          "color": "gold",
+          "motion": "drop",
+          "at": "kopecks"
+        },
+        {
+          "icon": "beard",
+          "x": 0.8,
+          "y": 0.32,
+          "size": 0.24,
+          "color": "sepia",
+          "motion": "float",
+          "at": "beard"
+        }
+      ],
+      "highlight": [
+        "kopecks",
+        "token",
+        "taken"
+      ],
+      "stamp": "COPPER TOKEN, 1705",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "time": "day",
+        "pan": "right",
+        "seed": 13
+      }
+    },
+    {
+      "line": "[softly] But here's the part. At one New Year's banquet, a jester with a razor slapped anyone who wouldn't shave.",
+      "actors": [
+        {
+          "icon": "walk",
+          "x": 0.7,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              0.1,
+              0.86
+            ],
+            [
+              0.7,
+              0.86
+            ]
+          ],
+          "at": "jester"
+        },
+        {
+          "icon": "jester-hat",
+          "x": 0.7,
+          "y": 0.3,
+          "size": 0.3,
+          "color": "red",
+          "motion": "tilt",
+          "at": "jester"
+        },
+        {
+          "icon": "razor",
+          "x": 0.45,
+          "y": 0.32,
+          "size": 0.26,
+          "color": "gold",
+          "motion": "shake",
+          "at": "razor"
+        },
+        {
+          "icon": "slap",
+          "x": 0.25,
+          "y": 0.32,
+          "size": 0.24,
+          "motion": "shake",
+          "at": "slapped"
+        },
+        {
+          "icon": "person",
+          "x": 0.4,
+          "y": 0.92,
+          "size": 0.85,
+          "path": [
+            [
+              1.3,
+              0.92
+            ],
+            [
+              0.4,
+              0.92
+            ]
+          ],
+          "count": 4,
+          "spread": 0.35,
+          "at": "anyone"
+        },
+        {
+          "icon": "candles",
+          "x": 0.85,
+          "y": 0.6,
+          "size": 0.3,
+          "color": "gold",
+          "motion": "grow",
+          "at": "banquet"
+        }
+      ],
+      "highlight": [
+        "banquet",
+        "jester",
+        "slapped"
+      ],
+      "stamp": "NEW YEAR'S BANQUET",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "night",
+        "pan": "in",
+        "seed": 15,
+        "fx": [
+          "glow",
+          "smoke"
+        ],
+        "curtains": "#3a2a1a"
+      }
+    },
+    {
+      "line": "[warm] One carpenter, an English visitor wrote, kept his shaved beard to be buried with him.",
+      "actors": [
+        {
+          "icon": "person",
+          "x": 0.4,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              0.1,
+              0.86
+            ],
+            [
+              0.4,
+              0.86
+            ]
+          ],
+          "at": "carpenter"
+        },
+        {
+          "icon": "hammer-nails",
+          "x": 0.2,
+          "y": 0.32,
+          "size": 0.24,
+          "color": "sepia",
+          "motion": "tilt",
+          "at": "carpenter"
+        },
+        {
+          "icon": "beard",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.3,
+          "color": "sepia",
+          "motion": "float",
+          "at": "beard"
+        },
+        {
+          "icon": "coffin",
+          "x": 0.75,
+          "y": 0.72,
+          "size": 0.4,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "buried"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.85,
+          "path": [
+            [
+              1.3,
+              0.9
+            ],
+            [
+              0.8,
+              0.9
+            ]
+          ],
+          "at": "English"
+        },
+        {
+          "icon": "quill",
+          "x": 0.85,
+          "y": 0.32,
+          "size": 0.22,
+          "motion": "tilt",
+          "at": "wrote"
+        }
+      ],
+      "highlight": [
+        "carpenter",
+        "beard",
+        "buried"
+      ],
+      "stamp": "AS TOLD BY JOHN PERRY",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "time": "dusk",
+        "pan": "left",
+        "seed": 17,
+        "landmark": false
+      }
+    },
+    {
+      "line": "[measured] Men caught without a token could be shaved by the police. Most simply paid. The tax lasted until 1772.",
+      "actors": [
+        {
+          "icon": "pikeman",
+          "x": 0.35,
+          "y": 0.86,
+          "size": 0.95,
+          "path": [
+            [
+              -0.2,
+              0.86
+            ],
+            [
+              0.35,
+              0.86
+            ]
+          ],
+          "count": 2,
+          "spread": 0.2,
+          "at": "police"
+        },
+        {
+          "icon": "walk",
+          "x": 0.7,
+          "y": 0.9,
+          "size": 0.85,
+          "path": [
+            [
+              1.3,
+              0.9
+            ],
+            [
+              0.7,
+              0.9
+            ]
+          ],
+          "count": 3,
+          "spread": 0.3,
+          "at": "Men"
+        },
+        {
+          "icon": "razor",
+          "x": 0.45,
+          "y": 0.32,
+          "size": 0.26,
+          "motion": "shake",
+          "at": "shaved"
+        },
+        {
+          "icon": "token",
+          "x": 0.8,
+          "y": 0.32,
+          "size": 0.26,
+          "color": "gold",
+          "motion": "grow",
+          "at": "paid"
+        },
+        {
+          "icon": "hourglass",
+          "x": 0.2,
+          "y": 0.3,
+          "size": 0.24,
+          "color": "gold",
+          "motion": "tilt",
+          "at": "lasted"
+        }
+      ],
+      "highlight": [
+        "token",
+        "police",
+        "1772"
+      ],
+      "stamp": "ABOLISHED, 1772",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "time": "dusk",
+        "pan": "right",
+        "seed": 19,
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "line": "[calm] For seventy four years in Russia, a beard was not just hair. It was a tax, with a coin to prove it.",
+      "actors": [
+        {
+          "icon": "walk",
+          "x": 0.35,
+          "y": 0.9,
+          "size": 0.85,
+          "path": [
+            [
+              -0.3,
+              0.9
+            ],
+            [
+              0.35,
+              0.9
+            ]
+          ],
+          "count": 4,
+          "spread": 0.35,
+          "at": "Russia"
+        },
+        {
+          "icon": "person",
+          "x": 0.7,
+          "y": 0.88,
+          "size": 0.9,
+          "path": [
+            [
+              1.3,
+              0.88
+            ],
+            [
+              0.7,
+              0.88
+            ]
+          ],
+          "count": 3,
+          "spread": 0.25,
+          "at": "beard"
+        },
+        {
+          "icon": "beard",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 0.34,
+          "color": "sepia",
+          "motion": "grow",
+          "at": "beard"
+        },
+        {
+          "icon": "token",
+          "x": 0.78,
+          "y": 0.32,
+          "size": 0.28,
+          "color": "gold",
+          "motion": "drop",
+          "at": "coin"
+        }
+      ],
+      "highlight": [
+        "seventy",
+        "tax",
+        "coin"
+      ],
+      "stamp": "1698 TO 1772",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "city",
+        "time": "dusk",
+        "pan": "left",
+        "seed": 23,
+        "landmark": false,
+        "fx": [
+          "glow"
+        ]
+      }
+    }
+  ]
+}
