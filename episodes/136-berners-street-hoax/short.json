@@ -1,10 +1,10 @@
 {
-  "title": "Half of London Came to Her Front Door",
+  "title": "Half of London Came to Her Doorstep",
   "series": "ABSURD BUT TRUE",
   "style": "ink",
   "scenes": [
     {
-      "line": "[calm] In 1810, half of London turned up at one woman's front door. She hadn't ordered a thing.",
+      "line": "[calm] In 1810, half of London turned up on one woman's doorstep. She hadn't ordered a thing.",
       "actors": [
         {
           "icon": "house",
@@ -77,7 +77,7 @@
       ],
       "highlight": [
         "London",
-        "door",
+        "doorstep",
         "thing"
       ],
       "stamp": "BERNERS STREET, 1810",
@@ -399,7 +399,7 @@
       }
     },
     {
-      "line": "[calm] Now remember, each of them held a polite letter asking them to come. Some say four thousand were sent.",
+      "line": "[calm] Now remember, she had no idea why. Someone had sent polite letters in her name. Some say four thousand of them.",
       "actors": [
         {
           "icon": "table",
@@ -413,7 +413,7 @@
           "x": 0.24,
           "y": 0.65,
           "size": 1.0,
-          "at": "them"
+          "at": "Someone"
         },
         {
           "icon": "candle-light",
@@ -454,7 +454,7 @@
       ],
       "highlight": [
         "polite",
-        "letter",
+        "letters",
         "four",
         "thousand"
       ],
@@ -890,7 +890,7 @@
       }
     },
     {
-      "line": "[warm] Nobody ever proved it. But for one day, London came to her front door. And she hadn't ordered a thing.",
+      "line": "[warm] Nobody ever proved it. But for one day, London came to her doorstep. And she hadn't ordered a thing.",
       "actors": [
         {
           "icon": "house",
