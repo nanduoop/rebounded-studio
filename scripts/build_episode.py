@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 FPS = 30
 GAP = 0.28          # seconds of breath between scenes
@@ -60,12 +61,27 @@ def main():
         words, dur = [], None
         if have_voice:
             path = os.path.join(tmp, f"s{i:02d}.mp3")
-            try:
-                words = asyncio.run(tts_scene(scene["line"], voice, path, rate))
-                dur = ffprobe_duration(path)
-                clips.append((path, dur))
-            except Exception as e:  # network blocked, package missing, etc.
-                print(f"[voice] TTS unavailable ({e.__class__.__name__}: {e}); estimating timings, no audio", file=sys.stderr)
+            err = None
+            # the free service drops connections now and then: retry, then try a backup voice
+            for attempt, v in enumerate([voice, voice, voice, "en-US-GuyNeural", "en-US-ChristopherNeural"]):
+                try:
+                    words = asyncio.run(tts_scene(scene["line"], v, path, rate))
+                    dur = ffprobe_duration(path)
+                    if not words:
+                        raise RuntimeError("no word timings returned")
+                    clips.append((path, dur))
+                    if v != voice:
+                        print(f"[voice] scene {i}: used backup voice {v}", file=sys.stderr)
+                    err = None
+                    break
+                except ModuleNotFoundError as e:
+                    err = e
+                    break
+                except Exception as e:
+                    err = e
+                    time.sleep(2 * (attempt + 1))
+            if err is not None:  # network blocked, package missing, etc.
+                print(f"[voice] TTS unavailable ({err.__class__.__name__}: {err}); estimating timings, no audio", file=sys.stderr)
                 have_voice = False
                 clips = []
         if not have_voice:
