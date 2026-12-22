@@ -30,5 +30,5 @@ Idea issue: #103 (auto-picked by Claude Showrunner; owner delegated topic choice
 - `fig-soldier` wears a shako and carries a musket; there is no 1906 Prussian figure with a spiked helmet. The Kaiser is `fig-napoleon` with a crown, also a stand-in.
 - Town hall = `bank` icon on road / city sets. `landmark: false` everywhere (no clock tower).
 - The first and last scenes share the same street and seed, so the loop matches.
-- Laugh beat: the passport office was on the other side of town.
+- Laugh beat: the passport office was across town.
 - Not voiced or rendered: no vo.request.json (spends ElevenLabs credits).

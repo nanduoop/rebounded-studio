@@ -204,7 +204,7 @@
       }
     },
     {
-      "line": "[measured] On the street, ten soldiers marched by and saluted. He told them to follow him. They did.",
+      "line": "[measured] On the street, ten soldiers marched by and saluted. He told them to follow. They did.",
       "actors": [
         {
           "icon": "barracks",
@@ -405,7 +405,7 @@
       }
     },
     {
-      "line": "[ominous] They marched into the town hall. He posted guards on every entrance. Then he went looking for the mayor.",
+      "line": "[ominous] They marched into the town hall. He posted guards on every entrance. Then he went for the mayor.",
       "actors": [
         {
           "icon": "bank",
@@ -615,7 +615,7 @@
       }
     },
     {
-      "line": "[softly] Now remember, he reportedly just wanted a passport. But the passport office was on the other side of town.",
+      "line": "[softly] Now remember, he reportedly just wanted a passport. But the passport office was across town.",
       "actors": [
         {
           "icon": "lockers",
@@ -691,8 +691,8 @@
       ],
       "highlight": [
         "passport",
-        "other",
-        "side"
+        "across",
+        "town"
       ],
       "stamp": "WRONG BUILDING",
       "stampAt": 0.2,
@@ -922,7 +922,7 @@
       }
     },
     {
-      "line": "[calm] He had no orders. No rank. No soldiers of his own. He was a shoemaker. All he needed was a used uniform.",
+      "line": "[calm] He had no orders. No soldiers of his own. He was a shoemaker. All he needed was a used uniform.",
       "actors": [
         {
           "icon": "bank",
@@ -983,7 +983,7 @@
               0.5
             ]
           ],
-          "at": "rank"
+          "at": "orders"
         },
         {
           "icon": "captain-hat-profile",
@@ -1016,7 +1016,7 @@
       ],
       "highlight": [
         "orders",
-        "rank",
+        "soldiers",
         "shoemaker",
         "uniform"
       ],
