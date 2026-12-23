@@ -1,0 +1,1041 @@
+{
+  "title": "The Night Britain Learned Spaghetti Grew on Trees",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1957, the BBC showed Britain a spaghetti harvest. Picked by hand, straight off the trees.",
+      "actors": [
+        {
+          "icon": "willow-tree",
+          "x": 0.2,
+          "y": 0.12,
+          "size": 1.0,
+          "color": "gold",
+          "delay": 0
+        },
+        {
+          "icon": "willow-tree",
+          "x": 0.82,
+          "y": 0.15,
+          "size": 1.05,
+          "color": "gold",
+          "delay": 0
+        },
+        {
+          "icon": "willow-tree",
+          "x": 0.52,
+          "y": 0.3,
+          "size": 1.25,
+          "color": "gold",
+          "delay": 0
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.34,
+          "y": 0.5,
+          "size": 0.85,
+          "path": [
+            [
+              -0.25,
+              0.5
+            ],
+            [
+              0.34,
+              0.5
+            ]
+          ],
+          "at": "showed"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.7,
+          "y": 0.55,
+          "size": 0.9,
+          "path": [
+            [
+              1.25,
+              0.55
+            ],
+            [
+              0.7,
+              0.55
+            ]
+          ],
+          "at": "spaghetti"
+        },
+        {
+          "icon": "basket",
+          "x": 0.48,
+          "y": 0.72,
+          "size": 0.35,
+          "at": "harvest",
+          "color": "sepia",
+          "motion": "drop"
+        },
+        {
+          "icon": "farmer",
+          "x": 0.16,
+          "y": 0.8,
+          "size": 1.0,
+          "path": [
+            [
+              -0.3,
+              0.8
+            ],
+            [
+              0.16,
+              0.8
+            ]
+          ],
+          "at": "Picked"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.86,
+          "y": 0.85,
+          "size": 1.0,
+          "path": [
+            [
+              1.3,
+              0.85
+            ],
+            [
+              0.86,
+              0.85
+            ]
+          ],
+          "at": "hand"
+        }
+      ],
+      "highlight": [
+        "spaghetti",
+        "harvest",
+        "trees"
+      ],
+      "stamp": "SWITZERLAND, 1957",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "field",
+        "time": "day",
+        "pan": "in",
+        "seed": 3
+      }
+    },
+    {
+      "line": "[measured] This was Panorama, its serious news show. The voice was Richard Dimbleby, and people trusted him.",
+      "actors": [
+        {
+          "icon": "film-projector",
+          "x": 0.2,
+          "y": 0.45,
+          "size": 0.8,
+          "color": "sepia",
+          "delay": 0
+        },
+        {
+          "icon": "desk",
+          "x": 0.62,
+          "y": 0.5,
+          "size": 0.8,
+          "color": "sepia",
+          "delay": 0
+        },
+        {
+          "icon": "person",
+          "x": 0.68,
+          "y": 0.42,
+          "size": 0.95,
+          "at": "voice"
+        },
+        {
+          "icon": "old-microphone",
+          "x": 0.48,
+          "y": 0.62,
+          "size": 0.36,
+          "at": "Richard",
+          "color": "gold",
+          "motion": "drop"
+        },
+        {
+          "icon": "walk",
+          "x": 0.88,
+          "y": 0.8,
+          "size": 0.95,
+          "path": [
+            [
+              1.3,
+              0.8
+            ],
+            [
+              0.88,
+              0.8
+            ]
+          ],
+          "at": "serious"
+        },
+        {
+          "icon": "person",
+          "x": 0.2,
+          "y": 0.85,
+          "size": 0.95,
+          "path": [
+            [
+              -0.3,
+              0.85
+            ],
+            [
+              0.2,
+              0.85
+            ]
+          ],
+          "at": "people",
+          "count": 3,
+          "spread": 0.22
+        }
+      ],
+      "highlight": [
+        "Panorama",
+        "serious",
+        "trusted"
+      ],
+      "stamp": "BBC PANORAMA",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "room",
+        "time": "dusk",
+        "pan": "right",
+        "seed": 5,
+        "curtains": "#3a4a5a",
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[warm] He credited a mild winter. And the virtual disappearance of a pest called the spaghetti weevil.",
+      "actors": [
+        {
+          "icon": "willow-tree",
+          "x": 0.78,
+          "y": 0.15,
+          "size": 1.1,
+          "color": "gold",
+          "delay": 0
+        },
+        {
+          "icon": "willow-tree",
+          "x": 0.3,
+          "y": 0.25,
+          "size": 1.15,
+          "color": "gold",
+          "delay": 0
+        },
+        {
+          "icon": "farmer",
+          "x": 0.16,
+          "y": 0.7,
+          "size": 1.0,
+          "path": [
+            [
+              -0.3,
+              0.7
+            ],
+            [
+              0.16,
+              0.7
+            ]
+          ],
+          "at": "mild"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.88,
+          "y": 0.6,
+          "size": 0.9,
+          "path": [
+            [
+              1.3,
+              0.6
+            ],
+            [
+              0.88,
+              0.6
+            ]
+          ],
+          "at": "winter"
+        },
+        {
+          "icon": "spotted-bug",
+          "x": 1.3,
+          "y": 0.8,
+          "size": 0.4,
+          "path": [
+            [
+              0.45,
+              0.8
+            ],
+            [
+              1.3,
+              0.8
+            ]
+          ],
+          "at": "disappearance",
+          "color": "red",
+          "count": 4,
+          "spread": 0.2
+        },
+        {
+          "icon": "walk",
+          "x": 0.62,
+          "y": 0.9,
+          "size": 0.95,
+          "path": [
+            [
+              0.1,
+              0.92
+            ],
+            [
+              0.62,
+              0.9
+            ]
+          ],
+          "at": "pest"
+        }
+      ],
+      "highlight": [
+        "mild",
+        "spaghetti",
+        "weevil"
+      ],
+      "stamp": "THE SPAGHETTI WEEVIL",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "field",
+        "time": "day",
+        "pan": "left",
+        "seed": 7,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] On screen, women filled their baskets, then laid the strands in the sun to dry.",
+      "actors": [
+        {
+          "icon": "willow-tree",
+          "x": 0.15,
+          "y": 0.12,
+          "size": 1.0,
+          "color": "gold",
+          "delay": 0
+        },
+        {
+          "icon": "willow-tree",
+          "x": 0.86,
+          "y": 0.2,
+          "size": 1.1,
+          "color": "gold",
+          "delay": 0
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.3,
+          "y": 0.45,
+          "size": 0.85,
+          "path": [
+            [
+              -0.25,
+              0.45
+            ],
+            [
+              0.3,
+              0.45
+            ]
+          ],
+          "at": "women"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.76,
+          "y": 0.55,
+          "size": 0.9,
+          "path": [
+            [
+              1.25,
+              0.55
+            ],
+            [
+              0.76,
+              0.55
+            ]
+          ],
+          "at": "filled"
+        },
+        {
+          "icon": "basket",
+          "x": 0.4,
+          "y": 0.6,
+          "size": 0.35,
+          "at": "baskets",
+          "color": "sepia",
+          "count": 3,
+          "spread": 0.25,
+          "motion": "drop"
+        },
+        {
+          "icon": "table",
+          "x": 0.52,
+          "y": 0.75,
+          "size": 0.8,
+          "color": "sepia",
+          "delay": 0
+        },
+        {
+          "icon": "noodle-ball",
+          "x": 0.52,
+          "y": 0.62,
+          "size": 0.35,
+          "at": "strands",
+          "color": "gold",
+          "count": 3,
+          "spread": 0.18,
+          "motion": "drop"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.14,
+          "y": 0.88,
+          "size": 1.0,
+          "path": [
+            [
+              -0.3,
+              0.88
+            ],
+            [
+              0.14,
+              0.88
+            ]
+          ],
+          "at": "laid"
+        }
+      ],
+      "highlight": [
+        "baskets",
+        "sun",
+        "dry"
+      ],
+      "stamp": "DRYING IN THE SUN",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "field",
+        "time": "heat",
+        "pan": "right",
+        "seed": 9,
+        "fx": [
+          "heat"
+        ]
+      }
+    },
+    {
+      "line": "[softly] Now remember, many people in Britain saw spaghetti as exotic and foreign.",
+      "actors": [
+        {
+          "icon": "tv",
+          "x": 0.74,
+          "y": 0.4,
+          "size": 0.75,
+          "color": "sepia",
+          "delay": 0
+        },
+        {
+          "icon": "sofa",
+          "x": 0.3,
+          "y": 0.55,
+          "size": 0.85,
+          "color": "sepia",
+          "delay": 0
+        },
+        {
+          "icon": "person",
+          "x": 0.24,
+          "y": 0.46,
+          "size": 0.8,
+          "delay": 0
+        },
+        {
+          "icon": "person",
+          "x": 0.38,
+          "y": 0.46,
+          "size": 0.7,
+          "delay": 0
+        },
+        {
+          "icon": "table",
+          "x": 0.62,
+          "y": 0.78,
+          "size": 0.7,
+          "color": "sepia",
+          "delay": 0
+        },
+        {
+          "icon": "noodles",
+          "x": 0.62,
+          "y": 0.7,
+          "size": 0.42,
+          "at": "spaghetti",
+          "color": "gold",
+          "motion": "drop"
+        },
+        {
+          "icon": "walk",
+          "x": 0.88,
+          "y": 0.85,
+          "size": 0.95,
+          "path": [
+            [
+              1.3,
+              0.85
+            ],
+            [
+              0.88,
+              0.85
+            ]
+          ],
+          "at": "exotic"
+        }
+      ],
+      "highlight": [
+        "Britain",
+        "exotic",
+        "foreign"
+      ],
+      "stamp": "BRITAIN, 1950s",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "room",
+        "time": "night",
+        "pan": "in",
+        "seed": 11,
+        "curtains": "#6a3a2a",
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] Hundreds of viewers called the BBC. Some wanted to know how to grow a spaghetti tree.",
+      "actors": [
+        {
+          "icon": "desk",
+          "x": 0.7,
+          "y": 0.4,
+          "size": 0.8,
+          "color": "sepia",
+          "delay": 0
+        },
+        {
+          "icon": "table",
+          "x": 0.28,
+          "y": 0.45,
+          "size": 0.8,
+          "color": "sepia",
+          "delay": 0
+        },
+        {
+          "icon": "rotary-phone",
+          "x": 0.3,
+          "y": 0.34,
+          "size": 0.32,
+          "at": "called",
+          "color": "red",
+          "count": 4,
+          "spread": 0.3,
+          "motion": "shake"
+        },
+        {
+          "icon": "person",
+          "x": 0.72,
+          "y": 0.32,
+          "size": 0.85,
+          "at": "Hundreds",
+          "count": 2,
+          "spread": 0.15
+        },
+        {
+          "icon": "walk",
+          "x": 0.2,
+          "y": 0.82,
+          "size": 1.0,
+          "path": [
+            [
+              1.3,
+              0.82
+            ],
+            [
+              0.2,
+              0.82
+            ]
+          ],
+          "at": "BBC"
+        },
+        {
+          "icon": "flower-pot",
+          "x": 0.62,
+          "y": 0.8,
+          "size": 0.45,
+          "at": "grow",
+          "color": "sepia"
+        },
+        {
+          "icon": "willow-tree",
+          "x": 0.84,
+          "y": 0.78,
+          "size": 0.6,
+          "at": "spaghetti",
+          "color": "gold",
+          "motion": "grow"
+        }
+      ],
+      "highlight": [
+        "Hundreds",
+        "grow",
+        "tree"
+      ],
+      "stamp": "HUNDREDS OF CALLS",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "room",
+        "time": "day",
+        "pan": "left",
+        "seed": 13,
+        "curtains": "#4a5a3a"
+      }
+    },
+    {
+      "line": "[matter-of-fact] The reported advice was simple. Place a sprig of spaghetti in a tin of tomato sauce, and hope for the best.",
+      "actors": [
+        {
+          "icon": "table",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 1.1,
+          "color": "sepia",
+          "delay": 0
+        },
+        {
+          "icon": "cooking-pot",
+          "x": 0.16,
+          "y": 0.45,
+          "size": 0.5,
+          "color": "sepia",
+          "delay": 0
+        },
+        {
+          "icon": "person",
+          "x": 0.84,
+          "y": 0.5,
+          "size": 0.95,
+          "path": [
+            [
+              1.25,
+              0.5
+            ],
+            [
+              0.84,
+              0.5
+            ]
+          ],
+          "at": "advice"
+        },
+        {
+          "icon": "noodle-ball",
+          "x": 0.5,
+          "y": 0.34,
+          "size": 0.3,
+          "at": "sprig",
+          "color": "gold",
+          "motion": "drop"
+        },
+        {
+          "icon": "opened-food-can",
+          "x": 0.5,
+          "y": 0.44,
+          "size": 0.5,
+          "at": "tin",
+          "color": "red",
+          "motion": "drop"
+        },
+        {
+          "icon": "person",
+          "x": 0.2,
+          "y": 0.88,
+          "size": 1.0,
+          "path": [
+            [
+              -0.3,
+              0.88
+            ],
+            [
+              0.2,
+              0.88
+            ]
+          ],
+          "at": "tomato"
+        },
+        {
+          "icon": "sitting-dog",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 0.5,
+          "path": [
+            [
+              1.25,
+              0.9
+            ],
+            [
+              0.8,
+              0.9
+            ]
+          ],
+          "at": "hope"
+        }
+      ],
+      "highlight": [
+        "sprig",
+        "tin",
+        "hope"
+      ],
+      "stamp": "GARDENING ADVICE",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "room",
+        "time": "dusk",
+        "pan": "in",
+        "seed": 15,
+        "curtains": "#5a2f2a",
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[ominous] But here's the part many missed. Dimbleby signed off with the date. The first of April.",
+      "actors": [
+        {
+          "icon": "tv",
+          "x": 0.5,
+          "y": 0.35,
+          "size": 1.05,
+          "color": "sepia",
+          "delay": 0
+        },
+        {
+          "icon": "sofa",
+          "x": 0.18,
+          "y": 0.72,
+          "size": 0.8,
+          "color": "sepia",
+          "delay": 0
+        },
+        {
+          "icon": "person",
+          "x": 0.16,
+          "y": 0.62,
+          "size": 0.8,
+          "delay": 0
+        },
+        {
+          "icon": "person",
+          "x": 0.86,
+          "y": 0.75,
+          "size": 0.95,
+          "path": [
+            [
+              1.3,
+              0.75
+            ],
+            [
+              0.86,
+              0.75
+            ]
+          ],
+          "at": "missed"
+        },
+        {
+          "icon": "calendar",
+          "x": 0.74,
+          "y": 0.4,
+          "size": 0.42,
+          "at": "date",
+          "color": "red",
+          "motion": "drop"
+        },
+        {
+          "icon": "jester-hat",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.4,
+          "at": "April",
+          "color": "gold",
+          "motion": "drop"
+        }
+      ],
+      "highlight": [
+        "missed",
+        "first",
+        "April"
+      ],
+      "stamp": "1 APRIL 1957",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "room",
+        "time": "night",
+        "pan": "right",
+        "seed": 17,
+        "curtains": "#3a2a4a",
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] A cameraman had it all hung on laurel trees by a Swiss lake. Raw strands dried out. Cooked ones slid off.",
+      "actors": [
+        {
+          "icon": "fruit-tree",
+          "x": 0.2,
+          "y": 0.55,
+          "size": 1.05,
+          "color": "sepia",
+          "delay": 0
+        },
+        {
+          "icon": "fruit-tree",
+          "x": 0.8,
+          "y": 0.58,
+          "size": 1.1,
+          "color": "sepia",
+          "delay": 0
+        },
+        {
+          "icon": "film-projector",
+          "x": 0.5,
+          "y": 0.78,
+          "size": 0.6,
+          "at": "cameraman",
+          "color": "ink"
+        },
+        {
+          "icon": "walk",
+          "x": 0.36,
+          "y": 0.82,
+          "size": 0.95,
+          "path": [
+            [
+              -0.3,
+              0.82
+            ],
+            [
+              0.36,
+              0.82
+            ]
+          ],
+          "at": "cameraman"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.68,
+          "y": 0.75,
+          "size": 0.9,
+          "path": [
+            [
+              1.25,
+              0.75
+            ],
+            [
+              0.68,
+              0.75
+            ]
+          ],
+          "at": "hung"
+        },
+        {
+          "icon": "cooking-pot",
+          "x": 0.14,
+          "y": 0.92,
+          "size": 0.4,
+          "at": "Raw",
+          "color": "sepia"
+        },
+        {
+          "icon": "noodle-ball",
+          "x": 0.82,
+          "y": 0.86,
+          "size": 0.3,
+          "at": "slid",
+          "color": "gold",
+          "count": 4,
+          "spread": 0.2,
+          "motion": "drop"
+        }
+      ],
+      "highlight": [
+        "laurel",
+        "dried",
+        "slid"
+      ],
+      "stamp": "LAKE LUGANO",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "river",
+        "time": "day",
+        "pan": "left",
+        "seed": 19,
+        "water": "clean"
+      }
+    },
+    {
+      "line": "[softly] Even the head of the BBC had to look it up. All because Britain saw spaghetti picked by hand, straight off the trees.",
+      "actors": [
+        {
+          "icon": "willow-tree",
+          "x": 0.2,
+          "y": 0.12,
+          "size": 1.0,
+          "color": "gold",
+          "delay": 0
+        },
+        {
+          "icon": "willow-tree",
+          "x": 0.82,
+          "y": 0.15,
+          "size": 1.05,
+          "color": "gold",
+          "delay": 0
+        },
+        {
+          "icon": "willow-tree",
+          "x": 0.52,
+          "y": 0.3,
+          "size": 1.25,
+          "color": "gold",
+          "delay": 0
+        },
+        {
+          "icon": "person",
+          "x": 0.2,
+          "y": 0.7,
+          "size": 1.0,
+          "path": [
+            [
+              -0.3,
+              0.7
+            ],
+            [
+              0.2,
+              0.7
+            ]
+          ],
+          "at": "head"
+        },
+        {
+          "icon": "open-book",
+          "x": 0.38,
+          "y": 0.8,
+          "size": 0.35,
+          "at": "look",
+          "color": "sepia",
+          "motion": "drop"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.7,
+          "y": 0.55,
+          "size": 0.9,
+          "path": [
+            [
+              1.25,
+              0.55
+            ],
+            [
+              0.7,
+              0.55
+            ]
+          ],
+          "at": "Britain"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.34,
+          "y": 0.45,
+          "size": 0.8,
+          "path": [
+            [
+              -0.25,
+              0.45
+            ],
+            [
+              0.34,
+              0.45
+            ]
+          ],
+          "at": "spaghetti"
+        },
+        {
+          "icon": "basket",
+          "x": 0.6,
+          "y": 0.82,
+          "size": 0.35,
+          "at": "picked",
+          "color": "gold",
+          "motion": "drop"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.88,
+          "y": 0.88,
+          "size": 1.0,
+          "path": [
+            [
+              1.3,
+              0.88
+            ],
+            [
+              0.88,
+              0.88
+            ]
+          ],
+          "at": "hand"
+        }
+      ],
+      "highlight": [
+        "head",
+        "look",
+        "trees"
+      ],
+      "stamp": "STRAIGHT OFF THE TREES",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "field",
+        "time": "dusk",
+        "pan": "in",
+        "seed": 3,
+        "fx": [
+          "glow"
+        ]
+      }
+    }
+  ]
+}
