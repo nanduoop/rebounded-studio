@@ -1,0 +1,1245 @@
+{
+  "title": "Hanoi Paid for Rat Tails. So People Farmed Rats.",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1902, Hanoi paid a cent for every rat tail. Soon, people were reportedly farming rats.",
+      "actors": [
+        {
+          "icon": "bank",
+          "x": 0.76,
+          "y": 0.08,
+          "size": 0.9,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "palm-tree",
+          "x": 0.1,
+          "y": 0.12,
+          "size": 1.0,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "table",
+          "x": 0.62,
+          "y": 0.4,
+          "size": 0.6,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.78,
+          "y": 0.42,
+          "size": 0.9,
+          "delay": 0
+        },
+        {
+          "icon": "farmer",
+          "x": 0.42,
+          "y": 0.5,
+          "size": 0.95,
+          "path": [
+            [
+              -0.25,
+              0.5
+            ],
+            [
+              0.42,
+              0.5
+            ]
+          ],
+          "at": "paid"
+        },
+        {
+          "icon": "coins",
+          "x": 0.6,
+          "y": 0.32,
+          "size": 0.26,
+          "at": "cent",
+          "color": "gold",
+          "motion": "drop"
+        },
+        {
+          "icon": "earth-worm",
+          "x": 0.68,
+          "y": 0.3,
+          "size": 0.2,
+          "at": "tail",
+          "color": "red",
+          "count": 3,
+          "spread": 0.1,
+          "motion": "drop"
+        },
+        {
+          "icon": "walk",
+          "x": 0.16,
+          "y": 0.72,
+          "size": 0.95,
+          "path": [
+            [
+              -0.3,
+              0.72
+            ],
+            [
+              0.16,
+              0.72
+            ]
+          ],
+          "at": "people",
+          "count": 2,
+          "spread": 0.2
+        },
+        {
+          "icon": "rat",
+          "x": 0.85,
+          "y": 0.92,
+          "size": 0.42,
+          "path": [
+            [
+              -0.2,
+              0.92
+            ],
+            [
+              0.85,
+              0.92
+            ]
+          ],
+          "at": "farming",
+          "count": 6,
+          "spread": 0.25
+        }
+      ],
+      "highlight": [
+        "cent",
+        "tail",
+        "farming"
+      ],
+      "stamp": "HANOI, 1902",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "city",
+        "time": "day",
+        "pan": "left",
+        "seed": 3
+      }
+    },
+    {
+      "line": "[measured] The city's French rulers had laid modern sewers. More than nine miles of dark, sheltered pipe.",
+      "actors": [
+        {
+          "icon": "fig-gent",
+          "x": 0.3,
+          "y": 0.35,
+          "size": 0.75,
+          "path": [
+            [
+              0.44,
+              0.05
+            ],
+            [
+              0.3,
+              0.35
+            ]
+          ],
+          "at": "French"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.72,
+          "y": 0.45,
+          "size": 0.85,
+          "path": [
+            [
+              1.25,
+              0.45
+            ],
+            [
+              0.72,
+              0.45
+            ]
+          ],
+          "at": "laid"
+        },
+        {
+          "icon": "straight-pipe",
+          "x": 0.82,
+          "y": 0.6,
+          "size": 0.5,
+          "at": "modern",
+          "color": "sepia"
+        },
+        {
+          "icon": "fig-navvy",
+          "x": 0.16,
+          "y": 0.75,
+          "size": 0.95,
+          "path": [
+            [
+              -0.3,
+              0.75
+            ],
+            [
+              0.16,
+              0.75
+            ]
+          ],
+          "at": "More"
+        },
+        {
+          "icon": "lantern-flame",
+          "x": 0.3,
+          "y": 0.8,
+          "size": 0.28,
+          "at": "dark",
+          "color": "gold"
+        },
+        {
+          "icon": "rat",
+          "x": 0.6,
+          "y": 0.9,
+          "size": 0.42,
+          "path": [
+            [
+              1.2,
+              0.9
+            ],
+            [
+              0.6,
+              0.9
+            ]
+          ],
+          "at": "sheltered",
+          "count": 2,
+          "spread": 0.15
+        }
+      ],
+      "highlight": [
+        "sewers",
+        "nine",
+        "miles"
+      ],
+      "stamp": "NINE MILES OF PIPE",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "sewer",
+        "time": "night",
+        "water": "sewage",
+        "pan": "in",
+        "seed": 5,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[ominous] Rats moved in and multiplied. Some even came up through the toilets of French homes.",
+      "actors": [
+        {
+          "icon": "bathtub",
+          "x": 0.74,
+          "y": 0.2,
+          "size": 0.8,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "warp-pipe",
+          "x": 0.42,
+          "y": 0.5,
+          "size": 0.6,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "rat",
+          "x": 0.12,
+          "y": 0.75,
+          "size": 0.42,
+          "path": [
+            [
+              0.42,
+              0.5
+            ],
+            [
+              0.12,
+              0.75
+            ]
+          ],
+          "at": "Rats",
+          "count": 5,
+          "spread": 0.25
+        },
+        {
+          "icon": "rat",
+          "x": 0.42,
+          "y": 0.3,
+          "size": 0.45,
+          "at": "Some",
+          "motion": "grow"
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.88,
+          "y": 0.6,
+          "size": 0.95,
+          "path": [
+            [
+              0.6,
+              0.6
+            ],
+            [
+              0.88,
+              0.6
+            ]
+          ],
+          "at": "came"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.7,
+          "y": 0.85,
+          "size": 1.0,
+          "path": [
+            [
+              1.3,
+              0.85
+            ],
+            [
+              0.7,
+              0.85
+            ]
+          ],
+          "at": "toilets"
+        },
+        {
+          "icon": "rat",
+          "x": 1.25,
+          "y": 0.95,
+          "size": 0.42,
+          "path": [
+            [
+              0.3,
+              0.95
+            ],
+            [
+              1.25,
+              0.95
+            ]
+          ],
+          "at": "French",
+          "count": 4,
+          "spread": 0.2
+        }
+      ],
+      "highlight": [
+        "multiplied",
+        "toilets"
+      ],
+      "stamp": "UP THE PIPES",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "room",
+        "time": "dusk",
+        "pan": "right",
+        "seed": 7,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[softly] Now remember, this was a time of plague. And rats were suspected of carrying it.",
+      "actors": [
+        {
+          "icon": "family-house",
+          "x": 0.2,
+          "y": 0.08,
+          "size": 0.8,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "family-house",
+          "x": 0.8,
+          "y": 0.1,
+          "size": 0.85,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.32,
+          "y": 0.45,
+          "size": 0.9,
+          "path": [
+            [
+              0.75,
+              0.45
+            ],
+            [
+              0.32,
+              0.45
+            ]
+          ],
+          "at": "remember"
+        },
+        {
+          "icon": "walk",
+          "x": 0.12,
+          "y": 0.6,
+          "size": 0.95,
+          "path": [
+            [
+              0.7,
+              0.6
+            ],
+            [
+              0.12,
+              0.6
+            ]
+          ],
+          "at": "time",
+          "count": 3,
+          "spread": 0.22
+        },
+        {
+          "icon": "fig-lady",
+          "x": 0.7,
+          "y": 0.4,
+          "size": 0.88,
+          "path": [
+            [
+              1.25,
+              0.4
+            ],
+            [
+              0.7,
+              0.4
+            ]
+          ],
+          "at": "plague"
+        },
+        {
+          "icon": "rat",
+          "x": 0.5,
+          "y": 0.9,
+          "size": 0.6,
+          "path": [
+            [
+              -0.2,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ],
+          "at": "rats"
+        },
+        {
+          "icon": "rat",
+          "x": 1.2,
+          "y": 0.8,
+          "size": 0.42,
+          "path": [
+            [
+              0.2,
+              0.8
+            ],
+            [
+              1.2,
+              0.8
+            ]
+          ],
+          "at": "suspected",
+          "count": 5,
+          "spread": 0.25
+        }
+      ],
+      "highlight": [
+        "plague",
+        "suspected"
+      ],
+      "stamp": "FEAR OF PLAGUE",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "city",
+        "time": "smog",
+        "pan": "left",
+        "seed": 9,
+        "fx": [
+          "smoke"
+        ]
+      }
+    },
+    {
+      "line": "[measured] So hired hunters crawled into the sewers. On one June day, they reported over twenty thousand kills.",
+      "actors": [
+        {
+          "icon": "walk",
+          "x": 0.32,
+          "y": 0.3,
+          "size": 0.75,
+          "path": [
+            [
+              -0.2,
+              0.45
+            ],
+            [
+              0.32,
+              0.3
+            ]
+          ],
+          "at": "hired"
+        },
+        {
+          "icon": "walk",
+          "x": 0.7,
+          "y": 0.4,
+          "size": 0.8,
+          "path": [
+            [
+              1.25,
+              0.55
+            ],
+            [
+              0.7,
+              0.4
+            ]
+          ],
+          "at": "hunters"
+        },
+        {
+          "icon": "lantern-flame",
+          "x": 0.46,
+          "y": 0.42,
+          "size": 0.26,
+          "at": "crawled",
+          "color": "gold"
+        },
+        {
+          "icon": "walk",
+          "x": 0.18,
+          "y": 0.7,
+          "size": 0.95,
+          "path": [
+            [
+              -0.3,
+              0.8
+            ],
+            [
+              0.18,
+              0.7
+            ]
+          ],
+          "at": "sewers"
+        },
+        {
+          "icon": "wood-stick",
+          "x": 0.36,
+          "y": 0.72,
+          "size": 0.4,
+          "at": "June",
+          "color": "sepia"
+        },
+        {
+          "icon": "rat",
+          "x": 0.52,
+          "y": 0.1,
+          "size": 0.4,
+          "path": [
+            [
+              0.5,
+              0.9
+            ],
+            [
+              0.52,
+              0.1
+            ]
+          ],
+          "at": "day",
+          "count": 8,
+          "spread": 0.3
+        },
+        {
+          "icon": "basket",
+          "x": 0.8,
+          "y": 0.85,
+          "size": 0.5,
+          "at": "reported",
+          "motion": "drop",
+          "color": "sepia"
+        }
+      ],
+      "highlight": [
+        "hunters",
+        "twenty",
+        "thousand"
+      ],
+      "stamp": "OVER 20,000 IN ONE DAY",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "sewer",
+        "time": "night",
+        "water": "sewage",
+        "pan": "in",
+        "seed": 11,
+        "fx": [
+          "fumes"
+        ]
+      }
+    },
+    {
+      "line": "[softly] It still wasn't enough. So the public got a cent per tail. Just the tail. Nobody at city hall wanted the bodies.",
+      "actors": [
+        {
+          "icon": "bank",
+          "x": 0.76,
+          "y": 0.08,
+          "size": 0.95,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "palm-tree",
+          "x": 0.1,
+          "y": 0.12,
+          "size": 1.0,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "table",
+          "x": 0.6,
+          "y": 0.42,
+          "size": 0.7,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "walk",
+          "x": 0.2,
+          "y": 0.5,
+          "size": 0.9,
+          "path": [
+            [
+              -0.3,
+              0.5
+            ],
+            [
+              0.2,
+              0.5
+            ]
+          ],
+          "at": "public",
+          "count": 3,
+          "spread": 0.22
+        },
+        {
+          "icon": "coins",
+          "x": 0.52,
+          "y": 0.33,
+          "size": 0.25,
+          "at": "cent",
+          "color": "gold",
+          "motion": "drop"
+        },
+        {
+          "icon": "earth-worm",
+          "x": 0.66,
+          "y": 0.32,
+          "size": 0.2,
+          "at": "tail",
+          "color": "red",
+          "count": 4,
+          "spread": 0.12,
+          "motion": "drop"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.8,
+          "y": 0.45,
+          "size": 0.92,
+          "path": [
+            [
+              0.68,
+              0.45
+            ],
+            [
+              0.8,
+              0.45
+            ]
+          ],
+          "at": "Nobody",
+          "pose": "nose"
+        },
+        {
+          "icon": "farmer",
+          "x": 0.3,
+          "y": 0.85,
+          "size": 1.0,
+          "path": [
+            [
+              -0.3,
+              0.85
+            ],
+            [
+              0.3,
+              0.85
+            ]
+          ],
+          "at": "wanted"
+        },
+        {
+          "icon": "full-wood-bucket",
+          "x": 0.48,
+          "y": 0.86,
+          "size": 0.36,
+          "at": "bodies",
+          "color": "sepia"
+        }
+      ],
+      "highlight": [
+        "cent",
+        "tail",
+        "bodies"
+      ],
+      "stamp": "TAILS ONLY, PLEASE",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "city",
+        "time": "day",
+        "pan": "left",
+        "seed": 3
+      }
+    },
+    {
+      "line": "[warm] Tails poured in. It seemed to work. Then officials noticed rats running around with no tails.",
+      "actors": [
+        {
+          "icon": "bank",
+          "x": 0.22,
+          "y": 0.06,
+          "size": 0.8,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "palm-tree",
+          "x": 0.88,
+          "y": 0.1,
+          "size": 1.0,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "basket",
+          "x": 0.26,
+          "y": 0.5,
+          "size": 0.55,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "earth-worm",
+          "x": 0.26,
+          "y": 0.36,
+          "size": 0.2,
+          "at": "Tails",
+          "color": "red",
+          "count": 6,
+          "spread": 0.14,
+          "motion": "drop"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.66,
+          "y": 0.4,
+          "size": 0.9,
+          "path": [
+            [
+              1.25,
+              0.4
+            ],
+            [
+              0.66,
+              0.4
+            ]
+          ],
+          "at": "work"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.84,
+          "y": 0.5,
+          "size": 0.92,
+          "path": [
+            [
+              1.3,
+              0.5
+            ],
+            [
+              0.84,
+              0.5
+            ]
+          ],
+          "at": "officials"
+        },
+        {
+          "icon": "rat",
+          "x": 1.2,
+          "y": 0.85,
+          "size": 0.45,
+          "path": [
+            [
+              -0.15,
+              0.85
+            ],
+            [
+              1.2,
+              0.85
+            ]
+          ],
+          "at": "rats",
+          "count": 7,
+          "spread": 0.28
+        },
+        {
+          "icon": "rat",
+          "x": 0.45,
+          "y": 0.95,
+          "size": 0.6,
+          "path": [
+            [
+              1.2,
+              0.95
+            ],
+            [
+              0.45,
+              0.95
+            ]
+          ],
+          "at": "no"
+        }
+      ],
+      "highlight": [
+        "poured",
+        "no",
+        "tails"
+      ],
+      "stamp": "WAIT A MINUTE",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "road",
+        "time": "heat",
+        "pan": "left",
+        "seed": 13,
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "line": "[matter-of-fact] But here's the part they missed. Catchers reportedly cut the tail and let the rat go. A living rat makes more rats.",
+      "actors": [
+        {
+          "icon": "hut",
+          "x": 0.8,
+          "y": 0.12,
+          "size": 0.95,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "bamboo",
+          "x": 0.1,
+          "y": 0.12,
+          "size": 0.9,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "farmer",
+          "x": 0.24,
+          "y": 0.5,
+          "size": 1.0,
+          "path": [
+            [
+              -0.25,
+              0.5
+            ],
+            [
+              0.24,
+              0.5
+            ]
+          ],
+          "at": "part"
+        },
+        {
+          "icon": "coins",
+          "x": 0.4,
+          "y": 0.6,
+          "size": 0.26,
+          "at": "Catchers",
+          "color": "gold",
+          "motion": "drop"
+        },
+        {
+          "icon": "scissors",
+          "x": 0.1,
+          "y": 0.62,
+          "size": 0.28,
+          "at": "cut",
+          "color": "sepia"
+        },
+        {
+          "icon": "rat",
+          "x": 0.58,
+          "y": 0.62,
+          "size": 0.7,
+          "path": [
+            [
+              0.36,
+              0.62
+            ],
+            [
+              0.58,
+              0.62
+            ]
+          ],
+          "at": "go"
+        },
+        {
+          "icon": "rat",
+          "x": 0.76,
+          "y": 0.88,
+          "size": 0.36,
+          "path": [
+            [
+              0.58,
+              0.65
+            ],
+            [
+              0.76,
+              0.88
+            ]
+          ],
+          "at": "makes",
+          "count": 8,
+          "spread": 0.3
+        }
+      ],
+      "highlight": [
+        "cut",
+        "living",
+        "more"
+      ],
+      "stamp": "BASIC ECONOMICS",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "field",
+        "time": "dusk",
+        "pan": "right",
+        "seed": 15,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] Inspectors reportedly found villagers outside the city breeding rats, just for the tails.",
+      "actors": [
+        {
+          "icon": "hut",
+          "x": 0.2,
+          "y": 0.1,
+          "size": 0.95,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "hut",
+          "x": 0.8,
+          "y": 0.14,
+          "size": 1.0,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "bamboo",
+          "x": 0.5,
+          "y": 0.05,
+          "size": 0.8,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 0.36,
+          "y": 0.42,
+          "size": 0.9,
+          "path": [
+            [
+              -0.25,
+              0.42
+            ],
+            [
+              0.36,
+              0.42
+            ]
+          ],
+          "at": "Inspectors"
+        },
+        {
+          "icon": "wooden-fence",
+          "x": 0.72,
+          "y": 0.5,
+          "size": 0.5,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "wooden-fence",
+          "x": 0.88,
+          "y": 0.5,
+          "size": 0.5,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "farmer",
+          "x": 0.6,
+          "y": 0.45,
+          "size": 0.95,
+          "path": [
+            [
+              0.9,
+              0.45
+            ],
+            [
+              0.6,
+              0.45
+            ]
+          ],
+          "at": "villagers"
+        },
+        {
+          "icon": "rat",
+          "x": 0.76,
+          "y": 0.68,
+          "size": 0.36,
+          "path": [
+            [
+              0.6,
+              0.68
+            ],
+            [
+              0.76,
+              0.68
+            ]
+          ],
+          "at": "breeding",
+          "count": 7,
+          "spread": 0.25
+        },
+        {
+          "icon": "walk",
+          "x": 0.2,
+          "y": 0.88,
+          "size": 1.0,
+          "path": [
+            [
+              -0.3,
+              0.88
+            ],
+            [
+              0.2,
+              0.88
+            ]
+          ],
+          "at": "outside"
+        },
+        {
+          "icon": "basket",
+          "x": 0.4,
+          "y": 0.92,
+          "size": 0.45,
+          "at": "just",
+          "motion": "drop",
+          "color": "sepia"
+        },
+        {
+          "icon": "earth-worm",
+          "x": 0.4,
+          "y": 0.84,
+          "size": 0.2,
+          "at": "tails",
+          "color": "red",
+          "count": 4,
+          "spread": 0.1,
+          "motion": "drop"
+        }
+      ],
+      "highlight": [
+        "breeding",
+        "tails"
+      ],
+      "stamp": "THE RAT FARMS",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "field",
+        "time": "day",
+        "pan": "left",
+        "seed": 17
+      }
+    },
+    {
+      "line": "[calm] The reward was scrapped. The rats stayed. All because Hanoi paid a cent for every rat tail.",
+      "actors": [
+        {
+          "icon": "bank",
+          "x": 0.76,
+          "y": 0.08,
+          "size": 0.9,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "palm-tree",
+          "x": 0.1,
+          "y": 0.12,
+          "size": 1.0,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "table",
+          "x": 0.62,
+          "y": 0.4,
+          "size": 0.6,
+          "delay": 0,
+          "color": "sepia"
+        },
+        {
+          "icon": "fig-gent",
+          "x": 1.25,
+          "y": 0.42,
+          "size": 0.9,
+          "path": [
+            [
+              0.78,
+              0.42
+            ],
+            [
+              1.25,
+              0.42
+            ]
+          ],
+          "at": "scrapped"
+        },
+        {
+          "icon": "rat",
+          "x": 0.3,
+          "y": 0.6,
+          "size": 0.42,
+          "path": [
+            [
+              -0.2,
+              0.6
+            ],
+            [
+              0.3,
+              0.6
+            ]
+          ],
+          "at": "rats",
+          "count": 5,
+          "spread": 0.25
+        },
+        {
+          "icon": "rat",
+          "x": 0.62,
+          "y": 0.3,
+          "size": 0.4,
+          "at": "stayed",
+          "motion": "grow"
+        },
+        {
+          "icon": "farmer",
+          "x": 0.2,
+          "y": 0.85,
+          "size": 1.0,
+          "path": [
+            [
+              -0.3,
+              0.85
+            ],
+            [
+              0.2,
+              0.85
+            ]
+          ],
+          "at": "Hanoi"
+        },
+        {
+          "icon": "coins",
+          "x": 0.42,
+          "y": 0.88,
+          "size": 0.26,
+          "at": "cent",
+          "color": "gold",
+          "motion": "drop"
+        },
+        {
+          "icon": "rat",
+          "x": 0.8,
+          "y": 0.92,
+          "size": 0.42,
+          "path": [
+            [
+              1.25,
+              0.92
+            ],
+            [
+              0.8,
+              0.92
+            ]
+          ],
+          "at": "every",
+          "count": 6,
+          "spread": 0.25
+        }
+      ],
+      "highlight": [
+        "scrapped",
+        "stayed",
+        "tail"
+      ],
+      "stamp": "RATS 1, CITY HALL 0",
+      "stampAt": 0.2,
+      "set": {
+        "landmark": false,
+        "kind": "city",
+        "time": "dusk",
+        "pan": "left",
+        "seed": 3,
+        "fx": [
+          "glow"
+        ]
+      }
+    }
+  ]
+}
