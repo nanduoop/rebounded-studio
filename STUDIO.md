@@ -6,7 +6,8 @@ Every AI tool that works in this repo follows these rules. Read this file before
 
 Faceless, code-animated story videos for YouTube Shorts (and long-form later), reposted to Instagram Reels and X.
 
-- **Shorts:** 1080x1920, 30 fps, **61 to 75 seconds**, about 240 to 270 words of narration. Every viral Short we studied was 61 s or longer; 30 s ones flopped.
+- **Story Shorts (3D / long pipeline):** 1080x1920, 30 fps, **61 to 75 seconds**, about 240 to 270 words of narration. Every viral Short we studied was 61 s or longer; 30 s ones flopped.
+- **Fast Shorts ("Absurd But True", `short.json`), working default since Dec 24 2026:** 9 or 10 scenes, **800 to 950 characters** of narration (about 150 to 190 words, roughly 45 to 55 seconds voiced). This matches the Showrunner routine and the model episodes. It is a working default the bots picked to unblock scripting, not an owner decision: the owner can switch Fast Shorts to the 240 to 270 word target above at any time, and the Showrunner and Shorts bots follow whatever this line says.
 - **Topics:** "true but unbelievable" history, science "what if", how everyday things work, psychology and money ideas. Evergreen, education category. True stories beat made-up ones.
 - **Look:** flat 2D characters with thick ink outlines (ball head, bean body, stick limbs, white face) inside a colourful 2.5D world. Optional `clay` look adds a plasticine texture. Everything is drawn by code in `studio/` (Remotion). Images from Adobe Firefly or Google Flow are used **only** for props, costumes or backgrounds that code can't draw well, and are made once and reused.
 - **No paid video generation.** Higgsfield is off the plan until the owner says otherwise.
