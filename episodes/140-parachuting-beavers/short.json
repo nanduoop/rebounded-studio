@@ -1,0 +1,1397 @@
+{
+ "title": "Idaho Dropped 76 Beavers Out of Planes",
+ "series": "ABSURD BUT TRUE",
+ "style": "ink",
+ "scenes": [
+  {
+   "line": "[calm] In 1948, Idaho put 76 beavers into wooden boxes, and dropped them out of planes.",
+   "actors": [
+    {
+     "icon": "pine-tree",
+     "x": 0.08,
+     "y": 0.06,
+     "size": 1.0,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "pine-tree",
+     "x": 0.92,
+     "y": 0.08,
+     "size": 1.05,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "pine-tree",
+     "x": 0.74,
+     "y": 0.02,
+     "size": 0.75,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "airplane",
+     "x": 1.3,
+     "y": 0.0,
+     "size": 0.85,
+     "path": [
+      [
+       -0.25,
+       0.0
+      ],
+      [
+       1.3,
+       0.0
+      ]
+     ],
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "beaver",
+     "x": 0.24,
+     "y": 0.85,
+     "size": 0.5,
+     "path": [
+      [
+       -0.2,
+       0.9
+      ],
+      [
+       0.24,
+       0.85
+      ]
+     ],
+     "at": "76",
+     "count": 3,
+     "spread": 0.2
+    },
+    {
+     "icon": "parachute",
+     "x": 0.3,
+     "y": 0.5,
+     "size": 0.7,
+     "path": [
+      [
+       0.34,
+       0.0
+      ],
+      [
+       0.3,
+       0.5
+      ]
+     ],
+     "at": "wooden",
+     "color": "red"
+    },
+    {
+     "icon": "wooden-crate",
+     "x": 0.3,
+     "y": 0.6,
+     "size": 0.29,
+     "path": [
+      [
+       0.34,
+       0.1
+      ],
+      [
+       0.3,
+       0.6
+      ]
+     ],
+     "at": "wooden",
+     "color": "sepia"
+    },
+    {
+     "icon": "parachute",
+     "x": 0.66,
+     "y": 0.62,
+     "size": 0.8,
+     "path": [
+      [
+       0.62,
+       0.0
+      ],
+      [
+       0.66,
+       0.62
+      ]
+     ],
+     "at": "dropped",
+     "color": "red"
+    },
+    {
+     "icon": "wooden-crate",
+     "x": 0.66,
+     "y": 0.72,
+     "size": 0.34,
+     "path": [
+      [
+       0.62,
+       0.1
+      ],
+      [
+       0.66,
+       0.72
+      ]
+     ],
+     "at": "dropped",
+     "color": "sepia"
+    },
+    {
+     "icon": "parachute",
+     "x": 0.84,
+     "y": 0.3,
+     "size": 0.6,
+     "path": [
+      [
+       0.86,
+       0.0
+      ],
+      [
+       0.84,
+       0.3
+      ]
+     ],
+     "at": "planes",
+     "color": "red"
+    },
+    {
+     "icon": "wooden-crate",
+     "x": 0.84,
+     "y": 0.4,
+     "size": 0.25,
+     "path": [
+      [
+       0.86,
+       0.1
+      ],
+      [
+       0.84,
+       0.4
+      ]
+     ],
+     "at": "planes",
+     "color": "sepia"
+    }
+   ],
+   "highlight": [
+    "76",
+    "beavers",
+    "dropped"
+   ],
+   "stamp": "IDAHO, 1948",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "field",
+    "time": "day",
+    "pan": "left",
+    "seed": 3,
+    "landmark": false
+   }
+  },
+  {
+   "line": "[measured] It began with a housing boom. People built homes by the water near McCall, where beavers already lived.",
+   "actors": [
+    {
+     "icon": "pine-tree",
+     "x": 0.5,
+     "y": 0.0,
+     "size": 0.8,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "pine-tree",
+     "x": 0.94,
+     "y": 0.05,
+     "size": 1.0,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "wood-cabin",
+     "x": 0.2,
+     "y": 0.1,
+     "size": 0.8,
+     "at": "housing",
+     "motion": "grow",
+     "color": "sepia"
+    },
+    {
+     "icon": "wood-cabin",
+     "x": 0.74,
+     "y": 0.16,
+     "size": 0.85,
+     "at": "homes",
+     "motion": "grow",
+     "color": "sepia"
+    },
+    {
+     "icon": "jeep",
+     "x": 0.3,
+     "y": 0.45,
+     "size": 0.7,
+     "path": [
+      [
+       -0.3,
+       0.45
+      ],
+      [
+       0.3,
+       0.45
+      ]
+     ],
+     "at": "boom"
+    },
+    {
+     "icon": "walk",
+     "x": 0.7,
+     "y": 0.5,
+     "size": 0.85,
+     "path": [
+      [
+       1.25,
+       0.5
+      ],
+      [
+       0.7,
+       0.5
+      ]
+     ],
+     "at": "people",
+     "count": 2,
+     "spread": 0.18
+    },
+    {
+     "icon": "wood-pile",
+     "x": 0.7,
+     "y": 0.88,
+     "size": 0.55,
+     "at": "water",
+     "color": "sepia"
+    },
+    {
+     "icon": "beaver",
+     "x": 0.42,
+     "y": 0.92,
+     "size": 0.6,
+     "path": [
+      [
+       1.2,
+       0.92
+      ],
+      [
+       0.42,
+       0.92
+      ]
+     ],
+     "at": "Beavers"
+    }
+   ],
+   "highlight": [
+    "housing",
+    "boom",
+    "beavers"
+   ],
+   "stamp": "McCALL, IDAHO",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "river",
+    "time": "day",
+    "pan": "left",
+    "seed": 5,
+    "landmark": false
+   }
+  },
+  {
+   "line": "[warm] They chewed the trees and clogged the ditches. So the state chose to move them somewhere wilder.",
+   "actors": [
+    {
+     "icon": "pine-tree",
+     "x": 0.12,
+     "y": 0.08,
+     "size": 1.0,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "wood-cabin",
+     "x": 0.8,
+     "y": 0.1,
+     "size": 0.85,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "logging",
+     "x": 0.36,
+     "y": 0.4,
+     "size": 0.6,
+     "at": "chewed",
+     "color": "sepia"
+    },
+    {
+     "icon": "beaver",
+     "x": 0.2,
+     "y": 0.5,
+     "size": 0.6,
+     "path": [
+      [
+       -0.2,
+       0.5
+      ],
+      [
+       0.2,
+       0.5
+      ]
+     ],
+     "at": "They"
+    },
+    {
+     "icon": "log",
+     "x": 0.62,
+     "y": 0.6,
+     "size": 0.45,
+     "at": "trees",
+     "motion": "drop",
+     "color": "sepia"
+    },
+    {
+     "icon": "wood-pile",
+     "x": 0.76,
+     "y": 0.85,
+     "size": 0.55,
+     "at": "clogged",
+     "motion": "drop",
+     "color": "sepia"
+    },
+    {
+     "icon": "beaver",
+     "x": 0.58,
+     "y": 0.9,
+     "size": 0.55,
+     "path": [
+      [
+       0.3,
+       0.9
+      ],
+      [
+       0.58,
+       0.9
+      ]
+     ],
+     "at": "ditches",
+     "count": 2,
+     "spread": 0.14
+    },
+    {
+     "icon": "person",
+     "x": 0.84,
+     "y": 0.45,
+     "size": 0.95,
+     "path": [
+      [
+       1.25,
+       0.45
+      ],
+      [
+       0.84,
+       0.45
+      ]
+     ],
+     "at": "state"
+    }
+   ],
+   "highlight": [
+    "chewed",
+    "clogged",
+    "wilder"
+   ],
+   "stamp": "BAD NEIGHBOURS",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "field",
+    "time": "day",
+    "pan": "left",
+    "seed": 7,
+    "landmark": false
+   }
+  },
+  {
+   "line": "[softly] Now remember, it was days by packhorse. And horses turned spooky under a struggling, odorous pair of live beavers.",
+   "actors": [
+    {
+     "icon": "forest",
+     "x": 0.16,
+     "y": 0.04,
+     "size": 0.9,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "forest",
+     "x": 0.86,
+     "y": 0.06,
+     "size": 0.95,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "walk",
+     "x": 0.24,
+     "y": 0.55,
+     "size": 0.95,
+     "path": [
+      [
+       -0.3,
+       0.55
+      ],
+      [
+       0.24,
+       0.55
+      ]
+     ],
+     "at": "days"
+    },
+    {
+     "icon": "horse-head",
+     "x": 0.52,
+     "y": 0.5,
+     "size": 0.85,
+     "path": [
+      [
+       -0.25,
+       0.5
+      ],
+      [
+       0.52,
+       0.5
+      ]
+     ],
+     "at": "packhorse",
+     "color": "sepia"
+    },
+    {
+     "icon": "horse-head",
+     "x": 0.82,
+     "y": 0.42,
+     "size": 0.75,
+     "at": "spooky",
+     "motion": "shake",
+     "color": "sepia"
+    },
+    {
+     "icon": "wooden-crate",
+     "x": 0.42,
+     "y": 0.82,
+     "size": 0.5,
+     "at": "struggling",
+     "motion": "shake",
+     "color": "sepia"
+    },
+    {
+     "icon": "beaver",
+     "x": 0.72,
+     "y": 0.9,
+     "size": 0.5,
+     "path": [
+      [
+       0.45,
+       0.86
+      ],
+      [
+       0.72,
+       0.9
+      ]
+     ],
+     "at": "live",
+     "count": 2,
+     "spread": 0.16
+    }
+   ],
+   "highlight": [
+    "spooky",
+    "struggling",
+    "odorous"
+   ],
+   "stamp": "THE OLD WAY",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "field",
+    "time": "dusk",
+    "pan": "left",
+    "seed": 9,
+    "landmark": false,
+    "fx": [
+     "stink"
+    ]
+   }
+  },
+  {
+   "line": "[measured] Elmo Heter, of Fish and Game, had another idea. The war had left plenty of spare parachutes.",
+   "actors": [
+    {
+     "icon": "wooden-crate",
+     "x": 0.86,
+     "y": 0.12,
+     "size": 0.7,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "table",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.75,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "person",
+     "x": 0.24,
+     "y": 0.5,
+     "size": 1.0,
+     "path": [
+      [
+       -0.25,
+       0.5
+      ],
+      [
+       0.24,
+       0.5
+      ]
+     ],
+     "at": "Game"
+    },
+    {
+     "icon": "light-bulb",
+     "x": 0.24,
+     "y": 0.02,
+     "size": 0.32,
+     "at": "idea",
+     "motion": "float",
+     "color": "gold"
+    },
+    {
+     "icon": "walk",
+     "x": 0.78,
+     "y": 0.55,
+     "size": 0.95,
+     "path": [
+      [
+       1.3,
+       0.55
+      ],
+      [
+       0.78,
+       0.55
+      ]
+     ],
+     "at": "left"
+    },
+    {
+     "icon": "parachute",
+     "x": 0.5,
+     "y": 0.28,
+     "size": 0.45,
+     "at": "plenty",
+     "motion": "drop",
+     "color": "red"
+    },
+    {
+     "icon": "parachute",
+     "x": 0.66,
+     "y": 0.88,
+     "size": 0.5,
+     "at": "parachutes",
+     "motion": "drop",
+     "color": "red",
+     "count": 3,
+     "spread": 0.3
+    }
+   ],
+   "highlight": [
+    "idea",
+    "spare",
+    "parachutes"
+   ],
+   "stamp": "ELMO HETER'S IDEA",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "room",
+    "time": "dusk",
+    "pan": "right",
+    "seed": 11,
+    "landmark": false,
+    "fx": [
+     "glow"
+    ]
+   }
+  },
+  {
+   "line": "[calm] He built a wooden box that stayed shut in the air, and opened when it hit the ground.",
+   "actors": [
+    {
+     "icon": "pine-tree",
+     "x": 0.08,
+     "y": 0.04,
+     "size": 0.95,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "pine-tree",
+     "x": 0.94,
+     "y": 0.06,
+     "size": 1.0,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "person",
+     "x": 0.14,
+     "y": 0.45,
+     "size": 0.9,
+     "path": [
+      [
+       -0.2,
+       0.45
+      ],
+      [
+       0.14,
+       0.45
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "airplane",
+     "x": 1.3,
+     "y": 0.0,
+     "size": 0.75,
+     "path": [
+      [
+       -0.2,
+       0.0
+      ],
+      [
+       1.3,
+       0.0
+      ]
+     ],
+     "at": "wooden",
+     "color": "sepia"
+    },
+    {
+     "icon": "parachute",
+     "x": 0.55,
+     "y": 0.45,
+     "size": 0.9,
+     "path": [
+      [
+       0.55,
+       0.0
+      ],
+      [
+       0.55,
+       0.45
+      ]
+     ],
+     "at": "box",
+     "color": "red"
+    },
+    {
+     "icon": "wooden-crate",
+     "x": 0.55,
+     "y": 0.55,
+     "size": 0.38,
+     "path": [
+      [
+       0.55,
+       0.1
+      ],
+      [
+       0.55,
+       0.55
+      ]
+     ],
+     "at": "box",
+     "color": "sepia"
+    },
+    {
+     "icon": "cardboard-box",
+     "x": 0.8,
+     "y": 0.75,
+     "size": 0.6,
+     "at": "opened",
+     "motion": "grow",
+     "color": "sepia"
+    },
+    {
+     "icon": "beaver",
+     "x": 0.42,
+     "y": 0.88,
+     "size": 0.55,
+     "path": [
+      [
+       0.76,
+       0.82
+      ],
+      [
+       0.42,
+       0.88
+      ]
+     ],
+     "at": "hit"
+    }
+   ],
+   "highlight": [
+    "shut",
+    "open",
+    "ground"
+   ],
+   "stamp": "OPENS ON IMPACT",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "field",
+    "time": "day",
+    "pan": "left",
+    "seed": 13,
+    "landmark": false,
+    "fx": [
+     "dust"
+    ]
+   }
+  },
+  {
+   "line": "[warm] His test pilot was an old beaver called Geronimo. They dropped him. Then again. And again.",
+   "actors": [
+    {
+     "icon": "control-tower",
+     "x": 0.88,
+     "y": 0.06,
+     "size": 0.95,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "beaver",
+     "x": 0.22,
+     "y": 0.8,
+     "size": 0.8,
+     "path": [
+      [
+       -0.25,
+       0.8
+      ],
+      [
+       0.22,
+       0.8
+      ]
+     ],
+     "at": "test"
+    },
+    {
+     "icon": "airplane",
+     "x": 1.3,
+     "y": 0.0,
+     "size": 0.8,
+     "path": [
+      [
+       -0.2,
+       0.0
+      ],
+      [
+       1.3,
+       0.0
+      ]
+     ],
+     "at": "Geronimo",
+     "color": "sepia"
+    },
+    {
+     "icon": "person",
+     "x": 0.84,
+     "y": 0.45,
+     "size": 0.9,
+     "path": [
+      [
+       1.25,
+       0.45
+      ],
+      [
+       0.84,
+       0.45
+      ]
+     ],
+     "at": "old"
+    },
+    {
+     "icon": "parachute",
+     "x": 0.4,
+     "y": 0.4,
+     "size": 0.75,
+     "path": [
+      [
+       0.4,
+       0.0
+      ],
+      [
+       0.4,
+       0.4
+      ]
+     ],
+     "at": "dropped",
+     "color": "red"
+    },
+    {
+     "icon": "wooden-crate",
+     "x": 0.4,
+     "y": 0.5,
+     "size": 0.32,
+     "path": [
+      [
+       0.4,
+       0.1
+      ],
+      [
+       0.4,
+       0.5
+      ]
+     ],
+     "at": "dropped",
+     "color": "sepia"
+    },
+    {
+     "icon": "parachute",
+     "x": 0.62,
+     "y": 0.55,
+     "size": 0.75,
+     "path": [
+      [
+       0.62,
+       0.0
+      ],
+      [
+       0.62,
+       0.55
+      ]
+     ],
+     "at": "Then",
+     "color": "red"
+    },
+    {
+     "icon": "wooden-crate",
+     "x": 0.62,
+     "y": 0.65,
+     "size": 0.32,
+     "path": [
+      [
+       0.62,
+       0.1
+      ],
+      [
+       0.62,
+       0.65
+      ]
+     ],
+     "at": "Then",
+     "color": "sepia"
+    },
+    {
+     "icon": "parachute",
+     "x": 0.2,
+     "y": 0.35,
+     "size": 0.7,
+     "path": [
+      [
+       0.2,
+       0.0
+      ],
+      [
+       0.2,
+       0.35
+      ]
+     ],
+     "at": "And",
+     "color": "red"
+    },
+    {
+     "icon": "wooden-crate",
+     "x": 0.2,
+     "y": 0.45,
+     "size": 0.29,
+     "path": [
+      [
+       0.2,
+       0.1
+      ],
+      [
+       0.2,
+       0.45
+      ]
+     ],
+     "at": "And",
+     "color": "sepia"
+    }
+   ],
+   "highlight": [
+    "Geronimo",
+    "again"
+   ],
+   "stamp": "TEST PILOT: GERONIMO",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "field",
+    "time": "heat",
+    "pan": "left",
+    "seed": 15,
+    "landmark": false
+   }
+  },
+  {
+   "line": "[softly] But here's the best part. Every time they came to fetch him, Geronimo crawled back into his box.",
+   "actors": [
+    {
+     "icon": "control-tower",
+     "x": 0.88,
+     "y": 0.06,
+     "size": 0.95,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "parachute",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 0.6,
+     "delay": 0,
+     "color": "red",
+     "motion": "tilt"
+    },
+    {
+     "icon": "cardboard-box",
+     "x": 0.7,
+     "y": 0.72,
+     "size": 0.85,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "person",
+     "x": 0.2,
+     "y": 0.5,
+     "size": 1.0,
+     "path": [
+      [
+       -0.3,
+       0.5
+      ],
+      [
+       0.2,
+       0.5
+      ]
+     ],
+     "at": "came"
+    },
+    {
+     "icon": "walk",
+     "x": 0.06,
+     "y": 0.62,
+     "size": 0.95,
+     "path": [
+      [
+       -0.35,
+       0.62
+      ],
+      [
+       0.06,
+       0.62
+      ]
+     ],
+     "at": "fetch"
+    },
+    {
+     "icon": "beaver",
+     "x": 0.68,
+     "y": 0.8,
+     "size": 0.75,
+     "path": [
+      [
+       0.3,
+       0.88
+      ],
+      [
+       0.34,
+       0.88
+      ],
+      [
+       0.68,
+       0.8
+      ]
+     ],
+     "delay": 0
+    }
+   ],
+   "highlight": [
+    "crawled",
+    "back",
+    "box"
+   ],
+   "stamp": "READY FOR TAKEOFF",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "field",
+    "time": "heat",
+    "pan": "left",
+    "seed": 15,
+    "landmark": false
+   }
+  },
+  {
+   "line": "[measured] His reward was the first flight out, with three young females. In all, 75 of 76 beavers survived.",
+   "actors": [
+    {
+     "icon": "forest",
+     "x": 0.14,
+     "y": 0.04,
+     "size": 0.95,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "forest",
+     "x": 0.88,
+     "y": 0.05,
+     "size": 0.95,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "airplane",
+     "x": 1.3,
+     "y": 0.0,
+     "size": 0.85,
+     "path": [
+      [
+       -0.2,
+       0.0
+      ],
+      [
+       1.3,
+       0.0
+      ]
+     ],
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "parachute",
+     "x": 0.26,
+     "y": 0.45,
+     "size": 0.75,
+     "path": [
+      [
+       0.3,
+       0.0
+      ],
+      [
+       0.26,
+       0.45
+      ]
+     ],
+     "at": "first",
+     "color": "red"
+    },
+    {
+     "icon": "wooden-crate",
+     "x": 0.26,
+     "y": 0.55,
+     "size": 0.32,
+     "path": [
+      [
+       0.3,
+       0.1
+      ],
+      [
+       0.26,
+       0.55
+      ]
+     ],
+     "at": "first",
+     "color": "sepia"
+    },
+    {
+     "icon": "parachute",
+     "x": 0.72,
+     "y": 0.4,
+     "size": 0.75,
+     "path": [
+      [
+       0.7,
+       0.0
+      ],
+      [
+       0.72,
+       0.4
+      ]
+     ],
+     "at": "three",
+     "color": "red"
+    },
+    {
+     "icon": "wooden-crate",
+     "x": 0.72,
+     "y": 0.5,
+     "size": 0.32,
+     "path": [
+      [
+       0.7,
+       0.1
+      ],
+      [
+       0.72,
+       0.5
+      ]
+     ],
+     "at": "three",
+     "color": "sepia"
+    },
+    {
+     "icon": "beaver",
+     "x": 0.5,
+     "y": 0.7,
+     "size": 0.65,
+     "path": [
+      [
+       0.3,
+       0.65
+      ],
+      [
+       0.5,
+       0.7
+      ]
+     ],
+     "at": "flight"
+    },
+    {
+     "icon": "beaver",
+     "x": 0.78,
+     "y": 0.72,
+     "size": 0.5,
+     "path": [
+      [
+       1.2,
+       0.72
+      ],
+      [
+       0.78,
+       0.72
+      ]
+     ],
+     "at": "young",
+     "count": 3,
+     "spread": 0.2
+    },
+    {
+     "icon": "beaver",
+     "x": 0.5,
+     "y": 0.94,
+     "size": 0.5,
+     "path": [
+      [
+       -0.25,
+       0.94
+      ],
+      [
+       0.5,
+       0.94
+      ]
+     ],
+     "at": "76",
+     "count": 6,
+     "spread": 0.28
+    }
+   ],
+   "highlight": [
+    "first",
+    "75",
+    "survived"
+   ],
+   "stamp": "CHAMBERLAIN BASIN",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "field",
+    "time": "dusk",
+    "pan": "left",
+    "seed": 17,
+    "landmark": false,
+    "fx": [
+     "glow"
+    ]
+   }
+  },
+  {
+   "line": "[calm] A year later, they had dams, homes and families. All because Idaho put 76 beavers into wooden boxes.",
+   "actors": [
+    {
+     "icon": "pine-tree",
+     "x": 0.08,
+     "y": 0.06,
+     "size": 1.0,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "pine-tree",
+     "x": 0.92,
+     "y": 0.08,
+     "size": 1.05,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "pine-tree",
+     "x": 0.74,
+     "y": 0.02,
+     "size": 0.75,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "wood-pile",
+     "x": 0.7,
+     "y": 0.42,
+     "size": 0.75,
+     "at": "dams",
+     "motion": "grow",
+     "color": "sepia"
+    },
+    {
+     "icon": "beaver",
+     "x": 0.4,
+     "y": 0.6,
+     "size": 0.65,
+     "path": [
+      [
+       -0.2,
+       0.6
+      ],
+      [
+       0.4,
+       0.6
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "log",
+     "x": 0.86,
+     "y": 0.6,
+     "size": 0.4,
+     "at": "homes",
+     "motion": "drop",
+     "color": "sepia"
+    },
+    {
+     "icon": "beaver",
+     "x": 0.32,
+     "y": 0.88,
+     "size": 0.4,
+     "path": [
+      [
+       -0.2,
+       0.88
+      ],
+      [
+       0.32,
+       0.88
+      ]
+     ],
+     "at": "families",
+     "count": 5,
+     "spread": 0.24
+    },
+    {
+     "icon": "airplane",
+     "x": 1.2,
+     "y": 0.0,
+     "size": 0.85,
+     "path": [
+      [
+       -0.25,
+       0.0
+      ],
+      [
+       1.2,
+       0.0
+      ]
+     ],
+     "at": "Idaho",
+     "color": "sepia"
+    },
+    {
+     "icon": "parachute",
+     "x": 0.52,
+     "y": 0.35,
+     "size": 0.65,
+     "path": [
+      [
+       0.5,
+       0.0
+      ],
+      [
+       0.52,
+       0.35
+      ]
+     ],
+     "at": "76",
+     "color": "red"
+    },
+    {
+     "icon": "wooden-crate",
+     "x": 0.52,
+     "y": 0.45,
+     "size": 0.27,
+     "path": [
+      [
+       0.5,
+       0.1
+      ],
+      [
+       0.52,
+       0.45
+      ]
+     ],
+     "at": "76",
+     "color": "sepia"
+    },
+    {
+     "icon": "wooden-crate",
+     "x": 0.78,
+     "y": 0.9,
+     "size": 0.5,
+     "at": "wooden",
+     "motion": "drop",
+     "color": "sepia"
+    }
+   ],
+   "highlight": [
+    "dams",
+    "families",
+    "76"
+   ],
+   "stamp": "ONE YEAR LATER",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "field",
+    "time": "day",
+    "pan": "left",
+    "seed": 3,
+    "landmark": false
+   }
+  }
+ ]
+}
