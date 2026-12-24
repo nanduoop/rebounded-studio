@@ -1,0 +1,1077 @@
+{
+ "title": "The Army Whose Tanks Were Full of Air",
+ "series": "ABSURD BUT TRUE",
+ "style": "ink",
+ "scenes": [
+  {
+   "line": "[calm] In March 1945, an American army rolled up to the Rhine. Its tanks were full of air.",
+   "actors": [
+    {
+     "icon": "tank",
+     "x": 0.72,
+     "y": 0.3,
+     "size": 0.75,
+     "path": [
+      [
+       -0.3,
+       0.3
+      ],
+      [
+       0.72,
+       0.3
+      ]
+     ],
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "truck",
+     "x": 0.3,
+     "y": 0.42,
+     "size": 0.75,
+     "path": [
+      [
+       -0.6,
+       0.42
+      ],
+      [
+       0.3,
+       0.42
+      ]
+     ],
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "jeep",
+     "x": 0.86,
+     "y": 0.6,
+     "size": 0.6,
+     "path": [
+      [
+       -0.3,
+       0.6
+      ],
+      [
+       0.86,
+       0.6
+      ]
+     ],
+     "at": "rolled",
+     "color": "sepia"
+    },
+    {
+     "icon": "person",
+     "x": 0.16,
+     "y": 0.72,
+     "size": 0.95,
+     "path": [
+      [
+       -0.25,
+       0.72
+      ],
+      [
+       0.16,
+       0.72
+      ]
+     ],
+     "at": "army",
+     "count": 3,
+     "spread": 0.2
+    },
+    {
+     "icon": "tank",
+     "x": 0.56,
+     "y": 0.88,
+     "size": 0.95,
+     "at": "tanks",
+     "color": "sepia",
+     "motion": "grow"
+    }
+   ],
+   "highlight": [
+    "Rhine",
+    "tanks",
+    "air"
+   ],
+   "stamp": "THE RHINE, MARCH 1945",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "river",
+    "time": "dusk",
+    "water": "clean",
+    "pan": "left",
+    "seed": 3
+   }
+  },
+  {
+   "line": "[measured] They were the Ghost Army. Eleven hundred men, many of them artists, with one job: fool the Germans.",
+   "actors": [
+    {
+     "icon": "barracks-tent",
+     "x": 0.14,
+     "y": 0.06,
+     "size": 0.9,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "barracks-tent",
+     "x": 0.86,
+     "y": 0.08,
+     "size": 0.95,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "walk",
+     "x": 0.3,
+     "y": 0.4,
+     "size": 0.85,
+     "path": [
+      [
+       -0.35,
+       0.4
+      ],
+      [
+       0.3,
+       0.4
+      ]
+     ],
+     "at": "They",
+     "count": 6,
+     "spread": 0.32
+    },
+    {
+     "icon": "person",
+     "x": 0.7,
+     "y": 0.62,
+     "size": 0.95,
+     "path": [
+      [
+       1.25,
+       0.62
+      ],
+      [
+       0.7,
+       0.62
+      ]
+     ],
+     "at": "artists"
+    },
+    {
+     "icon": "large-paint-brush",
+     "x": 0.84,
+     "y": 0.66,
+     "size": 0.4,
+     "at": "artists",
+     "color": "red"
+    },
+    {
+     "icon": "tank",
+     "x": 0.42,
+     "y": 0.85,
+     "size": 0.8,
+     "at": "job",
+     "color": "sepia",
+     "motion": "grow"
+    },
+    {
+     "icon": "walk",
+     "x": 0.12,
+     "y": 0.9,
+     "size": 1.0,
+     "path": [
+      [
+       -0.3,
+       0.9
+      ],
+      [
+       0.12,
+       0.9
+      ]
+     ],
+     "at": "fool"
+    }
+   ],
+   "highlight": [
+    "Ghost",
+    "artists",
+    "fool"
+   ],
+   "stamp": "THE GHOST ARMY",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "field",
+    "time": "day",
+    "pan": "left",
+    "seed": 5
+   }
+  },
+  {
+   "line": "[warm] Compressors blew up rubber tanks that weighed 93 pounds. A real Sherman weighed about forty tons.",
+   "actors": [
+    {
+     "icon": "camping-tent",
+     "x": 0.1,
+     "y": 0.06,
+     "size": 0.75,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "wooden-crate",
+     "x": 0.16,
+     "y": 0.6,
+     "size": 0.42,
+     "delay": 0,
+     "color": "sepia",
+     "motion": "shake"
+    },
+    {
+     "icon": "person",
+     "x": 0.3,
+     "y": 0.55,
+     "size": 0.95,
+     "path": [
+      [
+       -0.2,
+       0.55
+      ],
+      [
+       0.3,
+       0.55
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "tank",
+     "x": 0.6,
+     "y": 0.3,
+     "size": 0.7,
+     "at": "blew",
+     "color": "sepia",
+     "motion": "grow"
+    },
+    {
+     "icon": "tank",
+     "x": 0.62,
+     "y": 0.72,
+     "size": 0.95,
+     "at": "rubber",
+     "color": "sepia",
+     "motion": "grow"
+    },
+    {
+     "icon": "person",
+     "x": 0.88,
+     "y": 0.82,
+     "size": 1.0,
+     "path": [
+      [
+       1.25,
+       0.82
+      ],
+      [
+       0.88,
+       0.82
+      ]
+     ],
+     "at": "93"
+    },
+    {
+     "icon": "truck",
+     "x": 0.84,
+     "y": 0.08,
+     "size": 0.6,
+     "path": [
+      [
+       1.35,
+       0.08
+      ],
+      [
+       0.84,
+       0.08
+      ]
+     ],
+     "at": "real",
+     "color": "sepia"
+    }
+   ],
+   "highlight": [
+    "rubber",
+    "93",
+    "forty"
+   ],
+   "stamp": "93 POUNDS EACH",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "field",
+    "time": "day",
+    "pan": "right",
+    "seed": 7
+   }
+  },
+  {
+   "line": "[softly] Now remember, they had to look heavy. In 1944, two Frenchmen saw four soldiers lift a tank.",
+   "actors": [
+    {
+     "icon": "oak",
+     "x": 0.9,
+     "y": 0.04,
+     "size": 0.95,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "barracks-tent",
+     "x": 0.12,
+     "y": 0.04,
+     "size": 0.8,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "person",
+     "x": 0.62,
+     "y": 0.5,
+     "size": 0.85,
+     "delay": 0,
+     "count": 4,
+     "spread": 0.3
+    },
+    {
+     "icon": "tank",
+     "x": 0.62,
+     "y": 0.2,
+     "size": 1.0,
+     "delay": 0,
+     "color": "sepia",
+     "path": [
+      [
+       0.62,
+       0.52
+      ],
+      [
+       0.62,
+       0.52
+      ],
+      [
+       0.62,
+       0.2
+      ]
+     ]
+    },
+    {
+     "icon": "cycling",
+     "x": 0.3,
+     "y": 0.85,
+     "size": 0.85,
+     "path": [
+      [
+       -0.3,
+       0.85
+      ],
+      [
+       0.3,
+       0.85
+      ]
+     ],
+     "at": "Frenchmen"
+    },
+    {
+     "icon": "cycling",
+     "x": 0.08,
+     "y": 0.94,
+     "size": 0.85,
+     "path": [
+      [
+       -0.55,
+       0.94
+      ],
+      [
+       0.08,
+       0.94
+      ]
+     ],
+     "at": "two"
+    }
+   ],
+   "highlight": [
+    "heavy",
+    "four",
+    "lift"
+   ],
+   "stamp": "FRANCE, SUMMER 1944",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "field",
+    "time": "heat",
+    "pan": "left",
+    "seed": 9
+   }
+  },
+  {
+   "line": "[warm] They stared at Arthur Shilstone, looking for answers. He said, \"The Americans are very strong.\"",
+   "actors": [
+    {
+     "icon": "oak",
+     "x": 0.9,
+     "y": 0.04,
+     "size": 0.95,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "barracks-tent",
+     "x": 0.12,
+     "y": 0.04,
+     "size": 0.8,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "person",
+     "x": 0.7,
+     "y": 0.28,
+     "size": 0.75,
+     "delay": 0,
+     "count": 4,
+     "spread": 0.26
+    },
+    {
+     "icon": "tank",
+     "x": 0.7,
+     "y": 0.05,
+     "size": 0.85,
+     "delay": 0,
+     "color": "sepia",
+     "motion": "float"
+    },
+    {
+     "icon": "cycling",
+     "x": 0.16,
+     "y": 0.7,
+     "size": 0.85,
+     "delay": 0,
+     "motion": "tilt"
+    },
+    {
+     "icon": "person",
+     "x": 0.36,
+     "y": 0.8,
+     "size": 0.95,
+     "path": [
+      [
+       0.2,
+       0.8
+      ],
+      [
+       0.36,
+       0.8
+      ]
+     ],
+     "at": "stared"
+    },
+    {
+     "icon": "person",
+     "x": 0.7,
+     "y": 0.85,
+     "size": 1.05,
+     "path": [
+      [
+       1.25,
+       0.85
+      ],
+      [
+       0.7,
+       0.85
+      ]
+     ],
+     "at": "Arthur"
+    }
+   ],
+   "highlight": [
+    "answers",
+    "very",
+    "strong"
+   ],
+   "stamp": "ARTHUR SHILSTONE",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "field",
+    "time": "heat",
+    "pan": "left",
+    "seed": 9
+   }
+  },
+  {
+   "line": "[measured] Next came sound. Giant speakers on half-tracks played recordings of an army, heard up to 15 miles away.",
+   "actors": [
+    {
+     "icon": "pine-tree",
+     "x": 0.1,
+     "y": 0.05,
+     "size": 0.95,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "pine-tree",
+     "x": 0.92,
+     "y": 0.04,
+     "size": 0.9,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "truck",
+     "x": 0.34,
+     "y": 0.55,
+     "size": 0.95,
+     "path": [
+      [
+       -0.35,
+       0.55
+      ],
+      [
+       0.34,
+       0.55
+      ]
+     ],
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "speaker",
+     "x": 0.34,
+     "y": 0.3,
+     "size": 0.5,
+     "at": "Giant",
+     "color": "gold",
+     "motion": "grow"
+    },
+    {
+     "icon": "sound-waves",
+     "x": 0.7,
+     "y": 0.35,
+     "size": 0.6,
+     "at": "played",
+     "color": "gold",
+     "motion": "float"
+    },
+    {
+     "icon": "person",
+     "x": 0.14,
+     "y": 0.85,
+     "size": 0.95,
+     "path": [
+      [
+       -0.25,
+       0.85
+      ],
+      [
+       0.14,
+       0.85
+      ]
+     ],
+     "at": "recordings"
+    },
+    {
+     "icon": "sound-waves",
+     "x": 0.9,
+     "y": 0.15,
+     "size": 0.4,
+     "at": "heard",
+     "color": "gold",
+     "motion": "float"
+    },
+    {
+     "icon": "walk",
+     "x": 0.7,
+     "y": 0.85,
+     "size": 0.95,
+     "path": [
+      [
+       0.4,
+       0.85
+      ],
+      [
+       0.7,
+       0.85
+      ]
+     ],
+     "at": "army",
+     "count": 2,
+     "spread": 0.16
+    }
+   ],
+   "highlight": [
+    "sound",
+    "speakers",
+    "15"
+   ],
+   "stamp": "HEARD 15 MILES AWAY",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "battle",
+    "time": "night",
+    "pan": "left",
+    "seed": 11,
+    "fx": [
+     "smoke"
+    ]
+   }
+  },
+  {
+   "line": "[measured] They wore fake badges, and went drinking in town, leaking false information.",
+   "actors": [
+    {
+     "icon": "table",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 0.85,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "person",
+     "x": 0.26,
+     "y": 0.42,
+     "size": 0.95,
+     "path": [
+      [
+       -0.2,
+       0.42
+      ],
+      [
+       0.26,
+       0.42
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "rank-3",
+     "x": 0.26,
+     "y": 0.3,
+     "size": 0.22,
+     "at": "fake",
+     "color": "gold",
+     "motion": "grow"
+    },
+    {
+     "icon": "person",
+     "x": 0.74,
+     "y": 0.42,
+     "size": 0.95,
+     "path": [
+      [
+       1.25,
+       0.42
+      ],
+      [
+       0.74,
+       0.42
+      ]
+     ],
+     "at": "They"
+    },
+    {
+     "icon": "rank-3",
+     "x": 0.74,
+     "y": 0.3,
+     "size": 0.22,
+     "at": "badges",
+     "color": "red",
+     "motion": "grow"
+    },
+    {
+     "icon": "beer-stein",
+     "x": 0.44,
+     "y": 0.3,
+     "size": 0.28,
+     "at": "drinking",
+     "color": "gold",
+     "motion": "drop"
+    },
+    {
+     "icon": "wine-bottle",
+     "x": 0.58,
+     "y": 0.3,
+     "size": 0.3,
+     "at": "town",
+     "color": "red",
+     "motion": "drop"
+    },
+    {
+     "icon": "spy",
+     "x": 0.88,
+     "y": 0.85,
+     "size": 0.8,
+     "path": [
+      [
+       1.3,
+       0.85
+      ],
+      [
+       0.88,
+       0.85
+      ]
+     ],
+     "at": "leaking"
+    },
+    {
+     "icon": "walk",
+     "x": 0.18,
+     "y": 0.88,
+     "size": 1.0,
+     "path": [
+      [
+       -0.25,
+       0.88
+      ],
+      [
+       0.18,
+       0.88
+      ]
+     ],
+     "at": "false"
+    }
+   ],
+   "highlight": [
+    "fake",
+    "drinking",
+    "false"
+   ],
+   "stamp": "FAKE BADGES, LOOSE TALK",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "room",
+    "time": "night",
+    "pan": "right",
+    "seed": 13,
+    "fx": [
+     "glow",
+     "smoke"
+    ]
+   }
+  },
+  {
+   "line": "[ominous] Then came the Rhine. Eleven hundred men had to pass for two divisions. More than 30,000 soldiers.",
+   "actors": [
+    {
+     "icon": "barracks-tent",
+     "x": 0.12,
+     "y": 0.05,
+     "size": 0.8,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "barracks-tent",
+     "x": 0.88,
+     "y": 0.06,
+     "size": 0.8,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "person",
+     "x": 0.3,
+     "y": 0.35,
+     "size": 0.75,
+     "path": [
+      [
+       -0.3,
+       0.35
+      ],
+      [
+       0.3,
+       0.35
+      ]
+     ],
+     "at": "Eleven",
+     "count": 4,
+     "spread": 0.25
+    },
+    {
+     "icon": "tank",
+     "x": 0.72,
+     "y": 0.4,
+     "size": 0.8,
+     "at": "pass",
+     "color": "sepia",
+     "motion": "grow"
+    },
+    {
+     "icon": "walk",
+     "x": 0.6,
+     "y": 0.65,
+     "size": 0.85,
+     "path": [
+      [
+       -0.4,
+       0.65
+      ],
+      [
+       0.6,
+       0.65
+      ]
+     ],
+     "at": "two",
+     "count": 6,
+     "spread": 0.32
+    },
+    {
+     "icon": "walk",
+     "x": 0.4,
+     "y": 0.9,
+     "size": 0.85,
+     "path": [
+      [
+       1.4,
+       0.9
+      ],
+      [
+       0.4,
+       0.9
+      ]
+     ],
+     "at": "30",
+     "count": 8,
+     "spread": 0.36
+    }
+   ],
+   "highlight": [
+    "two",
+    "divisions",
+    "30,000"
+   ],
+   "stamp": "PRETEND TO BE 30,000",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "river",
+    "time": "dusk",
+    "water": "clean",
+    "pan": "left",
+    "seed": 15,
+    "fx": [
+     "smoke"
+    ]
+   }
+  },
+  {
+   "line": "[measured] Rubber vehicles filled the fields. The real army crossed elsewhere, with little resistance.",
+   "actors": [
+    {
+     "icon": "tank",
+     "x": 0.16,
+     "y": 0.1,
+     "size": 0.6,
+     "delay": 0,
+     "color": "sepia",
+     "motion": "grow"
+    },
+    {
+     "icon": "truck",
+     "x": 0.44,
+     "y": 0.12,
+     "size": 0.6,
+     "at": "rubber",
+     "color": "sepia",
+     "motion": "grow"
+    },
+    {
+     "icon": "tank",
+     "x": 0.8,
+     "y": 0.1,
+     "size": 0.65,
+     "at": "vehicles",
+     "color": "sepia",
+     "motion": "grow"
+    },
+    {
+     "icon": "jeep",
+     "x": 0.62,
+     "y": 0.3,
+     "size": 0.5,
+     "at": "filled",
+     "color": "sepia",
+     "motion": "grow"
+    },
+    {
+     "icon": "raft",
+     "x": 0.7,
+     "y": 0.6,
+     "size": 0.7,
+     "path": [
+      [
+       -0.3,
+       0.6
+      ],
+      [
+       0.7,
+       0.6
+      ]
+     ],
+     "at": "real",
+     "color": "sepia"
+    },
+    {
+     "icon": "person",
+     "x": 0.7,
+     "y": 0.54,
+     "size": 0.5,
+     "path": [
+      [
+       -0.3,
+       0.54
+      ],
+      [
+       0.7,
+       0.54
+      ]
+     ],
+     "at": "real",
+     "count": 3,
+     "spread": 0.12
+    },
+    {
+     "icon": "walk",
+     "x": 0.4,
+     "y": 0.9,
+     "size": 0.95,
+     "path": [
+      [
+       -0.4,
+       0.9
+      ],
+      [
+       0.4,
+       0.9
+      ]
+     ],
+     "at": "crossed",
+     "count": 5,
+     "spread": 0.26
+    }
+   ],
+   "highlight": [
+    "rubber",
+    "real",
+    "crossed"
+   ],
+   "stamp": "THE REAL CROSSING",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "river",
+    "time": "day",
+    "water": "clean",
+    "pan": "right",
+    "seed": 17
+   }
+  },
+  {
+   "line": "[calm] But here's the part few people knew. The official files stayed secret until 1996. An American army, full of air.",
+   "actors": [
+    {
+     "icon": "tank",
+     "x": 0.72,
+     "y": 0.3,
+     "size": 0.75,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "truck",
+     "x": 0.3,
+     "y": 0.42,
+     "size": 0.75,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "person",
+     "x": 0.16,
+     "y": 0.72,
+     "size": 0.95,
+     "path": [
+      [
+       -0.25,
+       0.72
+      ],
+      [
+       0.16,
+       0.72
+      ]
+     ],
+     "at": "people",
+     "count": 3,
+     "spread": 0.2
+    },
+    {
+     "icon": "strongbox",
+     "x": 0.86,
+     "y": 0.7,
+     "size": 0.55,
+     "at": "files",
+     "color": "sepia",
+     "motion": "drop"
+    },
+    {
+     "icon": "jeep",
+     "x": 0.5,
+     "y": 0.55,
+     "size": 0.55,
+     "path": [
+      [
+       -0.3,
+       0.55
+      ],
+      [
+       0.5,
+       0.55
+      ]
+     ],
+     "at": "1996",
+     "color": "sepia"
+    },
+    {
+     "icon": "tank",
+     "x": 0.54,
+     "y": 0.88,
+     "size": 0.95,
+     "at": "full",
+     "color": "sepia",
+     "motion": "grow"
+    }
+   ],
+   "highlight": [
+    "secret",
+    "1996",
+    "air"
+   ],
+   "stamp": "SECRET UNTIL 1996",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "river",
+    "time": "dusk",
+    "water": "clean",
+    "pan": "left",
+    "seed": 3
+   }
+  }
+ ]
+}
