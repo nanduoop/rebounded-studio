@@ -1,0 +1,1306 @@
+{
+ "title": "New York Rioted Over Straw Hats",
+ "series": "ABSURD BUT TRUE",
+ "style": "ink",
+ "scenes": [
+  {
+   "line": "[calm] In 1922, New Yorkers fought in the streets for days. The fight was over straw hats.",
+   "actors": [
+    {
+     "icon": "fig-mp",
+     "x": 0.2,
+     "y": 0.86,
+     "size": 0.95,
+     "path": [
+      [
+       -0.3,
+       0.86
+      ],
+      [
+       0.2,
+       0.86
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 0.2,
+     "y": 0.114,
+     "size": 0.515,
+     "path": [
+      [
+       -0.3,
+       0.114
+      ],
+      [
+       0.2,
+       0.114
+      ]
+     ],
+     "delay": 0,
+     "color": "gold"
+    },
+    {
+     "icon": "fig-mp",
+     "x": 0.62,
+     "y": 0.72,
+     "size": 0.8,
+     "path": [
+      [
+       1.3,
+       0.72
+      ],
+      [
+       0.62,
+       0.72
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 0.62,
+     "y": 0.131,
+     "size": 0.401,
+     "path": [
+      [
+       1.3,
+       0.131
+      ],
+      [
+       0.62,
+       0.131
+      ]
+     ],
+     "delay": 0,
+     "color": "gold"
+    },
+    {
+     "icon": "run",
+     "x": 0.4,
+     "y": 0.62,
+     "size": 0.62,
+     "path": [
+      [
+       1.35,
+       0.62
+      ],
+      [
+       0.4,
+       0.62
+      ]
+     ],
+     "delay": 0,
+     "count": 5,
+     "spread": 0.2
+    },
+    {
+     "icon": "run",
+     "x": 0.84,
+     "y": 0.92,
+     "size": 0.75,
+     "path": [
+      [
+       -0.3,
+       0.92
+      ],
+      [
+       0.84,
+       0.92
+      ]
+     ],
+     "at": "fought",
+     "count": 2,
+     "spread": 0.12
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 0.5,
+     "y": 0.96,
+     "size": 0.34,
+     "at": "straw",
+     "motion": "drop",
+     "count": 4,
+     "spread": 0.3,
+     "color": "gold"
+    }
+   ],
+   "highlight": [
+    "fought",
+    "days",
+    "straw"
+   ],
+   "stamp": "NEW YORK, 1922",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "city",
+    "time": "dusk",
+    "pan": "left",
+    "seed": 3,
+    "fx": [
+     "dust"
+    ]
+   }
+  },
+  {
+   "line": "[measured] Straw hats were for summer only. Wear one after September fifteenth, and boys might snatch it and stomp it flat.",
+   "actors": [
+    {
+     "icon": "fig-mp",
+     "x": 0.24,
+     "y": 0.62,
+     "size": 0.75,
+     "path": [
+      [
+       -0.4,
+       0.62
+      ],
+      [
+       0.24,
+       0.62
+      ]
+     ],
+     "delay": 0,
+     "count": 3,
+     "spread": 0.16
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 0.24,
+     "y": 0.226,
+     "size": 0.337,
+     "path": [
+      [
+       -0.4,
+       0.226
+      ],
+      [
+       0.24,
+       0.226
+      ]
+     ],
+     "delay": 0,
+     "count": 3,
+     "spread": 0.16,
+     "color": "gold"
+    },
+    {
+     "icon": "fig-mp",
+     "x": 0.82,
+     "y": 0.8,
+     "size": 0.9,
+     "path": [
+      [
+       1.3,
+       0.8
+      ],
+      [
+       0.82,
+       0.8
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 0.82,
+     "y": 0.112,
+     "size": 0.475,
+     "path": [
+      [
+       1.3,
+       0.112
+      ],
+      [
+       0.82,
+       0.112
+      ]
+     ],
+     "delay": 0,
+     "color": "gold"
+    },
+    {
+     "icon": "run",
+     "x": 0.52,
+     "y": 0.7,
+     "size": 0.62,
+     "path": [
+      [
+       1.3,
+       0.7
+      ],
+      [
+       0.52,
+       0.7
+      ]
+     ],
+     "at": "boys",
+     "count": 2,
+     "spread": 0.12
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 0.5,
+     "y": 0.98,
+     "size": 0.4,
+     "at": "snatch",
+     "motion": "drop",
+     "color": "gold"
+    },
+    {
+     "icon": "boot-stomp",
+     "x": 0.5,
+     "y": 0.88,
+     "size": 0.55,
+     "at": "stomp",
+     "motion": "drop"
+    }
+   ],
+   "highlight": [
+    "summer",
+    "fifteenth",
+    "stomp"
+   ],
+   "stamp": "THE RULE: OFF BY SEPTEMBER 15",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "road",
+    "time": "day",
+    "pan": "right",
+    "seed": 5
+   }
+  },
+  {
+   "line": "[ominous] That year, some started two days early, grabbing hats off factory workers heading home.",
+   "actors": [
+    {
+     "icon": "factory",
+     "x": 0.24,
+     "y": 0.03,
+     "size": 1.05,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "fig-mp",
+     "x": 0.3,
+     "y": 0.6,
+     "size": 0.72,
+     "path": [
+      [
+       -0.4,
+       0.6
+      ],
+      [
+       0.3,
+       0.6
+      ]
+     ],
+     "delay": 0,
+     "count": 4,
+     "spread": 0.16
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 0.3,
+     "y": 0.226,
+     "size": 0.32,
+     "path": [
+      [
+       -0.4,
+       0.226
+      ],
+      [
+       0.3,
+       0.226
+      ]
+     ],
+     "delay": 0,
+     "count": 4,
+     "spread": 0.16,
+     "color": "gold"
+    },
+    {
+     "icon": "run",
+     "x": 0.66,
+     "y": 0.66,
+     "size": 0.65,
+     "path": [
+      [
+       1.4,
+       0.66
+      ],
+      [
+       0.66,
+       0.66
+      ]
+     ],
+     "at": "started",
+     "count": 4,
+     "spread": 0.2
+    },
+    {
+     "icon": "fig-mp",
+     "x": 0.16,
+     "y": 0.88,
+     "size": 0.95,
+     "path": [
+      [
+       -0.3,
+       0.88
+      ],
+      [
+       0.16,
+       0.88
+      ]
+     ],
+     "at": "workers"
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 0.16,
+     "y": 0.127,
+     "size": 0.515,
+     "path": [
+      [
+       -0.3,
+       0.127
+      ],
+      [
+       0.16,
+       0.127
+      ]
+     ],
+     "at": "workers",
+     "color": "gold"
+    },
+    {
+     "icon": "run",
+     "x": 1.3,
+     "y": 0.94,
+     "size": 0.8,
+     "path": [
+      [
+       0.3,
+       0.94
+      ],
+      [
+       1.3,
+       0.94
+      ]
+     ],
+     "at": "grabbing"
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 1.38,
+     "y": 0.7,
+     "size": 0.3,
+     "path": [
+      [
+       0.38,
+       0.7
+      ],
+      [
+       1.38,
+       0.7
+      ]
+     ],
+     "at": "grabbing",
+     "color": "gold"
+    }
+   ],
+   "highlight": [
+    "early",
+    "grabbing",
+    "factory"
+   ],
+   "stamp": "SEPTEMBER 13",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "city",
+    "time": "dusk",
+    "pan": "left",
+    "seed": 7,
+    "fx": [
+     "smoke"
+    ]
+   }
+  },
+  {
+   "line": "[measured] Then they tried it on the dock workers, who hit back. The brawl stopped traffic on the Manhattan Bridge.",
+   "actors": [
+    {
+     "icon": "suspension-bridge",
+     "x": 0.5,
+     "y": 0.02,
+     "size": 1.5,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "truck",
+     "x": 0.86,
+     "y": 0.26,
+     "size": 0.55,
+     "path": [
+      [
+       1.4,
+       0.26
+      ],
+      [
+       0.86,
+       0.26
+      ]
+     ],
+     "at": "traffic",
+     "color": "sepia"
+    },
+    {
+     "icon": "truck",
+     "x": 0.6,
+     "y": 0.26,
+     "size": 0.55,
+     "path": [
+      [
+       1.3,
+       0.26
+      ],
+      [
+       0.6,
+       0.26
+      ]
+     ],
+     "at": "stopped",
+     "color": "sepia"
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.26,
+     "y": 0.66,
+     "size": 0.9,
+     "path": [
+      [
+       -0.4,
+       0.66
+      ],
+      [
+       0.26,
+       0.66
+      ]
+     ],
+     "delay": 0,
+     "count": 4,
+     "spread": 0.22
+    },
+    {
+     "icon": "run",
+     "x": 0.7,
+     "y": 0.72,
+     "size": 0.62,
+     "path": [
+      [
+       1.35,
+       0.72
+      ],
+      [
+       0.7,
+       0.72
+      ]
+     ],
+     "delay": 0,
+     "count": 4,
+     "spread": 0.2
+    },
+    {
+     "icon": "run",
+     "x": 1.35,
+     "y": 0.92,
+     "size": 0.75,
+     "path": [
+      [
+       0.6,
+       0.92
+      ],
+      [
+       1.35,
+       0.92
+      ]
+     ],
+     "at": "hit",
+     "count": 3,
+     "spread": 0.16
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.44,
+     "y": 0.92,
+     "size": 1.0,
+     "path": [
+      [
+       -0.2,
+       0.92
+      ],
+      [
+       0.44,
+       0.92
+      ]
+     ],
+     "at": "hit"
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 0.74,
+     "y": 0.97,
+     "size": 0.32,
+     "at": "brawl",
+     "motion": "drop",
+     "count": 3,
+     "spread": 0.22,
+     "color": "gold"
+    }
+   ],
+   "highlight": [
+    "dock",
+    "back",
+    "Bridge"
+   ],
+   "stamp": "MANHATTAN BRIDGE",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "river",
+    "time": "dusk",
+    "pan": "right",
+    "seed": 9,
+    "water": "clean",
+    "fx": [
+     "dust"
+    ]
+   }
+  },
+  {
+   "line": "[ominous] The next night, gangs roamed the city with long sticks. Some had nails in the end.",
+   "actors": [
+    {
+     "icon": "walk",
+     "x": 0.3,
+     "y": 0.4,
+     "size": 0.62,
+     "path": [
+      [
+       1.4,
+       0.4
+      ],
+      [
+       0.3,
+       0.4
+      ]
+     ],
+     "delay": 0,
+     "count": 6,
+     "spread": 0.26
+    },
+    {
+     "icon": "walk",
+     "x": 0.7,
+     "y": 0.62,
+     "size": 0.72,
+     "path": [
+      [
+       1.5,
+       0.62
+      ],
+      [
+       0.7,
+       0.62
+      ]
+     ],
+     "at": "gangs",
+     "count": 5,
+     "spread": 0.24
+    },
+    {
+     "icon": "spiked-bat",
+     "x": 0.24,
+     "y": 0.86,
+     "size": 0.5,
+     "at": "sticks",
+     "motion": "shake",
+     "color": "sepia"
+    },
+    {
+     "icon": "walk",
+     "x": 0.36,
+     "y": 0.9,
+     "size": 0.8,
+     "path": [
+      [
+       1.3,
+       0.9
+      ],
+      [
+       0.36,
+       0.9
+      ]
+     ],
+     "at": "roamed"
+    },
+    {
+     "icon": "spiked-bat",
+     "x": 0.74,
+     "y": 0.86,
+     "size": 0.55,
+     "at": "nails",
+     "motion": "grow",
+     "color": "sepia"
+    },
+    {
+     "icon": "walk",
+     "x": 0.86,
+     "y": 0.92,
+     "size": 0.85,
+     "path": [
+      [
+       1.3,
+       0.92
+      ],
+      [
+       0.86,
+       0.92
+      ]
+     ],
+     "at": "city"
+    }
+   ],
+   "highlight": [
+    "gangs",
+    "sticks",
+    "nails"
+   ],
+   "stamp": "SEPTEMBER 14",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "city",
+    "time": "night",
+    "pan": "left",
+    "seed": 11,
+    "fx": [
+     "smoke"
+    ]
+   }
+  },
+  {
+   "line": "[measured] One mob was said to be a thousand strong. Several men ended up in hospital.",
+   "actors": [
+    {
+     "icon": "run",
+     "x": 0.3,
+     "y": 0.2,
+     "size": 0.5,
+     "path": [
+      [
+       -0.6,
+       0.2
+      ],
+      [
+       0.3,
+       0.2
+      ]
+     ],
+     "delay": 0,
+     "count": 9,
+     "spread": 0.3
+    },
+    {
+     "icon": "run",
+     "x": 0.4,
+     "y": 0.42,
+     "size": 0.6,
+     "path": [
+      [
+       -0.6,
+       0.42
+      ],
+      [
+       0.4,
+       0.42
+      ]
+     ],
+     "at": "mob",
+     "count": 9,
+     "spread": 0.34
+    },
+    {
+     "icon": "run",
+     "x": 0.34,
+     "y": 0.68,
+     "size": 0.7,
+     "path": [
+      [
+       -0.7,
+       0.68
+      ],
+      [
+       0.34,
+       0.68
+      ]
+     ],
+     "at": "thousand",
+     "count": 8,
+     "spread": 0.34
+    },
+    {
+     "icon": "fig-mp",
+     "x": 1.35,
+     "y": 0.88,
+     "size": 0.95,
+     "path": [
+      [
+       0.62,
+       0.88
+      ],
+      [
+       1.35,
+       0.88
+      ]
+     ],
+     "at": "Several"
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 1.35,
+     "y": 0.127,
+     "size": 0.515,
+     "path": [
+      [
+       0.62,
+       0.127
+      ],
+      [
+       1.35,
+       0.127
+      ]
+     ],
+     "at": "Several",
+     "color": "gold"
+    },
+    {
+     "icon": "fig-mp",
+     "x": 1.5,
+     "y": 0.8,
+     "size": 0.85,
+     "path": [
+      [
+       0.8,
+       0.8
+      ],
+      [
+       1.5,
+       0.8
+      ]
+     ],
+     "at": "men"
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 1.5,
+     "y": 0.151,
+     "size": 0.437,
+     "path": [
+      [
+       0.8,
+       0.151
+      ],
+      [
+       1.5,
+       0.151
+      ]
+     ],
+     "at": "men",
+     "color": "gold"
+    }
+   ],
+   "highlight": [
+    "mob",
+    "thousand",
+    "hospital"
+   ],
+   "stamp": "AMSTERDAM AVENUE",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "road",
+    "time": "night",
+    "pan": "right",
+    "seed": 13,
+    "fx": [
+     "dust",
+     "glow"
+    ]
+   }
+  },
+  {
+   "line": "[warm] Hat shops stayed open late, selling felt to nervous men.",
+   "actors": [
+    {
+     "icon": "shop",
+     "x": 0.3,
+     "y": 0.14,
+     "size": 1.15,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "shop",
+     "x": 0.86,
+     "y": 0.08,
+     "size": 0.95,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "fig-mp",
+     "x": 0.42,
+     "y": 0.62,
+     "size": 0.75,
+     "path": [
+      [
+       1.5,
+       0.62
+      ],
+      [
+       0.42,
+       0.62
+      ]
+     ],
+     "delay": 0,
+     "count": 4,
+     "spread": 0.16
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 0.42,
+     "y": 0.226,
+     "size": 0.337,
+     "path": [
+      [
+       1.5,
+       0.226
+      ],
+      [
+       0.42,
+       0.226
+      ]
+     ],
+     "delay": 0,
+     "count": 4,
+     "spread": 0.16,
+     "color": "gold"
+    },
+    {
+     "icon": "fig-mp",
+     "x": -0.35,
+     "y": 0.88,
+     "size": 0.95,
+     "path": [
+      [
+       0.4,
+       0.88
+      ],
+      [
+       -0.35,
+       0.88
+      ]
+     ],
+     "at": "selling"
+    },
+    {
+     "icon": "outback-hat",
+     "x": 0.72,
+     "y": 0.94,
+     "size": 0.45,
+     "at": "felt",
+     "motion": "drop"
+    }
+   ],
+   "highlight": [
+    "shops",
+    "late",
+    "felt"
+   ],
+   "stamp": "OPEN LATE",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "city",
+    "time": "night",
+    "pan": "left",
+    "seed": 15,
+    "fx": [
+     "glow"
+    ]
+   }
+  },
+  {
+   "line": "[measured] Police caught a dozen or more. At one station, the lieutenant sent for the parents, and seven boys were spanked on the spot.",
+   "actors": [
+    {
+     "icon": "table",
+     "x": 0.78,
+     "y": 0.34,
+     "size": 0.9,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "police-badge",
+     "x": 0.78,
+     "y": 0.12,
+     "size": 0.32,
+     "delay": 0,
+     "color": "gold"
+    },
+    {
+     "icon": "fig-mp",
+     "x": 0.92,
+     "y": 0.36,
+     "size": 0.9,
+     "delay": 0
+    },
+    {
+     "icon": "person",
+     "x": 0.3,
+     "y": 0.38,
+     "size": 0.5,
+     "path": [
+      [
+       -0.4,
+       0.38
+      ],
+      [
+       0.3,
+       0.38
+      ]
+     ],
+     "delay": 0,
+     "count": 7,
+     "spread": 0.24
+    },
+    {
+     "icon": "fig-lady",
+     "x": 0.24,
+     "y": 0.84,
+     "size": 0.95,
+     "path": [
+      [
+       1.3,
+       0.84
+      ],
+      [
+       0.24,
+       0.84
+      ]
+     ],
+     "at": "parents"
+    },
+    {
+     "icon": "fig-mp",
+     "x": 0.56,
+     "y": 0.8,
+     "size": 0.95,
+     "path": [
+      [
+       1.4,
+       0.8
+      ],
+      [
+       0.56,
+       0.8
+      ]
+     ],
+     "at": "parents"
+    },
+    {
+     "icon": "fig-lady",
+     "x": 0.84,
+     "y": 0.9,
+     "size": 0.95,
+     "path": [
+      [
+       1.4,
+       0.9
+      ],
+      [
+       0.84,
+       0.9
+      ]
+     ],
+     "at": "seven"
+    },
+    {
+     "icon": "slap",
+     "x": 0.5,
+     "y": 0.96,
+     "size": 0.34,
+     "at": "spanked",
+     "color": "red",
+     "motion": "shake"
+    }
+   ],
+   "highlight": [
+    "caught",
+    "parents",
+    "spanked"
+   ],
+   "stamp": "EAST 104TH STREET STATION",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "room",
+    "time": "night",
+    "pan": "in",
+    "seed": 17,
+    "fx": [
+     "glow"
+    ]
+   }
+  },
+  {
+   "line": "[warm] Now remember, somebody had to judge all this. And the magistrate's name, for real, was Hatting.",
+   "actors": [
+    {
+     "icon": "fig-mp",
+     "x": 0.5,
+     "y": 0.3,
+     "size": 1.0,
+     "delay": 0
+    },
+    {
+     "icon": "table",
+     "x": 0.5,
+     "y": 0.44,
+     "size": 1.1,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "banging-gavel",
+     "x": 0.7,
+     "y": 0.2,
+     "size": 0.38,
+     "at": "judge",
+     "color": "sepia",
+     "motion": "shake"
+    },
+    {
+     "icon": "person",
+     "x": 0.14,
+     "y": 0.72,
+     "size": 0.6,
+     "path": [
+      [
+       -0.4,
+       0.72
+      ],
+      [
+       0.14,
+       0.72
+      ]
+     ],
+     "delay": 0,
+     "count": 4,
+     "spread": 0.16
+    },
+    {
+     "icon": "fig-mp",
+     "x": 0.84,
+     "y": 0.84,
+     "size": 0.95,
+     "path": [
+      [
+       1.3,
+       0.84
+      ],
+      [
+       0.84,
+       0.84
+      ]
+     ],
+     "at": "somebody"
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 0.84,
+     "y": 0.101,
+     "size": 0.515,
+     "path": [
+      [
+       1.3,
+       0.101
+      ],
+      [
+       0.84,
+       0.101
+      ]
+     ],
+     "at": "somebody",
+     "color": "gold"
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 0.42,
+     "y": 0.94,
+     "size": 0.55,
+     "at": "Hatting",
+     "motion": "drop",
+     "color": "gold"
+    }
+   ],
+   "highlight": [
+    "judge",
+    "name",
+    "Hatting"
+   ],
+   "stamp": "MAGISTRATE PETER A. HATTING",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "room",
+    "time": "dusk",
+    "pan": "in",
+    "seed": 19
+   }
+  },
+  {
+   "line": "[calm] He said a man could wear straw in a January snowstorm if he liked. But the next September, the hats were under attack again.",
+   "actors": [
+    {
+     "icon": "fig-mp",
+     "x": 0.24,
+     "y": 0.84,
+     "size": 0.95,
+     "path": [
+      [
+       -0.3,
+       0.84
+      ],
+      [
+       0.24,
+       0.84
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 0.24,
+     "y": 0.101,
+     "size": 0.515,
+     "path": [
+      [
+       -0.3,
+       0.101
+      ],
+      [
+       0.24,
+       0.101
+      ]
+     ],
+     "delay": 0,
+     "color": "gold"
+    },
+    {
+     "icon": "snowflake-1",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.2,
+     "at": "January",
+     "motion": "float",
+     "count": 9,
+     "spread": 0.5
+    },
+    {
+     "icon": "snowman",
+     "x": 0.84,
+     "y": 0.44,
+     "size": 0.6,
+     "at": "snowstorm",
+     "motion": "grow",
+     "color": "sepia"
+    },
+    {
+     "icon": "run",
+     "x": 0.44,
+     "y": 0.6,
+     "size": 0.62,
+     "path": [
+      [
+       1.4,
+       0.6
+      ],
+      [
+       0.44,
+       0.6
+      ]
+     ],
+     "at": "September",
+     "count": 5,
+     "spread": 0.2
+    },
+    {
+     "icon": "run",
+     "x": 0.8,
+     "y": 0.92,
+     "size": 0.75,
+     "path": [
+      [
+       1.3,
+       0.92
+      ],
+      [
+       0.8,
+       0.92
+      ]
+     ],
+     "at": "attack",
+     "count": 2,
+     "spread": 0.12
+    },
+    {
+     "icon": "skimmer-hat",
+     "x": 0.52,
+     "y": 0.97,
+     "size": 0.34,
+     "at": "again",
+     "motion": "drop",
+     "count": 4,
+     "spread": 0.3,
+     "color": "gold"
+    }
+   ],
+   "highlight": [
+    "January",
+    "snowstorm",
+    "again"
+   ],
+   "stamp": "THE NEXT SEPTEMBER",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "city",
+    "time": "dusk",
+    "pan": "left",
+    "seed": 3,
+    "fx": [
+     "dust"
+    ]
+   }
+  }
+ ]
+}
