@@ -87,5 +87,28 @@ export const PEOPLE: Record<string, CFig> = {
       ${nose ? noseArm(282, 196, "#e2cfa8", skin, 284, 118) : armSeg(-L * 0.6 - 10, 282, 192, 116, "#e2cfa8", skin, 24)}
     </g>`;
   },
+  // Princess Caraboo (1817, short 145): black turban, black gown with white muslin collar, red-and-black shawl
+  "fig-caraboo": (L, R) => {
+    const skin = SKIN[0], gown = "#34323c", shawl = "#a8323a";
+    const sway = (L - R) * 0.15;
+    return `<g>
+      <g transform="skewX(${sway})" style="transform-origin:256px 498px">
+        <path d="M256 236 C206 300 184 420 168 496 L344 496 C328 420 306 300 256 236 Z" fill="${gown}" ${st}/>
+        ${[0, 1, 2].map((i) => `<path d="M${216 + i * 40} 310 Q${210 + i * 46} 400 ${200 + i * 56} 490" stroke="#6a6676" stroke-width="4" fill="none" opacity="0.7"/>`).join("")}
+      </g>
+      <path d="M200 494 l30 0 l0 6 l-34 0 z" fill="#1a1a1e" transform="translate(${L * 0.6} 0)"/>
+      ${armSeg(-R * 0.6, 232, 192, 118, gown, skin, 24)}
+      <path d="M220 178 Q256 160 292 178 L300 268 L212 268 Z" fill="${gown}" ${st}/>
+      <path d="M204 188 Q256 168 308 188 L322 262 L262 226 L196 300 Z" fill="${shawl}" ${st}/>
+      <path d="M210 214 L262 208 M204 246 L250 226 M284 206 L312 230" stroke="${INK}" stroke-width="7" fill="none"/>
+      <path d="M226 180 Q256 158 288 180 L272 200 L240 200 Z" fill="#fbf8f0" ${st}/>
+      ${face(258, 130, 36, skin, false)}
+      <path d="M224 122 q-6 26 8 40 l8 -6 q-8 -14 -4 -32 z" fill="#2a1e16"/>
+      <path d="M212 118 Q200 58 258 50 Q318 54 306 114 Q258 92 212 118 Z" fill="#1d1d26" ${st}/>
+      <path d="M214 104 Q250 62 304 72 M224 74 Q270 72 308 102" stroke="#77738a" stroke-width="6" fill="none"/>
+      <path d="M216 106 q-28 10 -26 52 l16 -4 q0 -26 18 -36 z" fill="#1d1d26" ${st}/>
+      ${armSeg(-L * 0.6 - 10, 284, 192, 118, gown, skin, 24)}
+    </g>`;
+  },
 };
 export const peopleSvg = (name: string, L: number, R: number, pose?: string, look?: number) => PEOPLE[name]?.(L, R, pose, look);
