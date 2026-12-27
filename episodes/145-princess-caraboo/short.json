@@ -1,0 +1,1071 @@
+{
+ "title": "The Lost Princess Who Was a Cobbler's Daughter",
+ "series": "ABSURD BUT TRUE",
+ "style": "ink",
+ "scenes": [
+  {
+   "line": "[calm] In 1817, an English village took in a lost foreign princess. She was a cobbler's daughter from Devon.",
+   "actors": [
+    {
+     "icon": "house",
+     "x": 0.16,
+     "y": 0.02,
+     "size": 0.75,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "church",
+     "x": 0.46,
+     "y": 0.0,
+     "size": 0.95,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "house",
+     "x": 0.86,
+     "y": 0.03,
+     "size": 0.7,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "fig-gent",
+     "x": 0.2,
+     "y": 0.5,
+     "size": 0.72,
+     "path": [
+      [
+       0.0,
+       0.5
+      ],
+      [
+       0.2,
+       0.5
+      ]
+     ],
+     "delay": 0,
+     "count": 3,
+     "spread": 0.18
+    },
+    {
+     "icon": "farmer",
+     "x": 0.84,
+     "y": 0.46,
+     "size": 0.7,
+     "path": [
+      [
+       1.04,
+       0.46
+      ],
+      [
+       0.84,
+       0.46
+      ]
+     ],
+     "delay": 0,
+     "count": 3,
+     "spread": 0.18
+    },
+    {
+     "icon": "fig-caraboo",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 0.92,
+     "path": [
+      [
+       0.74,
+       0.86
+      ],
+      [
+       0.5,
+       0.86
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "boots",
+     "x": 0.27,
+     "y": 0.86,
+     "size": 0.36,
+     "at": "cobbler",
+     "motion": "drop",
+     "color": "sepia"
+    }
+   ],
+   "highlight": [
+    "lost",
+    "princess",
+    "Devon"
+   ],
+   "stamp": "ALMONDSBURY, 1817",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "field",
+    "time": "dusk",
+    "pan": "left",
+    "seed": 3,
+    "fx": [
+     "glow"
+    ]
+   }
+  },
+  {
+   "line": "[measured] She had walked in from nowhere, in a black turban, speaking a language nobody knew.",
+   "actors": [
+    {
+     "icon": "house",
+     "x": 0.12,
+     "y": 0.02,
+     "size": 0.8,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "house",
+     "x": 0.9,
+     "y": 0.02,
+     "size": 0.75,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "fig-caraboo",
+     "x": 0.44,
+     "y": 0.84,
+     "size": 0.95,
+     "path": [
+      [
+       0.2,
+       0.84
+      ],
+      [
+       0.44,
+       0.84
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "farmer",
+     "x": 0.74,
+     "y": 0.46,
+     "size": 0.68,
+     "path": [
+      [
+       0.94,
+       0.46
+      ],
+      [
+       0.74,
+       0.46
+      ]
+     ],
+     "delay": 0,
+     "count": 4,
+     "spread": 0.16
+    },
+    {
+     "icon": "fig-gent",
+     "x": 0.16,
+     "y": 0.42,
+     "size": 0.66,
+     "path": [
+      [
+       -0.4,
+       0.42
+      ],
+      [
+       0.16,
+       0.42
+      ]
+     ],
+     "at": "speaking",
+     "travel": 1.6,
+     "count": 3,
+     "spread": 0.16
+    },
+    {
+     "icon": "talk",
+     "x": 0.55,
+     "y": 0.02,
+     "size": 0.32,
+     "at": "language",
+     "motion": "float",
+     "color": "gold"
+    },
+    {
+     "icon": "fig-gent",
+     "x": 0.7,
+     "y": 0.9,
+     "size": 0.85,
+     "path": [
+      [
+       1.3,
+       0.9
+      ],
+      [
+       0.7,
+       0.9
+      ]
+     ],
+     "at": "nobody",
+     "travel": 1.6
+    }
+   ],
+   "highlight": [
+    "nowhere",
+    "turban",
+    "language"
+   ],
+   "stamp": "APRIL 3",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "road",
+    "time": "day",
+    "pan": "right",
+    "seed": 5,
+    "fx": [
+     "dust"
+    ]
+   }
+  },
+  {
+   "line": "[measured] At the inn, she saw a picture of a pineapple and cried out, ananas! So she must be from the tropics.",
+   "actors": [
+    {
+     "icon": "bed",
+     "x": 0.88,
+     "y": 0.14,
+     "size": 0.8,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "pineapple",
+     "x": 0.5,
+     "y": 0.0,
+     "size": 0.95,
+     "at": "pineapple",
+     "motion": "grow",
+     "color": "gold"
+    },
+    {
+     "icon": "fig-caraboo",
+     "x": 0.2,
+     "y": 0.84,
+     "size": 0.95,
+     "path": [
+      [
+       -0.04,
+       0.84
+      ],
+      [
+       0.2,
+       0.84
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "fig-gent",
+     "x": 0.74,
+     "y": 0.5,
+     "size": 0.74,
+     "path": [
+      [
+       1.4,
+       0.5
+      ],
+      [
+       0.74,
+       0.5
+      ]
+     ],
+     "at": "must",
+     "travel": 1.6,
+     "count": 3,
+     "spread": 0.18
+    },
+    {
+     "icon": "palm-tree",
+     "x": 0.66,
+     "y": 0.94,
+     "size": 0.5,
+     "at": "tropics",
+     "motion": "grow"
+    }
+   ],
+   "highlight": [
+    "pineapple",
+    "ananas",
+    "tropics"
+   ],
+   "stamp": "THE VILLAGE INN",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "room",
+    "time": "dusk",
+    "pan": "in",
+    "seed": 7,
+    "fx": [
+     "glow"
+    ]
+   }
+  },
+  {
+   "line": "[warm] Then a Portuguese sailor turned up and said he understood her perfectly.",
+   "actors": [
+    {
+     "icon": "shooner-sailboat",
+     "x": 0.3,
+     "y": 0.08,
+     "size": 0.95,
+     "path": [
+      [
+       0.02,
+       0.08
+      ],
+      [
+       0.3,
+       0.08
+      ]
+     ],
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "sailboat",
+     "x": 0.7,
+     "y": 0.05,
+     "size": 0.6,
+     "path": [
+      [
+       1.0,
+       0.05
+      ],
+      [
+       0.7,
+       0.05
+      ]
+     ],
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.6,
+     "y": 0.8,
+     "size": 0.95,
+     "path": [
+      [
+       1.3,
+       0.8
+      ],
+      [
+       0.6,
+       0.8
+      ]
+     ],
+     "at": "sailor",
+     "travel": 1.6
+    },
+    {
+     "icon": "fig-caraboo",
+     "x": 0.24,
+     "y": 0.84,
+     "size": 0.92,
+     "path": [
+      [
+       0.0,
+       0.84
+      ],
+      [
+       0.24,
+       0.84
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "fig-gent",
+     "x": 0.88,
+     "y": 0.5,
+     "size": 0.7,
+     "path": [
+      [
+       1.08,
+       0.5
+      ],
+      [
+       0.88,
+       0.5
+      ]
+     ],
+     "delay": 0,
+     "count": 4,
+     "spread": 0.18
+    },
+    {
+     "icon": "talk",
+     "x": 0.46,
+     "y": 0.2,
+     "size": 0.3,
+     "at": "understood",
+     "motion": "float",
+     "color": "gold"
+    }
+   ],
+   "highlight": [
+    "sailor",
+    "understood",
+    "perfectly"
+   ],
+   "stamp": "BRISTOL",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "river",
+    "time": "day",
+    "water": "clean",
+    "pan": "left",
+    "seed": 9
+   }
+  },
+  {
+   "line": "[ominous] She was Princess Caraboo, he said, from the island of Javasu. Pirates had stolen her, and she jumped overboard.",
+   "actors": [
+    {
+     "icon": "island",
+     "x": 0.16,
+     "y": 0.04,
+     "size": 0.6,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "shooner-sailboat",
+     "x": 0.52,
+     "y": 0.3,
+     "size": 1.3,
+     "path": [
+      [
+       0.2,
+       0.3
+      ],
+      [
+       0.52,
+       0.3
+      ]
+     ],
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "pirate-flag",
+     "x": 0.76,
+     "y": 0.04,
+     "size": 0.42,
+     "at": "Pirates",
+     "motion": "drop",
+     "color": "red"
+    },
+    {
+     "icon": "pirate-captain",
+     "x": 0.24,
+     "y": 0.44,
+     "size": 0.42,
+     "at": "stolen",
+     "color": "red"
+    },
+    {
+     "icon": "big-wave",
+     "x": 0.66,
+     "y": 0.72,
+     "size": 0.6,
+     "at": "jumped",
+     "motion": "grow"
+    },
+    {
+     "icon": "fig-caraboo",
+     "x": 0.62,
+     "y": 0.82,
+     "size": 0.7,
+     "path": [
+      [
+       0.4,
+       0.82
+      ],
+      [
+       0.62,
+       0.82
+      ]
+     ],
+     "at": "jumped",
+     "travel": 1.6
+    }
+   ],
+   "highlight": [
+    "Caraboo",
+    "Javasu",
+    "Pirates"
+   ],
+   "stamp": "THE SAILOR'S STORY",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "river",
+    "time": "night",
+    "water": "clean",
+    "pan": "right",
+    "seed": 11,
+    "fx": [
+     "glow"
+    ]
+   }
+  },
+  {
+   "line": "[softly] Now remember, there is no island of Javasu.",
+   "actors": [
+    {
+     "icon": "island",
+     "x": 1.6,
+     "y": 0.1,
+     "size": 0.95,
+     "path": [
+      [
+       0.5,
+       0.1
+      ],
+      [
+       0.52,
+       0.1
+      ],
+      [
+       1.6,
+       0.1
+      ]
+     ],
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "sailboat",
+     "x": 0.3,
+     "y": 0.3,
+     "size": 0.6,
+     "path": [
+      [
+       0.05,
+       0.3
+      ],
+      [
+       0.3,
+       0.3
+      ]
+     ],
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "spyglass",
+     "x": 0.36,
+     "y": 0.62,
+     "size": 0.36,
+     "at": "remember",
+     "color": "sepia"
+    },
+    {
+     "icon": "fig-gent",
+     "x": 0.22,
+     "y": 0.86,
+     "size": 0.92,
+     "path": [
+      [
+       -0.02,
+       0.86
+      ],
+      [
+       0.22,
+       0.86
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "fig-mp",
+     "x": 0.7,
+     "y": 0.7,
+     "size": 0.8,
+     "path": [
+      [
+       0.9,
+       0.7
+      ],
+      [
+       0.7,
+       0.7
+      ]
+     ],
+     "delay": 0,
+     "count": 3,
+     "spread": 0.18
+    }
+   ],
+   "highlight": [
+    "no",
+    "island",
+    "Javasu"
+   ],
+   "stamp": "JAVASU: NOT ON ANY MAP",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "river",
+    "time": "day",
+    "water": "clean",
+    "pan": "left",
+    "seed": 13
+   }
+  },
+  {
+   "line": "[warm] For about ten weeks, she was the star guest at the magistrate's mansion. She fenced, shot arrows, and prayed in treetops.",
+   "actors": [
+    {
+     "icon": "fig-gent",
+     "x": 0.24,
+     "y": 0.4,
+     "size": 0.62,
+     "path": [
+      [
+       0.04,
+       0.4
+      ],
+      [
+       0.24,
+       0.4
+      ]
+     ],
+     "delay": 0,
+     "count": 4,
+     "spread": 0.2
+    },
+    {
+     "icon": "fig-mp",
+     "x": 0.6,
+     "y": 0.36,
+     "size": 0.6,
+     "path": [
+      [
+       0.8,
+       0.36
+      ],
+      [
+       0.6,
+       0.36
+      ]
+     ],
+     "delay": 0,
+     "count": 3,
+     "spread": 0.16
+    },
+    {
+     "icon": "fencer",
+     "x": 0.26,
+     "y": 0.92,
+     "size": 0.8,
+     "path": [
+      [
+       -0.3,
+       0.92
+      ],
+      [
+       0.26,
+       0.92
+      ]
+     ],
+     "at": "fenced",
+     "travel": 1.6
+    },
+    {
+     "icon": "bowman",
+     "x": 0.62,
+     "y": 0.72,
+     "size": 0.68,
+     "at": "shot"
+    },
+    {
+     "icon": "fig-caraboo",
+     "x": 0.8,
+     "y": 0.0,
+     "size": 0.55,
+     "at": "prayed"
+    },
+    {
+     "icon": "fruit-tree",
+     "x": 0.8,
+     "y": 0.36,
+     "size": 0.66,
+     "delay": 0
+    }
+   ],
+   "highlight": [
+    "star",
+    "fenced",
+    "treetops"
+   ],
+   "stamp": "KNOLE PARK",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "palace",
+    "time": "day",
+    "pan": "right",
+    "seed": 15
+   }
+  },
+  {
+   "line": "[ominous] But here's the part she didn't plan for. The papers described her, and a landlady recognised her.",
+   "actors": [
+    {
+     "icon": "shop",
+     "x": 0.16,
+     "y": 0.04,
+     "size": 0.8,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "house",
+     "x": 0.86,
+     "y": 0.03,
+     "size": 0.85,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "fig-gent",
+     "x": 0.3,
+     "y": 0.42,
+     "size": 0.66,
+     "path": [
+      [
+       0.1,
+       0.42
+      ],
+      [
+       0.3,
+       0.42
+      ]
+     ],
+     "delay": 0,
+     "count": 4,
+     "spread": 0.22
+    },
+    {
+     "icon": "walk",
+     "x": 0.76,
+     "y": 0.4,
+     "size": 0.55,
+     "path": [
+      [
+       0.96,
+       0.4
+      ],
+      [
+       0.76,
+       0.4
+      ]
+     ],
+     "delay": 0,
+     "count": 3,
+     "spread": 0.18
+    },
+    {
+     "icon": "fig-lady",
+     "x": 0.32,
+     "y": 0.88,
+     "size": 1.0,
+     "path": [
+      [
+       -0.3,
+       0.88
+      ],
+      [
+       0.32,
+       0.88
+      ]
+     ],
+     "at": "landlady",
+     "travel": 1.6
+    },
+    {
+     "icon": "newspaper",
+     "x": 0.66,
+     "y": 0.8,
+     "size": 0.6,
+     "at": "papers",
+     "motion": "grow",
+     "color": "sepia"
+    }
+   ],
+   "highlight": [
+    "papers",
+    "landlady",
+    "recognised"
+   ],
+   "stamp": "BRISTOL, JUNE",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "city",
+    "time": "dusk",
+    "pan": "left",
+    "seed": 17,
+    "fx": [
+     "smoke"
+    ]
+   }
+  },
+  {
+   "line": "[calm] That was no princess. That was Mary Baker, her old lodger, who amused the children with a made-up language.",
+   "actors": [
+    {
+     "icon": "bed",
+     "x": 0.8,
+     "y": 0.12,
+     "size": 0.75,
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "fig-lady",
+     "x": 0.18,
+     "y": 0.56,
+     "size": 0.8,
+     "path": [
+      [
+       -0.06,
+       0.56
+      ],
+      [
+       0.18,
+       0.56
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "fig-caraboo",
+     "x": 0.56,
+     "y": 0.72,
+     "size": 0.86,
+     "path": [
+      [
+       0.8,
+       0.72
+      ],
+      [
+       0.56,
+       0.72
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "person",
+     "x": 0.3,
+     "y": 0.92,
+     "size": 0.42,
+     "path": [
+      [
+       -0.3,
+       0.92
+      ],
+      [
+       0.3,
+       0.92
+      ]
+     ],
+     "at": "children",
+     "travel": 1.6,
+     "count": 4,
+     "spread": 0.2,
+     "color": "sepia"
+    },
+    {
+     "icon": "person",
+     "x": 0.78,
+     "y": 0.9,
+     "size": 0.42,
+     "path": [
+      [
+       1.3,
+       0.9
+      ],
+      [
+       0.78,
+       0.9
+      ]
+     ],
+     "at": "amuse",
+     "travel": 1.6,
+     "count": 3,
+     "spread": 0.16,
+     "color": "sepia"
+    },
+    {
+     "icon": "talk",
+     "x": 0.76,
+     "y": 0.2,
+     "size": 0.3,
+     "at": "made",
+     "motion": "float",
+     "color": "gold"
+    }
+   ],
+   "highlight": [
+    "Mary",
+    "Baker",
+    "children"
+   ],
+   "stamp": "MRS NEALE'S LODGING HOUSE",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "room",
+    "time": "night",
+    "pan": "in",
+    "seed": 19,
+    "fx": [
+     "glow"
+    ]
+   }
+  },
+  {
+   "line": "[warm] The magistrate's wife helped pay her way to America. Years later, the lost princess was back, selling leeches to a hospital.",
+   "actors": [
+    {
+     "icon": "shooner-sailboat",
+     "x": 1.4,
+     "y": 0.06,
+     "size": 0.95,
+     "path": [
+      [
+       0.3,
+       0.06
+      ],
+      [
+       1.4,
+       0.06
+      ]
+     ],
+     "delay": 0,
+     "color": "sepia"
+    },
+    {
+     "icon": "hospital",
+     "x": 0.7,
+     "y": 0.02,
+     "size": 0.8,
+     "at": "Years",
+     "color": "sepia"
+    },
+    {
+     "icon": "fig-lady",
+     "x": 0.14,
+     "y": 0.56,
+     "size": 0.8,
+     "path": [
+      [
+       -0.1,
+       0.56
+      ],
+      [
+       0.14,
+       0.56
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "fig-gent",
+     "x": 0.74,
+     "y": 0.46,
+     "size": 0.7,
+     "path": [
+      [
+       0.94,
+       0.46
+      ],
+      [
+       0.74,
+       0.46
+      ]
+     ],
+     "delay": 0,
+     "count": 3,
+     "spread": 0.18
+    },
+    {
+     "icon": "fig-caraboo",
+     "x": 0.42,
+     "y": 0.86,
+     "size": 0.92,
+     "path": [
+      [
+       1.25,
+       0.86
+      ],
+      [
+       0.42,
+       0.86
+      ]
+     ],
+     "at": "lost",
+     "travel": 1.6
+    },
+    {
+     "icon": "mason-jar",
+     "x": 0.66,
+     "y": 0.9,
+     "size": 0.45,
+     "at": "selling",
+     "color": "sepia"
+    },
+    {
+     "icon": "leeching-worm",
+     "x": 0.66,
+     "y": 0.91,
+     "size": 0.2,
+     "at": "leeches",
+     "motion": "shake",
+     "color": "red"
+    }
+   ],
+   "highlight": [
+    "America",
+    "princess",
+    "leeches"
+   ],
+   "stamp": "BACK IN BRISTOL",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "river",
+    "time": "dusk",
+    "water": "clean",
+    "pan": "left",
+    "seed": 3,
+    "fx": [
+     "glow"
+    ]
+   }
+  }
+ ]
+}
