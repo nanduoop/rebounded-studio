@@ -4,7 +4,9 @@ name: Render + QC
 on:
   push:
     branches: ["**"]
-    paths: ["episodes/**/scenes.json", "studio/src/**"]
+    # The last matching pattern wins. studio/src/short/ only draws fast Shorts, which this
+    # workflow can't render, so a push that touches nothing else must not re-render an old episode.
+    paths: ["episodes/**/scenes.json", "studio/src/**", "!studio/src/short/**"]
   workflow_dispatch:
     inputs:
       episode:
