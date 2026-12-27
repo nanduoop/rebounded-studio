@@ -2,6 +2,8 @@
 // Same 512x512 box and walk-cycle signature as Figures.ts (feet on y=500, facing right, L/R leg swing in degrees),
 // so SetActor and the Thames walkers can use either. Flat vector with a thin ink outline, skin, clothes, hats,
 // a white handkerchief for the "nose" pose. `look` picks a palette so a crowd isn't all one outfit.
+import { SEA_FIGS } from "./Sea";
+
 const INK = "#1c2233";
 const SKIN = ["#f1c9a2", "#e2ad84", "#c98f66", "#f4d2b2"];
 const HAIR = ["#4a2e1c", "#2a1e16", "#7a5230", "#9a9a9a"];
@@ -30,6 +32,27 @@ const face = (cx: number, cy: number, r: number, skin: string, nose: boolean) =>
 type CFig = (L: number, R: number, pose?: string, look?: number) => string;
 
 export const PEOPLE: Record<string, CFig> = {
+  ...SEA_FIGS,
+  // 1940s sailor in tropical whites. Poses: "carry" (cut branch on the shoulder), "paint" (brush and bucket), "wave"
+  "fig-sailor": (L, R, pose, k = 0) => {
+    const skin = pick(SKIN, k), hair = pick(HAIR, k), white = pick(["#f4efe2", "#e9e6da"], k);
+    const raised = (deg: number) => armSeg(deg, 282, 192, 104, white, skin);
+    return `<g>
+      ${leg(R, 270, 326, 34, 500, "#dcd6c6", "#1a1a1e")}
+      ${leg(L, 240, 326, 34, 500, white, "#1a1a1e")}
+      ${pose === "carry" ? `<path d="M120 214 L440 150" stroke="#7a5a38" stroke-width="16" stroke-linecap="round"/>${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${130 + i * 34} ${212 - i * 7} q-46 ${i % 2 ? 54 : -70} -86 ${i % 2 ? 40 : -34} q40 ${i % 2 ? -44 : 10} 86 ${i % 2 ? -40 : 34} z" fill="${i % 2 ? "#4a7f40" : "#5f9a4a"}" ${st}/>`).join("")}` : ""}
+      ${pose === "paint" ? `<path d="M196 326 h48 l-6 50 h-36 z" fill="#8a96a0" ${st}/><path d="M196 326 h48" stroke="#8a8272" stroke-width="12"/>` : ""}
+      ${armSeg(pose === "paint" ? 4 : -R * 0.8, 230, 192, 132, white, skin)}
+      <path d="M204 184 Q256 158 308 184 L316 332 Q256 348 196 332 Z" fill="${white}" ${st}/>
+      <path d="M222 178 L256 238 L292 178 L304 196 L262 254 L250 254 L208 196 Z" fill="#2f4f8a" ${st}/>
+      <rect x="198" y="318" width="116" height="16" fill="#2c3440"/>
+      <rect x="238" y="144" width="38" height="38" rx="8" fill="${skin}" ${st}/>
+      ${face(258, 114, 40, skin, false)}
+      <path d="M220 104 q-4 26 8 40 l8 -6 q-6 -14 -2 -34 z" fill="${hair}"/>
+      <path d="M210 92 Q206 54 260 52 Q314 54 310 92 Z" fill="#fbf8f0" ${st}/><rect x="212" y="80" width="98" height="17" rx="5" fill="#23304e" ${st}/>
+      ${pose === "carry" ? raised(-128) : pose === "wave" ? raised(-150 + L * 0.8) : pose === "paint" ? `${raised(-104)}<path d="M384 214 l34 -10" stroke="#7a5a38" stroke-width="12"/><path d="M414 190 l28 -8 l8 28 l-28 8 z" fill="#8a8272" ${st}/>` : armSeg(-L * 0.8 - 8, 282, 192, 132, white, skin)}
+    </g>`;
+  },
   // Victorian gentleman: top hat, frock coat, waistcoat, cravat, striped trousers, cane
   "fig-gent": (L, R, pose, k = 0) => {
     const skin = pick(SKIN, k), hair = pick(HAIR, k + 1), coat = pick(COATS, k), nose = pose === "nose";

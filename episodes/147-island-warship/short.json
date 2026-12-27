@@ -1,0 +1,714 @@
+{
+ "title": "The Warship That Pretended to Be an Island",
+ "series": "ABSURD BUT TRUE",
+ "style": "ink",
+ "scenes": [
+  {
+   "line": "[calm] In 1942, a Dutch warship crossed enemy waters by pretending to be an island.",
+   "actors": [
+    {
+     "icon": "fig-warplanes",
+     "x": 0.8,
+     "y": 0.0,
+     "size": 1.16,
+     "delay": 0,
+     "path": [
+      [
+       -0.2,
+       0.0
+      ],
+      [
+       0.8,
+       0.0
+      ]
+     ]
+    },
+    {
+     "icon": "fig-island-ship",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.4,
+     "delay": 0,
+     "path": [
+      [
+       0.36,
+       0.5
+      ],
+      [
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "highlight": [
+    "warship",
+    "enemy",
+    "island"
+   ],
+   "stamp": "JAVA SEA, 1942",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "sea",
+    "time": "day",
+    "pan": "left",
+    "seed": 3
+   }
+  },
+  {
+   "line": "[ominous] Java was falling to Japan. The Abraham Crijnssen, a small minesweeper, was ordered to run for Australia.",
+   "actors": [
+    {
+     "icon": "fig-minesweeper",
+     "x": 0.5,
+     "y": 0.28,
+     "size": 1.35,
+     "delay": 0,
+     "path": [
+      [
+       0.42,
+       0.28
+      ],
+      [
+       0.5,
+       0.28
+      ]
+     ]
+    },
+    {
+     "icon": "fig-sailor",
+     "x": 0.4,
+     "y": 0.78,
+     "size": 0.72,
+     "delay": 0,
+     "path": [
+      [
+       0.05,
+       0.78
+      ],
+      [
+       0.4,
+       0.78
+      ]
+     ],
+     "count": 3,
+     "spread": 0.2
+    },
+    {
+     "icon": "fig-sailor",
+     "x": 0.68,
+     "y": 0.94,
+     "size": 0.8,
+     "delay": 0,
+     "path": [
+      [
+       0.3,
+       0.94
+      ],
+      [
+       0.68,
+       0.94
+      ]
+     ],
+     "count": 2,
+     "spread": 0.16
+    }
+   ],
+   "highlight": [
+    "falling",
+    "minesweeper",
+    "Australia"
+   ],
+   "stamp": "SURABAYA, 1942",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "sea",
+    "time": "dusk",
+    "pan": "right",
+    "seed": 5,
+    "shore": true,
+    "coast": "java",
+    "isles": 0,
+    "fx": [
+     "smoke",
+     "glow"
+    ]
+   }
+  },
+  {
+   "line": "[measured] It was slow, with only light guns. And Japanese planes ruled the sky.",
+   "actors": [
+    {
+     "icon": "fig-minesweeper",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.55,
+     "delay": 0,
+     "path": [
+      [
+       0.4,
+       0.5
+      ],
+      [
+       0.5,
+       0.5
+      ]
+     ]
+    },
+    {
+     "icon": "fig-warplanes",
+     "x": 0.75,
+     "y": 0.0,
+     "size": 1.16,
+     "path": [
+      [
+       -0.35,
+       0.0
+      ],
+      [
+       0.75,
+       0.0
+      ]
+     ],
+     "at": "planes",
+     "travel": 2.4
+    },
+    {
+     "icon": "fig-warplanes",
+     "x": 0.4,
+     "y": 0.12,
+     "size": 0.725,
+     "path": [
+      [
+       -0.3,
+       0.12
+      ],
+      [
+       0.4,
+       0.12
+      ]
+     ],
+     "at": "ruled",
+     "travel": 1.8
+    }
+   ],
+   "highlight": [
+    "slow",
+    "planes",
+    "sky"
+   ],
+   "stamp": "NOWHERE TO HIDE",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "sea",
+    "time": "day",
+    "pan": "left",
+    "seed": 7,
+    "isles": 1
+   }
+  },
+  {
+   "line": "[calm] So the crew went ashore, cut down trees, and covered the ship in branches.",
+   "actors": [
+    {
+     "icon": "fig-minesweeper",
+     "x": 0.5,
+     "y": 0.36,
+     "size": 1.3,
+     "delay": 0
+    },
+    {
+     "icon": "fig-ship-foliage",
+     "x": 0.5,
+     "y": 0.36,
+     "size": 1.3,
+     "at": "covered",
+     "motion": "grow"
+    },
+    {
+     "icon": "fig-sailor",
+     "x": 0.36,
+     "y": 0.76,
+     "size": 0.72,
+     "delay": 0,
+     "path": [
+      [
+       0.02,
+       0.76
+      ],
+      [
+       0.36,
+       0.76
+      ]
+     ],
+     "count": 3,
+     "spread": 0.2,
+     "pose": "carry"
+    },
+    {
+     "icon": "fig-sailor",
+     "x": 0.74,
+     "y": 0.94,
+     "size": 0.8,
+     "delay": 0,
+     "path": [
+      [
+       0.34,
+       0.94
+      ],
+      [
+       0.74,
+       0.94
+      ]
+     ],
+     "count": 2,
+     "spread": 0.18,
+     "pose": "carry"
+    }
+   ],
+   "highlight": [
+    "ashore",
+    "trees",
+    "branches"
+   ],
+   "stamp": "THE PLAN",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "sea",
+    "time": "day",
+    "pan": "right",
+    "seed": 9,
+    "shore": true,
+    "isles": 2
+   }
+  },
+  {
+   "line": "[measured] Whatever still showed, they painted to look like rock.",
+   "actors": [
+    {
+     "icon": "fig-minesweeper",
+     "x": 0.5,
+     "y": 0.24,
+     "size": 1.35,
+     "delay": 0
+    },
+    {
+     "icon": "fig-ship-foliage",
+     "x": 0.5,
+     "y": 0.24,
+     "size": 1.35,
+     "delay": 0
+    },
+    {
+     "icon": "fig-ship-rocks",
+     "x": 0.5,
+     "y": 0.24,
+     "size": 1.35,
+     "at": "painted"
+    },
+    {
+     "icon": "fig-ship-foliage",
+     "x": 0.5,
+     "y": 0.24,
+     "size": 1.35,
+     "at": "painted"
+    },
+    {
+     "icon": "fig-sailor",
+     "x": 0.13,
+     "y": 0.76,
+     "size": 0.7,
+     "delay": 0,
+     "path": [
+      [
+       -0.05,
+       0.76
+      ],
+      [
+       0.13,
+       0.76
+      ]
+     ],
+     "pose": "paint"
+    },
+    {
+     "icon": "fig-sailor",
+     "x": 0.5,
+     "y": 0.98,
+     "size": 0.62,
+     "delay": 0,
+     "path": [
+      [
+       0.4,
+       0.98
+      ],
+      [
+       0.5,
+       0.98
+      ]
+     ],
+     "pose": "paint"
+    },
+    {
+     "icon": "fig-sailor",
+     "x": 0.86,
+     "y": 0.78,
+     "size": 0.7,
+     "delay": 0,
+     "path": [
+      [
+       1.0,
+       0.78
+      ],
+      [
+       0.86,
+       0.78
+      ]
+     ],
+     "pose": "carry"
+    }
+   ],
+   "highlight": [
+    "painted",
+    "rock"
+   ],
+   "stamp": "INSTANT CLIFFS",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "sea",
+    "time": "day",
+    "pan": "left",
+    "seed": 11,
+    "shore": true,
+    "isles": 1
+   }
+  },
+  {
+   "line": "[softly] Now remember, there was one small problem. Islands do not move.",
+   "actors": [
+    {
+     "icon": "fig-island-ship",
+     "x": 0.6,
+     "y": 0.5,
+     "size": 1.2,
+     "delay": 0,
+     "path": [
+      [
+       0.2,
+       0.5
+      ],
+      [
+       0.6,
+       0.5
+      ]
+     ]
+    },
+    {
+     "icon": "fig-warplanes",
+     "x": 0.6,
+     "y": 0.0,
+     "size": 1.16,
+     "path": [
+      [
+       -0.3,
+       0.0
+      ],
+      [
+       0.6,
+       0.0
+      ]
+     ],
+     "at": "problem",
+     "travel": 2.6
+    }
+   ],
+   "highlight": [
+    "problem",
+    "islands",
+    "move"
+   ],
+   "stamp": "SMALL PROBLEM",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "sea",
+    "time": "day",
+    "pan": "right",
+    "seed": 13,
+    "isles": 2
+   }
+  },
+  {
+   "line": "[measured] So all day it sat perfectly still, close to shore, being an island. Every day, the crew cut fresh leaves.",
+   "actors": [
+    {
+     "icon": "fig-island-ship",
+     "x": 0.5,
+     "y": 0.36,
+     "size": 1.3,
+     "delay": 0
+    },
+    {
+     "icon": "fig-warplanes",
+     "x": 1.3,
+     "y": 0.0,
+     "size": 1.16,
+     "delay": 0,
+     "path": [
+      [
+       -0.3,
+       0.0
+      ],
+      [
+       1.3,
+       0.0
+      ]
+     ]
+    },
+    {
+     "icon": "fig-sailor",
+     "x": 0.34,
+     "y": 0.8,
+     "size": 0.74,
+     "path": [
+      [
+       -0.2,
+       0.8
+      ],
+      [
+       0.34,
+       0.8
+      ]
+     ],
+     "count": 3,
+     "spread": 0.2,
+     "pose": "carry",
+     "at": "crew",
+     "travel": 1.8
+    },
+    {
+     "icon": "fig-sailor",
+     "x": 0.72,
+     "y": 0.94,
+     "size": 0.78,
+     "path": [
+      [
+       1.2,
+       0.94
+      ],
+      [
+       0.72,
+       0.94
+      ]
+     ],
+     "pose": "carry",
+     "at": "crew",
+     "travel": 1.8
+    }
+   ],
+   "highlight": [
+    "still",
+    "island",
+    "fresh"
+   ],
+   "stamp": "BY DAY: ISLAND",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "sea",
+    "time": "day",
+    "pan": "left",
+    "seed": 15,
+    "shore": true,
+    "isles": 2
+   }
+  },
+  {
+   "line": "[ominous] Then night fell. And the island quietly sailed away.",
+   "actors": [
+    {
+     "icon": "fig-island-ship",
+     "x": 0.56,
+     "y": 0.5,
+     "size": 1.35,
+     "delay": 0,
+     "path": [
+      [
+       0.32,
+       0.5
+      ],
+      [
+       0.56,
+       0.5
+      ]
+     ],
+     "pose": "night"
+    }
+   ],
+   "highlight": [
+    "night",
+    "quietly",
+    "sailed"
+   ],
+   "stamp": "BY NIGHT: WARSHIP",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "sea",
+    "time": "night",
+    "pan": "right",
+    "seed": 17,
+    "isles": 2
+   }
+  },
+  {
+   "line": "[ominous] But here's the part that stays with you. Two of its sister ships left Java too. Neither one made it.",
+   "actors": [
+    {
+     "icon": "fig-minesweeper",
+     "x": 0.26,
+     "y": 0.1,
+     "size": 0.95,
+     "delay": 0,
+     "path": [
+      [
+       0.1,
+       0.1
+      ],
+      [
+       0.26,
+       0.1
+      ]
+     ]
+    },
+    {
+     "icon": "fig-minesweeper",
+     "x": 0.76,
+     "y": 0.02,
+     "size": 0.85,
+     "delay": 0,
+     "path": [
+      [
+       0.6,
+       0.02
+      ],
+      [
+       0.76,
+       0.02
+      ]
+     ]
+    },
+    {
+     "icon": "fig-island-ship",
+     "x": 0.5,
+     "y": 0.95,
+     "size": 1.0,
+     "delay": 0,
+     "path": [
+      [
+       0.34,
+       0.95
+      ],
+      [
+       0.5,
+       0.95
+      ]
+     ]
+    }
+   ],
+   "highlight": [
+    "sister",
+    "Java",
+    "neither"
+   ],
+   "stamp": "THE SISTER SHIPS",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "sea",
+    "time": "dusk",
+    "pan": "left",
+    "seed": 19,
+    "coast": "java",
+    "isles": 0,
+    "fx": [
+     "smoke"
+    ]
+   }
+  },
+  {
+   "line": "[warm] Nine days after setting out, the Crijnssen reached Western Australia. Not bad, for a warship pretending to be an island.",
+   "actors": [
+    {
+     "icon": "fig-island-ship",
+     "x": 0.52,
+     "y": 0.36,
+     "size": 1.3,
+     "delay": 0,
+     "path": [
+      [
+       0.3,
+       0.36
+      ],
+      [
+       0.52,
+       0.36
+      ]
+     ]
+    },
+    {
+     "icon": "fig-sailor",
+     "x": 0.28,
+     "y": 0.8,
+     "size": 0.74,
+     "delay": 0,
+     "path": [
+      [
+       0.14,
+       0.8
+      ],
+      [
+       0.28,
+       0.8
+      ]
+     ],
+     "count": 3,
+     "spread": 0.2,
+     "pose": "wave"
+    },
+    {
+     "icon": "fig-sailor",
+     "x": 0.72,
+     "y": 0.92,
+     "size": 0.8,
+     "delay": 0,
+     "path": [
+      [
+       0.9,
+       0.92
+      ],
+      [
+       0.72,
+       0.92
+      ]
+     ],
+     "count": 2,
+     "spread": 0.16,
+     "pose": "wave"
+    }
+   ],
+   "highlight": [
+    "nine",
+    "Australia",
+    "island"
+   ],
+   "stamp": "GERALDTON, 1942",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "sea",
+    "time": "day",
+    "pan": "right",
+    "seed": 3,
+    "shore": true,
+    "coast": "red",
+    "isles": 0
+   }
+  }
+ ]
+}
