@@ -27,7 +27,7 @@ const STATION = 1500;                                 // distance between statio
 const TRAVEL = 14;                                    // frames for the camera to travel to the next station
 
 export interface IWord { text: string; f0: number; f1: number }
-export interface IIcon { icon: string; path?: number[][]; travel?: number; count?: number; spread?: number; face?: string; boost?: number; body?: string; x: number; y?: number; size?: number; color?: string; delay?: number; flip?: boolean; motion?: string }
+export interface IIcon { icon: string; path?: number[][]; travel?: number; count?: number; spread?: number; face?: string; pose?: string; boost?: number; body?: string; x: number; y?: number; size?: number; color?: string; delay?: number; flip?: boolean; motion?: string }
 export interface IScene {
   line: string; set?: ISet; actors?: IIcon[]; stamp?: string; stampFrame?: number; stampStyle?: string; highlight?: string[];
   from: number; duration: number; words: IWord[]; mood?: string;
@@ -127,6 +127,8 @@ const SetActor: React.FC<{ a: IIcon; t: number; dur: number; fps: number }> = ({
     if (a.motion === "shake") rot = kt < 24 ? Math.sin(kt * 1.6) * 6 : 0;
     if (a.motion === "tilt") rot = interpolate(kt, [0, 14, 24], [0, -14, -8], clamp);
     if (a.motion === "float") dy += Math.sin((kt + k * 9) / 14) * 14;
+    // jacked straight up over the whole line (110 of the figure's 512 units, the height of fig-jackscrews)
+    if (a.motion === "lift") dy -= interpolate(kt, [6, span], [0, size * (106 / 512)], { ...clamp, easing: easeIO });
     const hop = a.motion === "hop" || (a.icon.includes("rabbit") && pts.length > 1);
     const segPx = pts.slice(1).reduce((acc, q, i) => acc + Math.hypot((q[0] - pts[i][0]) * 1080, (q[1] - pts[i][1]) * 560), 0);
     const travelled = pr * segPx;

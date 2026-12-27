@@ -1,0 +1,997 @@
+{
+ "title": "Chicago Lifted a Hotel With the Guests Inside",
+ "series": "ABSURD BUT TRUE",
+ "style": "ink",
+ "scenes": [
+  {
+   "line": "[calm] In 1861, Chicago lifted a six story hotel off the ground. With the guests still inside.",
+   "actors": [
+    {
+     "icon": "fig-jackscrews",
+     "x": 0.47,
+     "y": 0.42,
+     "size": 1.4,
+     "delay": 0
+    },
+    {
+     "icon": "fig-hotel",
+     "x": 0.47,
+     "y": 0.42,
+     "size": 1.4,
+     "delay": 0,
+     "motion": "lift",
+     "pose": "jacked"
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.2,
+     "y": 0.72,
+     "size": 0.62,
+     "delay": 0,
+     "path": [
+      [
+       0.02,
+       0.72
+      ],
+      [
+       0.2,
+       0.72
+      ]
+     ],
+     "count": 4,
+     "spread": 0.2
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.78,
+     "y": 0.72,
+     "size": 0.62,
+     "delay": 0,
+     "path": [
+      [
+       0.98,
+       0.72
+      ],
+      [
+       0.78,
+       0.72
+      ]
+     ],
+     "count": 4,
+     "spread": 0.2
+    },
+    {
+     "icon": "fig-lady",
+     "x": 0.24,
+     "y": 0.95,
+     "size": 0.8,
+     "delay": 0,
+     "path": [
+      [
+       0.08,
+       0.95
+      ],
+      [
+       0.24,
+       0.95
+      ]
+     ]
+    }
+   ],
+   "highlight": [
+    "lifted",
+    "hotel",
+    "guests"
+   ],
+   "stamp": "CHICAGO, 1861",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "city",
+    "time": "dusk",
+    "pan": "left",
+    "seed": 3,
+    "fx": [
+     "glow"
+    ]
+   }
+  },
+  {
+   "line": "[measured] The city sat barely above Lake Michigan. Rain had nowhere to go, so the streets became swamps.",
+   "actors": [
+    {
+     "icon": "fig-shoprow",
+     "x": 0.45,
+     "y": 0.12,
+     "size": 1.25,
+     "delay": 0
+    },
+    {
+     "icon": "fig-mud",
+     "x": 0.3,
+     "y": 0.62,
+     "size": 1.0,
+     "delay": 0
+    },
+    {
+     "icon": "fig-mud",
+     "x": 0.72,
+     "y": 0.86,
+     "size": 1.1,
+     "delay": 0
+    },
+    {
+     "icon": "old-wagon",
+     "x": 0.68,
+     "y": 0.8,
+     "size": 0.95,
+     "delay": 0,
+     "path": [
+      [
+       0.6,
+       0.8
+      ],
+      [
+       0.68,
+       0.8
+      ]
+     ],
+     "color": "sepia"
+    },
+    {
+     "icon": "fig-gent",
+     "x": 0.26,
+     "y": 0.6,
+     "size": 0.7,
+     "delay": 0,
+     "path": [
+      [
+       0.02,
+       0.6
+      ],
+      [
+       0.26,
+       0.6
+      ]
+     ]
+    },
+    {
+     "icon": "fig-lady",
+     "x": 0.3,
+     "y": 0.95,
+     "size": 0.85,
+     "delay": 0,
+     "path": [
+      [
+       0.05,
+       0.95
+      ],
+      [
+       0.3,
+       0.95
+      ]
+     ]
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.82,
+     "y": 0.5,
+     "size": 0.65,
+     "delay": 0,
+     "path": [
+      [
+       0.98,
+       0.5
+      ],
+      [
+       0.82,
+       0.5
+      ]
+     ],
+     "count": 2,
+     "spread": 0.14
+    }
+   ],
+   "highlight": [
+    "barely",
+    "rain",
+    "swamps"
+   ],
+   "stamp": "BEFORE THE LIFT",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "road",
+    "time": "smog",
+    "pan": "right",
+    "seed": 5,
+    "fx": [
+     "rain"
+    ]
+   }
+  },
+  {
+   "line": "[ominous] Standing water meant sickness. Chicago needed sewers, but the ground was too low to drain.",
+   "actors": [
+    {
+     "icon": "fig-shoprow",
+     "x": 0.45,
+     "y": 0.12,
+     "size": 1.25,
+     "delay": 0
+    },
+    {
+     "icon": "fig-mud",
+     "x": 0.5,
+     "y": 0.7,
+     "size": 1.5,
+     "delay": 0
+    },
+    {
+     "icon": "fig-gent",
+     "x": 0.2,
+     "y": 0.55,
+     "size": 0.72,
+     "delay": 0,
+     "path": [
+      [
+       0.05,
+       0.55
+      ],
+      [
+       0.2,
+       0.55
+      ]
+     ],
+     "pose": "nose",
+     "count": 2,
+     "spread": 0.16
+    },
+    {
+     "icon": "fig-lady",
+     "x": 0.78,
+     "y": 0.6,
+     "size": 0.75,
+     "delay": 0,
+     "path": [
+      [
+       0.95,
+       0.6
+      ],
+      [
+       0.78,
+       0.6
+      ]
+     ],
+     "pose": "nose",
+     "count": 2,
+     "spread": 0.16
+    },
+    {
+     "icon": "straight-pipe",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 0.7,
+     "at": "sewers",
+     "motion": "drop",
+     "color": "sepia"
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.24,
+     "y": 0.95,
+     "size": 0.85,
+     "path": [
+      [
+       -0.2,
+       0.95
+      ],
+      [
+       0.24,
+       0.95
+      ]
+     ],
+     "at": "sewers",
+     "travel": 1.6
+    }
+   ],
+   "highlight": [
+    "sickness",
+    "sewers",
+    "low"
+   ],
+   "stamp": "NOWHERE TO DRAIN",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "city",
+    "time": "smog",
+    "pan": "left",
+    "seed": 7,
+    "fx": [
+     "stink"
+    ]
+   }
+  },
+  {
+   "line": "[measured] So the city made a very calm decision. It would raise the streets. By as much as fourteen feet.",
+   "actors": [
+    {
+     "icon": "fig-shoprow",
+     "x": 0.45,
+     "y": 0.1,
+     "size": 1.25,
+     "delay": 0
+    },
+    {
+     "icon": "fig-roadfill",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 1.0,
+     "at": "raise",
+     "motion": "grow"
+    },
+    {
+     "icon": "fig-mp",
+     "x": 0.32,
+     "y": 0.62,
+     "size": 0.72,
+     "delay": 0,
+     "path": [
+      [
+       0.15,
+       0.62
+      ],
+      [
+       0.32,
+       0.62
+      ]
+     ],
+     "count": 3,
+     "spread": 0.18
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.74,
+     "y": 0.8,
+     "size": 0.78,
+     "delay": 0,
+     "path": [
+      [
+       0.95,
+       0.8
+      ],
+      [
+       0.74,
+       0.8
+      ]
+     ],
+     "count": 4,
+     "spread": 0.22
+    },
+    {
+     "icon": "old-wagon",
+     "x": 0.3,
+     "y": 0.96,
+     "size": 0.8,
+     "delay": 0,
+     "path": [
+      [
+       0.02,
+       0.96
+      ],
+      [
+       0.3,
+       0.96
+      ]
+     ],
+     "color": "sepia"
+    }
+   ],
+   "highlight": [
+    "raise",
+    "streets",
+    "fourteen"
+   ],
+   "stamp": "4 TO 14 FEET",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "road",
+    "time": "day",
+    "pan": "right",
+    "seed": 9,
+    "fx": [
+     "dust"
+    ]
+   }
+  },
+  {
+   "line": "[softly] Now remember, the buildings were already there.",
+   "actors": [
+    {
+     "icon": "fig-shoprow",
+     "x": 0.45,
+     "y": 0.3,
+     "size": 1.35,
+     "delay": 0
+    },
+    {
+     "icon": "fig-roadfill",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 1.15,
+     "delay": 0
+    },
+    {
+     "icon": "fig-gent",
+     "x": 0.24,
+     "y": 0.72,
+     "size": 0.8,
+     "delay": 0,
+     "path": [
+      [
+       0.04,
+       0.72
+      ],
+      [
+       0.24,
+       0.72
+      ]
+     ]
+    },
+    {
+     "icon": "fig-mp",
+     "x": 0.72,
+     "y": 0.7,
+     "size": 0.8,
+     "delay": 0,
+     "path": [
+      [
+       0.95,
+       0.7
+      ],
+      [
+       0.72,
+       0.7
+      ]
+     ],
+     "count": 2,
+     "spread": 0.16
+    },
+    {
+     "icon": "fig-lady",
+     "x": 0.48,
+     "y": 0.92,
+     "size": 0.85,
+     "delay": 0,
+     "path": [
+      [
+       0.3,
+       0.92
+      ],
+      [
+       0.48,
+       0.92
+      ]
+     ]
+    }
+   ],
+   "highlight": [
+    "already",
+    "there"
+   ],
+   "stamp": "SMALL PROBLEM",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "road",
+    "time": "day",
+    "pan": "left",
+    "seed": 11
+   }
+  },
+  {
+   "line": "[measured] So in 1860, six hundred men put six thousand jackscrews under half a block of Lake Street, and lifted it. The shops stayed open.",
+   "actors": [
+    {
+     "icon": "fig-jackscrews",
+     "x": 0.47,
+     "y": 0.42,
+     "size": 1.4,
+     "delay": 0
+    },
+    {
+     "icon": "fig-shoprow",
+     "x": 0.47,
+     "y": 0.42,
+     "size": 1.4,
+     "delay": 0,
+     "motion": "lift",
+     "pose": "jacked"
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.2,
+     "y": 0.62,
+     "size": 0.6,
+     "delay": 0,
+     "path": [
+      [
+       0.02,
+       0.62
+      ],
+      [
+       0.2,
+       0.62
+      ]
+     ],
+     "count": 5,
+     "spread": 0.24
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.76,
+     "y": 0.62,
+     "size": 0.6,
+     "delay": 0,
+     "path": [
+      [
+       0.98,
+       0.62
+      ],
+      [
+       0.76,
+       0.62
+      ]
+     ],
+     "count": 5,
+     "spread": 0.24
+    },
+    {
+     "icon": "fig-lady",
+     "x": 0.36,
+     "y": 0.94,
+     "size": 0.85,
+     "path": [
+      [
+       -0.3,
+       0.94
+      ],
+      [
+       0.36,
+       0.94
+      ]
+     ],
+     "at": "shops",
+     "travel": 1.6
+    },
+    {
+     "icon": "fig-gent",
+     "x": 0.64,
+     "y": 0.9,
+     "size": 0.85,
+     "path": [
+      [
+       1.3,
+       0.9
+      ],
+      [
+       0.64,
+       0.9
+      ]
+     ],
+     "at": "shops",
+     "travel": 1.6
+    }
+   ],
+   "highlight": [
+    "jackscrews",
+    "lifted",
+    "open"
+   ],
+   "stamp": "LAKE STREET, 1860",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "city",
+    "time": "day",
+    "pan": "right",
+    "seed": 13,
+    "fx": [
+     "dust"
+    ]
+   }
+  },
+  {
+   "line": "[calm] A whistle blew. Every man gave his screws a small turn. Then the next whistle. Then the next.",
+   "actors": [
+    {
+     "icon": "fig-jackscrews",
+     "x": 0.45,
+     "y": 0.5,
+     "size": 1.75,
+     "delay": 0
+    },
+    {
+     "icon": "fig-shoprow",
+     "x": 0.45,
+     "y": 0.5,
+     "size": 1.75,
+     "delay": 0,
+     "motion": "lift"
+    },
+    {
+     "icon": "fig-mp",
+     "x": 0.16,
+     "y": 0.9,
+     "size": 1.0,
+     "delay": 0,
+     "path": [
+      [
+       0.08,
+       0.9
+      ],
+      [
+       0.16,
+       0.9
+      ]
+     ],
+     "pose": "whistle"
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.42,
+     "y": 0.66,
+     "size": 0.72,
+     "delay": 0,
+     "path": [
+      [
+       0.34,
+       0.66
+      ],
+      [
+       0.42,
+       0.66
+      ]
+     ],
+     "count": 3,
+     "spread": 0.2
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.76,
+     "y": 0.72,
+     "size": 0.76,
+     "delay": 0,
+     "path": [
+      [
+       0.94,
+       0.72
+      ],
+      [
+       0.76,
+       0.72
+      ]
+     ],
+     "count": 4,
+     "spread": 0.24
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.8,
+     "y": 0.96,
+     "size": 0.8,
+     "delay": 0,
+     "path": [
+      [
+       0.92,
+       0.96
+      ],
+      [
+       0.8,
+       0.96
+      ]
+     ]
+    }
+   ],
+   "highlight": [
+    "whistle",
+    "turn",
+    "next"
+   ],
+   "stamp": "ONE TURN AT A TIME",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "city",
+    "time": "dusk",
+    "pan": "left",
+    "seed": 15,
+    "fx": [
+     "glow",
+     "dust"
+    ]
+   }
+  },
+  {
+   "line": "[warm] Then came the Tremont House. Five hundred men raised it, and some guests never noticed.",
+   "actors": [
+    {
+     "icon": "fig-jackscrews",
+     "x": 0.47,
+     "y": 0.42,
+     "size": 1.4,
+     "delay": 0
+    },
+    {
+     "icon": "fig-hotel",
+     "x": 0.47,
+     "y": 0.42,
+     "size": 1.4,
+     "delay": 0,
+     "motion": "lift",
+     "pose": "jacked"
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.16,
+     "y": 0.62,
+     "size": 0.58,
+     "delay": 0,
+     "path": [
+      [
+       0.0,
+       0.62
+      ],
+      [
+       0.16,
+       0.62
+      ]
+     ],
+     "count": 5,
+     "spread": 0.22
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.8,
+     "y": 0.62,
+     "size": 0.58,
+     "delay": 0,
+     "path": [
+      [
+       1.0,
+       0.62
+      ],
+      [
+       0.8,
+       0.62
+      ]
+     ],
+     "count": 5,
+     "spread": 0.22
+    },
+    {
+     "icon": "fig-gent",
+     "x": 0.34,
+     "y": 0.92,
+     "size": 0.85,
+     "path": [
+      [
+       -0.3,
+       0.92
+      ],
+      [
+       0.34,
+       0.92
+      ]
+     ],
+     "at": "guests",
+     "travel": 1.6
+    },
+    {
+     "icon": "fig-lady",
+     "x": 0.18,
+     "y": 0.95,
+     "size": 0.85,
+     "path": [
+      [
+       -0.45,
+       0.95
+      ],
+      [
+       0.18,
+       0.95
+      ]
+     ],
+     "at": "guests",
+     "travel": 1.6
+    }
+   ],
+   "highlight": [
+    "Tremont",
+    "raised",
+    "noticed"
+   ],
+   "stamp": "THE TREMONT HOUSE",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "city",
+    "time": "day",
+    "pan": "left",
+    "seed": 17,
+    "fx": [
+     "smoke"
+    ]
+   }
+  },
+  {
+   "line": "[measured] But here's the best part. One guest was reportedly puzzled. Every day, the front steps seemed to get steeper.",
+   "actors": [
+    {
+     "icon": "fig-hotel",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 1.5,
+     "delay": 0,
+     "pose": "raised"
+    },
+    {
+     "icon": "fig-gent",
+     "x": 0.3,
+     "y": 0.8,
+     "size": 0.85,
+     "delay": 0,
+     "path": [
+      [
+       0.06,
+       0.8
+      ],
+      [
+       0.3,
+       0.8
+      ]
+     ]
+    },
+    {
+     "icon": "fig-lady",
+     "x": 0.8,
+     "y": 0.6,
+     "size": 0.68,
+     "delay": 0,
+     "path": [
+      [
+       0.98,
+       0.6
+      ],
+      [
+       0.8,
+       0.6
+      ]
+     ],
+     "count": 2,
+     "spread": 0.14
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.1,
+     "y": 0.52,
+     "size": 0.55,
+     "delay": 0,
+     "path": [
+      [
+       0.02,
+       0.52
+      ],
+      [
+       0.1,
+       0.52
+      ]
+     ],
+     "count": 2,
+     "spread": 0.12
+    }
+   ],
+   "highlight": [
+    "puzzled",
+    "steps",
+    "steeper"
+   ],
+   "stamp": "DAY BY DAY",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "road",
+    "time": "day",
+    "pan": "right",
+    "seed": 19
+   }
+  },
+  {
+   "line": "[softly] Reportedly, not one window broke. Just a six story hotel, off the ground, with the guests still inside.",
+   "actors": [
+    {
+     "icon": "fig-hotel",
+     "x": 0.47,
+     "y": 0.42,
+     "size": 1.4,
+     "delay": 0,
+     "pose": "raised"
+    },
+    {
+     "icon": "fig-navvy",
+     "x": 0.02,
+     "y": 0.72,
+     "size": 0.62,
+     "delay": 0,
+     "path": [
+      [
+       0.2,
+       0.72
+      ],
+      [
+       0.02,
+       0.72
+      ]
+     ],
+     "count": 4,
+     "spread": 0.2
+    },
+    {
+     "icon": "fig-gent",
+     "x": 0.72,
+     "y": 0.78,
+     "size": 0.8,
+     "delay": 0,
+     "path": [
+      [
+       0.95,
+       0.78
+      ],
+      [
+       0.72,
+       0.78
+      ]
+     ],
+     "count": 2,
+     "spread": 0.16
+    },
+    {
+     "icon": "fig-lady",
+     "x": 0.24,
+     "y": 0.95,
+     "size": 0.8,
+     "delay": 0,
+     "path": [
+      [
+       0.06,
+       0.95
+      ],
+      [
+       0.24,
+       0.95
+      ]
+     ]
+    }
+   ],
+   "highlight": [
+    "window",
+    "ground",
+    "inside"
+   ],
+   "stamp": "NOT ONE WINDOW",
+   "stampAt": 0.2,
+   "set": {
+    "landmark": false,
+    "kind": "city",
+    "time": "night",
+    "pan": "left",
+    "seed": 3,
+    "fx": [
+     "glow"
+    ]
+   }
+  }
+ ]
+}

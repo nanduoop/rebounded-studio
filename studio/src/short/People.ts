@@ -21,11 +21,26 @@ const noseArm = (x: number, y: number, sleeve: string, skin: string, faceX: numb
   `<path d="M${x} ${y + 6} Q${x + 46} ${y + 40} ${faceX + 6} ${faceY + 26}" stroke="${INK}" stroke-width="34" fill="none" stroke-linecap="round"/>` +
   `<path d="M${x} ${y + 6} Q${x + 46} ${y + 40} ${faceX + 6} ${faceY + 26}" stroke="${sleeve}" stroke-width="24" fill="none" stroke-linecap="round"/>` +
   `<path d="M${faceX - 6} ${faceY + 2} l34 -6 l8 30 l-30 12 z" fill="#fbf8f0" ${st}/><circle cx="${faceX + 8}" cy="${faceY + 30}" r="12" fill="${skin}" ${st}/>`;
+// raised hand holding a brass whistle to the lips, with three blow lines
+const whistleArm = (x: number, y: number, sleeve: string, skin: string) =>
+  `<path d="M${x} ${y + 6} Q${x + 62} ${y + 30} 322 142" stroke="${INK}" stroke-width="34" fill="none" stroke-linecap="round"/>` +
+  `<path d="M${x} ${y + 6} Q${x + 62} ${y + 30} 322 142" stroke="${sleeve}" stroke-width="24" fill="none" stroke-linecap="round"/>` +
+  `<rect x="296" y="116" width="46" height="16" rx="6" fill="#e0b44a" ${st}/><circle cx="322" cy="140" r="13" fill="${skin}" ${st}/>` +
+  `<path d="M356 112 l34 -16 M360 124 l40 0 M356 136 l34 16" stroke="#fff6e2" stroke-width="8" stroke-linecap="round"/>`;
 const face = (cx: number, cy: number, r: number, skin: string, nose: boolean) =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${skin}" ${st}/>` +
   `<path d="M${cx + r - 4} ${cy - 2} q12 6 0 14" fill="${skin}" ${st}/>` +
   `<circle cx="${cx + r * 0.45}" cy="${cy - r * 0.18}" r="4.5" fill="${INK}"/>` +
   (nose ? `<path d="M${cx + r * 0.25} ${cy - r * 0.42} l16 4" stroke="${INK}" stroke-width="4"/>` : `<path d="M${cx + r * 0.2} ${cy + r * 0.45} q10 4 18 -2" stroke="${INK}" stroke-width="4" fill="none"/>`);
+
+// iron jackscrews on timber blocks, reaching `h` units up from the ground across a building's width
+const jackscrews = (h: number) => `<rect x="10" y="${500 - h}" width="492" height="${h}" fill="#241a14"/>` +
+  `<rect x="4" y="${500 - h - 4}" width="504" height="16" fill="#a8763e" ${st}/>` + [0, 1, 2, 3, 4, 5, 6].map((i) => {
+    const x = 34 + i * 74;
+    return `<rect x="${x - 9}" y="${500 - h + 10}" width="18" height="${h - 34}" fill="#b9bec8" stroke="${INK}" stroke-width="4"/>` +
+      Array.from({ length: Math.floor((h - 40) / 11) }).map((_, j) => `<path d="M${x - 9} ${500 - h + 22 + j * 11} l18 -6" stroke="${INK}" stroke-width="3"/>`).join("") +
+      `<rect x="${x - 18}" y="456" width="36" height="22" rx="4" fill="#5a6070" ${st}/><path d="M${x} 467 h34" stroke="#8a5a2a" stroke-width="8" stroke-linecap="round"/><rect x="${x - 26}" y="478" width="52" height="22" fill="#a8763e" ${st}/>`;
+  }).join("");
 
 type CFig = (L: number, R: number, pose?: string, look?: number) => string;
 
@@ -63,7 +78,7 @@ export const PEOPLE: Record<string, CFig> = {
       <rect x="238" y="142" width="38" height="42" rx="8" fill="${skin}" ${st}/>
       ${face(258, 108, 40, skin, nose)}
       <path d="M218 104 Q220 60 262 60 Q300 62 300 94 Q282 78 244 86 L240 150 L224 146 Z" fill="${hair}" ${st}/>
-      ${nose ? noseArm(280, 192, "#23252e", skin, 286, 100) : armSeg(-L * 0.8 - 8, 282, 190, 142, "#23252e", skin)}
+      ${pose === "whistle" ? whistleArm(280, 192, "#23252e", skin) : nose ? noseArm(280, 192, "#23252e", skin, 286, 100) : armSeg(-L * 0.8 - 8, 282, 190, 142, "#23252e", skin)}
     </g>`;
   },
   // Victorian lady: straw bonnet with ribbon, shawl, full skirt
@@ -87,5 +102,57 @@ export const PEOPLE: Record<string, CFig> = {
       ${nose ? noseArm(282, 196, "#e2cfa8", skin, 284, 118) : armSeg(-L * 0.6 - 10, 282, 192, 116, "#e2cfa8", skin, 24)}
     </g>`;
   },
+  // Six-storey brick hotel (1850s Chicago). Guests stand in the lit windows. `pose`:
+  //   none     = at street level, short front steps
+  //   "jacked" = no steps, for use with motion "lift" in front of fig-jackscrews
+  //   "raised" = standing on its jackscrews, with a long steep flight of steps up to the door
+  "fig-hotel": (_L, _R, pose, k = 0) => {
+    const up = pose === "raised" ? 84 : 0, b = 500 - up;
+    const brick = "#9c4a34", stone = "#e6d3a8", lit = "#ffd98a";
+    const guest = (x: number, y: number, c: string) => `<circle cx="${x}" cy="${y - 24}" r="8" fill="${pick(SKIN, x + k)}" stroke="${INK}" stroke-width="2"/><path d="M${x - 12} ${y} v-9 q12 -12 24 0 v9 z" fill="${c}"/>`;
+    const floors = [0, 1, 2, 3, 4].map((f) => {
+      const y = b - 92 - f * 62;
+      return `<rect x="4" y="${y + 14}" width="504" height="6" fill="${stone}"/>` + [0, 1, 2, 3, 4, 5, 6, 7, 8].map((c) => {
+        const x = 22 + c * 54, on = (f * 5 + c * 3 + k) % 4 !== 0;
+        return `<rect x="${x}" y="${y - 36}" width="34" height="44" fill="${on ? lit : "#4a4350"}" stroke="${stone}" stroke-width="4"/>` +
+          ((f * 7 + c * 5 + k) % 4 === 1 && on ? guest(x + 17, y + 7, pick(COATS, f + c)) : "") + `<path d="M${x} ${y - 14} h34" stroke="${stone}" stroke-width="2.5"/>`;
+      }).join("");
+    }).join("");
+    const steps = pose === "jacked" ? "" : Array.from({ length: pose === "raised" ? 8 : 3 }).map((_, i, a) => {
+      const h = (up + 18) / a.length, w = 84 + i * (pose === "raised" ? 5 : 14);
+      return `<rect x="${256 - w / 2}" y="${b - 18 + i * h}" width="${w}" height="${h + 1}" fill="${i % 2 ? "#cdb78a" : stone}" stroke="${INK}" stroke-width="3"/>`;
+    }).join("");
+    return `<g>${pose === "raised" ? jackscrews(up) : ""}
+      <rect x="4" y="${b - 400}" width="504" height="400" fill="${brick}" ${st}/>${floors}
+      <rect x="-8" y="${b - 412}" width="528" height="20" rx="3" fill="${stone}" ${st}/>
+      ${[70, 400].map((x) => `<rect x="${x}" y="${b - 446}" width="34" height="36" fill="${brick}" ${st}/>`).join("")}
+      <rect x="4" y="${b - 66}" width="504" height="66" fill="#6e3526" ${st}/>
+      ${[24, 92, 160, 306, 374, 442].map((x) => `<path d="M${x} ${b - 6} v-34 q23 -22 46 0 v34 z" fill="${lit}" stroke="${stone}" stroke-width="4"/>`).join("")}
+      <rect x="226" y="${b - 60}" width="60" height="44" fill="#3a2414" stroke="${stone}" stroke-width="5"/><path d="M256 ${b - 58} v40" stroke="${stone}" stroke-width="3"/>
+      <rect x="146" y="${b - 90}" width="220" height="26" rx="3" fill="#20304a" ${st}/>
+      <text x="256" y="${b - 70}" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="19" fill="${stone}">TREMONT HOUSE</text>
+      ${steps}</g>`;
+  },
+  // A row of joined brick shops with awnings, for the Lake Street lift
+  "fig-shoprow": (_L, _R, _pose, k = 0) => {
+    const walls = ["#9c4a34", "#b88a52", "#7a5a6a", "#8a5a3a"], aw = ["#a8324a", "#2f5a6a", "#3f6a4a", "#c08a2a"], h = [262, 300, 246, 286];
+    return `<g>${[0, 1, 2, 3].map((i) => {
+      const x = -60 + i * 158, t = 500 - h[i];
+      return `<rect x="${x}" y="${t}" width="158" height="${h[i]}" fill="${pick(walls, i + k)}" ${st}/><rect x="${x - 4}" y="${t - 12}" width="166" height="16" fill="#e6d3a8" ${st}/>` +
+        [0, 1, 2].map((c) => `<rect x="${x + 16 + c * 46}" y="${t + 28}" width="32" height="56" fill="${(i + c) % 3 ? "#ffd98a" : "#4a4350"}" stroke="#e6d3a8" stroke-width="4"/>`).join("") +
+        `<rect x="${x + 14}" y="414" width="80" height="66" fill="#ffd98a" ${st}/><rect x="${x + 106}" y="408" width="38" height="90" fill="#3a2414" ${st}/>` +
+        `<path d="M${x + 6} 384 h146 l8 30 h-162 z" fill="${pick(aw, i)}" ${st}/>` + [0, 1, 2].map((c) => `<path d="M${x + 24 + c * 44} 385 h20 l2 28 h-22 z" fill="#f4efe4"/>`).join("");
+    }).join("")}</g>`;
+  },
+  // Row of iron jackscrews on timber blocks; stands behind a building that has motion "lift"
+  "fig-jackscrews": () => `<g>${jackscrews(110)}</g>`,
+  // Pool of street mud and rainwater
+  "fig-mud": () => `<g><ellipse cx="256" cy="478" rx="300" ry="38" fill="#4a3522"/><ellipse cx="250" cy="472" rx="262" ry="28" fill="#6b5334"/>
+    <ellipse cx="190" cy="468" rx="120" ry="10" fill="#8c9a94" opacity="0.7"/><ellipse cx="370" cy="480" rx="80" ry="7" fill="#8c9a94" opacity="0.6"/></g>`,
+  // New street level: a bank of fill with a plank road on top, cut open at the front
+  "fig-roadfill": () => `<g><path d="M-420 500 L-390 372 H902 L932 500 Z" fill="#7a5a38" ${st}/>
+    <path d="M-410 456 H922 M-400 414 H912" stroke="#5c4228" stroke-width="7" stroke-dasharray="60 26"/>
+    ${Array.from({ length: 26 }).map((_, i) => `<circle cx="${-370 + i * 50}" cy="${398 + ((i * 37) % 84)}" r="${5 + (i % 3) * 3}" fill="#a88a5c"/>`).join("")}
+    ${Array.from({ length: 27 }).map((_, i) => `<rect x="${-398 + i * 48.4}" y="352" width="48" height="24" fill="${i % 2 ? "#c79a5e" : "#b5884e"}" stroke="${INK}" stroke-width="3"/>`).join("")}</g>`,
 };
 export const peopleSvg = (name: string, L: number, R: number, pose?: string, look?: number) => PEOPLE[name]?.(L, R, pose, look);
