@@ -559,7 +559,7 @@
    }
   },
   {
-   "line": "[ominous] But here's the part that stays with you. Two of its sister ships left Java too. Neither one made it.",
+   "line": "[ominous] But here's the part that stays with you. Two sister ships left Surabaya the same day. Neither one reached Australia.",
    "actors": [
     {
      "icon": "fig-minesweeper",
@@ -615,7 +615,7 @@
    ],
    "highlight": [
     "sister",
-    "Java",
+    "Surabaya",
     "neither"
    ],
    "stamp": "THE SISTER SHIPS",
