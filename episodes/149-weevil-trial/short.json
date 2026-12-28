@@ -1,0 +1,761 @@
+{
+  "title": "The Village That Took Weevils to Court",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] In 1587, a French village took insects to court. The insects had a lawyer. And he was good.",
+      "actors": [
+        {
+          "icon": "fig-judgebench",
+          "x": 0.5,
+          "y": 0.02,
+          "size": 1.2,
+          "delay": 0
+        },
+        {
+          "icon": "fig-weevildock",
+          "x": 0.75,
+          "y": 0.34,
+          "size": 0.86,
+          "delay": 0
+        },
+        {
+          "icon": "fig-winegrower",
+          "x": 0.14,
+          "y": 0.3,
+          "size": 0.95,
+          "delay": 0,
+          "pose": "fist"
+        },
+        {
+          "icon": "fig-winegrowerwoman",
+          "x": 0.28,
+          "y": 0.62,
+          "size": 0.95,
+          "delay": 0,
+          "pose": "fist",
+          "look": 1
+        },
+        {
+          "icon": "fig-winegrower",
+          "x": 0.1,
+          "y": 0.8,
+          "size": 1.0,
+          "delay": 0,
+          "pose": "fist",
+          "look": 2
+        },
+        {
+          "icon": "fig-lawyer",
+          "x": 0.52,
+          "y": 0.74,
+          "size": 1.05,
+          "path": [
+            [
+              0.86,
+              0.74
+            ],
+            [
+              0.52,
+              0.74
+            ]
+          ],
+          "at": "lawyer",
+          "travel": 1.4
+        }
+      ],
+      "highlight": [
+        "insects",
+        "lawyer",
+        "good"
+      ],
+      "stamp": "FRANCE, 1587",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "heat",
+        "pan": "in",
+        "seed": 4,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[ominous] The accused were weevils, barely bigger than a grain of rice. They were eating the vineyards of Saint-Julien.",
+      "actors": [
+        {
+          "icon": "fig-vinerow",
+          "x": 0.5,
+          "y": 0.02,
+          "size": 0.85,
+          "delay": 0,
+          "pose": "eaten"
+        },
+        {
+          "icon": "fig-winegrower",
+          "x": 0.16,
+          "y": 0.2,
+          "size": 0.85,
+          "delay": 0,
+          "path": [
+            [
+              0.34,
+              0.2
+            ],
+            [
+              0.16,
+              0.2
+            ]
+          ],
+          "look": 1
+        },
+        {
+          "icon": "fig-leafscale",
+          "x": 0.45,
+          "y": 0.62,
+          "size": 1.15,
+          "delay": 0
+        },
+        {
+          "icon": "fig-weevil",
+          "x": 0.3,
+          "y": 0.9,
+          "size": 0.42,
+          "delay": 0,
+          "path": [
+            [
+              0.98,
+              0.9
+            ],
+            [
+              0.3,
+              0.9
+            ]
+          ],
+          "count": 5,
+          "spread": 0.3
+        }
+      ],
+      "highlight": [
+        "weevils",
+        "rice",
+        "vineyards"
+      ],
+      "stamp": "THE ACCUSED",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "time": "dusk",
+        "pan": "left",
+        "seed": 6
+      }
+    },
+    {
+      "line": "[measured] Now remember, this was a church court. The punishment on the table was excommunication. For beetles.",
+      "actors": [
+        {
+          "icon": "fig-judgebench",
+          "x": 0.36,
+          "y": 0.02,
+          "size": 1.25,
+          "delay": 0,
+          "pose": "point"
+        },
+        {
+          "icon": "fig-winegrowerwoman",
+          "x": 0.1,
+          "y": 0.5,
+          "size": 0.95,
+          "delay": 0
+        },
+        {
+          "icon": "fig-winegrower",
+          "x": 0.24,
+          "y": 0.72,
+          "size": 1.0,
+          "delay": 0,
+          "look": 3
+        },
+        {
+          "icon": "fig-weevildock",
+          "x": 0.7,
+          "y": 0.5,
+          "size": 1.05,
+          "delay": 0
+        }
+      ],
+      "highlight": [
+        "church",
+        "excommunication",
+        "beetles"
+      ],
+      "stamp": "THE CHURCH COURT",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "dusk",
+        "pan": "right",
+        "seed": 9,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[calm] They had tried this forty years earlier. That judge ordered prayers, and the weevils went away.",
+      "actors": [
+        {
+          "icon": "fig-vinerow",
+          "x": 0.5,
+          "y": 0.02,
+          "size": 0.9,
+          "delay": 0
+        },
+        {
+          "icon": "fig-crossbearer",
+          "x": 0.7,
+          "y": 0.36,
+          "size": 1.0,
+          "delay": 0,
+          "path": [
+            [
+              0.42,
+              0.36
+            ],
+            [
+              0.7,
+              0.36
+            ]
+          ]
+        },
+        {
+          "icon": "fig-winegrower",
+          "x": 0.5,
+          "y": 0.36,
+          "size": 0.95,
+          "delay": 0,
+          "path": [
+            [
+              0.24,
+              0.36
+            ],
+            [
+              0.5,
+              0.36
+            ]
+          ],
+          "pose": "pray"
+        },
+        {
+          "icon": "fig-winegrowerwoman",
+          "x": 0.32,
+          "y": 0.36,
+          "size": 0.95,
+          "delay": 0,
+          "path": [
+            [
+              0.08,
+              0.36
+            ],
+            [
+              0.32,
+              0.36
+            ]
+          ],
+          "pose": "pray",
+          "look": 1
+        },
+        {
+          "icon": "fig-winegrower",
+          "x": 0.15,
+          "y": 0.36,
+          "size": 0.95,
+          "delay": 0,
+          "path": [
+            [
+              -0.08,
+              0.36
+            ],
+            [
+              0.15,
+              0.36
+            ]
+          ],
+          "pose": "pray",
+          "look": 2
+        },
+        {
+          "icon": "fig-weevil",
+          "x": 1.15,
+          "y": 0.85,
+          "size": 0.45,
+          "delay": 0,
+          "path": [
+            [
+              0.4,
+              0.85
+            ],
+            [
+              1.15,
+              0.85
+            ]
+          ],
+          "count": 4,
+          "spread": 0.3
+        }
+      ],
+      "highlight": [
+        "prayers",
+        "away"
+      ],
+      "stamp": "FORTY YEARS EARLIER",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "time": "day",
+        "pan": "left",
+        "seed": 3
+      }
+    },
+    {
+      "line": "[ominous] But now they were back. So the court gave the weevils a lawyer, Pierre Rembaud.",
+      "actors": [
+        {
+          "icon": "fig-judgebench",
+          "x": 0.36,
+          "y": 0.02,
+          "size": 1.15,
+          "delay": 0,
+          "pose": "point"
+        },
+        {
+          "icon": "fig-weevildock",
+          "x": 0.75,
+          "y": 0.2,
+          "size": 0.95,
+          "delay": 0
+        },
+        {
+          "icon": "fig-winegrower",
+          "x": 0.12,
+          "y": 0.62,
+          "size": 1.0,
+          "delay": 0,
+          "pose": "fist",
+          "look": 1
+        },
+        {
+          "icon": "fig-lawyer",
+          "x": 0.46,
+          "y": 0.66,
+          "size": 1.15,
+          "path": [
+            [
+              0.86,
+              0.66
+            ],
+            [
+              0.46,
+              0.66
+            ]
+          ],
+          "at": "lawyer",
+          "travel": 1.6
+        }
+      ],
+      "highlight": [
+        "back",
+        "weevils",
+        "Rembaud"
+      ],
+      "stamp": "THE DEFENCE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "heat",
+        "pan": "in",
+        "seed": 5,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] He opened with the Bible. Animals were made before man, and God gave them every green plant to eat.",
+      "actors": [
+        {
+          "icon": "fig-vinerow",
+          "x": 0.5,
+          "y": 0.02,
+          "size": 0.95,
+          "delay": 0
+        },
+        {
+          "icon": "fig-sheep",
+          "x": 0.86,
+          "y": 0.2,
+          "size": 0.72,
+          "delay": 0,
+          "path": [
+            [
+              0.62,
+              0.2
+            ],
+            [
+              0.86,
+              0.2
+            ]
+          ]
+        },
+        {
+          "icon": "fig-hen",
+          "x": 0.7,
+          "y": 0.2,
+          "size": 0.42,
+          "delay": 0,
+          "path": [
+            [
+              0.5,
+              0.2
+            ],
+            [
+              0.7,
+              0.2
+            ]
+          ]
+        },
+        {
+          "icon": "fig-weevil",
+          "x": 0.57,
+          "y": 0.2,
+          "size": 0.5,
+          "delay": 0,
+          "path": [
+            [
+              0.36,
+              0.2
+            ],
+            [
+              0.57,
+              0.2
+            ]
+          ]
+        },
+        {
+          "icon": "fig-firstman",
+          "x": 0.43,
+          "y": 0.2,
+          "size": 0.9,
+          "path": [
+            [
+              0.24,
+              0.2
+            ],
+            [
+              0.43,
+              0.2
+            ]
+          ],
+          "at": "man",
+          "travel": 1.4
+        },
+        {
+          "icon": "fig-lawyer",
+          "x": 0.17,
+          "y": 0.85,
+          "size": 1.15,
+          "delay": 0,
+          "pose": "bible"
+        }
+      ],
+      "highlight": [
+        "Bible",
+        "before",
+        "green"
+      ],
+      "stamp": "THE ARGUMENT",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "time": "day",
+        "pan": "left",
+        "seed": 8,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[warm] So the village offered a deal. The weevils could have their own land, forever.",
+      "actors": [
+        {
+          "icon": "fig-weevilplot",
+          "x": 0.58,
+          "y": 0.2,
+          "size": 1.0,
+          "delay": 0
+        },
+        {
+          "icon": "fig-winegrower",
+          "x": 0.14,
+          "y": 0.42,
+          "size": 1.0,
+          "delay": 0,
+          "pose": "offer"
+        },
+        {
+          "icon": "fig-winegrowerwoman",
+          "x": 0.3,
+          "y": 0.1,
+          "size": 0.85,
+          "delay": 0,
+          "look": 2
+        },
+        {
+          "icon": "fig-winegrower",
+          "x": 0.9,
+          "y": 0.05,
+          "size": 0.8,
+          "delay": 0,
+          "look": 2,
+          "pose": "offer",
+          "flip": true
+        },
+        {
+          "icon": "fig-weevil",
+          "x": 0.62,
+          "y": 0.8,
+          "size": 0.5,
+          "delay": 0,
+          "path": [
+            [
+              0.12,
+              0.8
+            ],
+            [
+              0.62,
+              0.8
+            ]
+          ],
+          "count": 4,
+          "spread": 0.26,
+          "travel": 4
+        }
+      ],
+      "highlight": [
+        "deal",
+        "land",
+        "forever"
+      ],
+      "stamp": "THE OFFER",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "time": "dusk",
+        "pan": "left",
+        "seed": 2,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[softly] But here's the part nobody expected. The weevils' side inspected the land, and refused. The soil was too poor.",
+      "actors": [
+        {
+          "icon": "fig-weevilplot",
+          "x": 0.66,
+          "y": 0.16,
+          "size": 1.05,
+          "delay": 0,
+          "pose": "barren"
+        },
+        {
+          "icon": "fig-lawyer",
+          "x": 0.2,
+          "y": 0.6,
+          "size": 1.15,
+          "delay": 0,
+          "path": [
+            [
+              0.4,
+              0.6
+            ],
+            [
+              0.2,
+              0.6
+            ]
+          ],
+          "pose": "refuse",
+          "travel": 2,
+          "face": "fixed"
+        },
+        {
+          "icon": "fig-weevil",
+          "x": 0.56,
+          "y": 0.72,
+          "size": 0.6,
+          "delay": 0,
+          "path": [
+            [
+              0.38,
+              0.72
+            ],
+            [
+              0.56,
+              0.72
+            ]
+          ],
+          "travel": 2.4
+        },
+        {
+          "icon": "fig-winegrower",
+          "x": 0.87,
+          "y": 0.5,
+          "size": 0.95,
+          "flip": true,
+          "at": "refused",
+          "motion": "shake",
+          "look": 1,
+          "pose": "fist"
+        }
+      ],
+      "highlight": [
+        "inspected",
+        "refused",
+        "poor"
+      ],
+      "stamp": "OFFER REJECTED",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "field",
+        "time": "heat",
+        "pan": "left",
+        "seed": 7,
+        "fx": [
+          "dust"
+        ]
+      }
+    },
+    {
+      "line": "[calm] The case dragged on for months. And the verdict? Nobody knows. The last page is missing.",
+      "actors": [
+        {
+          "icon": "fig-judgebench",
+          "x": 0.5,
+          "y": 0,
+          "size": 1.0,
+          "delay": 0
+        },
+        {
+          "icon": "fig-winegrowerwoman",
+          "x": 0.12,
+          "y": 0.2,
+          "size": 0.9,
+          "delay": 0,
+          "look": 1
+        },
+        {
+          "icon": "fig-winegrower",
+          "x": 0.87,
+          "y": 0.2,
+          "size": 0.9,
+          "delay": 0,
+          "look": 1,
+          "flip": true
+        },
+        {
+          "icon": "fig-lastpage",
+          "x": 0.5,
+          "y": 0.7,
+          "size": 1.15,
+          "delay": 0
+        }
+      ],
+      "highlight": [
+        "months",
+        "verdict",
+        "missing"
+      ],
+      "stamp": "THE VERDICT",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "dusk",
+        "pan": "in",
+        "seed": 3,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[softly] The story goes that insects ate it. There's no proof. But then, they did have a very good lawyer.",
+      "actors": [
+        {
+          "icon": "fig-lastpage",
+          "x": 0.42,
+          "y": 0.4,
+          "size": 1.1,
+          "delay": 0,
+          "pose": "crumbs"
+        },
+        {
+          "icon": "fig-weevil",
+          "x": 0.7,
+          "y": 0.88,
+          "size": 0.45,
+          "delay": 0,
+          "path": [
+            [
+              0.25,
+              0.88
+            ],
+            [
+              0.7,
+              0.88
+            ]
+          ],
+          "count": 4,
+          "spread": 0.22
+        },
+        {
+          "icon": "fig-lawyer",
+          "x": 0.78,
+          "y": 0.6,
+          "size": 1.15,
+          "path": [
+            [
+              1.05,
+              0.6
+            ],
+            [
+              0.78,
+              0.6
+            ]
+          ],
+          "at": "very",
+          "travel": 1.1
+        }
+      ],
+      "highlight": [
+        "insects",
+        "proof",
+        "lawyer"
+      ],
+      "stamp": "CASE UNSOLVED",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "night",
+        "pan": "in",
+        "seed": 6,
+        "fx": [
+          "glow"
+        ]
+      }
+    }
+  ]
+}
