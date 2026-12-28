@@ -1,0 +1,766 @@
+{
+ "title": "He Guarded His Potatoes So People Would Steal Them",
+ "series": "ABSURD BUT TRUE",
+ "style": "ink",
+ "scenes": [
+  {
+   "line": "[calm] In the 1780s, soldiers near Paris stood guard over a field of potatoes. The plan was to get robbed.",
+   "actors": [
+    {
+     "icon": "fig-potatorow",
+     "x": 0.4,
+     "y": 0.05,
+     "size": 0.8,
+     "delay": 0
+    },
+    {
+     "icon": "fig-potatorow",
+     "x": 0.4,
+     "y": 0.36,
+     "size": 0.95,
+     "delay": 0
+    },
+    {
+     "icon": "fig-guard",
+     "x": 0.72,
+     "y": 0.2,
+     "size": 0.95,
+     "path": [
+      [
+       0.5,
+       0.2
+      ],
+      [
+       0.72,
+       0.2
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "fig-guard",
+     "x": 0.3,
+     "y": 0.55,
+     "size": 1.1,
+     "path": [
+      [
+       0.12,
+       0.55
+      ],
+      [
+       0.3,
+       0.55
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "fig-potatorow",
+     "x": 0.4,
+     "y": 0.8,
+     "size": 1.1,
+     "delay": 0
+    }
+   ],
+   "highlight": [
+    "soldiers",
+    "potatoes",
+    "robbed"
+   ],
+   "stamp": "NEAR PARIS, 1780s",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "field",
+    "time": "day",
+    "pan": "left",
+    "seed": 3
+   }
+  },
+  {
+   "line": "[ominous] Many in France believed potatoes caused leprosy. In 1748, Paris had even banned growing them.",
+   "actors": [
+    {
+     "icon": "fig-spudbasket",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.62,
+     "delay": 0
+    },
+    {
+     "icon": "fig-villager",
+     "x": 0.2,
+     "y": 0.4,
+     "size": 1.0,
+     "path": [
+      [
+       0.34,
+       0.4
+      ],
+      [
+       0.2,
+       0.4
+      ]
+     ],
+     "delay": 0,
+     "pose": "recoil",
+     "face": "fixed"
+    },
+    {
+     "icon": "fig-villagewoman",
+     "x": 0.8,
+     "y": 0.45,
+     "size": 1.0,
+     "path": [
+      [
+       0.66,
+       0.45
+      ],
+      [
+       0.8,
+       0.45
+      ]
+     ],
+     "delay": 0,
+     "pose": "recoil",
+     "flip": true,
+     "face": "fixed"
+    },
+    {
+     "icon": "fig-bannotice",
+     "x": 0.5,
+     "y": 0.12,
+     "size": 1.1,
+     "at": "banned",
+     "motion": "drop"
+    }
+   ],
+   "highlight": [
+    "leprosy",
+    "1748",
+    "banned"
+   ],
+   "stamp": "THE FEARED POTATO",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "city",
+    "time": "smog",
+    "landmark": false,
+    "pan": "right",
+    "seed": 8
+   }
+  },
+  {
+   "line": "[measured] But a pharmacist named Antoine Parmentier had lived on them, as a prisoner of war in Prussia. He quite liked them.",
+   "actors": [
+    {
+     "icon": "fig-cell",
+     "x": 0.3,
+     "y": 0.3,
+     "size": 1.0,
+     "delay": 0
+    },
+    {
+     "icon": "fig-parmentier",
+     "x": 0.56,
+     "y": 0.5,
+     "size": 1.3,
+     "path": [
+      [
+       0.4,
+       0.5
+      ],
+      [
+       0.56,
+       0.5
+      ]
+     ],
+     "delay": 0,
+     "pose": "prison",
+     "travel": 2.5
+    },
+    {
+     "icon": "fig-cellbars",
+     "x": 0.5,
+     "y": 0,
+     "size": 1.3,
+     "delay": 0
+    },
+    {
+     "icon": "fig-guard",
+     "x": 0.14,
+     "y": 0.08,
+     "size": 0.9,
+     "path": [
+      [
+       0.3,
+       0.08
+      ],
+      [
+       0.14,
+       0.08
+      ]
+     ],
+     "delay": 0
+    }
+   ],
+   "highlight": [
+    "Parmentier",
+    "prisoner",
+    "liked"
+   ],
+   "stamp": "PRUSSIA",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "room",
+    "time": "smog",
+    "pan": "left",
+    "seed": 5
+   }
+  },
+  {
+   "line": "[warm] So back in France, he threw dinner parties, with twenty potato dishes.",
+   "actors": [
+    {
+     "icon": "fig-louis",
+     "x": 0.16,
+     "y": 0.1,
+     "size": 0.95,
+     "delay": 0
+    },
+    {
+     "icon": "fig-antoinette",
+     "x": 0.74,
+     "y": 0.12,
+     "size": 0.95,
+     "delay": 0
+    },
+    {
+     "icon": "fig-parmentier",
+     "x": 0.42,
+     "y": 0.14,
+     "size": 1.05,
+     "path": [
+      [
+       0.14,
+       0.14
+      ],
+      [
+       0.42,
+       0.14
+      ]
+     ],
+     "delay": 0,
+     "pose": "dish",
+     "travel": 2.6
+    },
+    {
+     "icon": "fig-feast",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 1.15,
+     "delay": 0
+    }
+   ],
+   "highlight": [
+    "dinner",
+    "twenty",
+    "potato"
+   ],
+   "stamp": "TWENTY DISHES",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "room",
+    "time": "heat",
+    "fx": [
+     "glow"
+    ],
+    "pan": "right",
+    "seed": 7
+   }
+  },
+  {
+   "line": "[softly] He gave the king and queen potato flowers to wear. Ordinary people still would not eat the roots.",
+   "actors": [
+    {
+     "icon": "fig-louis",
+     "x": 0.54,
+     "y": 0.42,
+     "size": 1.05,
+     "delay": 0
+    },
+    {
+     "icon": "fig-antoinette",
+     "x": 0.78,
+     "y": 0.5,
+     "size": 1.0,
+     "delay": 0
+    },
+    {
+     "icon": "fig-parmentier",
+     "x": 0.24,
+     "y": 0.5,
+     "size": 1.1,
+     "path": [
+      [
+       0.08,
+       0.5
+      ],
+      [
+       0.24,
+       0.5
+      ]
+     ],
+     "delay": 0,
+     "pose": "posy",
+     "travel": 2
+    }
+   ],
+   "highlight": [
+    "king",
+    "queen",
+    "flowers"
+   ],
+   "stamp": "ROYAL COURT, 1786",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "palace",
+    "time": "day",
+    "pan": "left",
+    "seed": 9
+   }
+  },
+  {
+   "line": "[measured] But the king had given him a field near Paris. Soldiers were reportedly posted all around it.",
+   "actors": [
+    {
+     "icon": "fig-potatorow",
+     "x": 0.4,
+     "y": 0.05,
+     "size": 0.8,
+     "delay": 0
+    },
+    {
+     "icon": "fig-parmentier",
+     "x": 0.5,
+     "y": 0.26,
+     "size": 1.0,
+     "path": [
+      [
+       0.3,
+       0.26
+      ],
+      [
+       0.5,
+       0.26
+      ]
+     ],
+     "delay": 0,
+     "travel": 2.5
+    },
+    {
+     "icon": "fig-potatorow",
+     "x": 0.4,
+     "y": 0.42,
+     "size": 0.95,
+     "delay": 0
+    },
+    {
+     "icon": "fig-guard",
+     "x": 0.2,
+     "y": 0.6,
+     "size": 1.1,
+     "path": [
+      [
+       -0.25,
+       0.6
+      ],
+      [
+       0.2,
+       0.6
+      ]
+     ],
+     "at": "soldiers",
+     "travel": 1.6
+    },
+    {
+     "icon": "fig-guard",
+     "x": 0.8,
+     "y": 0.6,
+     "size": 1.1,
+     "path": [
+      [
+       1.25,
+       0.6
+      ],
+      [
+       0.8,
+       0.6
+      ]
+     ],
+     "at": "soldiers",
+     "travel": 1.6
+    },
+    {
+     "icon": "fig-potatorow",
+     "x": 0.4,
+     "y": 0.92,
+     "size": 1.1,
+     "delay": 0
+    }
+   ],
+   "highlight": [
+    "field",
+    "reportedly",
+    "soldiers"
+   ],
+   "stamp": "THE TRAP",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "field",
+    "time": "day",
+    "pan": "right",
+    "seed": 11
+   }
+  },
+  {
+   "line": "[calm] Now remember, nobody guards something worthless. The soldiers made that crop look worth stealing.",
+   "actors": [
+    {
+     "icon": "fig-potatorow",
+     "x": 0.4,
+     "y": 0.02,
+     "size": 0.8,
+     "delay": 0
+    },
+    {
+     "icon": "fig-guard",
+     "x": 0.62,
+     "y": 0.16,
+     "size": 0.95,
+     "path": [
+      [
+       0.86,
+       0.16
+      ],
+      [
+       0.62,
+       0.16
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "fig-potatorow",
+     "x": 0.4,
+     "y": 0.3,
+     "size": 0.9,
+     "delay": 0
+    },
+    {
+     "icon": "fig-villager",
+     "x": 0.2,
+     "y": 0.72,
+     "size": 1.15,
+     "path": [
+      [
+       0.06,
+       0.72
+      ],
+      [
+       0.2,
+       0.72
+      ]
+     ],
+     "delay": 0,
+     "travel": 2
+    },
+    {
+     "icon": "fig-villagewoman",
+     "x": 0.46,
+     "y": 0.82,
+     "size": 1.1,
+     "path": [
+      [
+       0.3,
+       0.82
+      ],
+      [
+       0.46,
+       0.82
+      ]
+     ],
+     "delay": 0,
+     "travel": 2.4
+    },
+    {
+     "icon": "fig-villager",
+     "x": 0.7,
+     "y": 0.92,
+     "size": 1.1,
+     "path": [
+      [
+       0.56,
+       0.92
+      ],
+      [
+       0.7,
+       0.92
+      ]
+     ],
+     "delay": 0,
+     "travel": 2.8,
+     "look": 1
+    }
+   ],
+   "highlight": [
+    "worthless",
+    "crop",
+    "stealing"
+   ],
+   "stamp": "SUSPICIOUS",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "field",
+    "time": "dusk",
+    "pan": "left",
+    "seed": 13
+   }
+  },
+  {
+   "line": "[softly] But here's the part they were meant to notice. At night, the guards went home.",
+   "actors": [
+    {
+     "icon": "fig-potatorow",
+     "x": 0.4,
+     "y": 0.05,
+     "size": 0.8,
+     "delay": 0
+    },
+    {
+     "icon": "fig-potatorow",
+     "x": 0.4,
+     "y": 0.4,
+     "size": 0.95,
+     "delay": 0
+    },
+    {
+     "icon": "fig-guard",
+     "x": 1.0,
+     "y": 0.55,
+     "size": 1.1,
+     "path": [
+      [
+       0.3,
+       0.55
+      ],
+      [
+       1.0,
+       0.55
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "fig-guard",
+     "x": 0.72,
+     "y": 0.68,
+     "size": 1.1,
+     "path": [
+      [
+       0.08,
+       0.68
+      ],
+      [
+       0.72,
+       0.68
+      ]
+     ],
+     "delay": 0
+    },
+    {
+     "icon": "fig-potatorow",
+     "x": 0.4,
+     "y": 0.92,
+     "size": 1.1,
+     "delay": 0
+    }
+   ],
+   "highlight": [
+    "night",
+    "guards",
+    "home"
+   ],
+   "stamp": "OFF DUTY",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "field",
+    "time": "night",
+    "pan": "right",
+    "seed": 15
+   }
+  },
+  {
+   "line": "[softly] So in the dark, the story goes, the locals crept in and stole the potatoes. Exactly as planned.",
+   "actors": [
+    {
+     "icon": "fig-potatorow",
+     "x": 0.4,
+     "y": 0.05,
+     "size": 0.8,
+     "delay": 0,
+     "pose": "dug"
+    },
+    {
+     "icon": "fig-villager",
+     "x": 0.62,
+     "y": 0.24,
+     "size": 1.0,
+     "path": [
+      [
+       0.2,
+       0.24
+      ],
+      [
+       0.62,
+       0.24
+      ]
+     ],
+     "delay": 0,
+     "pose": "sack"
+    },
+    {
+     "icon": "fig-potatorow",
+     "x": 0.4,
+     "y": 0.42,
+     "size": 0.95,
+     "delay": 0,
+     "pose": "dug"
+    },
+    {
+     "icon": "fig-villagewoman",
+     "x": 0.3,
+     "y": 0.62,
+     "size": 1.1,
+     "path": [
+      [
+       0.66,
+       0.62
+      ],
+      [
+       0.3,
+       0.62
+      ]
+     ],
+     "delay": 0,
+     "pose": "basket"
+    },
+    {
+     "icon": "fig-villager",
+     "x": 0.78,
+     "y": 0.72,
+     "size": 1.15,
+     "path": [
+      [
+       0.4,
+       0.72
+      ],
+      [
+       0.78,
+       0.72
+      ]
+     ],
+     "delay": 0,
+     "pose": "sack",
+     "look": 1
+    },
+    {
+     "icon": "fig-potatorow",
+     "x": 0.4,
+     "y": 0.95,
+     "size": 1.1,
+     "delay": 0,
+     "pose": "dug"
+    }
+   ],
+   "highlight": [
+    "crept",
+    "stole",
+    "planned"
+   ],
+   "stamp": "THE HEIST",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "field",
+    "time": "night",
+    "pan": "left",
+    "seed": 17
+   }
+  },
+  {
+   "line": "[warm] Today, visitors still leave potatoes on his grave in Paris. The man who guarded a field, hoping to get robbed.",
+   "actors": [
+    {
+     "icon": "fig-spudtomb",
+     "x": 0.5,
+     "y": 0.3,
+     "size": 1.2,
+     "delay": 0,
+     "pose": "gifts"
+    },
+    {
+     "icon": "fig-visitor",
+     "x": 0.17,
+     "y": 0.62,
+     "size": 1.0,
+     "path": [
+      [
+       0.0,
+       0.62
+      ],
+      [
+       0.17,
+       0.62
+      ]
+     ],
+     "delay": 0,
+     "travel": 2.2
+    },
+    {
+     "icon": "fig-visitor",
+     "x": 0.8,
+     "y": 0.74,
+     "size": 1.0,
+     "path": [
+      [
+       1.02,
+       0.74
+      ],
+      [
+       0.8,
+       0.74
+      ]
+     ],
+     "delay": 0,
+     "travel": 2.6,
+     "look": 1
+    }
+   ],
+   "highlight": [
+    "potatoes",
+    "grave",
+    "robbed"
+   ],
+   "stamp": "PARIS, TODAY",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "field",
+    "time": "day",
+    "fx": [
+     "glow"
+    ],
+    "pan": "in",
+    "seed": 21
+   }
+  }
+ ]
+}
