@@ -1,0 +1,749 @@
+{
+  "title": "The Man Who Came Up Through the Bank of England's Floor",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] The story goes that in 1836, the directors of the Bank of England locked themselves in with their gold, and waited for a stranger.",
+      "actors": [
+        {
+          "icon": "fig-goldstack",
+          "x": 0.16,
+          "y": 0.1,
+          "size": 0.8,
+          "delay": 0
+        },
+        {
+          "icon": "fig-goldstack",
+          "x": 0.86,
+          "y": 0.12,
+          "size": 0.8,
+          "delay": 0
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.36,
+          "y": 0.3,
+          "size": 0.95,
+          "delay": 0,
+          "look": 1,
+          "pose": "listen"
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.62,
+          "y": 0.24,
+          "size": 0.92,
+          "delay": 0,
+          "look": 2,
+          "flip": true
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.24,
+          "y": 0.8,
+          "size": 1.0,
+          "delay": 0,
+          "path": [
+            [
+              0.02,
+              0.8
+            ],
+            [
+              0.24,
+              0.8
+            ]
+          ],
+          "look": 0,
+          "pose": "lantern",
+          "travel": 2.6
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.8,
+          "y": 0.78,
+          "size": 1.0,
+          "delay": 0,
+          "look": 3,
+          "flip": true
+        }
+      ],
+      "highlight": [
+        "1836",
+        "gold",
+        "stranger"
+      ],
+      "stamp": "LONDON, 1836",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "vault",
+        "time": "night",
+        "pan": "in",
+        "seed": 4,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] He had sent an anonymous letter, saying he could get to their gold. They took it for a hoax.",
+      "actors": [
+        {
+          "icon": "fig-bankdesk",
+          "x": 0.5,
+          "y": 0.3,
+          "size": 1.05,
+          "delay": 0
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.16,
+          "y": 0.42,
+          "size": 1.0,
+          "delay": 0,
+          "pose": "read",
+          "look": 2
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.86,
+          "y": 0.4,
+          "size": 1.0,
+          "delay": 0,
+          "look": 1,
+          "flip": true
+        },
+        {
+          "icon": "fig-bigletter",
+          "x": 0.5,
+          "y": 0.86,
+          "size": 0.62,
+          "at": "anonymous",
+          "motion": "grow"
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.88,
+          "y": 0.85,
+          "size": 1.0,
+          "look": 3,
+          "pose": "laugh",
+          "flip": true,
+          "at": "hoax",
+          "motion": "shake"
+        }
+      ],
+      "highlight": [
+        "anonymous",
+        "gold",
+        "hoax"
+      ],
+      "stamp": "THE FIRST LETTER",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "dusk",
+        "pan": "right",
+        "seed": 9,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[warm] This was the Bank of England. Soldiers guarded it every night.",
+      "actors": [
+        {
+          "icon": "fig-bankfront",
+          "x": 0.5,
+          "y": 0.06,
+          "size": 1.25,
+          "delay": 0
+        },
+        {
+          "icon": "fig-sentry",
+          "x": 0.2,
+          "y": 0.3,
+          "size": 0.8,
+          "delay": 0
+        },
+        {
+          "icon": "fig-sentry",
+          "x": 0.8,
+          "y": 0.3,
+          "size": 0.8,
+          "delay": 0,
+          "flip": true
+        },
+        {
+          "icon": "fig-sentry",
+          "x": 0.74,
+          "y": 0.72,
+          "size": 0.95,
+          "delay": 0,
+          "path": [
+            [
+              0.3,
+              0.72
+            ],
+            [
+              0.78,
+              0.72
+            ]
+          ]
+        },
+        {
+          "icon": "fig-sentry",
+          "x": 0.5,
+          "y": 0.72,
+          "size": 0.95,
+          "delay": 0,
+          "path": [
+            [
+              0.06,
+              0.72
+            ],
+            [
+              0.54,
+              0.72
+            ]
+          ]
+        },
+        {
+          "icon": "fig-sentry",
+          "x": 0.26,
+          "y": 0.72,
+          "size": 0.95,
+          "delay": 0,
+          "path": [
+            [
+              -0.18,
+              0.72
+            ],
+            [
+              0.3,
+              0.72
+            ]
+          ]
+        }
+      ],
+      "highlight": [
+        "Bank",
+        "Soldiers",
+        "night"
+      ],
+      "stamp": "THREADNEEDLE STREET",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "road",
+        "time": "night",
+        "pan": "left",
+        "seed": 6,
+        "landmark": false
+      }
+    },
+    {
+      "line": "[ominous] Then came another letter. Pick any hour, he wrote, and I'll meet you inside.",
+      "actors": [
+        {
+          "icon": "fig-bankdesk",
+          "x": 0.5,
+          "y": 0.24,
+          "size": 1.0,
+          "delay": 0
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.88,
+          "y": 0.36,
+          "size": 1.0,
+          "delay": 0,
+          "look": 0,
+          "flip": true,
+          "pose": "listen"
+        },
+        {
+          "icon": "fig-bigletter",
+          "x": 0.5,
+          "y": 0.86,
+          "size": 0.72,
+          "at": "another",
+          "motion": "grow",
+          "pose": "second"
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.16,
+          "y": 0.62,
+          "size": 1.05,
+          "delay": 0,
+          "look": 1,
+          "pose": "shock"
+        }
+      ],
+      "highlight": [
+        "another",
+        "hour",
+        "inside"
+      ],
+      "stamp": "THE SECOND LETTER",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "night",
+        "pan": "in",
+        "seed": 5,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] So at midnight they locked the vault door and listened. Right on time, a noise. Under their feet.",
+      "actors": [
+        {
+          "icon": "fig-goldstack",
+          "x": 0.12,
+          "y": 0.2,
+          "size": 0.5,
+          "delay": 0
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.26,
+          "y": 0.2,
+          "size": 0.72,
+          "delay": 0,
+          "pose": "lantern",
+          "look": 0
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.46,
+          "y": 0.2,
+          "size": 0.72,
+          "delay": 0,
+          "pose": "listen",
+          "look": 1
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.9,
+          "y": 0.2,
+          "size": 0.72,
+          "delay": 0,
+          "pose": "down",
+          "look": 2,
+          "flip": true
+        },
+        {
+          "icon": "fig-sewerman",
+          "x": 0.72,
+          "y": 0.893,
+          "size": 0.5,
+          "delay": 0,
+          "path": [
+            [
+              -0.08,
+              0.893
+            ],
+            [
+              0.72,
+              0.893
+            ]
+          ],
+          "pose": "knock",
+          "travel": 3.6
+        },
+        {
+          "icon": "fig-knock",
+          "x": 0.69,
+          "y": 0.2,
+          "size": 0.36,
+          "at": "noise",
+          "motion": "shake"
+        }
+      ],
+      "highlight": [
+        "midnight",
+        "noise",
+        "Under"
+      ],
+      "stamp": "MIDNIGHT",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "vault",
+        "time": "night",
+        "pan": "in",
+        "seed": 3,
+        "fx": [
+          "glow"
+        ],
+        "cutaway": true
+      }
+    },
+    {
+      "line": "[softly] The floorboards lifted, and up climbed a man who repaired sewers. Very punctual, for a burglar.",
+      "actors": [
+        {
+          "icon": "fig-goldstack",
+          "x": 0.14,
+          "y": 0.06,
+          "size": 0.75,
+          "delay": 0
+        },
+        {
+          "icon": "fig-goldstack",
+          "x": 0.88,
+          "y": 0.06,
+          "size": 0.75,
+          "delay": 0
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.32,
+          "y": 0.16,
+          "size": 0.92,
+          "delay": 0,
+          "pose": "shock",
+          "look": 1
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.86,
+          "y": 0.34,
+          "size": 0.98,
+          "delay": 0,
+          "pose": "shock",
+          "look": 2,
+          "flip": true
+        },
+        {
+          "icon": "fig-hatch",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 1.05,
+          "at": "floorboards",
+          "motion": "shake"
+        },
+        {
+          "icon": "fig-hatchman",
+          "x": 0.5,
+          "y": 0.63,
+          "size": 1.0,
+          "at": "up",
+          "motion": "grow"
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.12,
+          "y": 0.92,
+          "size": 1.0,
+          "delay": 0,
+          "pose": "lantern",
+          "look": 0
+        }
+      ],
+      "highlight": [
+        "floorboards",
+        "sewers",
+        "punctual"
+      ],
+      "stamp": "RIGHT ON TIME",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "vault",
+        "time": "night",
+        "pan": "in",
+        "seed": 7,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[calm] Now remember, he had found an old drain right beneath the gold. He could have carried off a fortune.",
+      "actors": [
+        {
+          "icon": "fig-goldstack",
+          "x": 0.2,
+          "y": 0.2,
+          "size": 0.62,
+          "delay": 0
+        },
+        {
+          "icon": "fig-goldstack",
+          "x": 0.5,
+          "y": 0.2,
+          "size": 0.62,
+          "delay": 0
+        },
+        {
+          "icon": "fig-goldstack",
+          "x": 0.8,
+          "y": 0.2,
+          "size": 0.62,
+          "delay": 0
+        },
+        {
+          "icon": "fig-sewerman",
+          "x": 0.84,
+          "y": 0.893,
+          "size": 0.5,
+          "delay": 0,
+          "path": [
+            [
+              0.06,
+              0.893
+            ],
+            [
+              0.84,
+              0.893
+            ]
+          ],
+          "pose": "lantern"
+        }
+      ],
+      "highlight": [
+        "drain",
+        "beneath",
+        "fortune"
+      ],
+      "stamp": "THE OLD DRAIN",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "vault",
+        "time": "night",
+        "pan": "left",
+        "seed": 8,
+        "fx": [
+          "glow"
+        ],
+        "cutaway": true
+      }
+    },
+    {
+      "line": "[warm] But nothing was missing. So the directors gave him eight hundred pounds, for his honesty.",
+      "actors": [
+        {
+          "icon": "fig-goldstack",
+          "x": 0.14,
+          "y": 0.08,
+          "size": 0.85,
+          "delay": 0
+        },
+        {
+          "icon": "fig-goldstack",
+          "x": 0.5,
+          "y": 0.02,
+          "size": 0.8,
+          "delay": 0
+        },
+        {
+          "icon": "fig-goldstack",
+          "x": 0.88,
+          "y": 0.08,
+          "size": 0.85,
+          "delay": 0
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.13,
+          "y": 0.4,
+          "size": 0.95,
+          "delay": 0,
+          "look": 2,
+          "pose": "lantern"
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.9,
+          "y": 0.4,
+          "size": 0.95,
+          "delay": 0,
+          "look": 1,
+          "flip": true
+        },
+        {
+          "icon": "fig-sewerman",
+          "x": 0.68,
+          "y": 0.74,
+          "size": 1.1,
+          "delay": 0,
+          "pose": "cap",
+          "flip": true
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.3,
+          "y": 0.74,
+          "size": 1.1,
+          "pose": "pay",
+          "look": 0,
+          "path": [
+            [
+              0.08,
+              0.74
+            ],
+            [
+              0.3,
+              0.74
+            ]
+          ],
+          "travel": 2.2,
+          "at": "directors"
+        }
+      ],
+      "highlight": [
+        "nothing",
+        "eight",
+        "honesty"
+      ],
+      "stamp": "THE REWARD",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "vault",
+        "time": "night",
+        "pan": "in",
+        "seed": 2,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[measured] The Bank has no record of him. But here's the part it did write down. In 1836, it found an open sewer, leading straight from the gold vaults.",
+      "actors": [
+        {
+          "icon": "fig-ledgers",
+          "x": 0.14,
+          "y": 0.04,
+          "size": 1.15,
+          "delay": 0
+        },
+        {
+          "icon": "fig-ledgers",
+          "x": 0.86,
+          "y": 0.04,
+          "size": 1.15,
+          "delay": 0
+        },
+        {
+          "icon": "fig-archivist",
+          "x": 0.24,
+          "y": 0.5,
+          "size": 1.05,
+          "delay": 0
+        },
+        {
+          "icon": "fig-sewerplan",
+          "x": 0.64,
+          "y": 0.74,
+          "size": 1.05,
+          "at": "here",
+          "motion": "grow"
+        }
+      ],
+      "highlight": [
+        "record",
+        "sewer",
+        "vaults"
+      ],
+      "stamp": "ON THE RECORD",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "room",
+        "time": "heat",
+        "pan": "right",
+        "seed": 3,
+        "fx": [
+          "glow"
+        ]
+      }
+    },
+    {
+      "line": "[softly] So if you ever lock yourself in with your gold, check the floor.",
+      "actors": [
+        {
+          "icon": "fig-goldstack",
+          "x": 0.14,
+          "y": 0.2,
+          "size": 0.62,
+          "delay": 0
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.34,
+          "y": 0.2,
+          "size": 0.74,
+          "delay": 0,
+          "pose": "lantern",
+          "look": 0
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.52,
+          "y": 0.2,
+          "size": 0.74,
+          "delay": 0,
+          "pose": "down",
+          "look": 1
+        },
+        {
+          "icon": "fig-director",
+          "x": 0.92,
+          "y": 0.2,
+          "size": 0.74,
+          "delay": 0,
+          "pose": "listen",
+          "look": 2,
+          "flip": true
+        },
+        {
+          "icon": "fig-sewerman",
+          "x": 0.72,
+          "y": 0.893,
+          "size": 0.5,
+          "delay": 0,
+          "path": [
+            [
+              0.3,
+              0.893
+            ],
+            [
+              0.72,
+              0.893
+            ]
+          ],
+          "pose": "knock",
+          "travel": 2.4
+        },
+        {
+          "icon": "fig-knock",
+          "x": 0.69,
+          "y": 0.2,
+          "size": 0.36,
+          "at": "floor",
+          "motion": "shake"
+        }
+      ],
+      "highlight": [
+        "lock",
+        "gold",
+        "floor"
+      ],
+      "stamp": "CHECK THE FLOOR",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "vault",
+        "time": "night",
+        "pan": "in",
+        "seed": 4,
+        "fx": [
+          "glow"
+        ],
+        "cutaway": true
+      }
+    }
+  ]
+}

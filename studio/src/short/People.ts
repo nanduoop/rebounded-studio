@@ -2,6 +2,7 @@
 // Same 512x512 box and walk-cycle signature as Figures.ts (feet on y=500, facing right, L/R leg swing in degrees),
 // so SetActor and the Thames walkers can use either. Flat vector with a thin ink outline, skin, clothes, hats,
 // a white handkerchief for the "nose" pose. `look` picks a palette so a crowd isn't all one outfit.
+import { bankFigs } from "./Bank";
 const INK = "#1c2233";
 const SKIN = ["#f1c9a2", "#e2ad84", "#c98f66", "#f4d2b2"];
 const HAIR = ["#4a2e1c", "#2a1e16", "#7a5230", "#9a9a9a"];
@@ -87,5 +88,7 @@ export const PEOPLE: Record<string, CFig> = {
       ${nose ? noseArm(282, 196, "#e2cfa8", skin, 284, 118) : armSeg(-L * 0.6 - 10, 282, 192, 116, "#e2cfa8", skin, 24)}
     </g>`;
   },
+  // London 1836: short 150
+  ...bankFigs({ INK, st, SKIN, HAIR, pick, leg, armSeg, face }),
 };
 export const peopleSvg = (name: string, L: number, R: number, pose?: string, look?: number) => PEOPLE[name]?.(L, R, pose, look);
