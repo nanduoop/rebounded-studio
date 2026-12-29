@@ -1,0 +1,577 @@
+{
+  "title": "The Woman Paid to Shoot Peas at Your Window",
+  "series": "ABSURD BUT TRUE",
+  "style": "ink",
+  "scenes": [
+    {
+      "line": "[calm] Six mornings a week, this woman got up at three, picked up a pea shooter, and opened fire on people's windows.",
+      "actors": [
+        {
+          "icon": "fig-mary",
+          "x": 0.2,
+          "y": 0.5,
+          "size": 1.15,
+          "delay": 0,
+          "pose": "shoot"
+        },
+        {
+          "icon": "fig-milkcart",
+          "x": 0.68,
+          "y": 0.84,
+          "size": 0.75,
+          "delay": 0
+        },
+        {
+          "icon": "fig-cat",
+          "x": 0.34,
+          "y": 0.93,
+          "size": 0.42,
+          "delay": 0,
+          "path": [
+            [
+              0.12,
+              0.93
+            ],
+            [
+              0.4,
+              0.93
+            ]
+          ]
+        }
+      ],
+      "highlight": [
+        "three",
+        "pea",
+        "windows"
+      ],
+      "stamp": "LONDON, 1930s",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "terrace",
+        "time": "night",
+        "pan": "in",
+        "seed": 1,
+        "wake": [
+          {
+            "w": 2,
+            "f": 0.86,
+            "mood": "yawn"
+          }
+        ],
+        "peas": {
+          "x": 0.36,
+          "y": 0.488,
+          "w": 2,
+          "f": 0.62
+        }
+      }
+    },
+    {
+      "line": "[warm] And people paid her for it. Sixpence a week.",
+      "actors": [
+        {
+          "icon": "fig-worker",
+          "x": 0.24,
+          "y": 0.3,
+          "size": 1.1,
+          "delay": 0,
+          "pose": "pay",
+          "look": 2
+        },
+        {
+          "icon": "fig-mary",
+          "x": 0.62,
+          "y": 0.3,
+          "size": 1.1,
+          "delay": 0,
+          "pose": "pay",
+          "flip": true
+        },
+        {
+          "icon": "fig-sixpence",
+          "x": 0.44,
+          "y": 0.95,
+          "size": 0.5,
+          "at": "sixpence",
+          "motion": "grow"
+        }
+      ],
+      "highlight": [
+        "paid",
+        "Sixpence"
+      ],
+      "stamp": "SIXPENCE A WEEK",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "terrace",
+        "time": "dusk",
+        "pan": "in",
+        "seed": 2,
+        "wake": [
+          {
+            "w": 3,
+            "f": 0.1,
+            "mood": "wave"
+          }
+        ]
+      }
+    },
+    {
+      "line": "[measured] Her name was Mary Smith, and she was a human alarm clock. The job was called knocking up.",
+      "actors": [
+        {
+          "icon": "fig-mary",
+          "x": 0.72,
+          "y": 0.55,
+          "size": 1.2,
+          "delay": 0,
+          "path": [
+            [
+              0.12,
+              0.55
+            ],
+            [
+              0.72,
+              0.55
+            ]
+          ]
+        },
+        {
+          "icon": "fig-cat",
+          "x": 0.44,
+          "y": 0.8,
+          "size": 0.4,
+          "delay": 0,
+          "path": [
+            [
+              -0.12,
+              0.8
+            ],
+            [
+              0.44,
+              0.8
+            ]
+          ]
+        }
+      ],
+      "highlight": [
+        "Mary",
+        "alarm",
+        "knocking"
+      ],
+      "stamp": "MARY SMITH",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "terrace",
+        "time": "night",
+        "pan": "in",
+        "seed": 3,
+        "wake": [
+          {
+            "w": 1,
+            "f": 0.22,
+            "mood": "yawn"
+          },
+          {
+            "w": 2,
+            "f": 0.5,
+            "mood": "yawn"
+          },
+          {
+            "w": 3,
+            "f": 0.78,
+            "mood": "wave"
+          }
+        ]
+      }
+    },
+    {
+      "line": "[calm] Now remember, the mills had started before dawn for generations. And a good alarm clock cost more than most workers could spare.",
+      "actors": [
+        {
+          "icon": "fig-worker",
+          "x": 0.9,
+          "y": 0.85,
+          "size": 1.0,
+          "delay": 0,
+          "path": [
+            [
+              0.3,
+              0.85
+            ],
+            [
+              1.15,
+              0.85
+            ]
+          ],
+          "look": 0
+        },
+        {
+          "icon": "fig-worker",
+          "x": 0.6,
+          "y": 0.8,
+          "size": 1.0,
+          "delay": 0,
+          "path": [
+            [
+              0.05,
+              0.8
+            ],
+            [
+              0.9,
+              0.8
+            ]
+          ],
+          "look": 1
+        },
+        {
+          "icon": "fig-worker",
+          "x": 0.3,
+          "y": 0.88,
+          "size": 1.0,
+          "delay": 0,
+          "path": [
+            [
+              -0.2,
+              0.88
+            ],
+            [
+              0.62,
+              0.88
+            ]
+          ],
+          "look": 3
+        },
+        {
+          "icon": "fig-clockshop",
+          "x": 0.66,
+          "y": 0.2,
+          "size": 0.95,
+          "at": "good",
+          "motion": "grow"
+        },
+        {
+          "icon": "fig-worker",
+          "x": 0.3,
+          "y": 0.36,
+          "size": 1.0,
+          "look": 2,
+          "pose": "stare",
+          "at": "alarm"
+        }
+      ],
+      "highlight": [
+        "dawn",
+        "clock",
+        "cost"
+      ],
+      "stamp": "VICTORIAN BRITAIN",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "terrace",
+        "time": "night",
+        "pan": "left",
+        "seed": 4,
+        "mill": true
+      }
+    },
+    {
+      "line": "[measured] At first, they simply banged on the front door. But that woke the neighbours too. And the neighbours weren't paying.",
+      "actors": [
+        {
+          "icon": "fig-tapper",
+          "x": 0.32,
+          "y": 0.24,
+          "size": 0.95,
+          "delay": 0,
+          "pose": "bang",
+          "look": 0
+        },
+        {
+          "icon": "fig-cat",
+          "x": 0.95,
+          "y": 0.85,
+          "size": 0.42,
+          "path": [
+            [
+              0.4,
+              0.85
+            ],
+            [
+              1.1,
+              0.85
+            ]
+          ],
+          "at": "banged",
+          "travel": 2.2
+        },
+        {
+          "icon": "fig-milkcart",
+          "x": 0.2,
+          "y": 0.88,
+          "size": 0.7,
+          "delay": 0
+        }
+      ],
+      "highlight": [
+        "banged",
+        "neighbours",
+        "paying"
+      ],
+      "stamp": "THE FIRST METHOD",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "terrace",
+        "time": "night",
+        "pan": "in",
+        "seed": 5,
+        "wake": [
+          {
+            "w": 2,
+            "f": 0.38,
+            "mood": "yawn"
+          },
+          {
+            "w": 1,
+            "f": 0.56,
+            "mood": "angry"
+          },
+          {
+            "w": 3,
+            "f": 0.64,
+            "mood": "angry"
+          }
+        ]
+      }
+    },
+    {
+      "line": "[softly] So they switched to long poles, and tapped on the upstairs glass. Quietly.",
+      "actors": [
+        {
+          "icon": "fig-tapper",
+          "x": 0.125,
+          "y": 0.4,
+          "size": 1.0,
+          "delay": 0,
+          "pose": "pole",
+          "look": 0
+        },
+        {
+          "icon": "fig-tapper",
+          "x": 0.625,
+          "y": 0.4,
+          "size": 1.0,
+          "delay": 0,
+          "pose": "pole",
+          "look": 1
+        },
+        {
+          "icon": "fig-worker",
+          "x": 0.8,
+          "y": 0.9,
+          "size": 1.0,
+          "delay": 0,
+          "look": 1,
+          "path": [
+            [
+              -0.1,
+              0.9
+            ],
+            [
+              0.8,
+              0.9
+            ]
+          ]
+        }
+      ],
+      "highlight": [
+        "poles",
+        "tapped",
+        "Quietly"
+      ],
+      "stamp": "THE LONG POLE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "terrace",
+        "time": "night",
+        "pan": "in",
+        "seed": 6,
+        "wake": [
+          {
+            "w": 1,
+            "f": 0.6,
+            "mood": "yawn"
+          },
+          {
+            "w": 3,
+            "f": 0.72,
+            "mood": "yawn"
+          }
+        ]
+      }
+    },
+    {
+      "line": "[warm] One old man used a fishing rod. Mary used peas.",
+      "actors": [
+        {
+          "icon": "fig-tapper",
+          "x": 0.125,
+          "y": 0.4,
+          "size": 1.0,
+          "delay": 0,
+          "pose": "rod"
+        },
+        {
+          "icon": "fig-cat",
+          "x": 0.46,
+          "y": 0.86,
+          "size": 0.42,
+          "delay": 0,
+          "path": [
+            [
+              0.2,
+              0.86
+            ],
+            [
+              0.5,
+              0.86
+            ]
+          ]
+        },
+        {
+          "icon": "fig-mary",
+          "x": 0.8,
+          "y": 0.5,
+          "size": 1.15,
+          "delay": 0,
+          "pose": "shoot",
+          "flip": true
+        }
+      ],
+      "highlight": [
+        "fishing",
+        "peas"
+      ],
+      "stamp": "THE COMPETITION",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "terrace",
+        "time": "night",
+        "pan": "in",
+        "seed": 7,
+        "wake": [
+          {
+            "w": 1,
+            "f": 0.4,
+            "mood": "yawn"
+          },
+          {
+            "w": 2,
+            "f": 0.9,
+            "mood": "yawn"
+          }
+        ],
+        "peas": {
+          "x": 0.635,
+          "y": 0.488,
+          "w": 2,
+          "f": 0.66
+        }
+      }
+    },
+    {
+      "line": "[measured] And there was no snooze button. They often wouldn't leave until they were sure you were up.",
+      "actors": [],
+      "highlight": [
+        "snooze",
+        "leave",
+        "up"
+      ],
+      "stamp": "NO SNOOZE",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "bedroom",
+        "time": "night",
+        "pan": "in",
+        "seed": 8,
+        "sleeper": "wake",
+        "wakeAt": 0.84
+      }
+    },
+    {
+      "line": "[ominous] But here's the part people joked about. Who woke the knocker upper? Often, nobody. They just stayed up all night.",
+      "actors": [],
+      "highlight": [
+        "Who",
+        "nobody",
+        "night"
+      ],
+      "stamp": "WHO WOKE THEM?",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "bedroom",
+        "time": "night",
+        "pan": "in",
+        "seed": 9,
+        "sleeper": "awake"
+      }
+    },
+    {
+      "line": "[softly] So next time your phone wakes you up, be grateful. It could be Mary, at three in the morning, loading another pea.",
+      "actors": [
+        {
+          "icon": "fig-mary",
+          "x": 0.2,
+          "y": 0.5,
+          "size": 1.15,
+          "delay": 0,
+          "pose": "load"
+        },
+        {
+          "icon": "fig-milkcart",
+          "x": 0.68,
+          "y": 0.84,
+          "size": 0.75,
+          "delay": 0
+        },
+        {
+          "icon": "fig-cat",
+          "x": 0.34,
+          "y": 0.93,
+          "size": 0.42,
+          "delay": 0,
+          "path": [
+            [
+              0.12,
+              0.93
+            ],
+            [
+              0.4,
+              0.93
+            ]
+          ]
+        }
+      ],
+      "highlight": [
+        "phone",
+        "Mary",
+        "pea"
+      ],
+      "stamp": "3 AM",
+      "stampAt": 0.2,
+      "set": {
+        "kind": "terrace",
+        "time": "night",
+        "pan": "in",
+        "seed": 1,
+        "wake": [
+          {
+            "w": 2,
+            "f": 0.18,
+            "mood": "phone"
+          }
+        ]
+      }
+    }
+  ]
+}

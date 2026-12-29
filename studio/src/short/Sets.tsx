@@ -5,9 +5,10 @@
 import React from "react";
 import { interpolate, Easing } from "remotion";
 import { ThamesSet } from "./Thames";
+import { KnockSet, IKnock } from "./Knocker";
 
-export interface ISet {
-  kind: string;          // city | river | college | field | room | road | palace | outback | battle
+export interface ISet extends Omit<IKnock, "kind" | "time"> {
+  kind: string;          // city | river | college | field | room | road | palace | outback | battle | terrace | bedroom (Knocker.tsx)
   time?: string;         // day | dusk | night | heat | smog
   water?: string;        // clean | sewage  (river)
   fx?: string[];         // stink | heat | smoke | rain | dust | fumes | glow
@@ -109,6 +110,7 @@ export const SetBackdrop: React.FC<{ set: ISet; t: number; dur: number; layer: "
   const L = (d: number, kids: React.ReactNode) => <g transform={`translate(${dx(d)} ${dy(d)})`}>{kids}</g>;
   const fx = set.fx ?? [];
 
+  if (set.kind === "terrace" || set.kind === "bedroom") return <KnockSet set={set} t={t} dur={dur} layer={layer} dx={dx} />;
   if (set.kind === "thames" && layer === "back") return <ThamesSet time={time} water={set.water} t={t} seed={set.seed} outfall={set.outfall} walkers={(set as any).walkers} layer="back" dx={dx} />;
   if (layer === "front") {
     // foreground silhouettes + atmosphere, drawn over the subjects
