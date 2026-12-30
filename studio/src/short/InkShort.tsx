@@ -141,7 +141,7 @@ const SetActor: React.FC<{ a: IIcon; t: number; dur: number; fps: number }> = ({
         opacity: ent, transform: `rotate(${rot}deg) scale(${sc}) scaleX(${flip})`, transformOrigin: "50% 100%", zIndex: Math.round(y * 100) }}>
         <div style={{ position: "absolute", left: "15%", right: "15%", bottom: -14, height: 28, borderRadius: "50%", background: "rgba(20,15,10,0.35)", filter: "blur(6px)" }} />
         <svg viewBox="0 0 512 512" width={size} height={size} style={{ position: "absolute", overflow: "visible", filter: "drop-shadow(-4px -2px 0 rgba(255,226,160,0.55)) drop-shadow(0 0 1px rgba(255,236,190,0.5))" }}
-          dangerouslySetInnerHTML={{ __html: (fig && !a.color ? peopleSvg(a.icon, swing, -swing, (a as any).pose, k) : undefined) ?? (fig ? figureSvg(a.icon, swing, -swing, (a as any).pose) ?? "" : a.body ?? "").replace(/currentColor/g, col) }} />
+          dangerouslySetInnerHTML={{ __html: (fig && !a.color ? peopleSvg(a.icon, swing, -swing, a.motion === "rise" ? `${(a as any).pose ?? ""} rise:${interpolate(kt, [8, 40], [0, 1], { ...clamp, easing: easeIO }).toFixed(3)}` : (a as any).pose, k + ((a as any).look ?? 0)) : undefined) ?? (fig ? figureSvg(a.icon, swing, -swing, (a as any).pose) ?? "" : a.body ?? "").replace(/currentColor/g, col) }} />
       </div>);
   }
   return <>{out}</>;

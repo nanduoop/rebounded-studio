@@ -5,9 +5,10 @@
 import React from "react";
 import { interpolate, Easing } from "remotion";
 import { ThamesSet } from "./Thames";
+import { DesertSet, IDesert } from "./Desert";
 
-export interface ISet {
-  kind: string;          // city | river | college | field | room | road | palace | outback | battle
+export interface ISet extends IDesert {
+  kind: string;          // city | river | college | field | room | road | palace | outback | battle | desert (Desert.tsx)
   time?: string;         // day | dusk | night | heat | smog
   water?: string;        // clean | sewage  (river)
   fx?: string[];         // stink | heat | smoke | rain | dust | fumes | glow
@@ -109,6 +110,7 @@ export const SetBackdrop: React.FC<{ set: ISet; t: number; dur: number; layer: "
   const L = (d: number, kids: React.ReactNode) => <g transform={`translate(${dx(d)} ${dy(d)})`}>{kids}</g>;
   const fx = set.fx ?? [];
 
+  if (set.kind === "desert" && layer === "back") return <DesertSet set={set} time={time} t={t} dx={dx} />;
   if (set.kind === "thames" && layer === "back") return <ThamesSet time={time} water={set.water} t={t} seed={set.seed} outfall={set.outfall} walkers={(set as any).walkers} layer="back" dx={dx} />;
   if (layer === "front") {
     // foreground silhouettes + atmosphere, drawn over the subjects
