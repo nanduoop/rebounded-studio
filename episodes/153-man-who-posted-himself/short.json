@@ -1,0 +1,667 @@
+{
+ "title": "The Man Who Posted Himself Home",
+ "series": "ABSURD BUT TRUE",
+ "style": "ink",
+ "scenes": [
+  {
+   "line": "[calm] In 1900, a London postman knocked on a door to deliver something unusual. It was the homeowner's son.",
+   "actors": [
+    {
+     "icon": "fig-father",
+     "x": 0.78,
+     "y": 0.04,
+     "size": 0.86,
+     "pose": "shock",
+     "look": 0,
+     "flip": true,
+     "at": "deliver"
+    },
+    {
+     "icon": "fig-postman",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 1.12,
+     "delay": 0,
+     "pose": "knock",
+     "look": 0
+    },
+    {
+     "icon": "fig-bray",
+     "x": 0.2,
+     "y": 0.3,
+     "size": 1.15,
+     "delay": 0,
+     "pose": "tag wave",
+     "look": 0,
+     "path": [
+      [
+       0.02,
+       0.3
+      ],
+      [
+       0.2,
+       0.3
+      ]
+     ],
+     "travel": 1.2
+    }
+   ],
+   "highlight": [
+    "postman",
+    "unusual",
+    "son"
+   ],
+   "stamp": "LONDON, 1900",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "post",
+    "pan": "in",
+    "place": "street",
+    "time": "day",
+    "doorAt": 0.45,
+    "seed": 1
+   }
+  },
+  {
+   "line": "[measured] Now remember this name. Reginald Bray, a young accountant who liked studying the Post Office rule book.",
+   "actors": [
+    {
+     "icon": "fig-bray",
+     "x": 0.3,
+     "y": 0.42,
+     "size": 1.3,
+     "delay": 0,
+     "pose": "read",
+     "look": 0
+    },
+    {
+     "icon": "fig-desk",
+     "x": 0.68,
+     "y": 0.62,
+     "size": 0.95,
+     "delay": 0
+    },
+    {
+     "icon": "fig-terrier",
+     "x": 0.24,
+     "y": 0.92,
+     "size": 0.8,
+     "delay": 0,
+     "path": [
+      [
+       0.62,
+       0.92
+      ],
+      [
+       0.24,
+       0.92
+      ]
+     ],
+     "travel": 4
+    }
+   ],
+   "highlight": [
+    "Reginald",
+    "Bray",
+    "rule"
+   ],
+   "stamp": "REGINALD BRAY",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "post",
+    "pan": "in",
+    "place": "study",
+    "time": "dusk",
+    "seed": 2
+   }
+  },
+  {
+   "line": "[measured] It said you could post living things. The smallest was a bee. The largest was an elephant.",
+   "actors": [
+    {
+     "icon": "fig-clerk",
+     "x": 0.84,
+     "y": 0.3,
+     "size": 1.2,
+     "delay": 0,
+     "pose": "shock",
+     "look": 0,
+     "flip": true
+    },
+    {
+     "icon": "fig-counter",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 1.15,
+     "delay": 0
+    },
+    {
+     "icon": "fig-scales",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 1.15,
+     "delay": 0
+    },
+    {
+     "icon": "fig-bee",
+     "x": 0.52,
+     "y": 0.64,
+     "size": 0.6,
+     "motion": "float",
+     "at": "bee"
+    },
+    {
+     "icon": "fig-elephant",
+     "x": 0.38,
+     "y": 0.95,
+     "size": 1.12,
+     "path": [
+      [
+       -0.5,
+       0.95
+      ],
+      [
+       0.38,
+       0.95
+      ]
+     ],
+     "at": "largest",
+     "travel": 1.4
+    }
+   ],
+   "highlight": [
+    "living",
+    "bee",
+    "elephant"
+   ],
+   "stamp": "THE RULES",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "post",
+    "pan": "in",
+    "place": "office",
+    "time": "day",
+    "seed": 3
+   }
+  },
+  {
+   "line": "[calm] So he tested it. He posted a bowler hat, a bicycle pump, and some seaweed. No box. No wrapping.",
+   "actors": [
+    {
+     "icon": "fig-clerk",
+     "x": 0.5,
+     "y": 0.3,
+     "size": 1.2,
+     "delay": 0,
+     "pose": "shock",
+     "look": 0
+    },
+    {
+     "icon": "fig-counter",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 1.15,
+     "delay": 0
+    },
+    {
+     "icon": "fig-post-hat",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 1.15,
+     "at": "bowler",
+     "motion": "drop"
+    },
+    {
+     "icon": "fig-post-pump",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 1.15,
+     "at": "pump",
+     "motion": "drop"
+    },
+    {
+     "icon": "fig-post-seaweed",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 1.15,
+     "at": "seaweed",
+     "motion": "drop"
+    },
+    {
+     "icon": "fig-bray",
+     "x": 0.1,
+     "y": 0.98,
+     "size": 1.15,
+     "delay": 0,
+     "look": 0
+    }
+   ],
+   "highlight": [
+    "hat",
+    "pump",
+    "seaweed"
+   ],
+   "stamp": "THE EXPERIMENT",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "post",
+    "pan": "in",
+    "place": "office",
+    "time": "day",
+    "seed": 4
+   }
+  },
+  {
+   "line": "[softly] He carved an address into a turnip. And posted the turnip.",
+   "actors": [
+    {
+     "icon": "fig-pillarbox",
+     "x": 0.12,
+     "y": 0.24,
+     "size": 1.05,
+     "delay": 0
+    },
+    {
+     "icon": "fig-bray",
+     "x": 0.36,
+     "y": 0.42,
+     "size": 1.3,
+     "delay": 0,
+     "pose": "turnip",
+     "look": 0
+    },
+    {
+     "icon": "fig-postman",
+     "x": 0.8,
+     "y": 0.42,
+     "size": 1.25,
+     "delay": 0,
+     "pose": "scratch",
+     "look": 1,
+     "flip": true,
+     "path": [
+      [
+       1.1,
+       0.42
+      ],
+      [
+       0.8,
+       0.42
+      ]
+     ],
+     "face": "fixed",
+     "travel": 1.2
+    }
+   ],
+   "highlight": [
+    "carved",
+    "turnip"
+   ],
+   "stamp": "NO ENVELOPE NEEDED",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "post",
+    "pan": "in",
+    "place": "street",
+    "time": "day",
+    "door": "shut",
+    "seed": 5
+   }
+  },
+  {
+   "line": "[warm] Then it was the family dog's turn. A messenger delivered him to a friend nearby. It took six minutes.",
+   "actors": [
+    {
+     "icon": "fig-father",
+     "x": 0.78,
+     "y": 0.04,
+     "size": 0.86,
+     "look": 1,
+     "flip": true,
+     "at": "friend"
+    },
+    {
+     "icon": "fig-postman",
+     "x": 0.4,
+     "y": 0.45,
+     "size": 1.2,
+     "delay": 0,
+     "pose": "dog",
+     "look": 0,
+     "path": [
+      [
+       -0.1,
+       0.45
+      ],
+      [
+       0.4,
+       0.45
+      ]
+     ],
+     "travel": 4.5
+    },
+    {
+     "icon": "fig-bray",
+     "x": 0.12,
+     "y": 0.95,
+     "size": 1.05,
+     "delay": 0,
+     "pose": "wave",
+     "look": 0
+    }
+   ],
+   "highlight": [
+    "dog's",
+    "friend",
+    "six"
+   ],
+   "stamp": "SPECIAL DELIVERY",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "post",
+    "pan": "in",
+    "place": "street",
+    "time": "day",
+    "doorAt": 0.6,
+    "seed": 6
+   }
+  },
+  {
+   "line": "[ominous] But here's the part he was waiting for. The rules let a messenger deliver a person too, charged by the mile.",
+   "actors": [
+    {
+     "icon": "fig-bray",
+     "x": 0.24,
+     "y": 0.5,
+     "size": 1.25,
+     "delay": 0,
+     "pose": "point",
+     "look": 0
+    },
+    {
+     "icon": "fig-desk",
+     "x": 0.72,
+     "y": 0.66,
+     "size": 0.95,
+     "delay": 0
+    },
+    {
+     "icon": "fig-terrier",
+     "x": 0.46,
+     "y": 0.95,
+     "size": 0.75,
+     "delay": 0
+    }
+   ],
+   "highlight": [
+    "person",
+    "mile"
+   ],
+   "stamp": "THE LOOPHOLE",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "post",
+    "pan": "in",
+    "place": "study",
+    "time": "dusk",
+    "route": true,
+    "seed": 7
+   }
+  },
+  {
+   "line": "[calm] So Bray posted himself, with his bicycle. And a postman delivered him home to his father.",
+   "actors": [
+    {
+     "icon": "fig-father",
+     "x": 0.78,
+     "y": 0.04,
+     "size": 0.86,
+     "look": 0,
+     "pose": "shock",
+     "flip": true,
+     "at": "father"
+    },
+    {
+     "icon": "fig-postman",
+     "x": 0.22,
+     "y": 0.3,
+     "size": 1.15,
+     "delay": 0,
+     "look": 0,
+     "path": [
+      [
+       -0.1,
+       0.3
+      ],
+      [
+       0.22,
+       0.3
+      ]
+     ]
+    },
+    {
+     "icon": "fig-bray",
+     "x": 0.54,
+     "y": 0.5,
+     "size": 1.2,
+     "delay": 0,
+     "pose": "bike tag",
+     "look": 0,
+     "path": [
+      [
+       0.14,
+       0.5
+      ],
+      [
+       0.54,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "highlight": [
+    "posted",
+    "himself",
+    "father"
+   ],
+   "stamp": "SIGNED FOR",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "post",
+    "pan": "in",
+    "place": "street",
+    "time": "day",
+    "doorAt": 0.8,
+    "seed": 8
+   }
+  },
+  {
+   "line": "[measured] He did it again in 1903, and once more in 1932. They called him the Human Letter.",
+   "actors": [
+    {
+     "icon": "fig-bray",
+     "x": 1.6,
+     "y": 0.08,
+     "size": 0.95,
+     "delay": 0,
+     "pose": "bike tag",
+     "look": 0,
+     "path": [
+      [
+       0.3,
+       0.08
+      ],
+      [
+       1.6,
+       0.08
+      ]
+     ],
+     "travel": 4.5
+    },
+    {
+     "icon": "fig-postman",
+     "x": 1.3,
+     "y": 0.04,
+     "size": 0.95,
+     "delay": 0,
+     "look": 0,
+     "path": [
+      [
+       0,
+       0.04
+      ],
+      [
+       1.3,
+       0.04
+      ]
+     ],
+     "travel": 4.5
+    },
+    {
+     "icon": "fig-postman",
+     "x": 0.24,
+     "y": 0.72,
+     "size": 1.2,
+     "look": 2,
+     "at": "1932",
+     "path": [
+      [
+       -0.1,
+       0.72
+      ],
+      [
+       0.24,
+       0.72
+      ]
+     ],
+     "travel": 1
+    },
+    {
+     "icon": "fig-bray",
+     "x": 0.5,
+     "y": 0.78,
+     "size": 1.25,
+     "pose": "tag wave",
+     "look": 1,
+     "at": "1932",
+     "path": [
+      [
+       0.2,
+       0.78
+      ],
+      [
+       0.5,
+       0.78
+      ]
+     ],
+     "travel": 1
+    },
+    {
+     "icon": "fig-postman",
+     "x": 0.78,
+     "y": 0.72,
+     "size": 1.2,
+     "look": 3,
+     "pose": "salute",
+     "flip": true,
+     "face": "fixed",
+     "at": "1932",
+     "path": [
+      [
+       1.1,
+       0.72
+      ],
+      [
+       0.78,
+       0.72
+      ]
+     ],
+     "travel": 1
+    }
+   ],
+   "highlight": [
+    "1903",
+    "1932",
+    "Human",
+    "Letter"
+   ],
+   "stamp": "THE HUMAN LETTER",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "post",
+    "pan": "in",
+    "place": "street",
+    "time": "dusk",
+    "door": "shut",
+    "seed": 9
+   }
+  },
+  {
+   "line": "[warm] So the next time a postman knocks with something strange, be kind. It might be family.",
+   "actors": [
+    {
+     "icon": "fig-father",
+     "x": 0.78,
+     "y": 0.04,
+     "size": 0.86,
+     "look": 2,
+     "pose": "shock",
+     "flip": true,
+     "at": "strange"
+    },
+    {
+     "icon": "fig-postman",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 1.12,
+     "delay": 0,
+     "pose": "modern knock",
+     "look": 1
+    },
+    {
+     "icon": "fig-bray",
+     "x": 0.22,
+     "y": 0.36,
+     "size": 1.15,
+     "delay": 0,
+     "pose": "tag wave",
+     "look": 0
+    },
+    {
+     "icon": "fig-terrier",
+     "x": 0.5,
+     "y": 0.85,
+     "size": 0.95,
+     "delay": 0,
+     "pose": "tag",
+     "path": [
+      [
+       0.1,
+       0.85
+      ],
+      [
+       0.5,
+       0.85
+      ]
+     ],
+     "travel": 2.5
+    }
+   ],
+   "highlight": [
+    "strange",
+    "kind",
+    "family"
+   ],
+   "stamp": "TODAY",
+   "stampAt": 0.2,
+   "set": {
+    "kind": "post",
+    "pan": "in",
+    "place": "street",
+    "time": "dusk",
+    "doorAt": 0.4,
+    "seed": 10
+   }
+  }
+ ]
+}
