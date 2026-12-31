@@ -16,7 +16,7 @@ The idea was filed as a true story. It is not: the 1876 article was satire. This
 - Scenes 1 to 4 say "described" and "it said". Keep those words: they stop the script stating the joke as fact.
 - "131 YEARS LATER" (1876 to 2007) dates the children's book only. The date of the advert was not in the sources.
 - Do not say RTBF corrected or withdrew its January item. The sources only show that it published the fact check.
-- The shilling was for all three cats together, not each.
+- The shilling was a food allowance for all three cats together, not a wage and not each. Keep "sharing" and "for food" in scene 9.
 - The bandit masks, the TV studio and the last scene are illustration. Alden is a simplified figure, not a portrait.
 
 ## Sources (read through WebFetch extracts; the 1876 page itself was not opened)
