@@ -5,9 +5,11 @@
 import React from "react";
 import { interpolate, Easing } from "remotion";
 import { ThamesSet } from "./Thames";
+import { CatPostSet, ICatPost } from "./CatPost";
+import { peopleSvg } from "./People";
 
-export interface ISet {
-  kind: string;          // city | river | college | field | room | road | palace | outback | battle
+export interface ISet extends ICatPost {
+  kind: string;          // city | river | college | field | room | road | palace | outback | battle | catpost (CatPost.tsx)
   time?: string;         // day | dusk | night | heat | smog
   water?: string;        // clean | sewage  (river)
   fx?: string[];         // stink | heat | smoke | rain | dust | fumes | glow
@@ -109,6 +111,8 @@ export const SetBackdrop: React.FC<{ set: ISet; t: number; dur: number; layer: "
   const L = (d: number, kids: React.ReactNode) => <g transform={`translate(${dx(d)} ${dy(d)})`}>{kids}</g>;
   const fx = set.fx ?? [];
 
+  if (set.kind === "catpost" && layer === "back") return <CatPostSet set={set} time={time} t={t} dur={dur} dx={dx}
+    screen={peopleSvg("fig-cat", 0, 0, "bag", 1) ?? ""} screenGhost={peopleSvg("fig-cat", 0, 0, "bag ghost", 1) ?? ""} />;
   if (set.kind === "thames" && layer === "back") return <ThamesSet time={time} water={set.water} t={t} seed={set.seed} outfall={set.outfall} walkers={(set as any).walkers} layer="back" dx={dx} />;
   if (layer === "front") {
     // foreground silhouettes + atmosphere, drawn over the subjects
@@ -117,7 +121,7 @@ export const SetBackdrop: React.FC<{ set: ISet; t: number; dur: number; layer: "
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
         {L(1.6, <>
           {set.kind === "thames" && <ThamesSet time={time} water={set.water} t={t} seed={set.seed} layer="front" dx={(d) => dx(d) / 1.6} />}
-          {set.kind !== "room" && set.kind !== "thames" && <path d={`M ${X0} 1920 L ${X0} 1800 ${Array.from({ length: 36 }).map((_, i) => `L ${X0 + i * 40} ${1790 - fr() * 40}`).join(" ")} L ${X0 + W} 1800 L ${X0 + W} 1920 Z`} fill={INK} opacity={0.92} />}
+          {set.kind !== "room" && set.kind !== "thames" && !(set.kind === "catpost" && set.place !== "country") && <path d={`M ${X0} 1920 L ${X0} 1800 ${Array.from({ length: 36 }).map((_, i) => `L ${X0 + i * 40} ${1790 - fr() * 40}`).join(" ")} L ${X0 + W} 1800 L ${X0 + W} 1920 Z`} fill={INK} opacity={0.92} />}
           {(set.kind === "city" || set.kind === "river" || set.kind === "road") && <g>
             <rect x={-60} y={1250} width={16} height={560} fill={INK} /><rect x={-80} y={1230} width={56} height={40} fill={INK} />
             <circle cx={-52} cy={1250} r={60} fill={lit} opacity={time === "night" ? 0.25 : 0} />
